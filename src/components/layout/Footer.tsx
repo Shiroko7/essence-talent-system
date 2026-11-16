@@ -25,6 +25,9 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Credits */}
+          <a href="/reference/v2/" className="text-sm text-gold-dim hover:text-gold underline underline-offset-4">
+            V2 rules &amp; complete path reference
+          </a>
           <p className="text-xs text-mist">
             &copy; {new Date().getFullYear()} | Forged with React & TypeScript
           </p>

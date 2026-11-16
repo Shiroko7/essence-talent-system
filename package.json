@@ -8,6 +8,7 @@
     "build": "bun run generate:all && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "check:reference": "bun scripts/check-reference.ts",
     "generate:essences": "bun scripts/generate-essences.js",
     "generate:cultivation": "bun scripts/generate-cultivation.js",
     "generate:changelog": "bun scripts/generate-changelog.js",

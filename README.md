@@ -110,6 +110,30 @@ bun run build                # runs generate:all, then builds
 
 Deploys to Netlify (`netlify.toml`); build is `bun run build`, publish `dist`.
 
+## Crawlable V2 reference
+
+Every production build also generates a reference at `/reference/v2/`, with
+complete rules and a page for every V2 path. These are standalone HTML pages:
+all abilities and their metadata are available without JavaScript, a saved
+character, filters, or clicks. Ability headings use their existing IDs as
+stable anchors. Each page has an `index.md` version, and `/llms-full.txt`
+contains the entire reference in one document. `/llms.txt` links to the
+individual documents; `/robots.txt` and `/sitemap.xml` support discovery.
+
+`scripts/reference.ts` reads the same generated cultivation data and
+attunement rules as the app, plus the shared progression and cost functions.
+It runs after Vite writes its output, so every build follows the current
+Markdown catalog automatically. Netlify serves the reference before the SPA
+fallback and returns 404 for missing reference pages. Preview and beta builds
+keep the reference out of search indexes. Set `URL` to override the default
+canonical origin, `https://essence-dao.netlify.app`.
+
+Use `bun run build` and `bun run preview` to view the generated reference
+locally; it is generated for production builds, not the Vite dev server.
+Run `bun run check:reference` after building to verify every Markdown ability,
+complete descriptions, all attunements and matchups, static links, and discovery
+files against the generated output.
+
 ## Stack
 
 Bun, React 19 + TypeScript, Vite, Tailwind. Static site — all data is baked in
@@ -120,7 +144,8 @@ at build time, there is no backend and no database.
 - The generator is a markdown parser held together by conviction. Malformed YAML
   in an ability block fails at build time rather than being validated with a
   schema, and the error message will not be kind to you.
-- No tests.
+- The crawlable reference has a build-output completeness check; the rest of
+  the app does not yet have automated tests.
 - Merchant item data is a snapshot with a hand-maintained override list. Several
   of the scripts in `scripts/` are one-off data surgery from past migrations
   (`remove-crystal.cjs`, `restore-and-remove-items.cjs`) and are kept only

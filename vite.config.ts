@@ -5,6 +5,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { LATEST_PATCH, PATCHES, type PatchMeta } from './src/data/patchNotes'
 import { RULES_PREVIEW } from './src/data/attunementRules'
+import { staticReference } from './scripts/reference'
 
 interface Preview {
   /** Route, served from `${route}.html` by a rule the build adds to _redirects. */
@@ -89,5 +90,5 @@ const linkPreviews = (): Plugin => {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), linkPreviews()],
+  plugins: [react(), linkPreviews(), staticReference()],
 })
