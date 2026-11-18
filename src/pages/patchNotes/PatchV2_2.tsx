@@ -173,7 +173,7 @@ const PatchV2_2: React.FC = () => {
                   </li>
                 ))}
               </ul>
-              <p className="pb-4 text-sm text-mist">Full Moon can be used only on Consecrated Ground.</p>
+              <p className="pb-4 text-sm text-mist">Selûne’s Unveiling can be used only on Consecrated Ground.</p>
             </div>
             <div className="arcane-panel px-4">
               <h3 className="font-display text-ivory pt-4">Changed abilities</h3>

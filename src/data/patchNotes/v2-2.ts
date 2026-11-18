@@ -146,7 +146,7 @@ export const LUNAR_CHANGES: { name: string; text: string }[] = [
 ];
 
 /** Everything new in Lunar. */
-export const LUNAR_TECHNIQUES = ['Moonsight', 'Keen Scent', 'Shower of Stars', 'Moonblood', 'Hunter’s Moon', 'Aspect of the Moon', 'Phases of the Moon', 'Moonburst', 'Howl of the Pack', 'Full Moon'];
+export const LUNAR_TECHNIQUES = ['Moonsight', 'Keen Scent', 'Shower of Stars', 'Moonblood', 'Hunter’s Moon', 'Aspect of the Moon', 'Phases of the Moon', 'Moonburst', 'Howl of the Pack', 'Selûne’s Unveiling', 'Great Wolf of Selûne'];
 
 export const LUNAR_CANTRIPS = ['Starburst', 'Howl'];
 

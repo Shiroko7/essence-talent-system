@@ -334,7 +334,7 @@ The vessel wards climb one per tier: Watch Star (Initiate) warns of boarders, Cl
 
 Tears of Selûne uses a saving throw on purpose. Hadal Domain's pressure, which no roll avoids, stays the exception. By the Lunar and Navigation test it could be a body, but the shards are what sailors steer by, so it stays with Navigation.
 
-**Lunar:** 13 techniques below Grandmaster, 9 with a line (69%, target 40%): 8 Domain Expansions and 1 restore. Full Moon and Moonfall Condemnation are domain-bound at Grandmaster. Its 26 spells and cantrips have no domain lines. Its Consecrated Ground is Under the Night Sky.
+**Lunar:** 13 techniques below Grandmaster, 9 with a line (69%, target 40%): 8 Domain Expansions and 1 restore. Selûne's Unveiling and Moonfall Condemnation are domain-bound at Grandmaster. Its 26 spells and cantrips have no domain lines. Its Consecrated Ground is Under the Night Sky.
 
 | Tier | Technique | Kind | On Consecrated Ground | Weight |
 | --- | --- | --- | --- | :-: |
@@ -347,7 +347,7 @@ Tears of Selûne uses a saving throw on purpose. Hadal Domain's pressure, which 
 | Master | Moonburst | Domain Expansion | You choose which creatures in the area it affects. | ½ |
 | Master | Howl of the Pack | Domain Expansion | The range is 300 feet. | ½ |
 | Master | Waning Moon Sabers | Restore | You can use it as a bonus action instead. | – |
-| Grandmaster | Full Moon | Bound | A bonus action and 4 Essence raise a full moon for 1 minute. | – |
+| Grandmaster | Selûne's Unveiling | Bound | A bonus action floods the entire domain with revealing moonlight for 1 minute. | – |
 | Grandmaster | Moonfall Condemnation | Bound | Works only on the domain. | – |
 
 The techniques take their ideas from Pathfinder 2e spells:
