@@ -283,15 +283,18 @@ location: Sirius
 activation: action
 ```
 
-As an action, you give a creature you can see within 60 feet a title, and for 1 minute it becomes true. A willing creature accepts it. An unwilling one makes a Charisma saving throw against your essence ability save DC and is unaffected on a success. Choose the title:
+As an action, you give a creature you can see within 60 feet a title, and for 8 hours it becomes true. A willing creature accepts it. An unwilling one makes a Charisma saving throw against your essence ability save DC and is unaffected on a success. Dispel Magic or Greater Restoration ends a title. Choose the title:
 - **Of Another Kind:** It counts as a creature type you name instead of its own, as a fiend titled "the Mortal" counts as a Humanoid.
 - **Warded:** It has resistance to one damage type you name.
 - **Unwarded:** It loses its resistance to one damage type you name.
-- **Steadfast:** It is immune to the Charmed or Frightened condition (your choice).
-- **Unguarded:** It loses its immunity to the Charmed or Frightened condition (your choice).
-- **Swift:** Its speed increases by 10 feet.
+- **Steadfast:** It is immune to the Charmed and Frightened conditions.
+- **Unguarded:** It loses its immunity to the Charmed and Frightened conditions.
+- **Swift:** Its speed increases by 30 feet.
 - **Fettered:** Its speed is halved.
 - **Grounded:** It can't fly or hover; if it is in the air, it descends 60 feet at the start of each of its turns until it lands.
+- **Learned:** It gains proficiency in one skill or saving throw you name.
+- **Unlearned:** It loses proficiency in one skill or saving throw you name.
+- **Another Title:** Something else you name becomes true of it, if the DM allows it.
 
 ---
 
