@@ -602,11 +602,20 @@ location: Leatrux
 activation: action
 ```
 
-As an action, you transform into a [Dire Worg](https://5e.tools/bestiary.html#dire%20worg_xmm) for 1 hour, or until you revert as a bonus action. You use its game statistics, including its hit points, but you keep your Intelligence, Wisdom, and Charisma scores, your personality, and your memories. The saving throw DC of its Dreadful Howl equals your essence ability save DC.
+As an action, you transform into the Great Wolf of Selûne, a Huge celestial wolf, for 1 hour, or until you revert as a bonus action. You use the statistics below, but you keep your Intelligence, Wisdom, and Charisma scores, your personality, and your memories.
+
+- **AC** 13 + your PB; **Hit Points** 10 × your character level; **Speed** 60 ft.
+- **Str** 28, **Dex** 16, **Con** 24
+- **Senses:** Darkvision 120 ft.; advantage on Wisdom (Perception) checks that rely on smell.
+- **Attacks:** Your attacks use your essence ability attack bonus + 3 and add your essence ability modifier + 3 to their damage.
+- **Multiattack:** As an action, you make one Bite and two Claw attacks.
+- **Bite:** Reach 10 ft. 2d10 piercing damage plus 2d6 radiant damage, and the target has the Grappled condition (escape DC equals your essence ability save DC).
+- **Claw:** Reach 10 ft. 2d6 slashing damage, and you can push the target up to 10 feet away from you.
+- **Howl of the Hunted Moon (Recharge 5–6):** As a bonus action, you howl. Each creature you choose within 120 feet makes a Wisdom saving throw against your essence ability save DC. On a failure, it takes 6d8 psychic damage and has the Frightened condition until the end of your next turn. On a success, it takes half as much damage only.
 
 When the form drops to 0 hit points, you revert with the hit points you had before you transformed, and any excess damage carries over to you. You also revert if you fall unconscious or die.
 
-While transformed, you can use only what the Dire Worg's stat block gives you and abilities from the Lunar path.
+While transformed, you can use only what this form gives you and abilities from the Lunar path.
 
 ---
 
