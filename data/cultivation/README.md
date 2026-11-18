@@ -14,7 +14,7 @@ The catalog contains 274 custom talents (194 active and 80 passive), 47 cantrips
 | Primordial | Metal | 11 / 1 | 2 | 17 | 31 |
 | Primordial | Water | 13 / 4 | 3 | 28 | 48 |
 | Primordial | Sky | 12 / 5 | 4 | 29 | 50 |
-| Divine | Lunar | 12 / 3 | 3 | 23 | 41 |
+| Divine | Lunar | 13 / 3 | 3 | 23 | 42 |
 | Divine | Navigation | 12 / 6 | 1 | 14 | 33 |
 | Divine | Providence | 7 / 2 | 3 | 22 | 34 |
 | Divine | Love | 2 / 0 | 2 | 20 | 24 |

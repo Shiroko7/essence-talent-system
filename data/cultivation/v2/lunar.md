@@ -751,7 +751,7 @@ Source reference: [Belzor's Magical Manifesto on 5e.tools](https://5e.tools/spel
 
 ---
 
-### Moonblood
+### Keen Scent
 
 ```yaml
 id: lunar_initiate_moonblood
@@ -764,10 +764,10 @@ isCantrip: false
 author: Selûne
 location: Leatrux
 domain: expansion
-domainText: You can smell creatures within 30 feet.
+domainText: The range is 300 feet.
 ```
 
-You have advantage on Wisdom (Perception) checks that rely on hearing or smell. You can also smell creatures within 10 feet of you: you know the location of any creature you can smell, even if it's invisible or hidden.
+You have advantage on Wisdom (Perception) checks that rely on smell. You can smell creatures within 120 feet of you: you know the location of any creature you can smell, even if it's invisible or hidden.
 
 ---
 
@@ -789,6 +789,24 @@ activation: bonus action
 ```
 
 As a bonus action, you take the hybrid shape of a wolf, bear, tiger, boar or rat for 1 minute, keeping your mind and your statistics. Your speed increases by 10 feet, and your unarmed strikes become claws and fangs that deal 2d6 slashing or piercing damage and can use your essence ability modifier for their attack and damage rolls. You have resistance to bludgeoning, piercing and slashing damage from weapons that aren't magical or silvered. You can't cast spells in this form, but you can still use techniques.
+
+---
+
+### Moonblood
+
+```yaml
+id: lunar_adept_moonblood
+tier: adept
+facets: lycanthropy
+isActive: false
+isPassive: true
+isSpell: false
+isCantrip: false
+author: Selûne
+location: Leatrux
+```
+
+When you take a hybrid shape, you gain temporary hit points equal to twice your character level. Once you gain them, you can't do so again until you finish a short or long rest.
 
 ---
 

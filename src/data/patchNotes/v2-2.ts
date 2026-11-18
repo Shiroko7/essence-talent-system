@@ -146,7 +146,7 @@ export const LUNAR_CHANGES: { name: string; text: string }[] = [
 ];
 
 /** Everything new in Lunar. */
-export const LUNAR_TECHNIQUES = ['Moonsight', 'Moonblood', 'Shower of Stars', 'Moonbound Form', 'Hunter’s Moon', 'Phases of the Moon', 'Moonburst', 'Selûne’s Pack', 'Full Moon'];
+export const LUNAR_TECHNIQUES = ['Moonsight', 'Keen Scent', 'Shower of Stars', 'Moonbound Form', 'Moonblood', 'Hunter’s Moon', 'Phases of the Moon', 'Moonburst', 'Selûne’s Pack', 'Full Moon'];
 
 export const LUNAR_CANTRIPS = ['Starburst', 'Howl'];
 
@@ -161,7 +161,7 @@ export const LUNAR_REMOVED = ['Rain of Revelation', 'Wyrd Sight'];
 export const LUNAR_DOMAIN_LINES: { name: string; text: string }[] = [
   { name: 'Moonsight', text: 'Both ranges double.' },
   { name: 'Shower of Stars', text: 'The cone is 60 feet.' },
-  { name: 'Moonblood', text: 'You can smell creatures within 30 feet.' },
+  { name: 'Keen Scent', text: 'The range is 300 feet.' },
   { name: 'Moonbound Form', text: 'You’re one size larger, and your reach is 5 feet longer.' },
   { name: 'Hunter’s Moon', text: 'The range is 5 miles.' },
   { name: 'Phases of the Moon', text: 'You choose its starting phase.' },
