@@ -342,7 +342,7 @@ Tears of Selûne uses a saving throw on purpose. Hadal Domain's pressure, which 
 | Initiate | Shower of Stars | Domain Expansion | The cone is 60 feet. | 1 |
 | Initiate | Keen Scent | Domain Expansion | The range is 300 feet. | ½ |
 | Adept | Hunter's Moon | Domain Expansion | The range is 5 miles. | ½ |
-| Master | Aspect of the Moon | Domain Expansion | You're one size larger, and your reach is 5 feet longer. | 1 |
+| Master | Aspect of the Moon | Domain Expansion | You're one size larger, and your reach is 10 feet longer. | 1 |
 | Master | Phases of the Moon | Domain Expansion | You choose its starting phase. | ½ |
 | Master | Moonburst | Domain Expansion | You choose which creatures in the area it affects. | ½ |
 | Master | Howl of the Pack | Domain Expansion | The range is 300 feet. | ½ |

@@ -784,11 +784,11 @@ isCantrip: false
 author: Selûne
 location: Leatrux
 domain: expansion
-domainText: You're one size larger, and your reach is 5 feet longer.
+domainText: You're one size larger, and your reach is 10 feet longer.
 activation: action
 ```
 
-As an action, you take the hybrid shape of a wolf for 1 hour, or until you end it (no action required) or are knocked unconscious. Your speed increases by 15 feet, your reach is 10 feet, your unarmed strikes become claws and fangs that deal 2d8 slashing or piercing damage, and your carrying capacity and the weight you can push, drag, or lift are doubled.
+As an action, you take the hybrid shape of a wolf for 1 hour, or until you end it (no action required) or are knocked unconscious. Your speed increases by 15 feet, your unarmed strikes become claws and fangs that deal 2d8 slashing or piercing damage, and your carrying capacity and the weight you can push, drag, or lift are doubled.
 
 ---
 

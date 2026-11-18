@@ -162,7 +162,7 @@ export const LUNAR_DOMAIN_LINES: { name: string; text: string }[] = [
   { name: 'Moonsight', text: 'Both ranges double.' },
   { name: 'Shower of Stars', text: 'The cone is 60 feet.' },
   { name: 'Keen Scent', text: 'The range is 300 feet.' },
-  { name: 'Aspect of the Moon', text: 'You’re one size larger, and your reach is 5 feet longer.' },
+  { name: 'Aspect of the Moon', text: 'You’re one size larger, and your reach is 10 feet longer.' },
   { name: 'Hunter’s Moon', text: 'The range is 5 miles.' },
   { name: 'Phases of the Moon', text: 'You choose its starting phase.' },
   { name: 'Moonburst', text: 'You choose which creatures in the area it affects.' },
