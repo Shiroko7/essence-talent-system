@@ -4,7 +4,7 @@ The canonical catalog intended for V2 groups campaign-relevant paths into **Prim
 
 Each named spell or cantrip belongs to exactly one path. The generator rejects duplicate spell and cantrip titles and duplicate ability IDs. Spellcasting paths need at least one cantrip and one leveled spell; Heart is explicitly marked as a custom-talent path without a spell list.
 
-The catalog contains 228 custom talents (158 active and 70 passive), 41 cantrips, and 388 leveled spells, for 657 entries. Path totals range from 24 to 79 entries. These counts measure available choices; they do not rate mechanical power.
+The catalog contains 271 custom talents (192 active and 79 passive), 48 cantrips, and 440 leveled spells, for 759 entries. Path totals range from 24 to 79 entries. These counts measure available choices; they do not rate mechanical power.
 
 | Family | Path | Active / passive | Cantrips | Spells | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -12,19 +12,21 @@ The catalog contains 228 custom talents (158 active and 70 passive), 41 cantrips
 | Primordial | Fire | 5 / 4 | 5 | 20 | 34 |
 | Primordial | Earth | 6 / 9 | 2 | 23 | 40 |
 | Primordial | Metal | 11 / 1 | 2 | 17 | 31 |
-| Primordial | Water | 8 / 4 | 3 | 28 | 43 |
+| Primordial | Water | 13 / 4 | 3 | 28 | 48 |
 | Primordial | Sky | 12 / 5 | 4 | 29 | 50 |
-| Divine | Lunar | 6 / 1 | 1 | 18 | 26 |
+| Divine | Lunar | 13 / 3 | 3 | 29 | 48 |
+| Divine | Navigation | 10 / 5 | 2 | 21 | 38 |
 | Divine | Providence | 7 / 2 | 3 | 22 | 34 |
 | Divine | Love | 2 / 0 | 2 | 20 | 24 |
-| Divine | Tempest | 11 / 2 | 1 | 18 | 32 |
+| Divine | Tempest | 11 / 1 | 1 | 18 | 31 |
 | Divine | Undertow | 7 / 3 | 2 | 20 | 32 |
 | Divine | Ruin | 11 / 3 | 3 | 25 | 42 |
-| Divine | Pestilence | 9 / 4 | 2 | 25 | 40 |
+| Divine | Pestilence | 9 / 4 | 2 | 24 | 39 |
 | Divine | Shadow | 6 / 6 | 1 | 31 | 44 |
 | Immortal | Alchemy | 25 / 12 | 3 | 39 | 79 |
 | Immortal | Heart | 24 / 8 | 1 | 0 | 33 |
 | Immortal | Mysteries | 3 / 1 | 2 | 23 | 29 |
+| Immortal | Wisdom | 12 / 3 | 3 | 21 | 39 |
 
 ## Path boundaries
 
@@ -33,7 +35,9 @@ The catalog contains 228 custom talents (158 active and 70 passive), 41 cantrips
 - **Shadow and Undertow:** Shadow's darkness is absence and the Shadow Weave, so Hunger of Hadar stays there. Undertow's darkness is ink: it blinds, stains, and hides a predator.
 - **Alchemy and Pestilence:** Alchemy transforms and refines substances, including acids, medicines, crafted poisons, and body grafts; restorative cures such as Lesser and Greater Restoration live here. Pestilence governs venom, disease, contagion, curses, and resistance to them.
 - **Poison and venom:** if it grows in a body or spreads like a sickness, it is Pestilence's **venom** (Toxic Skin Secretion, Venomous Touch, contagion). If it was brewed, measured, and delivered by needle, vial, or a dose in food, it is Alchemy's **poison** (Lethargy Draught, Mindfog, Purple Worm Extract).
-- **Lunar and Shadow:** Lunar covers Selûne’s moon, stars, navigation, dreams, reflection, and celestial foresight. Shadow covers Shar’s darkness, concealment, absence, and the Shadow Weave. Neither path absorbs the other.
+- **Lunar and Navigation:** Both belong to Selûne. Lunar holds moonlight, falling stars, tides, dreams, and foresight. Navigation reads constellations, charts routes, and guides travelers and vehicles across land, sea, sky, and underground. Its Great Grandmaster ritual guides a vehicle through open space and across existing Astral crossings. Locate Creature moved from Lunar and Storm Navigator from Tempest.
+- **Navigation, Tempest, and Water:** Tempest raises the storm and Water is the sea itself; Navigation holds the course through both. Water Walk stays in Water and Wind Walk in Sky, because they are that element at work, and Phantom Steed stays in Shadow. Tempest keeps Lightning Insight, because weather-sense is its own portfolio.
+- **Lunar and Shadow:** Lunar covers Selûne’s moon, stars, cycles, dreams, reflection, and celestial foresight. Shadow covers Shar’s darkness, concealment, absence, and the Shadow Weave. Neither path absorbs the other.
 - **Love and Providence:** Love concerns affection, attraction, beauty, devotion, and emotional bonds, including kinship with beasts (Animal Friendship, Speak with Animals, Dominate Beast). Providence concerns endurance, hope, martyrdom, protection, and freedom from restraint.
 - **Love and Heart:** Love is about bonds between people, and between people and beasts. Heart is personal discipline made physical through martial arts, unarmed practice, weapon technique, and trained movement. Heart Exchange, taught by Ha Yeon-ae in Sirius, is a Heart technique even though it binds two people. Techniques may channel Essence without becoming spells.
 - **Immortal paths:** Alchemy is a learned craft of formulas and material transformation, so it stays distinct from the Primordial and Divine families. Its alchemical spells remain with Alchemy, along with transformation spells such as Enlarge/Reduce, Animal Shapes, True Polymorph, and Mass Polymorph, and volatile reactions such as Chromatic Orb and Chaos Bolt. Heart contains Stone Fist I–V (d4 through d12), Radiant Vein Blade I–III (Kelemvor's three sequential forms), and other martial talents, along with True Strike as an exceptional strike cantrip; it has no leveled spells.
@@ -45,15 +49,17 @@ The catalog contains 228 custom talents (158 active and 70 passive), 41 cantrips
 - **Heart and Shadow:** Netherdark Fist stays in Shadow because its defining theme is void and darkness, despite its martial form. Heart holds techniques whose defining identity is embodied martial discipline.
 - **Ruin:** Murder and assassination (Bhaal), pain (Loviatar), and strife (Cyric) share one portfolio. There is no separate Pain path; Loviatar’s suffering-based talents are assigned here. Ruin also holds death and retribution spells such as Speak with Dead, Antilife Shell, and Hellish Rebuke.
 - **Mysteries and Ruin:** Mage Hand is Mysteries, as space moved at a distance; Ruin keeps no utility cantrip.
+- **Wisdom:** Memory, names, history, and deduction. Following Reverend Insanity's wisdom path, deduction needs evidence: Wisdom works from what the cultivator has already seen, never from information the DM has to invent. Mysteries is what cannot be put into words; Wisdom is what has been. Lunar keeps the future (foresight and prophecy), and Wisdom keeps the past. Names define what a thing is: they can strengthen an ally or shackle an enemy, as with the oaths and titles of the Naming Supreme Deity in *A Regressor's Tale of Cultivation*, but they never grant full control. Befuddlement moved from Pestilence to Wisdom, because it wipes out what a mind holds.
+- **Lunar and Alchemy:** Lunar holds lycanthropy as Selûne's gift to good and neutral lycanthropes: wolf-kin hybrid forms such as Moonbound Form and Selûne's Pack, with Aspect of the Wolf and Potency of the Pack. Alchemy keeps general animal shaping by craft, such as Animal Shapes and Polymorph.
 - **Wood:** Wood focuses on plants, growth, and the wild spirits of the land, such as Commune with Nature, Conjure Woodland Beings, and Find Familiar. Spells about bonding with animals belong to Love and animal-shaping to Alchemy, so Wood does not become a catch-all nature path. Shapechange is the one exception: as the druid’s capstone, it stays with Wood, where V1 also placed it.
 
-Sun is not a separate path in this model. Explicitly solar spells were left out instead of being placed under Lunar. The retained Flame Strike belongs to Fire, while Crown of Stars belongs to Lunar. General occult-knowledge spells without a clear fit were also pruned rather than gathered under a catch-all path.
+Sun is not a separate path in this model. Explicitly solar spells were left out instead of being placed under Lunar. The retained Flame Strike belongs to Fire, while Crown of Stars belongs to Lunar. General occult-knowledge spells without a clear fit were also pruned rather than gathered under a catch-all path. Wisdom later took only the ones about memory, names, history, and knowledge put to use, such as Identify, Legend Lore, and Modify Memory.
 
-The former Void label is now **Shadow**, matching Shar’s darkness and shadow portfolio. The former Moon label is now **Lunar**, broad enough to include Selûne’s stars, navigation, cycles, dreams, and prophecy.
+The former Void label is now **Shadow**, matching Shar’s darkness and shadow portfolio. The former Moon label is now **Lunar**, broad enough to include Selûne’s stars, cycles, dreams, and prophecy. Reading the stars has its own path, **Navigation**.
 
 ## Sources and saved builds
 
-The 5e spell entries link to 5e.tools and include concise effect summaries with their source. Spells from partnered and community books, such as Grim Hollow, Kobold Press, or The Elements and Beyond, only open on 5e.tools once that homebrew is loaded in its Homebrew manager. Every custom talent names an author and a location, so players know who taught it and where: a sect, tribe, person, or deity, and Sirius, Leatrux, or Phudara / Isle of Whispers. Deity and portfolio techniques (Bhaal, Cyric, Loviatar, Ilmater, Talona, Shar, and Kelemvor) are learned in Leatrux. Undertow's techniques come from Yhal'etsu, a god candidate beneath the Forbidden Sea in Sirius. Spells and cantrips instead name their sourcebook as the author and have no location. The current cultivation build uses the shared Essence budget. It reconciles saved V2.3 configurations by surviving ability IDs and shows a notice for retired selections. Abilities that changed tier or moved path keep their IDs; `RETIERED_TALENT_IDS` and `MOVED_TALENT_IDS` in `src/utils/cultivationUtils.ts` list them, and a saved build holding one is re-checked on load. Anything whose tier no longer opens is removed with a notice and its Essence refunded. The moved abilities are Haste, Teleport, Time Stop, Paradox, Time Ravage, and Mage Hand (now Mysteries), and Heart Exchange (now Heart). Water's Echoes of the Deep talent was renamed Tidespeech and kept its ID, since Echoes of the Deep is now an Undertow spell.
+The 5e spell entries link to 5e.tools and include concise effect summaries with their source. Spells from partnered and community books, such as Grim Hollow, Kobold Press, or The Elements and Beyond, only open on 5e.tools once that homebrew is loaded in its Homebrew manager. Every custom talent names an author and a location, so players know who taught it and where: a sect, tribe, person, or deity, and Sirius, Leatrux, or Phudara / Isle of Whispers. Deity and portfolio techniques (Bhaal, Cyric, Loviatar, Ilmater, Talona, Shar, Selûne, and Kelemvor) are learned in Leatrux. Undertow's techniques come from Yhal'etsu, a god candidate beneath the Forbidden Sea in Sirius. Wisdom is taught by Harphonia "Harpy" in Sirius. Spells and cantrips instead name their sourcebook as the author and have no location. The current cultivation build uses the shared Essence budget. It reconciles saved V2.3 configurations by surviving ability IDs and shows a notice for retired selections. Abilities that changed tier or moved path keep their IDs; `RETIERED_TALENT_IDS` and `MOVED_TALENT_IDS` in `src/utils/cultivationUtils.ts` list them, and a saved build holding one is re-checked on load. Anything whose tier no longer opens is removed with a notice and its Essence refunded. The moved abilities are Haste, Teleport, Time Stop, Paradox, Time Ravage, and Mage Hand (now Mysteries), Heart Exchange (now Heart), Locate Creature and Storm Navigator (now Navigation), and Befuddlement (now Wisdom). Water's Echoes of the Deep talent was renamed Tidespeech and kept its ID, since Echoes of the Deep is now an Undertow spell.
 
 Spells restored from the V1 essences keep their V1 IDs so V1 characters carry them over. When V2 knows a V1 ability under a different ID (a spell that moved path, or one V1 listed under two essences), `RENAMED_V1_IDS` in `src/utils/cultivationUtils.ts` maps the old ID to the new one. Eight V1 spells are retired in V2: Dragon’s Breath, Ember Belly, Elemental Exhalation, Songal’s Elemental Suffusion, Conjure Minor Elementals, Draconic Transformation, Primordial Power, and Lightning Arrow. Reverse Gravity, which V1 listed under Air and Earth, returns in Mysteries.
 

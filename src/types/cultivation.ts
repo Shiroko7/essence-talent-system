@@ -60,7 +60,9 @@ const palettes = {
   shadow: ['bg-purple-950/50', 'text-purple-300/80', 'border-purple-800/50', 'shadow-glow-void', 'bg-black/80 text-purple-200/80 border-purple-800/50', '#7b5ea7'],
   tempest: ['bg-sky-600/30', 'text-sky-300', 'border-sky-400/50', 'shadow-glow-tempest', 'bg-sky-950/80 text-sky-200 border-sky-400/40', '#38bdf8'],
   undertow: ['bg-violet-700/25', 'text-violet-300', 'border-violet-400/50', 'shadow-glow-undertow', 'bg-violet-950/80 text-violet-200 border-violet-500/40', '#9d90ff'],
-  providence: ['bg-amber-500/25', 'text-amber-300', 'border-amber-400/50', 'shadow-glow-providence', 'bg-amber-950/70 text-amber-200 border-amber-400/40', '#fbbf24']
+  navigation: ['bg-yellow-300/20', 'text-yellow-200', 'border-yellow-200/50', 'shadow-glow-navigation', 'bg-yellow-950/70 text-yellow-100 border-yellow-200/40', '#fde68a'],
+  providence: ['bg-amber-500/25', 'text-amber-300', 'border-amber-400/50', 'shadow-glow-providence', 'bg-amber-950/70 text-amber-200 border-amber-400/40', '#fbbf24'],
+  wisdom: ['bg-indigo-600/25', 'text-indigo-300', 'border-indigo-400/50', 'shadow-glow-wisdom', 'bg-indigo-950/80 text-indigo-200 border-indigo-400/40', '#6f8ff7']
 } as const;
 
 type PaletteId = keyof typeof palettes;
@@ -92,7 +94,9 @@ const paths: CultivationPath[] = [
   makePath('alchemy', 'Alchemy', 'human', 'Transformation through craft', 'Formulas, medicines, acids, refining, and the recombination of substances through practice.', 'alchemy'),
   makePath('heart', 'Heart', 'human', 'Martial discipline and embodied mastery', 'Unarmed forms, weapon technique, disciplined movement, and mastery shaped through practice.', 'heart', 'Sirius'),
   makePath('mysteries', 'Mysteries', 'human', 'Space, time, and the illusory made real', 'Folds of space, moments pried loose from time, and reflections drawn out of the well: what cannot be put into words, made to obey anyway.', 'mysteries', 'Netherdark Emperor "Yuji"'),
-  makePath('lunar', 'Lunar', 'divine', 'Moon, stars, and celestial cycles', 'Moonlight, stars, navigation, dreams, reflection, and foresight.', 'lunar', 'Selûne'),
+  makePath('wisdom', 'Wisdom', 'human', 'Memory, names, knowledge, and deduction', 'Memories, names, knowledge, and thoughts, and deductions drawn from what you have seen: what has happened, what a thing is, and what comes next.', 'wisdom', 'Harphonia "Harpy"'),
+  makePath('lunar', 'Lunar', 'divine', 'Moon, stars, and celestial cycles', 'Moonlight, starfire, cycles, dreams, reflection, and foresight.', 'lunar', 'Selûne'),
+  makePath('navigation', 'Navigation', 'divine', 'Reading the stars and finding the way home', 'Pilot vehicles, chart routes across land and sea, find passage through winds and tunnels, and sail the Astral Plane.', 'navigation', 'Selûne'),
   makePath('providence', 'Providence', 'divine', 'Endurance, hope, and freedom', 'Perseverance, bearing burdens for others, protection, and liberation from bonds.', 'providence', 'Ilmater'),
   makePath('love', 'Love', 'divine', 'Affection and emotional bonds', 'Beauty, attraction, devotion, empathy, and the bonds between people.', 'love', 'Sune'),
   makePath('tempest', 'Tempest', 'divine', 'Weather and storm authority', 'Storm fronts, rain, thunder, violent seas, and maritime peril.', 'tempest', 'Umberlee'),

@@ -10,7 +10,7 @@ Every path has a domain: a Favored Domain (Primordial), Consecrated Ground (Divi
 
 - The **weaker** ones get a **Domain Expansion**. They work everywhere, and on the domain they add one thing.
 - Techniques **too strong for their tier** get a **restore**: nerfed everywhere, full strength on the domain.
-- The **strongest techniques**, Grandmaster or higher, can be **domain-bound**. They work only on the domain.
+- One or two of the **strongest techniques**, Grandmaster or higher, are **domain-bound**. They work only on the domain. This applies to every family: Primordial, Divine, and Immortal paths all have them.
 - **Spells and cantrips** get no domain line at all, neither a Domain Expansion nor domain-bound.
 - **Everything else** works the same wherever you stand.
 
@@ -23,8 +23,8 @@ A Domain Expansion is one line. The player decides it when they use the ability,
 | Away from the domain | Works as written | Works, nerfed | Can't be used |
 | On the domain | Adds one thing | Full strength, as before the nerf | Works |
 | Tiers | Any, mostly Initiate to Master | Any below Grandmaster | Grandmaster or higher |
-| Which abilities | The weakest third of each tier's techniques | Techniques too strong for their tier | The strongest techniques |
-| Share of a path | At least 40% of its techniques below Grandmaster | Counts toward the 40% | No fixed number |
+| Which abilities | The weakest third of each tier's techniques | Techniques too strong for their tier | The strongest one or two techniques |
+| Share of a path | At least 40% of its techniques below Grandmaster | Counts toward the 40% | 1 or 2 entries |
 | How it's written | A last line: **Consecrated Ground.** Its damage dice are d10s. | A last line that gives back what the nerf took: **Consecrated Ground.** It doesn't require concentration. | A tag in the header, then: You can use this only on your Consecrated Ground. |
 
 The label is the family's own word: **Favored Domain.**, **Consecrated Ground.** or **Sanctum.**
@@ -36,7 +36,7 @@ A restore is for a technique that's too strong for its tier. It's nerfed everywh
 - **Never above the old version.** The line only gives back what the nerf removed. Its weight can exceed the tier's usual cap, because it adds no power the path didn't already have.
 - **Worth it away from home.** The nerfed version must still earn its slot.
 
-Ruin's Mark for Death (concentration, none on Consecrated Ground) and Blood Tithe (temporary hit points equal to your PB, your character level at home) are the first restores.
+Ruin's Mark for Death (concentration, none on Consecrated Ground) and Blood Tithe (temporary hit points equal to your PB, your character level at home) are the first restores. Lunar's Waning Moon Sabers (an action, a bonus action on Consecrated Ground) gives back an action cost. Rule 6's ban on faster casting applies to Domain Expansions, not to a restore returning what its nerf took.
 
 ## Why it's built this way
 
@@ -58,13 +58,22 @@ Before Grandmaster, whether you're on your domain depends entirely on the story,
 | --- | --- | --- |
 | Elemental (Primordial) | Domain Manifestation: once per day, the area within 1 mile becomes your Favored Domain for 1 hour | At least one fight a day |
 | Portfolio (Divine) | Consecration: the same, for Consecrated Ground | At least one fight a day |
-| Dao (Immortal) | Dao Domain: once per day, you are in your Sanctum for 1 hour, wherever you are, and it never collapses in a clash | At least one fight a day, which a clash can't take away |
+| Dao (Immortal) | Dao Domain: once per day, you are in your Sanctum for 1 hour, wherever you are, and it never collapses in a clash, except against its opposite | At least one fight a day, which a clash can't take away |
 
 So a domain-bound ability is guaranteed one big fight a day, which is about how often a cultivator would use their strongest ability anyway. That limit is what pays for its power.
 
-### The climax, not the kit
+### Only a few
 
-Domain-bound abilities should feel like the god or the element answering, not like the normal kit. If most of a Grandmaster's abilities were domain-bound, their whole kit would hang on one Consecration a day and they'd be weak in every other fight. There's no fixed number per path; bind a technique only when it's strong enough to need the leash.
+Domain-bound abilities should feel like the god or the element answering, not like the normal kit. If most of a Grandmaster's abilities were domain-bound, their whole kit would hang on one Consecration a day and they'd be weak in every other fight. One or two techniques per path keeps them as the climax.
+
+### Strong enough to be worth the leash
+
+A domain-bound technique is strong, perhaps a bit too strong, and the domain is what makes that acceptable. That's a general rule rather than a strict formula, but two checks always apply:
+
+- **Bind only the strongest.** Never bind an average or weak technique; it becomes a trap. The rest of the path's Grandmaster and Great Grandmaster techniques work anywhere.
+- **It must beat the unbound ones.** A bound technique should outclass the path's unbound techniques of the same tier. If it doesn't, raise it when you bind it. Water's Deluge went from 8d10 in a 40-foot radius to 12d10 in a 60-foot radius, affecting only creatures you choose, when it became domain-bound; Arctic Rift, which works anywhere, stayed at 12d8 in a line.
+
+Its text says where it works, in the family's own words: "As an action in your Favored Domain, …", "As a bonus action on your Consecrated Ground, …", or "… in your Sanctum, …".
 
 ### Never spells or cantrips
 
@@ -220,7 +229,7 @@ A light Domain Expansion is worth less than a level, a standard Domain Expansion
 
 1. List the path's techniques by tier and rank each tier by power. Leave spells and cantrips out.
 2. The bottom third of each tier are Domain Expansion candidates. Find each one's weakness and let the Domain Expansion fix exactly that: a narrow requirement gets lifted, low damage gets dice, one target gets more, an easy save gets disadvantage.
-3. The strongest techniques at Grandmaster or above can become domain-bound. Check that the limit makes sense in the fiction: Hadal Domain is the deep itself rising.
+3. The strongest one or two techniques at Grandmaster or above can become domain-bound. Check that the limit makes sense in the fiction: Hadal Domain is the deep itself rising.
 4. Leave the rest plain once at least 40% of the techniques below Grandmaster have a line.
 5. Write it in the path's voice. A Domain Expansion should feel like the place answering, not a generic +1.
 
@@ -235,6 +244,7 @@ A light Domain Expansion is worth less than a level, a standard Domain Expansion
 | Water | Lift a requirement; farther; move with it |
 | Sky | Range; move with it; ignores cover |
 | Lunar | Range; selective; advantage |
+| Navigation | Lift a requirement; half on a miss; selective; targets |
 | Love | Share; targets; disadvantage on the save |
 | Ruin | Extra dice; a success still costs; flat bonus |
 | Pestilence | Disadvantage on the save; longer; a success still costs |
@@ -245,14 +255,15 @@ A light Domain Expansion is worth less than a level, a standard Domain Expansion
 | Alchemy | Free (Initiate and Adept); longer; more healing |
 | Heart | Move with it; advantage; half on a miss |
 | Mysteries | Range; origin; area |
+| Wisdom | Targets; die step; disadvantage on the save |
 
 ## Family notes
 
-**Primordial.** Essence Supremacy (Great Grandmaster) already ignores resistance at home, so skip damage-type and resistance Domain Expansions. Domain Movement (Adept) already grants movement speeds at home, so Water and Sky shouldn't spend Domain Expansions on swim or fly speeds.
+**Primordial.** Primordial paths take domain-bound techniques like the others; Water's are Four Strands of the Unbreaking Wave and Deluge. Essence Supremacy (Great Grandmaster) already ignores resistance at home, so skip damage-type and resistance Domain Expansions. Domain Movement (Adept) already grants movement speeds at home, so Water and Sky shouldn't spend Domain Expansions on swim or fly speeds.
 
 **Divine.** Several Consecrated Grounds include "wherever it is happening": Ruin's murder scene, Providence's suffering. Rule 4 is what stops a cultivator from creating their own domain mid-fight. Undertow avoids the problem by wording its last example as "any wreck or shore where someone drowned" instead of "anywhere someone is being dragged under".
 
-**Immortal.** From Grandmaster, Dao Domain gives an hour a day like Domain Manifestation and Consecration, so Immortal paths take Domain Expansions and domain-bound abilities the same way as the other families. What sets them apart is that a clash can't take the hour away: Dao Domain never collapses, even when its side loses, though it still joins clashes and can collapse other domains. Their Dao Heart belongs to them alone.
+**Immortal.** From Grandmaster, Dao Domain gives an hour a day like Domain Manifestation and Consecration, so Immortal paths take Domain Expansions and domain-bound abilities the same way as the other families. What sets them apart is that a clash can't take the hour away: Dao Domain never collapses, even when its side loses, though it still joins clashes and can collapse other domains. The one exception is an opposite: Mysteries and Wisdom, what is beyond words and what is named, are the only Immortal opposites, and both collapse before the roll even under Dao Domain. Their Dao Heart belongs to them alone.
 
 ## In the data
 
@@ -302,12 +313,64 @@ Hadal Domain is active rather than passive: a bonus action and its Essence wake 
 
 Maelstrom stays in Tempest. It's a spell, so it gets no domain line.
 
+## Navigation and Lunar, worked
+
+**Navigation:** 12 techniques below Grandmaster, 5 with a Domain Expansion (42%, target 40%), plus Tears of Selûne, domain-bound at Grandmaster. Its 23 spells and cantrips have no domain lines. Its Consecrated Ground is The Charted Way.
+
+| Tier | Technique | Kind | On Consecrated Ground | Weight |
+| --- | --- | --- | --- | :-: |
+| Initiate | Wanderer's Road | Domain Expansion | Difficult terrain doesn't slow you in combat either. | ½ |
+| Initiate | Storm Navigator | Domain Expansion | The advantage applies in any weather. | ½ |
+| Initiate | Zenith Mark | Domain Expansion | The mark lasts 8 hours. | 1 |
+| Adept | Meteor Trail | Domain Expansion | If the attack misses, the target still takes half damage. | 1 |
+| Master | Asterism | Domain Expansion | You choose which creatures the lines ignore. | ½ |
+| Grandmaster | Tears of Selûne | Bound | A bonus action and 4 Essence bare the night sky for 1 minute. | – |
+
+**Plain (7 below Grandmaster):** True Bearing and Steady Hand (Initiate), Safest Course, Polestar, and Thread the Passage (Adept), and Star Road and Starlit Footing (Master). The travel rituals Voyage Among the Stars and Road Beyond the Stars work wherever their casting conditions are met.
+
+Tears of Selûne uses a saving throw on purpose. Hadal Domain's pressure, which no roll avoids, stays the exception. By the Lunar and Navigation test it could be a body, but the shards are what sailors steer by, so it stays with Navigation.
+
+**Lunar:** 13 techniques below Grandmaster, 6 with a line (46%, target 40%): 5 Domain Expansions and 1 restore. Full Moon and Moonfall Condemnation are domain-bound at Grandmaster. Its 32 spells and cantrips have no domain lines. Its Consecrated Ground is Under the Night Sky.
+
+| Tier | Technique | Kind | On Consecrated Ground | Weight |
+| --- | --- | --- | --- | :-: |
+| Initiate | Moonsight | Domain Expansion | Both ranges double. | ½ |
+| Initiate | Silver Ray | Domain Expansion | You have advantage on the attack roll. | 1 |
+| Adept | Moonbound Form | Domain Expansion | You're one size larger, and your reach is 5 feet longer. | 1 |
+| Master | Phases of the Moon | Domain Expansion | You choose its starting phase. | ½ |
+| Master | Moonburst | Domain Expansion | You choose which creatures in the area it affects. | ½ |
+| Master | Waning Moon Sabers | Restore | You can use it as a bonus action instead. | – |
+| Grandmaster | Full Moon | Bound | A bonus action and 4 Essence raise a full moon for 1 minute. | – |
+| Grandmaster | Moonfall Condemnation | Bound | Works only on the domain. | – |
+
+The techniques take their ideas from Pathfinder 2e spells:
+
+| Path | Technique | Pathfinder 2e source |
+| --- | --- | --- |
+| Navigation | True Bearing | Know the Way |
+| Navigation | Wanderer's Road | Wanderer's Guide, Tailwind |
+| Navigation | Zenith Mark | Zenith Star |
+| Navigation | Meteor Trail | Shooting Star |
+| Navigation | Safest Course | Path of Least Resistance |
+| Navigation | Asterism | Asterism |
+| Navigation | Star Road | Moonlight Bridge |
+| Navigation | Voyage Among the Stars | Phantom Ship |
+| Lunar | Shower of Stars | Spray of Stars |
+| Lunar | Silver Ray | Moonbeam, Moonlight Ray |
+| Lunar | Phases of the Moon | Touch of the Moon |
+| Lunar | Moonbound Form | Moon Frenzy, Animal Form |
+| Lunar | Selûne's Pack | Moon Frenzy |
+| Lunar | Moonburst | Moonburst |
+
 ## Settled
 
 1. **Rule 1:** Domain Expansions use your Attunement's domain only.
 2. **Spells and cantrips:** no domain line of any kind. Undertow's Great Grandmaster technique won't be domain-bound either.
 3. **The Deep:** its last example is "any wreck or shore where someone drowned".
 4. **Elsewhere:** Maelstrom stays in Tempest, and Water's former Echoes of the Deep talent becomes Tidespeech.
+5. **Every family binds:** domain-bound isn't Divine-only. Each path with Grandmaster techniques binds its strongest one or two, and raises them if they aren't the strongest yet.
+6. **Exhaustion on the domain:** Restorative Rain's Domain Expansion removes 1 level of exhaustion, once per use. It is a deliberate exception to "Exhaustion is extremely special".
+7. **Lines that make sense:** a Domain Expansion has to fit what the technique already does. Glacial Shield and Misty Escape lost their movement lines because moving after a defensive reaction didn't fit either; a technique without a fitting line simply gets none.
 
 ## Sources
 

@@ -716,26 +716,6 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#abi-da
 
 ---
 
-### Befuddlement
-
-```yaml
-id: v2_pestilence_befuddlement
-tier: 8th
-facets: curses
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: D&D 5e (PHB 2024)
-activation: action
-```
-
-A creature within 150 feet takes 10d12 psychic damage and can't cast spells on a failed Intelligence save, or half damage on a success.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#befuddlement_xphb).
-
----
-
 ### Fleshcrawl
 
 ```yaml

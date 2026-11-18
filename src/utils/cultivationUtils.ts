@@ -386,6 +386,11 @@ export const MOVED_TALENT_IDS = [
   'v2_lunar_paradox',
   'v2_pestilence_time_ravage',
   'wood_master_heart_exchange',
+  // To Wisdom
+  'v2_pestilence_befuddlement',
+  // To Navigation
+  'lightning_initiate_storm_navigator',
+  'wood_4th_level_locate_creature',
   // Back to Mysteries
   'v2_mystery_mage_hand'
 ];
