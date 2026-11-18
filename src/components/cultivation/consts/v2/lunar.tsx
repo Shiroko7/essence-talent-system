@@ -112,6 +112,8 @@ export const lunarAbilities = [
     author: "Selûne",
     location: "Leatrux",
     activation: "action",
+    domain: "expansion",
+    domainText: "The cone is 60 feet.",
     facets: ["stars"],
   },
   {

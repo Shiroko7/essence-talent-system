@@ -334,11 +334,12 @@ The vessel wards climb one per tier: Watch Star (Initiate) warns of boarders, Cl
 
 Tears of Selûne uses a saving throw on purpose. Hadal Domain's pressure, which no roll avoids, stays the exception. By the Lunar and Navigation test it could be a body, but the shards are what sailors steer by, so it stays with Navigation.
 
-**Lunar:** 11 techniques below Grandmaster, 5 with a line (45%, target 40%): 4 Domain Expansions and 1 restore. Full Moon and Moonfall Condemnation are domain-bound at Grandmaster. Its 26 spells and cantrips have no domain lines. Its Consecrated Ground is Under the Night Sky.
+**Lunar:** 11 techniques below Grandmaster, 6 with a line (55%, target 40%): 5 Domain Expansions and 1 restore. Full Moon and Moonfall Condemnation are domain-bound at Grandmaster. Its 26 spells and cantrips have no domain lines. Its Consecrated Ground is Under the Night Sky.
 
 | Tier | Technique | Kind | On Consecrated Ground | Weight |
 | --- | --- | --- | --- | :-: |
 | Initiate | Moonsight | Domain Expansion | Both ranges double. | ½ |
+| Initiate | Shower of Stars | Domain Expansion | The cone is 60 feet. | 1 |
 | Adept | Moonbound Form | Domain Expansion | You're one size larger, and your reach is 5 feet longer. | 1 |
 | Master | Phases of the Moon | Domain Expansion | You choose its starting phase. | ½ |
 | Master | Moonburst | Domain Expansion | You choose which creatures in the area it affects. | ½ |

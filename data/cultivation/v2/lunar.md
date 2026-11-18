@@ -512,6 +512,8 @@ isCantrip: false
 author: Selûne
 location: Leatrux
 activation: action
+domain: expansion
+domainText: The cone is 60 feet.
 ```
 
 As an action, you fling a spray of tiny shooting stars in a 15-foot cone. Each creature there makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 3d6 radiant damage and has disadvantage on its next attack roll before the end of its next turn. On a success, it takes half as much damage only.

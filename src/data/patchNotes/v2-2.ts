@@ -160,6 +160,7 @@ export const LUNAR_REMOVED = ['Rain of Revelation', 'Wyrd Sight'];
 /** Lunar's Domain Expansions, one line each. */
 export const LUNAR_DOMAIN_LINES: { name: string; text: string }[] = [
   { name: 'Moonsight', text: 'Both ranges double.' },
+  { name: 'Shower of Stars', text: 'The cone is 60 feet.' },
   { name: 'Moonbound Form', text: 'You’re one size larger, and your reach is 5 feet longer.' },
   { name: 'Phases of the Moon', text: 'You choose its starting phase.' },
   { name: 'Moonburst', text: 'You choose which creatures in the area it affects.' }
