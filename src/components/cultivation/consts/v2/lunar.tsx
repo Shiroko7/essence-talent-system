@@ -152,7 +152,7 @@ export const lunarAbilities = [
   {
     id: "lunar_grandmaster_full_moon",
     name: "Selûne's Unveiling",
-    description: "As a bonus action on your Consecrated Ground, you flood the entire domain with moonlight for 1 minute, whatever the hour and even through stone. While it shines, nothing there can stay hidden: no creature can benefit from the Invisible condition or hide, illusions are visibly false, magical darkness ends, creatures on the Ethereal Plane are visible, and hostile shapechangers return to their true form and can't change shape.",
+    description: "As a bonus action on your Consecrated Ground, you flood the entire domain with moonlight for 1 minute. While it shines, nothing there can stay hidden: no creature can benefit from the Invisible condition or hide, illusions are visibly false, magical darkness ends, creatures on the Ethereal Plane are visible, and shapechangers return to their true form and can't change shape. Any number of allies you can see there are exempt from any of these effects you choose.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
@@ -196,7 +196,7 @@ export const lunarAbilities = [
   {
     id: "lunar_adept_moonbound_form",
     name: "Aspect of the Moon",
-    description: "As an action, you take the hybrid shape of a wolf for 1 hour, or until you end it (no action required) or are knocked unconscious. Your speed increases by 15 feet, your unarmed strikes become claws and fangs that deal 2d8 slashing or piercing damage, and your carrying capacity and the weight you can push, drag, or lift are doubled.",
+    description: "As a bonus action, you take the hybrid shape of a wolf for 1 hour, or until you end it (no action required) or are knocked unconscious. Your speed increases by 15 feet, your unarmed strikes become claws and fangs that deal 2d8 slashing or piercing damage, and your carrying capacity and the weight you can push, drag, or lift are doubled.",
     tier: "master",
     isActive: true,
     isPassive: false,
@@ -204,7 +204,7 @@ export const lunarAbilities = [
     isCantrip: false,
     author: "Selûne",
     location: "Leatrux",
-    activation: "action",
+    activation: "bonus action",
     domain: "expansion",
     domainText: "You're one size larger, and your reach is 10 feet longer.",
     facets: ["lycanthropy"],
