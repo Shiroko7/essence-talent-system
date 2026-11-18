@@ -84,7 +84,7 @@ export const NEW_PATHS: NewPath[] = [
   {
     id: 'wisdom',
     kicker: 'New Immortal path',
-    intro: 'The Dao of memory, names, and deduction, taught by Harphonia “Harpy” in Sirius. It works from what you have seen: what has happened, what a thing is, and what comes next. Names show what a thing is and can bind it with oaths and titles, but they never grant full control.',
+    intro: 'The Dao of memory, names, and deduction, taught by Harphonia “Harpy” in Sirius. It works from what you have seen: what has happened, what a thing is, and what comes next.',
     techniques: [
       'Call by Name', 'Gleaned Knowledge', 'Lost Thought', 'Remember Yourself',
       'Foreseen Retreat', 'Name the Habit', 'Sworn Oath', 'Drowned in Memory',
@@ -120,7 +120,7 @@ export const NEW_PATHS: NewPath[] = [
     ],
     matchups: [
       { path: 'shadow', result: 'Wisdom overcomes', why: 'What is remembered can’t be lost to Shar’s forgetting.' },
-      { path: 'mysteries', result: 'Opposites', why: 'The Dao that can be named is not the eternal Dao. Both collapse before the roll, even under Dao Domain: the first Immortal opposites.' }
+      { path: 'mysteries', result: 'Opposites', why: 'The Dao that can be named is not the eternal Dao. Both collapse before the roll, even under Dao Domain.' }
     ]
   }
 ];
@@ -169,7 +169,7 @@ export const EXPANDED: {
 }[] = [
   {
     id: 'water',
-    intro: 'Water gets two Master techniques and its first Grandmaster tier, whose two strongest techniques work only in your Favored Domain, and its older techniques get Domain Expansions.',
+    intro: 'Water gets two Master techniques and its first Grandmaster tier, and its older techniques get Domain Expansions.',
     techniques: ['Hydraulic Torrent', 'Riding the Current', 'Arctic Rift', 'Four Strands of the Unbreaking Wave', 'Deluge'],
     domainLines: [
       { name: 'Ice Form', text: 'Your speed isn’t reduced.' },

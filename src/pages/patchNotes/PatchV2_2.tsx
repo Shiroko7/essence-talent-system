@@ -58,7 +58,7 @@ const NewPathSection: React.FC<{
         </div>
       )}
       <Prose>
-        <p>{data.intro} Click any ability to read it.</p>
+        <p>{data.intro}</p>
       </Prose>
       <div className="arcane-panel px-4">
         {([['Techniques', data.techniques], ['Cantrips', data.cantrips], ['Spells', data.spells]] as const).map(([label, names]) => (
@@ -153,7 +153,7 @@ const PatchV2_2: React.FC = () => {
 
           <Section id="lunar" kicker="Expanded path" title="Lunar">
             <Prose>
-              <p>If a star itself hits something, it's Lunar. If it tells you something, or a pattern of stars works for you, it's Navigation. Lunar also gets new abilities, including its first Initiate techniques and its first attack cantrip. Lycanthropy is now part of it too, as Selûne's blessing and not a curse: you can take a hybrid form and share it with your pack.</p>
+              <p>Lunar gets its first Initiate techniques and its first attack cantrip. Lycanthropy is now part of it, as Selûne's blessing: you can take a hybrid form and share it with your pack.</p>
             </Prose>
             <div className="arcane-panel px-4">
               {([['Techniques', LUNAR_TECHNIQUES], ['Cantrips', LUNAR_CANTRIPS], ['Spells', LUNAR_SPELLS]] as const).map(([label, names]) => (
@@ -198,9 +198,6 @@ const PatchV2_2: React.FC = () => {
           </Section>
 
           <Section id="water" kicker="Expanded path" title="Water">
-            <Prose>
-              <p>Water gets new techniques adapted from Pathfinder 2e spells, and Domain Expansions for its existing techniques. Click any ability to read it.</p>
-            </Prose>
             {EXPANDED.map(entry => (
               <div key={entry.id} className="arcane-panel px-4">
                 <div className="flex flex-wrap items-center gap-3 pt-4">
@@ -255,7 +252,7 @@ const PatchV2_2: React.FC = () => {
                 <li><strong>Wisdom:</strong> Memory, Names, Knowledge, Thoughts &amp; Deduction</li>
                 <li><strong>Lunar:</strong> Lycanthropy</li>
               </ul>
-              <p>With two more paths, the path selector at the top of the talent tree now shows each family's paths in two rows.</p>
+              <p>The path selector at the top of the talent tree now shows each family's paths in two rows.</p>
             </Prose>
           </Section>
 
