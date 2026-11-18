@@ -283,7 +283,7 @@ location: Sirius
 activation: action
 ```
 
-As an action, you give a creature you can see within 60 feet a title, and for 8 hours it becomes true. A willing creature accepts it. An unwilling one makes a Charisma saving throw against your essence ability save DC and is unaffected on a success. Dispel Magic or Greater Restoration ends a title. Choose the title:
+As an action, you give a creature you can see within 60 feet a title, and for 8 hours it becomes true. A willing creature accepts it. An unwilling one makes a Charisma saving throw against your essence ability save DC and is unaffected on a success. Greater Restoration ends a title. Choose the title:
 - **Of Another Kind:** It counts as a creature type you name instead of its own, as a fiend titled "the Mortal" counts as a Humanoid.
 - **Warded:** It has resistance to one damage type you name.
 - **Unwarded:** It loses its resistance to one damage type you name.
