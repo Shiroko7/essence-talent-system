@@ -14,7 +14,7 @@ import { kindOf } from './model';
  * before broad ones. Anything unmatched falls back to an icon for its type.
  */
 const RULES: [RegExp, LucideIcon][] = [
-  [/compass|true bearing|wanderer's road|safest course|hold the course|star road|easy trail|find the path/, Compass],
+  [/compass|true bearing|wanderer's road|safest course|hold the course|star road|find the path/, Compass],
   [/bomb|explos|grenade/, Bomb],
   [/alchem|formula|mutagen|potion|elixir|brew|tincture|reagent/, FlaskConical],
   [/acid|corro|caustic|dissolv/, TestTube],

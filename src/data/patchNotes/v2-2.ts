@@ -39,22 +39,21 @@ export const NEW_PATHS: NewPath[] = [
   {
     id: 'navigation',
     kicker: 'New Divine path',
-    intro: 'The second Portfolio of Selûne teaches you to steer wagons, ships, and airships, and to guide your party through rough terrain above and below ground. At Great Grandmaster, Road Beyond the Stars carries a vehicle into open space or along a route through the Astral Plane.',
+    intro: 'The second Portfolio of Selûne teaches you to steer wagons, ships, and airships, to guide your party through rough terrain above and below ground, and to ward your vessel against scrying, teleportation, and the things that come aboard at night. At Great Grandmaster, Road Beyond the Stars carries a vehicle into open space or along a route through the Astral Plane.',
     techniques: [
-      'True Bearing', 'Wanderer’s Road', 'Steady Hand', 'Zenith Mark',
-      'Meteor Trail', 'Safest Course', 'Polestar', 'Thread the Passage',
-      'Asterism', 'Star Road', 'Starlit Footing',
-      'Tears of Selûne', 'Voyage Among the Stars', 'Road Beyond the Stars'
+      'True Bearing', 'Wanderer’s Road', 'Steady Hand', 'Zenith Mark', 'Watch Star',
+      'Meteor Trail', 'Safest Course', 'Polestar', 'Thread the Passage', 'Clouded Stars',
+      'Asterism', 'Star Road', 'Fixed Star',
+      'Tears of Selûne', 'Voyage Among the Stars', 'Silver Lady’s Ward', 'Road Beyond the Stars'
     ],
-    cantrips: ['Internal Compass', 'Starry Wisp'],
+    cantrips: ['Starry Wisp'],
     spells: [
-      'Guiding Star', 'Longstrider', 'Guiding Bolt', 'Easy Trail',
-      'Star Scry', 'Sagittarius’s Bow', 'Billowing Sails', 'Sailor’s Shanty',
-      'Guiding Light', 'Compelling Fate', 'Lucky Stars',
+      'Longstrider', 'Guiding Bolt',
+      'Star Scry', 'Sagittarius’s Bow',
+      'Compelling Fate', 'Lucky Stars',
       'Ghostly Crew', 'Celestial Pyre',
-      'Bless Vessel',
       'Find the Path', 'Star Step',
-      'Cosmic Canvas', 'Starry Vision',
+      'Cosmic Canvas',
       'Awaken Ship Guardian',
       'Night Sky'
     ],
@@ -66,7 +65,8 @@ export const NEW_PATHS: NewPath[] = [
     domainLines: [
       { name: 'Wanderer’s Road', text: 'Difficult terrain doesn’t slow you in combat either.' },
       { name: 'Storm Navigator', text: 'The advantage applies in any weather.' },
-      { name: 'Zenith Mark', text: 'The mark lasts 8 hours.' },
+      { name: 'Zenith Mark', text: 'It works within 1 mile.' },
+      { name: 'Watch Star', text: 'You also know where aboard the creature is.' },
       { name: 'Meteor Trail', text: 'If the attack misses, the target still takes half damage.' },
       { name: 'Asterism', text: 'You choose which creatures the lines ignore.' }
     ],

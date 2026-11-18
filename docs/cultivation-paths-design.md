@@ -77,7 +77,7 @@ A path can split into **facets**: sub-themes that stay one path but give the tal
 | Providence | Endurance, Martyrdom, Wards |
 | Ruin | Murder, Pain, Strife |
 
-- **No "Other".** Every ability in a faceted path, spells and cantrips included, has at least one facet. If an ability fits none, it either belongs to another path (Mage Hand left Ruin for Mysteries) or the facet list is wrong. Navigation and Wisdom give each ability exactly one, its primary purpose: Navigation's Steady Hand is Vehicles, and Starlit Footing is Travel.
+- **No "Other".** Every ability in a faceted path, spells and cantrips included, has at least one facet. If an ability fits none, it either belongs to another path (Mage Hand left Ruin for Mysteries) or the facet list is wrong. Navigation and Wisdom give each ability exactly one, its primary purpose: Navigation's Steady Hand is Vehicles, and Wanderer's Road is Travel.
 - **Read the abilities, not the concept line.** Facets come from what the path actually holds. Ruin's old concept line promised deception and thievery, but its abilities sort into its three patrons: Murder (Bhaal), Pain (Loviatar), and Strife (Cyric). Providence's line said healing, but its abilities are endurance, martyrdom, and wards. When the facets and the concept line disagree, fix the concept line too.
 - **An ability can carry several facets.** A Heart technique that works with any weapon is tagged under every weapon facet, so a spear user filtering by Spears still sees it.
 - **Few enough to scan.** Three to six chips. A path that is mostly one theme or has few entries doesn't need facets.
@@ -117,7 +117,7 @@ The archived sixteen-path source remains under [`data/cultivation/archive/v2.2/`
 
 ## Balance and implementation
 
-The current roster has 271 custom talents (192 active, 79 passive), 48 cantrips, and 440 leveled spells, for 759 total entries. Its path totals range from 24 to 79 entries; the detailed table is in [`data/cultivation/README.md`](../data/cultivation/README.md). The lower totals belong to focused paths such as Love and Tempest, while Sky and Alchemy cover wider sets of effects. Counts help expose where choices concentrate; they do not measure power. Review damage, control, defense, healing, mobility, and action economy in play.
+The current roster has 274 custom talents (194 active, 80 passive), 47 cantrips, and 433 leveled spells, for 754 total entries. Its path totals range from 24 to 79 entries; the detailed table is in [`data/cultivation/README.md`](../data/cultivation/README.md). The lower totals belong to focused paths such as Love and Tempest, while Sky and Alchemy cover wider sets of effects. Counts help expose where choices concentrate; they do not measure power. Review damage, control, defense, healing, mobility, and action economy in play.
 
 At least 40% of a path's techniques below Grandmaster answer its domain: weaker ones gain a one-line Domain Expansion there. In every family, the strongest one or two Grandmaster or higher techniques work only there, and are strong enough to be worth that limit. Spells and cantrips never get a domain line. Undertow was the first path built this way; the reasoning, rules, and modifier catalogue are in [`domain-expansion-design.md`](domain-expansion-design.md).
 

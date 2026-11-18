@@ -315,18 +315,21 @@ Maelstrom stays in Tempest. It's a spell, so it gets no domain line.
 
 ## Navigation and Lunar, worked
 
-**Navigation:** 12 techniques below Grandmaster, 5 with a Domain Expansion (42%, target 40%), plus Tears of Selûne, domain-bound at Grandmaster. Its 23 spells and cantrips have no domain lines. Its Consecrated Ground is The Charted Way.
+**Navigation:** 14 techniques below Grandmaster, 6 with a Domain Expansion (43%, target 40%), plus Tears of Selûne, domain-bound at Grandmaster. Its 15 spells and cantrips have no domain lines. Its Consecrated Ground is The Charted Way.
 
 | Tier | Technique | Kind | On Consecrated Ground | Weight |
 | --- | --- | --- | --- | :-: |
 | Initiate | Wanderer's Road | Domain Expansion | Difficult terrain doesn't slow you in combat either. | ½ |
 | Initiate | Storm Navigator | Domain Expansion | The advantage applies in any weather. | ½ |
-| Initiate | Zenith Mark | Domain Expansion | The mark lasts 8 hours. | 1 |
+| Initiate | Zenith Mark | Domain Expansion | It works within 1 mile. | 1 |
+| Initiate | Watch Star | Domain Expansion | You also know where aboard the creature is. | ½ |
 | Adept | Meteor Trail | Domain Expansion | If the attack misses, the target still takes half damage. | 1 |
 | Master | Asterism | Domain Expansion | You choose which creatures the lines ignore. | ½ |
 | Grandmaster | Tears of Selûne | Bound | A bonus action and 4 Essence bare the night sky for 1 minute. | – |
 
-**Plain (7 below Grandmaster):** True Bearing and Steady Hand (Initiate), Safest Course, Polestar, and Thread the Passage (Adept), and Star Road and Starlit Footing (Master). The travel rituals Voyage Among the Stars and Road Beyond the Stars work wherever their casting conditions are met.
+**Plain (8 below Grandmaster):** True Bearing and Steady Hand (Initiate), Safest Course, Polestar, Thread the Passage, and Clouded Stars (Adept), and Star Road and Fixed Star (Master). The rituals Voyage Among the Stars, Silver Lady's Ward, and Road Beyond the Stars work wherever their casting conditions are met.
+
+The vessel wards climb one per tier: Watch Star (Initiate) warns of boarders, Clouded Stars (Adept) makes divination roll against your DC instead of blocking it outright, so a god's scrying still gets through, Fixed Star (Master) stops teleporting on or off, and Silver Lady's Ward (Grandmaster) keeps aberrations, fiends, and undead from boarding.
 
 Tears of Selûne uses a saving throw on purpose. Hadal Domain's pressure, which no roll avoids, stays the exception. By the Lunar and Navigation test it could be a body, but the shards are what sailors steer by, so it stays with Navigation.
 

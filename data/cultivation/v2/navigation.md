@@ -93,11 +93,32 @@ isCantrip: false
 author: Selûne
 location: Leatrux
 domain: expansion
-domainText: The mark lasts 8 hours.
+domainText: It works within 1 mile.
 activation: action
 ```
 
-As an action, you set a tiny star circling a creature you can see within 60 feet. It makes a Constitution saving throw against your essence ability save DC. On a failure, the star rises into the sky and marks the creature for 4 hours: while it's within 10 miles of you, you know the direction to it. Using this again ends any earlier mark.
+As an action, you set a tiny star circling a creature you can see within 60 feet. It makes a Constitution saving throw against your essence ability save DC. On a failure, the star rises into the sky and marks the creature for 1 hour: while it's within 1,000 feet of you, you know the direction to it. Using this again ends any earlier mark.
+
+---
+
+### Watch Star
+
+```yaml
+id: navigation_initiate_watch_star
+tier: initiate
+facets: vehicles
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Selûne
+location: Leatrux
+domain: expansion
+domainText: You also know where aboard the creature is.
+activation: action
+```
+
+As an action, you set a star above a vehicle you're aboard and name any creatures that belong there. For 8 hours, when a creature you didn't name comes aboard, you know, and you wake if you're asleep.
 
 ---
 
@@ -140,7 +161,7 @@ activation: attack
 oncePerTurn: true
 ```
 
-When you take the Attack action, you can replace one ranged weapon attack with a shooting star: make a ranged spell attack against a creature within 120 feet. The star curves around anything in its way, so the attack ignores half and three-quarters cover, and even total cover if there's an open path to the target within range. On a hit, it takes 4d6 radiant damage.
+When you take the Attack action, you can replace one ranged weapon attack with a shooting star: make a ranged spell attack against a creature within 120 feet. The star curves around anything in its way, so the attack ignores half and three-quarters cover, and even total cover if there's an open path to the target within range. On a hit, it takes 3d6 + your essence ability modifier radiant damage.
 
 ---
 
@@ -181,25 +202,42 @@ Like the one star that never moves, you hold your place. You have advantage on s
 
 ---
 
-## Master Tier
-
-### Starlit Footing
+### Clouded Stars
 
 ```yaml
-id: navigation_master_starlit_footing
+id: navigation_adept_clouded_stars
+tier: adept
+facets: vehicles
+isActive: false
+isPassive: true
+isSpell: false
+isCantrip: false
+author: Selûne
+location: Leatrux
+```
+
+While you steer a vehicle, a creature casting a divination spell that would perceive the vehicle or anyone aboard must succeed on a spellcasting ability check against your essence ability save DC, or the spell can't perceive them. Creatures aboard also have advantage on saving throws against divination spells.
+
+---
+
+## Master Tier
+
+### Fixed Star
+
+```yaml
+id: navigation_master_fixed_star
 tier: master
-facets: travel
+facets: vehicles
 isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
 author: Selûne
 location: Leatrux
-activation: action
-concentration: true
+ritual: true
 ```
 
-As an action, you trace a constellation underfoot. For up to 1 minute, you and up to five willing creatures within 30 feet of you ignore difficult terrain. A vehicle you steer gains the same benefit while you remain at its controls. This works with any movement mode the creature or vehicle already has, including swimming, flying, and burrowing.
+As a 10-minute ritual aboard a vehicle you're steering, you fix a star above it. For 8 hours, no creature can teleport onto or off the vehicle unless you allow it.
 
 ---
 
@@ -287,6 +325,25 @@ As a 10-minute ritual under the open sky, you touch a ship, wagon or other vehic
 
 ---
 
+### Silver Lady's Ward
+
+```yaml
+id: navigation_grandmaster_silver_ladys_ward
+tier: grandmaster
+facets: vehicles
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Selûne
+location: Leatrux
+ritual: true
+```
+
+As a 10-minute ritual aboard a vehicle you're steering, you call Selûne's light over it for 24 hours. When an aberration, fiend, or undead tries to board the vehicle, it makes a Charisma saving throw against your essence ability save DC. On a failure, it can't come aboard until the ritual ends.
+
+---
+
 ## Great Grandmaster Tier
 
 ### Road Beyond the Stars
@@ -310,27 +367,6 @@ As a 10-minute ritual aboard a vehicle you are steering, choose a landmark you k
 
 ## Cantrips
 
-### Internal Compass
-
-```yaml
-id: v2_navigation_internal_compass
-tier: cantrip
-facets: wayfinding
-isActive: false
-isPassive: false
-isSpell: false
-isCantrip: true
-author: Blackstaff's Book of 1000 Spells
-activation: bonus action
-concentration: true
-```
-
-For up to 1 hour you know which way is north and can't become lost except by magic. You can end the spell to add 1d6 to a check to navigate natural terrain.
-
-Source reference: [Blackstaff's Book of 1000 Spells on 5e.tools](https://5e.tools/spells.html#internal%20compass_bb1000s).
-
----
-
 ### Starry Wisp
 
 ```yaml
@@ -352,26 +388,6 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#s
 ---
 
 ## Spells
-
-### Guiding Star
-
-```yaml
-id: v2_navigation_guiding_star
-tier: 1st
-facets: wayfinding
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Deep Magic
-ritual: true
-```
-
-Reading the stars or the sun, you know the cardinal directions and the direction and distance to a named destination for 8 hours, though not the best route.
-
-Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.html#guiding%20star_kpdm).
-
----
 
 ### Longstrider
 
@@ -413,26 +429,6 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#g
 
 ---
 
-### Easy Trail
-
-```yaml
-id: v2_navigation_easy_trail
-tier: 1st
-facets: travel
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Elminster's Guide to Magic
-activation: action
-```
-
-For 8 hours undergrowth parts for you and creatures within 40 feet of you, and anyone tracking you has disadvantage on Survival checks to follow your trail.
-
-Source reference: [Elminster's Guide to Magic on 5e.tools](https://5e.tools/spells.html#easy%20trail_elminsters%20guide%20to%20magic).
-
----
-
 ### Star Scry
 
 ```yaml
@@ -471,68 +467,6 @@ concentration: true
 A longbow of starlight deals 2d8 radiant damage for up to 1 minute. Arrows striking targets in dim light or darkness also burst for 1d4 radiant damage on a failed Dexterity save.
 
 Source reference: [Yorviing's Arcane Grimoire on 5e.tools](https://5e.tools/spells.html#sagittarius's%20bow_yag).
-
----
-
-### Billowing Sails
-
-```yaml
-id: v2_navigation_billowing_sails
-tier: 2nd
-facets: vehicles
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Northlands Worldbook
-concentration: true
-ritual: true
-```
-
-For up to 8 hours a strong breeze fills the sails of a ship you touch, and it travels 1 mile per hour faster.
-
-Source reference: [Kobold Press Northlands Worldbook on 5e.tools](https://5e.tools/spells.html#billowing%20sails_northlandsworldbook).
-
----
-
-### Sailor's Shanty
-
-```yaml
-id: v2_navigation_sailors_shanty
-tier: 2nd
-facets: vehicles
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Northlands Worldbook
-activation: action
-concentration: true
-```
-
-For up to 4 hours the crew of a vehicle you touch has advantage on D20 Tests to control or operate it.
-
-Source reference: [Kobold Press Northlands Worldbook on 5e.tools](https://5e.tools/spells.html#sailor's%20shanty_northlandsworldbook).
-
----
-
-### Guiding Light
-
-```yaml
-id: v2_navigation_guiding_light
-tier: 3rd
-facets: wayfinding
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Belzor's Magical Manifesto
-ritual: true
-```
-
-At night, a star appears for 8 hours above a creature or place you name on your plane. Your familiarity with the target sets how close to it the star lands.
-
-Source reference: [Belzor's Magical Manifesto on 5e.tools](https://5e.tools/spells.html#guiding%20light_belzormm).
 
 ---
 
@@ -638,26 +572,6 @@ Source reference: [Belzor's Magical Manifesto on 5e.tools](https://5e.tools/spel
 
 ---
 
-### Bless Vessel
-
-```yaml
-id: v2_navigation_bless_vessel
-tier: 5th
-facets: vehicles
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Belzor's Magical Manifesto
-ritual: true
-```
-
-For 24 hours a ship or airship you're aboard moves half again as fast and ignores difficult terrain. Once, someone aboard can gain advantage on a check or save that keeps it from harm.
-
-Source reference: [Belzor's Magical Manifesto on 5e.tools](https://5e.tools/spells.html#bless%20vessel_belzormm).
-
----
-
 ### Find the Path
 
 ```yaml
@@ -715,27 +629,6 @@ concentration: true
 For up to 8 hours you repaint the sky within 10 miles: guide or mislead those who navigate by it, incapacitate a 100-foot radius on a failed Wisdom save, or trigger effects tied to a time or celestial event.
 
 Source reference: [Orana's Expanded Spellbook on 5e.tools](https://5e.tools/spells.html#cosmic%20canvas_oranasexpandedspellbook).
-
----
-
-### Starry Vision
-
-```yaml
-id: v2_navigation_starry_vision
-tier: 7th
-facets: starlight
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Deep Magic
-activation: reaction
-concentration: true
-```
-
-As a reaction when an enemy starts its turn, you read a creature within 100 feet in the stars for up to 1 minute. On a failed Charisma save you have advantage against it, can move when it moves, and can warn allies.
-
-Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.html#starry%20vision_kpdm).
 
 ---
 
