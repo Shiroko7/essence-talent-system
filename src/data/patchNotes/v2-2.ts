@@ -146,7 +146,7 @@ export const LUNAR_CHANGES: { name: string; text: string }[] = [
 ];
 
 /** Everything new in Lunar. */
-export const LUNAR_TECHNIQUES = ['Moonsight', 'Keen Scent', 'Shower of Stars', 'Moonbound Form', 'Moonblood', 'Hunter’s Moon', 'Phases of the Moon', 'Moonburst', 'Selûne’s Pack', 'Full Moon'];
+export const LUNAR_TECHNIQUES = ['Moonsight', 'Keen Scent', 'Shower of Stars', 'Moonbound Form', 'Moonblood', 'Hunter’s Moon', 'Phases of the Moon', 'Moonburst', 'Howl of the Pack', 'Full Moon'];
 
 export const LUNAR_CANTRIPS = ['Starburst', 'Howl'];
 
@@ -165,7 +165,8 @@ export const LUNAR_DOMAIN_LINES: { name: string; text: string }[] = [
   { name: 'Moonbound Form', text: 'You’re one size larger, and your reach is 5 feet longer.' },
   { name: 'Hunter’s Moon', text: 'The range is 5 miles.' },
   { name: 'Phases of the Moon', text: 'You choose its starting phase.' },
-  { name: 'Moonburst', text: 'You choose which creatures in the area it affects.' }
+  { name: 'Moonburst', text: 'You choose which creatures in the area it affects.' },
+  { name: 'Howl of the Pack', text: 'The range is 300 feet.' }
 ];
 
 /** Existing paths that gain techniques in V2.2, in the order the page shows them. */

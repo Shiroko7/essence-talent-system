@@ -831,7 +831,7 @@ As a bonus action, you take the scent of a creature you can see or smell. For 1 
 
 ---
 
-### Selûne's Pack
+### Howl of the Pack
 
 ```yaml
 id: lunar_master_selunes_pack
@@ -843,11 +843,12 @@ isSpell: false
 isCantrip: false
 author: Selûne
 location: Leatrux
-activation: action
-concentration: true
+domain: expansion
+domainText: The range is 300 feet.
+activation: bonus action
 ```
 
-As an action, you share the moon's gift with a number of willing creatures within 30 feet equal to your PB, for up to 1 minute. Each takes a hybrid shape: its speed increases by 10 feet, its unarmed strikes deal 2d6 slashing or piercing damage, and it has resistance to bludgeoning, piercing and slashing damage from weapons that aren't magical or silvered. It can't cast spells. This is a blessing, not a curse: they keep their minds, and it can't spread.
+As a bonus action, you howl. You and each ally within 120 feet of you who can hear you have advantage on saving throws until the start of your next turn.
 
 ---
 
