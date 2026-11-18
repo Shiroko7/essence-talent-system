@@ -167,7 +167,7 @@ export const lunarAbilities = [
   {
     id: "lunar_grandmaster_great_wolf_of_selune",
     name: "Great Wolf of Selûne",
-    description: "As an action, you transform into a [Dire Worg](https://5e.tools/bestiary.html#dire%20worg_xmm) for 1 hour, or until you revert as a bonus action. You use its game statistics, including its hit points, but you keep your Intelligence, Wisdom, and Charisma scores, your personality, and your memories. The saving throw DC of its Dreadful Howl equals your essence ability save DC.\n\nWhen the form drops to 0 hit points, you revert with the hit points you had before you transformed, and any excess damage carries over to you. You also revert if you fall unconscious or die.\n\nWhile transformed, you can't wield weapons, and you can't use essence abilities or cast spells that don't come from the Lunar path.",
+    description: "As an action, you transform into a [Dire Worg](https://5e.tools/bestiary.html#dire%20worg_xmm) for 1 hour, or until you revert as a bonus action. You use its game statistics, including its hit points, but you keep your Intelligence, Wisdom, and Charisma scores, your personality, and your memories. The saving throw DC of its Dreadful Howl equals your essence ability save DC.\n\nWhen the form drops to 0 hit points, you revert with the hit points you had before you transformed, and any excess damage carries over to you. You also revert if you fall unconscious or die.\n\nWhile transformed, you can't wield weapons or use class features, and you can't use essence abilities or cast spells that don't come from the Lunar path.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
