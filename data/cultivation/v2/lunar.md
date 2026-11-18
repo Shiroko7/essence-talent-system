@@ -763,9 +763,11 @@ isSpell: false
 isCantrip: false
 author: Selûne
 location: Leatrux
+domain: expansion
+domainText: You can smell creatures within 30 feet.
 ```
 
-You have advantage on Wisdom (Perception) checks that rely on hearing or smell. You can't be cursed with lycanthropy against your will, and lycanthropes recognize you as kin.
+You have advantage on Wisdom (Perception) checks that rely on hearing or smell. You can also smell creatures within 10 feet of you: you know the location of any creature you can smell, even if it's invisible or hidden.
 
 ---
 
@@ -787,6 +789,27 @@ activation: bonus action
 ```
 
 As a bonus action, you take the hybrid shape of a wolf, bear, tiger, boar or rat for 1 minute, keeping your mind and your statistics. Your speed increases by 10 feet, and your unarmed strikes become claws and fangs that deal 2d6 slashing or piercing damage and can use your essence ability modifier for their attack and damage rolls. You have resistance to bludgeoning, piercing and slashing damage from weapons that aren't magical or silvered. You can't cast spells in this form, but you can still use techniques.
+
+---
+
+### Hunter's Moon
+
+```yaml
+id: lunar_adept_hunters_moon
+tier: adept
+facets: lycanthropy
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Selûne
+location: Leatrux
+domain: expansion
+domainText: The range is 5 miles.
+activation: bonus action
+```
+
+As a bonus action, you take the scent of a creature you can see or smell. For 1 hour, you know the direction and distance to it while it's within 1 mile of you.
 
 ---
 
