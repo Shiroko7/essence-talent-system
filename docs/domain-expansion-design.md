@@ -329,7 +329,7 @@ Maelstrom stays in Tempest. It's a spell, so it gets no domain line.
 
 **Plain (8 below Grandmaster):** True Bearing and Steady Hand (Initiate), Safest Course, Polestar, Thread the Passage, and Clouded Stars (Adept), and Star Road and Fixed Star (Master). The rituals Voyage Among the Stars, Silver Lady's Ward, and Road Beyond the Stars work wherever their casting conditions are met.
 
-The vessel wards climb one per tier: Watch Star (Initiate) warns of boarders, Clouded Stars (Adept) makes divination roll against your DC instead of blocking it outright, so a god's scrying still gets through, Fixed Star (Master) stops teleporting on or off, and Silver Lady's Ward (Grandmaster) keeps aberrations, fiends, and undead from boarding.
+The vessel wards climb one per tier: Watch Star (Initiate) warns of boarders, Clouded Stars (Adept) makes divination roll against your DC instead of blocking it outright, so a god's scrying still gets through, Fixed Star (Master) stops teleporting on or off, and Silver Lady's Ward (Grandmaster) keeps one creature type of your choice from boarding.
 
 Tears of Selûne uses a saving throw on purpose. Hadal Domain's pressure, which no roll avoids, stays the exception. By the Lunar and Navigation test it could be a body, but the shards are what sailors steer by, so it stays with Navigation.
 

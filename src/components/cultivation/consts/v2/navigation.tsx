@@ -235,7 +235,7 @@ export const navigationAbilities = [
   {
     id: "navigation_grandmaster_silver_ladys_ward",
     name: "Silver Lady's Ward",
-    description: "As a 10-minute ritual aboard a vehicle you're steering, you call Selûne's light over it for 24 hours. When an aberration, fiend, or undead tries to board the vehicle, it makes a Charisma saving throw against your essence ability save DC. On a failure, it can't come aboard until the ritual ends.",
+    description: "As a 10-minute ritual aboard a vehicle you're steering, you call Selûne's light over it and choose a creature type. For 24 hours, when a creature of that type tries to board the vehicle, it makes a Charisma saving throw against your essence ability save DC. On a failure, it can't come aboard until the ritual ends.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,

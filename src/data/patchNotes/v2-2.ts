@@ -1,6 +1,6 @@
 /**
- * Patch notes for V2.2: two new paths (Navigation and Wisdom), the abilities that moved into them,
- * and new abilities for Lunar and Water. A snapshot of the change; ability names
+ * Patch notes for V2.2: Navigation, Lunar, Water, and Wisdom. Navigation and Wisdom are new paths;
+ * Lunar and Water gain new abilities. A snapshot of the change; ability names
  * must match the catalog names so the notes can open their full text.
  */
 
@@ -9,8 +9,8 @@ export const PATCH = {
   version: 'V2.2',
   name: 'Stars, Tides, and Names',
   date: '2026-11-18',
-  title: 'Navigation, Wisdom, and the Night Sky',
-  summary: 'Two new paths: Navigation, the second Portfolio of Selûne, and Wisdom, the Dao of memory, names, and deduction. Lunar keeps the moon and the stars themselves, with new abilities of its own, and Water reaches Grandmaster.',
+  title: 'Navigation, Lunar, Water, and Wisdom',
+  summary: 'Navigation, the second Portfolio of Selûne, is a new path. Lunar keeps the moon and the stars themselves, with new abilities of its own. Water reaches Grandmaster. Wisdom, the Dao of memory, names, and deduction, is a new path.',
   image: '/og/patch-notes-v2-2.png'
 };
 

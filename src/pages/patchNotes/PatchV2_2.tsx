@@ -14,11 +14,15 @@ import { Found, makeLookup } from './lookup';
 
 const titleCase = (id: string) => id[0].toUpperCase() + id.slice(1);
 
+/** The page runs in the patch's order: Navigation, Lunar, Water, Wisdom. */
+const newPath = (id: string) => NEW_PATHS.find(p => p.id === id)!;
+
 const TOC = [
-  ...NEW_PATHS.map(p => [p.id, `${p.sealed ? 'Sealed' : 'New'} path: ${titleCase(p.id)}`]),
-  ['moved', 'Moved abilities'],
+  ['navigation', 'New path: Navigation'],
   ['lunar', 'Lunar'],
   ['water', 'Water'],
+  ['wisdom', 'New path: Wisdom'],
+  ['moved', 'Moved abilities'],
   ['filters', 'Path filters'],
   ['homebrew', 'Homebrew sources']
 ];
@@ -99,7 +103,7 @@ const NewPathSection: React.FC<{
   );
 };
 
-/** V2.2: Navigation and Wisdom, the abilities that moved into them, and new abilities for Lunar and Water. */
+/** V2.2: Navigation, Lunar, Water, and Wisdom, and the abilities that moved into the new paths. */
 const PatchV2_2: React.FC = () => {
   const { v2, find } = useMemo(() => {
     const v2 = buildV2System();
@@ -146,28 +150,7 @@ const PatchV2_2: React.FC = () => {
         </nav>
 
         <div className="space-y-14 min-w-0">
-          {NEW_PATHS.map(data => (
-            <NewPathSection key={data.id} data={data} pathById={path} find={find} onOpen={setOpen} />
-          ))}
-
-          <Section id="moved" kicker="Other paths" title="Moved abilities">
-            <Prose>
-              <p>These now belong to one of the new paths. If you've learned one, it stays on your sheet.</p>
-            </Prose>
-            <ul className="arcane-panel px-4">
-              {MOVED.map(m => (
-                <li key={m.name} className="flex flex-wrap items-center gap-3 py-3 border-t border-gold-subtle first:border-t-0">
-                  <AbilityChip name={m.name} found={find(m.to, m.name)} onOpen={setOpen} />
-                  <PathChip path={path(m.from)} />
-                  <ArrowRight size={12} className="text-mist" />
-                  <PathChip path={path(m.to)} />
-                </li>
-              ))}
-            </ul>
-            <Prose>
-              <p>If a moved ability was the only one that opened a tier in its old path, such as Storm Navigator for Tempest's Initiate tier, abilities that needed it are removed from your build and their Essence is refunded. The app tells you which ones when you load the character.</p>
-            </Prose>
-          </Section>
+          <NewPathSection data={newPath('navigation')} pathById={path} find={find} onOpen={setOpen} />
 
           <Section id="lunar" kicker="Expanded path" title="Lunar">
             <Prose>
@@ -248,6 +231,27 @@ const PatchV2_2: React.FC = () => {
                 )}
               </div>
             ))}
+          </Section>
+
+          <NewPathSection data={newPath('wisdom')} pathById={path} find={find} onOpen={setOpen} />
+
+          <Section id="moved" kicker="Other paths" title="Moved abilities">
+            <Prose>
+              <p>These now belong to one of the new paths. If you've learned one, it stays on your sheet.</p>
+            </Prose>
+            <ul className="arcane-panel px-4">
+              {MOVED.map(m => (
+                <li key={m.name} className="flex flex-wrap items-center gap-3 py-3 border-t border-gold-subtle first:border-t-0">
+                  <AbilityChip name={m.name} found={find(m.to, m.name)} onOpen={setOpen} />
+                  <PathChip path={path(m.from)} />
+                  <ArrowRight size={12} className="text-mist" />
+                  <PathChip path={path(m.to)} />
+                </li>
+              ))}
+            </ul>
+            <Prose>
+              <p>If a moved ability was the only one that opened a tier in its old path, such as Storm Navigator for Tempest's Initiate tier, abilities that needed it are removed from your build and their Essence is refunded. The app tells you which ones when you load the character.</p>
+            </Prose>
           </Section>
 
           <Section id="filters" kicker="Talent tree" title="Path filters">
