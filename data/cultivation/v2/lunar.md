@@ -610,7 +610,7 @@ As an action, you transform into the Great Wolf of Selûne, a Huge celestial wol
 
 **Senses.** Darkvision 120 ft. You have advantage on Wisdom (Perception) checks that rely on smell.
 
-**Multiattack.** As an action, you make one Bite and two Claw attacks. Each uses your essence ability attack bonus + 3 and adds your essence ability modifier + 3 to its damage.
+**Multiattack.** As an action, you make one Bite and two Claw attacks. Each uses your Strength or essence ability modifier, whichever is higher, for its attack and damage rolls, and bonuses to attack and damage rolls from your weapons and magic items apply to it.
 
 | Attack | Reach | Damage | On a Hit |
 |---|---|---|---|
@@ -621,7 +621,7 @@ As an action, you transform into the Great Wolf of Selûne, a Huge celestial wol
 
 **Reverting.** When the form drops to 0 hit points, you revert with the hit points you had before you transformed, and any excess damage carries over to you. You also revert if you fall unconscious or die.
 
-**Limits.** While transformed, you can use only what this form gives you and abilities from the Lunar path.
+**Limits.** While transformed, you can use only what this form gives you, the weapon and magic item bonuses above, and abilities from the Lunar path.
 
 ---
 
