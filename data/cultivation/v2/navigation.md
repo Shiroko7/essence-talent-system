@@ -97,7 +97,7 @@ domainText: It works within 1 mile.
 activation: action
 ```
 
-As an action, you set a tiny star circling a creature you can see within 60 feet. It makes a Constitution saving throw against your essence ability save DC. On a failure, the star stays with it and marks it for 1 hour: while it's within 1,000 feet of you, you know the direction to it. When you set the mark, choose whether the star shines, shedding bright light in a 10-foot radius and dim light for an additional 10 feet, or stays hidden, so that only you can perceive it. Using this again ends any earlier mark.
+As an action, you set a tiny star circling a creature you can see within 60 feet. It makes a Constitution saving throw against your essence ability save DC, and a willing creature can choose to fail. On a failure, the star stays with it and marks it for 1 hour: while it's within 1,000 feet of you, you know the direction to it. When you set the mark, choose whether the star shines, shedding bright light in a 10-foot radius and dim light for an additional 10 feet, or stays hidden, so that only you can perceive it.
 
 ---
 
