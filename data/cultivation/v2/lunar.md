@@ -606,7 +606,7 @@ As an action, you transform into a [Dire Worg](https://5e.tools/bestiary.html#di
 
 When the form drops to 0 hit points, you revert with the hit points you had before you transformed, and any excess damage carries over to you. You also revert if you fall unconscious or die.
 
-While transformed, you can't wield weapons or use class features, and you can't use essence abilities or cast spells that don't come from the Lunar path.
+While transformed, you can use only what the Dire Worg's stat block gives you and abilities from the Lunar path.
 
 ---
 
