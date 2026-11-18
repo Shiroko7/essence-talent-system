@@ -11,6 +11,9 @@ import {
 
 const NUMERALS = ['I', 'II', 'III', 'IV', 'V'];
 
+/** Paths per row in a tradition's column: two rows when the selector is split by tradition. */
+const columnsFor = (pathCount: number, groupCount: number) => (groupCount > 1 ? Math.ceil(pathCount / 2) : pathCount);
+
 /**
  * Constellation — the talent tree as a game board. A full-width path selector
  * split by tradition sits on top; tiers run left to right with a seal between each.
@@ -47,14 +50,16 @@ const ConstellationLayout: React.FC<LayoutProps> = ({ ctl }) => {
         <SearchField value={search} onChange={setSearch} placeholder="Search every path…" />
       </div>
 
-      {/* Path selector: one segment per tradition, sized by its number of paths */}
+      {/* Path selector: one column per tradition, its paths in two rows, sized by paths per row */}
       <div className="arcane-panel mb-6 overflow-x-auto">
-        <div className="flex min-w-max xl:min-w-0">
-          {pathsByGroup(system).map(({ group, paths }, gi) => (
+        <div className="flex min-w-max">
+          {pathsByGroup(system).map(({ group, paths }, gi) => {
+            const columns = columnsFor(paths.length, system.groups.length);
+            return (
             <div
               key={group.id}
-              className={`flex flex-col min-w-0 ${gi > 0 ? 'border-l border-gold-subtle' : ''}`}
-              style={{ flexGrow: paths.length, flexBasis: 0 }}
+              className={`flex flex-col min-w-max ${gi > 0 ? 'border-l border-gold-subtle' : ''}`}
+              style={{ flexGrow: columns, flexBasis: 0 }}
             >
               {system.groups.length > 1 && (
                 <div className="flex items-center justify-center gap-2 pt-3 pb-1">
@@ -63,7 +68,7 @@ const ConstellationLayout: React.FC<LayoutProps> = ({ ctl }) => {
                   <span className="h-px w-6" style={{ background: tint(group.accent, 0.5) }} />
                 </div>
               )}
-              <div className="flex justify-around px-2 pb-3 pt-2 gap-1">
+              <div className="grid justify-around justify-items-center px-2 pb-3 pt-2 gap-1" style={{ gridTemplateColumns: `repeat(${columns}, 100px)` }}>
                 {paths.map(p => {
                   const active = p.id === pathId && !searching;
                   const abilities = system.abilitiesByPath[p.id] || [];
@@ -71,7 +76,7 @@ const ConstellationLayout: React.FC<LayoutProps> = ({ ctl }) => {
                     <button
                       key={p.id}
                       onClick={() => openPath(p.id)}
-                      className={`flex flex-col items-center gap-1.5 px-2 pt-2 pb-1.5 rounded-lg transition-all w-[84px] xl:w-auto xl:flex-1 xl:min-w-0 xl:max-w-[84px] ${active ? '-translate-y-0.5' : 'hover:bg-charcoal/50'}`}
+                      className={`flex flex-col items-center gap-1.5 px-2 pt-2 pb-1.5 rounded-lg transition-all w-[100px] shrink-0 ${active ? '-translate-y-0.5' : 'hover:bg-charcoal/50'}`}
                       style={active ? { background: tint(p.accent, 0.12), boxShadow: `0 0 0 1px ${tint(p.accent, 0.45)}, 0 6px 20px ${tint(p.accent, 0.2)}` } : undefined}
                     >
                       <PathSigil path={p} size={46} active={active} className="!rounded-full" />
@@ -88,7 +93,8 @@ const ConstellationLayout: React.FC<LayoutProps> = ({ ctl }) => {
                 })}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

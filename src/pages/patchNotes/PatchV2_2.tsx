@@ -258,6 +258,7 @@ const PatchV2_2: React.FC = () => {
                 <li><strong>Wisdom:</strong> Memory, Names, Knowledge, Thoughts &amp; Deduction</li>
                 <li><strong>Lunar:</strong> Lycanthropy</li>
               </ul>
+              <p>With two more paths, the path selector at the top of the talent tree now shows each family's paths in two rows.</p>
             </Prose>
           </Section>
 
