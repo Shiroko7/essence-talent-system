@@ -771,11 +771,11 @@ You have advantage on Wisdom (Perception) checks that rely on smell. You can sme
 
 ---
 
-### Moonbound Form
+### Aspect of the Moon
 
 ```yaml
 id: lunar_adept_moonbound_form
-tier: adept
+tier: master
 facets: lycanthropy
 isActive: true
 isPassive: false
@@ -785,10 +785,10 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: You're one size larger, and your reach is 5 feet longer.
-activation: bonus action
+activation: action
 ```
 
-As a bonus action, you take the hybrid shape of a wolf, bear, tiger, boar or rat for 1 minute, keeping your mind and your statistics. Your speed increases by 10 feet, and your unarmed strikes become claws and fangs that deal 2d6 slashing or piercing damage and can use your essence ability modifier for their attack and damage rolls. You have resistance to bludgeoning, piercing and slashing damage from weapons that aren't magical or silvered. You can't cast spells in this form, but you can still use techniques.
+As an action, you take the hybrid shape of a wolf for 1 hour, or until you end it (no action required) or are knocked unconscious. Your speed increases by 15 feet, your reach is 10 feet, your unarmed strikes become claws and fangs that deal 2d8 slashing or piercing damage, and your carrying capacity and the weight you can push, drag, or lift are doubled.
 
 ---
 

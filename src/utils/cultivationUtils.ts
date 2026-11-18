@@ -367,6 +367,7 @@ export const RETIERED_TALENT_IDS = [
   'wind_master_essence_lunar_wind_spiral',
   'water_master_lunar_tide',
   'navigation_adept_safest_course',
+  'lunar_adept_moonbound_form',
   // Alchemy's explosive and acid passives, spread across Initiate, Adept and Master
   'acid_adept_extended_reach',
   'acid_adept_explosive_savant',
