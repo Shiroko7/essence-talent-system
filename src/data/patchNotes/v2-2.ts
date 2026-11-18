@@ -145,7 +145,7 @@ export const LUNAR_CHANGES: { name: string; text: string }[] = [
 ];
 
 /** Everything new in Lunar. */
-export const LUNAR_TECHNIQUES = ['Moonsight', 'Moonblood', 'Silver Ray', 'Shower of Stars', 'Moonbound Form', 'Phases of the Moon', 'Moonburst', 'Selûne’s Pack', 'Full Moon'];
+export const LUNAR_TECHNIQUES = ['Moonsight', 'Moonblood', 'Shower of Stars', 'Moonbound Form', 'Phases of the Moon', 'Moonburst', 'Selûne’s Pack', 'Full Moon'];
 
 export const LUNAR_CANTRIPS = ['Starburst', 'Howl'];
 
@@ -159,7 +159,6 @@ export const LUNAR_REMOVED = ['Rain of Revelation', 'Wyrd Sight'];
 /** Lunar's Domain Expansions, one line each. */
 export const LUNAR_DOMAIN_LINES: { name: string; text: string }[] = [
   { name: 'Moonsight', text: 'Both ranges double.' },
-  { name: 'Silver Ray', text: 'You have advantage on the attack roll.' },
   { name: 'Moonbound Form', text: 'You’re one size larger, and your reach is 5 feet longer.' },
   { name: 'Phases of the Moon', text: 'You choose its starting phase.' },
   { name: 'Moonburst', text: 'You choose which creatures in the area it affects.' }

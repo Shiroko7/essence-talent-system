@@ -499,27 +499,6 @@ You have darkvision out to 60 feet, or 30 feet farther if you already have it, a
 
 ---
 
-### Silver Ray
-
-```yaml
-id: lunar_initiate_silver_ray
-tier: initiate
-facets: moonlight
-isActive: true
-isPassive: false
-isSpell: false
-isCantrip: false
-author: Selûne
-location: Leatrux
-domain: expansion
-domainText: You have advantage on the attack roll.
-activation: action
-```
-
-As an action, you shine a ray of silver moonlight at a creature within 120 feet. Make a ranged spell attack. On a hit, it takes 3d8 radiant damage, or 5d8 if it's a fiend or undead.
-
----
-
 ### Shower of Stars
 
 ```yaml
