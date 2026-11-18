@@ -165,25 +165,6 @@ When you take the Attack action, you can replace one ranged weapon attack with a
 
 ---
 
-### Safest Course
-
-```yaml
-id: navigation_adept_safest_course
-tier: adept
-facets: travel
-isActive: true
-isPassive: false
-isSpell: false
-isCantrip: false
-author: Selûne
-location: Leatrux
-activation: bonus action
-```
-
-As a bonus action, you read the safest course and move up to your speed. This movement doesn't provoke opportunity attacks, and difficult terrain doesn't slow it. If your route would enter a trap or hazard you don't know about, the DM tells you before you reach it, and you can choose another route.
-
----
-
 ### Polestar
 
 ```yaml
@@ -221,6 +202,25 @@ While you steer a vehicle, a creature casting a divination spell that would perc
 ---
 
 ## Master Tier
+
+### Safest Course
+
+```yaml
+id: navigation_adept_safest_course
+tier: master
+facets: travel
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Selûne
+location: Leatrux
+activation: bonus action
+```
+
+As a bonus action, you read the safest course and move up to your speed. This movement doesn't provoke opportunity attacks, and difficult terrain doesn't slow it. If your route would enter a trap or hazard you don't know about, the DM tells you before you reach it, and you can choose another route.
+
+---
 
 ### Fixed Star
 
@@ -337,6 +337,8 @@ isSpell: false
 isCantrip: false
 author: Selûne
 location: Leatrux
+domain: expansion
+domainText: While the vehicle is on your Consecrated Ground, creatures of that type automatically fail the saving throw.
 ritual: true
 ```
 

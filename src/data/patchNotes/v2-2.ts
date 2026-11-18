@@ -42,8 +42,8 @@ export const NEW_PATHS: NewPath[] = [
     intro: 'The second Portfolio of Selûne teaches you to steer wagons, ships, and airships, to guide your party through rough terrain above and below ground, and to ward your vessel against scrying, teleportation, and the things that come aboard at night. At Great Grandmaster, Road Beyond the Stars carries a vehicle into open space or along a route through the Astral Plane.',
     techniques: [
       'True Bearing', 'Wanderer’s Road', 'Steady Hand', 'Zenith Mark', 'Watch Star',
-      'Meteor Trail', 'Safest Course', 'Polestar', 'Thread the Passage', 'Clouded Stars',
-      'Asterism', 'Star Road', 'Fixed Star',
+      'Meteor Trail', 'Polestar', 'Thread the Passage', 'Clouded Stars',
+      'Safest Course', 'Asterism', 'Star Road', 'Fixed Star',
       'Tears of Selûne', 'Voyage Among the Stars', 'Silver Lady’s Ward', 'Road Beyond the Stars'
     ],
     cantrips: ['Starry Wisp'],
@@ -68,7 +68,8 @@ export const NEW_PATHS: NewPath[] = [
       { name: 'Zenith Mark', text: 'It works within 1 mile.' },
       { name: 'Watch Star', text: 'You also know where aboard the creature is.' },
       { name: 'Meteor Trail', text: 'If the attack misses, the target still takes half damage.' },
-      { name: 'Asterism', text: 'You choose which creatures the lines ignore.' }
+      { name: 'Asterism', text: 'You choose which creatures the lines ignore.' },
+      { name: 'Silver Lady’s Ward', text: 'While the vehicle is on your Consecrated Ground, creatures of that type automatically fail the saving throw.' }
     ],
     domainNote: 'Tears of Selûne can be used only on Consecrated Ground.',
     matchups: [

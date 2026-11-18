@@ -315,7 +315,7 @@ Maelstrom stays in Tempest. It's a spell, so it gets no domain line.
 
 ## Navigation and Lunar, worked
 
-**Navigation:** 14 techniques below Grandmaster, 6 with a Domain Expansion (43%, target 40%), plus Tears of Selûne, domain-bound at Grandmaster. Its 15 spells and cantrips have no domain lines. Its Consecrated Ground is The Charted Way.
+**Navigation:** 14 techniques below Grandmaster, 6 with a Domain Expansion (43%, target 40%). At Grandmaster, Tears of Selûne is domain-bound and Silver Lady's Ward has a Domain Expansion. Its 15 spells and cantrips have no domain lines. Its Consecrated Ground is The Charted Way.
 
 | Tier | Technique | Kind | On Consecrated Ground | Weight |
 | --- | --- | --- | --- | :-: |
@@ -325,9 +325,10 @@ Maelstrom stays in Tempest. It's a spell, so it gets no domain line.
 | Initiate | Watch Star | Domain Expansion | You also know where aboard the creature is. | ½ |
 | Adept | Meteor Trail | Domain Expansion | If the attack misses, the target still takes half damage. | 1 |
 | Master | Asterism | Domain Expansion | You choose which creatures the lines ignore. | ½ |
+| Grandmaster | Silver Lady's Ward | Domain Expansion | While the vehicle is on your Consecrated Ground, creatures of that type automatically fail the saving throw. | 1 |
 | Grandmaster | Tears of Selûne | Bound | A bonus action and 4 Essence bare the night sky for 1 minute. | – |
 
-**Plain (8 below Grandmaster):** True Bearing and Steady Hand (Initiate), Safest Course, Polestar, Thread the Passage, and Clouded Stars (Adept), and Star Road and Fixed Star (Master). The rituals Voyage Among the Stars, Silver Lady's Ward, and Road Beyond the Stars work wherever their casting conditions are met.
+**Plain (8 below Grandmaster):** True Bearing and Steady Hand (Initiate), Polestar, Thread the Passage, and Clouded Stars (Adept), and Safest Course, Star Road and Fixed Star (Master). The rituals Voyage Among the Stars and Road Beyond the Stars work wherever their casting conditions are met.
 
 The vessel wards climb one per tier: Watch Star (Initiate) warns of boarders, Clouded Stars (Adept) makes divination roll against your DC instead of blocking it outright, so a god's scrying still gets through, Fixed Star (Master) stops teleporting on or off, and Silver Lady's Ward (Grandmaster) keeps one creature type of your choice from boarding.
 
