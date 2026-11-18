@@ -111,7 +111,6 @@ const PatchV2_2: React.FC = () => {
   }, []);
   const [open, setOpen] = useState<Found | null>(null);
   const path = (id: string) => v2.paths.find(p => p.id === id);
-  const lunar = path('lunar');
   const glow = (id: string, fallback: string, alpha: number) => tint(path(id)?.accent ?? fallback, alpha);
 
   return (
@@ -195,12 +194,6 @@ const PatchV2_2: React.FC = () => {
                   <p className={color}>{text}</p>
                 </div>
               ))}
-            </div>
-            <div className="arcane-panel p-4 flex flex-wrap items-center gap-3 text-sm">
-              <PathChip path={lunar} />
-              <span className="text-mist">still overcomes</span>
-              <PathChip path={path('tempest')} />
-              <span className="text-parchment/90">but for a new reason: every storm blows over, and the moon still rises. Guiding ships through storms is Navigation's now.</span>
             </div>
           </Section>
 
