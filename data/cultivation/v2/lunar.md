@@ -806,7 +806,7 @@ author: Selûne
 location: Leatrux
 ```
 
-When you take a hybrid shape, you gain temporary hit points equal to twice your character level. Once you gain them, you can't do so again until you finish a short or long rest.
+When you take a hybrid shape, you gain temporary hit points equal to twice your character level. Whenever you finish a short rest in that shape, you regain them. Any of these temporary hit points that remain disappear when the shape ends.
 
 ---
 

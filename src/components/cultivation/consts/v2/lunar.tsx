@@ -198,7 +198,7 @@ export const lunarAbilities = [
   {
     id: "lunar_adept_moonblood",
     name: "Moonblood",
-    description: "When you take a hybrid shape, you gain temporary hit points equal to twice your character level. Once you gain them, you can't do so again until you finish a short or long rest.",
+    description: "When you take a hybrid shape, you gain temporary hit points equal to twice your character level. Whenever you finish a short rest in that shape, you regain them. Any of these temporary hit points that remain disappear when the shape ends.",
     tier: "adept",
     isActive: false,
     isPassive: true,
