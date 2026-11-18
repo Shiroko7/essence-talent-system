@@ -150,9 +150,11 @@ export const LUNAR_TECHNIQUES = ['Moonsight', 'Moonblood', 'Silver Ray', 'Shower
 export const LUNAR_CANTRIPS = ['Starburst', 'Howl'];
 
 export const LUNAR_SPELLS = [
-  'Aspect of the Wolf', 'By the Light of the Moon', 'Alter Moon Phase', 'Moonbeam Form', 'Potency of the Pack', 'Fount of Moonlight',
-  'Field of Stars', 'Labyrinthine Howl', 'Starfall', 'Summon Star', 'Moonfall', 'Supernova'
+  'Moonbeam Form', 'Fount of Moonlight', 'Field of Stars', 'Labyrinthine Howl', 'Summon Star', 'Moonfall', 'Supernova'
 ];
+
+/** Lunar abilities cut in this patch. */
+export const LUNAR_REMOVED = ['Rain of Revelation', 'Wyrd Sight'];
 
 /** Lunar's Domain Expansions, one line each. */
 export const LUNAR_DOMAIN_LINES: { name: string; text: string }[] = [

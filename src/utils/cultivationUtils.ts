@@ -397,7 +397,9 @@ export const MOVED_TALENT_IDS = [
 
 /** Names to display when removing retired selections from saved builds. */
 const RETIRED_ABILITY_NAMES: ReadonlyMap<string, string> = new Map([
-  ['lightning_3rd_level_lightning_arrow', 'Lightning Arrow']
+  ['lightning_3rd_level_lightning_arrow', 'Lightning Arrow'],
+  ['water_adept_rain_of_revelation', 'Rain of Revelation'],
+  ['v2_lunar_wyrd_sight', 'Wyrd Sight']
 ]);
 
 export function settleRetieredTalents(

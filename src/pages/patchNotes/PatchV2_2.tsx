@@ -6,7 +6,7 @@ import { buildV2System } from '../../talents/systems';
 import { PathSigil } from '../../talents/ui';
 import { HOMEBREW_URL } from '../../data/patchNotes/v2-1';
 import {
-  EXPANDED, LUNAR_CANTRIPS, LUNAR_CHANGES, LUNAR_DOMAIN, LUNAR_DOMAIN_LINES, LUNAR_SPELLS, LUNAR_TECHNIQUES, MOVED, NEW_PATHS, NewPath, PATCH
+  EXPANDED, LUNAR_CANTRIPS, LUNAR_CHANGES, LUNAR_DOMAIN, LUNAR_DOMAIN_LINES, LUNAR_REMOVED, LUNAR_SPELLS, LUNAR_TECHNIQUES, MOVED, NEW_PATHS, NewPath, PATCH
 } from '../../data/patchNotes/v2-2';
 import { patchDate } from '../../data/patchNotes';
 import { AbilityChip, AbilityDialog, Chips, PathChip, Prose, Section } from './shared';
@@ -185,6 +185,7 @@ const PatchV2_2: React.FC = () => {
                   </li>
                 ))}
               </ul>
+              <p className="pb-4 text-sm text-mist">Removed: {LUNAR_REMOVED.join(' and ')}. If your build had them, their Essence is refunded.</p>
             </div>
             <div className="arcane-panel px-4 text-sm">
               <p className="font-display text-ivory text-base pt-4">Consecrated Ground</p>

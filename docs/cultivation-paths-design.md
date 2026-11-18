@@ -106,7 +106,7 @@ Essence is shared within a family. Every learned path in a family adds its Essen
 - **Wisdom's facets:** memory (what has happened), names (what a thing is, oaths and titles), knowledge (skills, lore, and learned spells, taken from what the cultivator has seen), and thoughts and deduction (reading minds and the next move).
 - **Mysteries and Ruin:** Mage Hand is Mysteries, as space moved at a distance; Ruin keeps no utility cantrip.
 - **Wisdom and Mysteries:** Mysteries is what cannot be put into words; Wisdom is what has been. Lunar keeps the future and Wisdom the past. Names show what a thing is; they don't grant control over it.
-- **Lunar and Alchemy:** Lunar holds lycanthropy as Selûne's gift to good and neutral lycanthropes: wolf-kin hybrid forms such as Moonbound Form and Selûne's Pack, with Aspect of the Wolf and Potency of the Pack. Alchemy keeps general animal shaping by craft, such as Animal Shapes and Polymorph.
+- **Lunar and Alchemy:** Lunar holds lycanthropy as Selûne's gift to good and neutral lycanthropes: wolf-kin hybrid forms such as Moonbound Form and Selûne's Pack. Alchemy keeps general animal shaping by craft, such as Animal Shapes and Polymorph.
 - **Wood:** Wood is plants, roots, forests, and growth. It does not collect every animal, weather, or healing spell with a natural flavor; those entries were pruned or assigned to a clearer path.
 
 ## Portfolio decisions

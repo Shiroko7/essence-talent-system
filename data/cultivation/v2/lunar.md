@@ -371,25 +371,6 @@ While under direct moonlight, you regain 1 hit point at the start of each of you
 
 ---
 
-### Rain of Revelation
-
-```yaml
-id: water_adept_rain_of_revelation
-tier: adept
-facets: visions
-isActive: true
-isPassive: false
-isSpell: false
-isCantrip: false
-author: Lluvia Tribe
-location: Phudara / Isle of Whispers
-activation: action
-```
-
-You can summon a gentle, magical rain that grants clarity and insight to those who stand in it. Allies within a 20-foot radius can ask one question about their future or destiny, and you provide a vague but helpful answer based on your understanding of the world.
-
----
-
 ## Spells restored from V1
 
 ---
@@ -420,7 +401,7 @@ Source reference: [Grim Hollow Player's Guide on 5e.tools](https://5e.tools/spel
 ```yaml
 id: acid_7th_level_prismatic_spray
 tier: 7th
-facets: stars
+facets: moonlight
 isActive: false
 isPassive: false
 isSpell: true
@@ -440,7 +421,7 @@ Source reference: [D&D 5e (PHB) on 5e.tools](https://5e.tools/spells.html#prisma
 ```yaml
 id: acid_9th_level_prismatic_wall
 tier: 9th
-facets: stars
+facets: moonlight
 isActive: false
 isPassive: false
 isSpell: true
@@ -491,27 +472,6 @@ activation: reaction
 As a reaction, you turn your failed D20 Test into a 20, or an attack roll against you into a 1.
 
 Source reference: [D&D 5e (Arcana Unleashed) on 5e.tools](https://5e.tools/spells.html#moment%20of%20prescience_au).
-
----
-
-### Wyrd Sight
-
-```yaml
-id: v2_lunar_wyrd_sight
-tier: 9th
-facets: visions
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Northlands Worldbook
-activation: action
-concentration: true
-```
-
-For up to 1 minute, once per turn you add or subtract 1d12 from a d20 roll made by a creature you can see.
-
-Source reference: [Kobold Press Northlands Worldbook on 5e.tools](https://5e.tools/spells.html#wyrd%20sight_northlandsworldbook).
 
 ---
 
@@ -668,48 +628,6 @@ Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.
 
 ---
 
-### By the Light of the Moon
-
-```yaml
-id: v2_lunar_by_the_light_of_the_moon
-tier: 2nd
-facets: moonlight
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Deep Magic
-activation: action
-concentration: true
-```
-
-Moonlight fills 30 feet around you for up to 1 minute, and Perception and Investigation checks made there have advantage.
-
-Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.html#by%20the%20light%20of%20the%20moon_kpdm).
-
----
-
-### Alter Moon Phase
-
-```yaml
-id: v2_lunar_alter_moon_phase
-tier: 3rd
-facets: moonlight
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Expanding Codex
-activation: action
-concentration: true
-```
-
-For up to 1 hour you change the moon's phase within 1 mile, which changes the light at night and affects creatures tied to the moon on a failed Wisdom save.
-
-Source reference: [Kobold Press Expanding Codex on 5e.tools](https://5e.tools/spells.html#alter%20moon%20phase_expccodex).
-
----
-
 ### Moonbeam Form
 
 ```yaml
@@ -768,26 +686,6 @@ activation: action
 Four motes of starlight float within 60 feet for 1 minute. A creature moving near one sets it off for 2d6 radiant damage on a failed Dexterity save, or half on a success.
 
 Source reference: [Belzor's Magical Manifesto on 5e.tools](https://5e.tools/spells.html#field%20of%20stars_belzormm).
-
----
-
-### Starfall
-
-```yaml
-id: v2_lunar_starfall
-tier: 5th
-facets: stars
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Deep Magic
-activation: action
-```
-
-Starlight strikes up to five creatures within 60 feet for 6d6 radiant damage, knocking them prone and blinding them on a failed Dexterity save, or half on a success.
-
-Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.html#starfall_kpdm).
 
 ---
 
@@ -948,46 +846,6 @@ activation: action
 A howl carries for 1,000 feet. One creature you're familiar with understands your meaning if it hears it, and can answer the same way.
 
 Source reference: [Heliana's Guide to Monster Hunting on 5e.tools](https://5e.tools/spells.html#howl_helianasguidetomonsterhunting).
-
----
-
-### Aspect of the Wolf
-
-```yaml
-id: v2_lunar_aspect_of_the_wolf
-tier: 1st
-facets: lycanthropy
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Blackstaff's Book of 1000 Spells
-activation: action
-```
-
-For 1 hour you become a wolf, keeping your mind. You use the wolf's hit points and body, and you can't cast spells until you change back.
-
-Source reference: [Blackstaff's Book of 1000 Spells on 5e.tools](https://5e.tools/spells.html#aspect%20of%20the%20wolf_bb1000s).
-
----
-
-### Potency of the Pack
-
-```yaml
-id: v2_lunar_potency_of_the_pack
-tier: 3rd
-facets: lycanthropy
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Deep Magic
-activation: action
-```
-
-For 1 minute a group of creatures within 25 feet all gain one wolf trait: thick fur (+2 AC), keen hearing and smell, or pack tactics.
-
-Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.html#potency%20of%20the%20pack_kpdm).
 
 ---
 
