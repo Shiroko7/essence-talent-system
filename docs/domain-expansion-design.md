@@ -71,7 +71,7 @@ Domain-bound abilities should feel like the god or the element answering, not li
 A domain-bound technique is strong, perhaps a bit too strong, and the domain is what makes that acceptable. That's a general rule rather than a strict formula, but two checks always apply:
 
 - **Bind only the strongest.** Never bind an average or weak technique; it becomes a trap. The rest of the path's Grandmaster and Great Grandmaster techniques work anywhere.
-- **It must beat the unbound ones.** A bound technique should outclass the path's unbound techniques of the same tier. If it doesn't, raise it when you bind it. Water's Deluge went from 8d10 in a 40-foot radius to 12d10 in a 60-foot radius, affecting only creatures you choose, when it became domain-bound; Arctic Rift, which works anywhere, stayed at 12d8 in a line.
+- **It must beat the unbound ones.** A bound technique should outclass the path's unbound techniques of the same tier. If it doesn't, raise it when you bind it.
 
 Its text says where it works, in the family's own words: "As an action in your Favored Domain, …", "As a bonus action on your Consecrated Ground, …", or "… in your Sanctum, …".
 
@@ -259,7 +259,7 @@ A light Domain Expansion is worth less than a level, a standard Domain Expansion
 
 ## Family notes
 
-**Primordial.** Primordial paths take domain-bound techniques like the others; Water's are Four Strands of the Unbreaking Wave and Deluge. Essence Supremacy (Great Grandmaster) already ignores resistance at home, so skip damage-type and resistance Domain Expansions. Domain Movement (Adept) already grants movement speeds at home, so Water and Sky shouldn't spend Domain Expansions on swim or fly speeds.
+**Primordial.** Primordial paths take domain-bound techniques like the others. Essence Supremacy (Great Grandmaster) already ignores resistance at home, so skip damage-type and resistance Domain Expansions. Domain Movement (Adept) already grants movement speeds at home, so Water and Sky shouldn't spend Domain Expansions on swim or fly speeds.
 
 **Divine.** Several Consecrated Grounds include "wherever it is happening": Ruin's murder scene, Providence's suffering. Rule 4 is what stops a cultivator from creating their own domain mid-fight. Undertow avoids the problem by wording its last example as "any wreck or shore where someone drowned" instead of "anywhere someone is being dragged under".
 
@@ -374,8 +374,7 @@ The techniques take their ideas from Pathfinder 2e spells:
 3. **The Deep:** its last example is "any wreck or shore where someone drowned".
 4. **Elsewhere:** Maelstrom stays in Tempest, and Water's former Echoes of the Deep talent becomes Tidespeech.
 5. **Every family binds:** domain-bound isn't Divine-only. Each path with Grandmaster techniques binds its strongest one or two, and raises them if they aren't the strongest yet.
-6. **Exhaustion on the domain:** Restorative Rain's Domain Expansion removes 1 level of exhaustion, once per use. It is a deliberate exception to "Exhaustion is extremely special".
-7. **Lines that make sense:** a Domain Expansion has to fit what the technique already does. Glacial Shield and Misty Escape lost their movement lines because moving after a defensive reaction didn't fit either; a technique without a fitting line simply gets none.
+6. **Lines that make sense:** a Domain Expansion has to fit what the technique already does; a technique without a fitting line simply gets none.
 
 ## Sources
 

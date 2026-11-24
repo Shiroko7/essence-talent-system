@@ -1,6 +1,6 @@
 /**
- * Patch notes for V2.2: Navigation, Lunar, Water, and Wisdom. Navigation and Wisdom are new paths;
- * Lunar and Water gain new abilities. A snapshot of the change; ability names
+ * Patch notes for V2.2: Navigation, Lunar, and Wisdom. Navigation and Wisdom are new paths;
+ * Lunar gains new abilities. A snapshot of the change; ability names
  * must match the catalog names so the notes can open their full text.
  */
 
@@ -9,8 +9,8 @@ export const PATCH = {
   version: 'V2.2',
   name: 'Stars, Tides, and Names',
   date: '2026-11-18',
-  title: 'Navigation, Lunar, Water, and Wisdom',
-  summary: 'Navigation, the second Portfolio of Selûne, is a new path. Lunar keeps the moon and the stars themselves, with new abilities of its own. Water reaches Grandmaster. Wisdom, the Dao of memory, names, and deduction, is a new path.',
+  title: 'Navigation, Lunar, and Wisdom',
+  summary: 'Navigation, the second Portfolio of Selûne, is a new path. Lunar keeps the moon and the stars themselves, with new abilities of its own. Wisdom, the Dao of memory, names, and deduction, is a new path.',
   image: '/og/patch-notes-v2-2.png'
 };
 
@@ -167,24 +167,4 @@ export const LUNAR_DOMAIN_LINES: { name: string; text: string }[] = [
   { name: 'Phases of the Moon', text: 'You choose its starting phase.' },
   { name: 'Moonburst', text: 'You choose which creatures in the area it affects.' },
   { name: 'Howl of the Pack', text: 'The range is 300 feet.' }
-];
-
-/** Existing paths that gain techniques in V2.2, in the order the page shows them. */
-export const EXPANDED: {
-  id: string; intro: string; techniques: string[]; domainLines: { name: string; text: string }[];
-}[] = [
-  {
-    id: 'water',
-    intro: 'Water gets two Master techniques and its first Grandmaster tier, and its older techniques get Domain Expansions.',
-    techniques: ['Hydraulic Torrent', 'Riding the Current', 'Arctic Rift', 'Four Strands of the Unbreaking Wave', 'Deluge'],
-    domainLines: [
-      { name: 'Ice Form', text: 'Your speed isn’t reduced.' },
-      { name: 'Restorative Rain', text: 'Each creature that starts its turn in the rain also loses 1 level of exhaustion, once per use.' },
-      { name: 'Hydroportation', text: 'It needs no water or mist.' },
-      { name: 'Hydraulic Torrent', text: 'It pushes creatures 30 feet instead.' },
-      { name: 'Riding the Current', text: 'It pushes the target 20 feet instead.' },
-      { name: 'Four Strands of the Unbreaking Wave', text: 'Domain-bound: you can use it only in your Favored Domain.' },
-      { name: 'Deluge', text: 'Domain-bound: you can use it only in your Favored Domain.' }
-    ]
-  }
 ];

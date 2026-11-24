@@ -6,7 +6,7 @@ import { buildV2System } from '../../talents/systems';
 import { PathSigil } from '../../talents/ui';
 import { HOMEBREW_URL } from '../../data/patchNotes/v2-1';
 import {
-  EXPANDED, LUNAR_CANTRIPS, LUNAR_CHANGES, LUNAR_DOMAIN, LUNAR_DOMAIN_LINES, LUNAR_REMOVED, LUNAR_SPELLS, LUNAR_TECHNIQUES, MOVED, NEW_PATHS, NewPath, PATCH
+  LUNAR_CANTRIPS, LUNAR_CHANGES, LUNAR_DOMAIN, LUNAR_DOMAIN_LINES, LUNAR_REMOVED, LUNAR_SPELLS, LUNAR_TECHNIQUES, MOVED, NEW_PATHS, NewPath, PATCH
 } from '../../data/patchNotes/v2-2';
 import { patchDate } from '../../data/patchNotes';
 import { AbilityChip, AbilityDialog, Chips, PathChip, Prose, Section } from './shared';
@@ -14,13 +14,12 @@ import { Found, makeLookup } from './lookup';
 
 const titleCase = (id: string) => id[0].toUpperCase() + id.slice(1);
 
-/** The page runs in the patch's order: Navigation, Lunar, Water, Wisdom. */
+/** The page runs in the patch's order: Navigation, Lunar, Wisdom. */
 const newPath = (id: string) => NEW_PATHS.find(p => p.id === id)!;
 
 const TOC = [
   ['navigation', 'New path: Navigation'],
   ['lunar', 'Lunar'],
-  ['water', 'Water'],
   ['wisdom', 'New path: Wisdom'],
   ['moved', 'Moved abilities'],
   ['filters', 'Path filters'],
@@ -103,7 +102,7 @@ const NewPathSection: React.FC<{
   );
 };
 
-/** V2.2: Navigation, Lunar, Water, and Wisdom, and the abilities that moved into the new paths. */
+/** V2.2: Navigation, Lunar, and Wisdom, and the abilities that moved into the new paths. */
 const PatchV2_2: React.FC = () => {
   const { v2, find } = useMemo(() => {
     const v2 = buildV2System();
@@ -126,7 +125,7 @@ const PatchV2_2: React.FC = () => {
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
             {[
               [String(NEW_PATHS.length), 'new paths'],
-              [count([...NEW_PATHS.map(p => p.techniques), LUNAR_TECHNIQUES, ...EXPANDED.map(p => p.techniques)]), 'new techniques'],
+              [count([...NEW_PATHS.map(p => p.techniques), LUNAR_TECHNIQUES]), 'new techniques'],
               [count([...NEW_PATHS.flatMap(p => [p.cantrips, p.spells]), LUNAR_CANTRIPS, LUNAR_SPELLS]), 'new spells and cantrips'],
               [String(MOVED.length), 'abilities moved']
             ].map(([value, label]) => (
@@ -196,32 +195,6 @@ const PatchV2_2: React.FC = () => {
                 </div>
               ))}
             </div>
-          </Section>
-
-          <Section id="water" kicker="Expanded path" title="Water">
-            {EXPANDED.map(entry => (
-              <div key={entry.id} className="arcane-panel px-4">
-                <div className="flex flex-wrap items-center gap-3 pt-4">
-                  <PathChip path={path(entry.id)} />
-                  <p className="text-sm text-parchment/90">{entry.intro}</p>
-                </div>
-                {entry.techniques.length > 0 && (
-                  <div className="py-3">
-                    <Chips names={entry.techniques} pathId={entry.id} lookup={find} onOpen={setOpen} />
-                  </div>
-                )}
-                {entry.domainLines.length > 0 && (
-                  <ul className="pb-2">
-                    {entry.domainLines.map(line => (
-                      <li key={line.name} className="grid md:grid-cols-[220px_1fr] gap-1 md:gap-4 py-2 border-t border-gold-subtle text-sm">
-                        <div><AbilityChip name={line.name} found={find(entry.id, line.name)} onOpen={setOpen} /></div>
-                        <p className="text-parchment/90"><span className="text-mist">Domain Expansion: </span>{line.text}</p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
           </Section>
 
           <NewPathSection data={newPath('wisdom')} pathById={path} find={find} onOpen={setOpen} />
