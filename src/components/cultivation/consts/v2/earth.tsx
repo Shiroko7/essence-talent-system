@@ -496,6 +496,18 @@ export const earthSpells = [
     author: "Kobold Press Northlands Worldbook",
     activation: "action",
     concentration: true,
+  },
+  {
+    id: "v2_earth_upheaval",
+    name: "Upheaval",
+    description: "Fiery stones erupt in a 20-foot-radius, 10-foot-high cylinder within 90 feet. Creatures there take 1d12 bludgeoning and 3d8 fire damage and are hurled to the top of the cylinder to fall on a failed Dexterity save (or half damage on a success), leaving difficult terrain until your next turn.\n\nSource reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#upheaval_wow).",
+    tier: "4th",
+    isActive: false,
+    isPassive: false,
+    isSpell: true,
+    isCantrip: false,
+    author: "D&D 5e (World of Warcraft)",
+    activation: "action",
   }
 ];
 

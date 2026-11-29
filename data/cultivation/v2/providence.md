@@ -710,4 +710,126 @@ A pillar of celestial light within 90 feet heals your allies or deals radiant da
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#conjure%20celestial_xphb).
 
+---
+
+### Consecration
+
+```yaml
+id: v2_providence_consecration
+tier: 2nd
+facets: wards
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+concentration: true
+```
+
+Holy light consecrates a 15-foot emanation around you for up to 1 minute. Chosen creatures starting their turn there take 1d8 radiant damage, and the area is difficult terrain for Fiends and Undead.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#consecration_wow).
+
+---
+
+### Guided Prayer
+
+```yaml
+id: v2_providence_guided_prayer
+tier: 3rd
+facets: endurance
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: reaction
+```
+
+As a reaction when you become Bloodied or take damage while Bloodied, you regain 8d4 + your spellcasting modifier hit points and gain advantage on your next attack roll before the end of your next turn.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#guided%20prayer_wow).
+
+---
+
+### Prayer of Mending
+
+```yaml
+id: v2_providence_prayer_of_mending
+tier: 3rd
+facets: wards
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+You place a holy ward on an ally within 60 feet for 1 minute. The next time it takes damage, it regains 1d8 + your spellcasting modifier hit points, and the ward jumps to another ally within 30 feet, healing up to five times.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#prayer%20of%20mending_wow).
+
+---
+
+### Divine Shield
+
+```yaml
+id: v2_providence_divine_shield
+tier: 4th
+facets: wards
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: reaction
+```
+
+As a reaction when you take damage, you gain immunity to all damage (including the triggering hit) until the start of your next turn, your speed can't be reduced, and nothing can move you against your will.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#divine%20shield_wow).
+
+---
+
+### Holy Nova
+
+```yaml
+id: v2_providence_holy_nova
+tier: 4th
+facets: endurance
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+Holy light erupts in a 30-foot emanation around you. Chosen creatures take 5d6 radiant damage on a failed Constitution save (or half on a success), while every other creature in the area regains 3d6 hit points.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#holy%20nova_wow).
+
+---
+
+### Apotheosis
+
+```yaml
+id: v2_providence_apotheosis
+tier: 9th
+facets: endurance
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: bonus action
+```
+
+For 1 minute you take a spectral angelic form with a 90-foot fly speed and resistance to bludgeoning, piercing, slashing, and radiant damage. Your leveled spells that heal or deal radiant damage take effect as if cast two slot levels higher (up to 9th).
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#apotheosis_wow).
+
+
 

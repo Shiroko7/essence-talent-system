@@ -925,3 +925,24 @@ activation: action
 Enemies within 60 feet that fail a Wisdom save believe savage beasts are hunting them in a labyrinth. Each either takes 7d8 psychic damage, or falls prone and is stunned until the end of your next turn.
 
 Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.html#labyrinthine%20howl_kpdm).
+
+---
+
+### Moonfire
+
+```yaml
+id: v2_lunar_moonfire
+tier: 1st
+facets: moonlight
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: bonus action
+```
+
+A beam of lunar light strikes a creature within 60 feet. On a failed Dexterity save, it takes 2d8 radiant damage, sheds dim light, can't benefit from invisibility until the end of its next turn, and takes 1d8 more radiant damage then (half the initial damage on a success).
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#moonfire_wow).
+

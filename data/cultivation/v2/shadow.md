@@ -906,4 +906,82 @@ For up to 10 minutes you turn invisible at the start of each turn, see through d
 
 Source reference: [Dark Arts Player's Companion on 5e.tools](https://5e.tools/spells.html#investiture%20of%20shadow_dapc).
 
+---
+
+### Entropic Embrace
+
+```yaml
+id: v2_shadow_entropic_embrace
+tier: 1st
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: reaction
+```
+
+As a reaction when you roll the same number on both dice of a D20 Test with advantage or disadvantage, Void shadow shrouds you for 1 minute: your space is lightly obscured, you automatically succeed on concentration saves, and once per turn you add 1d4 necrotic damage or 1d4 healing.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#entropic%20embrace_wow).
+
+---
+
+### Collapsing Star
+
+```yaml
+id: v2_shadow_collapsing_star
+tier: 4th
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+Void energy blasts a 20-foot-radius sphere within 60 feet. Creatures of your choice there take 4d12 force damage on a failed Constitution save, or half on a success.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#collapsing%20star_wow).
+
+---
+
+### Psychic Horror
+
+```yaml
+id: v2_shadow_psychic_horror
+tier: 4th
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+Visions of the Void overwhelm a creature within 30 feet. On a failed Wisdom save, it takes 2d10 psychic damage, is frightened for up to 1 minute (repeating the save each turn), and is stunned until the end of your next turn (half damage only on a success).
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#psychic%20horror_wow).
+
+---
+
+### Void Eruption
+
+```yaml
+id: v2_shadow_void_eruption
+tier: 5th
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: bonus action
+concentration: true
+```
+
+Shadowy Void energy blasts a 20-foot-radius sphere within 120 feet for 5d6 necrotic damage on a failed Constitution save (half on a success), and you take Void form for up to 1 minute: you're invisible in dim light or darkness and can hurl a Void Bolt (2d6 + your spellcasting modifier necrotic) within 60 feet as a bonus action.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#void%20eruption_wow).
+
+
 

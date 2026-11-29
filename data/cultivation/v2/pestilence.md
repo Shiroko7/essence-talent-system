@@ -817,3 +817,64 @@ ritual: true
 As a ritual, you curse a creature within 1 mile and its firstborn on a failed Wisdom save, with disadvantage on checks and saves of your spellcasting ability until the curse is dispelled.
 
 Source reference: [Deep Magic (01-20) on 5e.tools](https://5e.tools/spells.html#afflict%20line_kpdm).
+
+---
+
+### Curse of Agony
+
+```yaml
+id: v2_pestilence_curse_of_agony
+tier: 2nd
+facets: curses
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+You curse a creature within 30 feet with escalating agony for up to 1 minute. It takes 1d4 psychic damage and repeats a Constitution save at the end of each turn, taking damage each time as the die steps up (1d4 to 1d12) on failures until a success ends the curse.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#curse%20of%20agony_wow).
+
+---
+
+### Death and Decay
+
+```yaml
+id: v2_pestilence_death_and_decay
+tier: 2nd
+facets: disease, curses
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+Corruption ripples through a 20-foot-radius sphere within 60 feet. Creatures that fail a Wisdom save take 2d6 necrotic damage and are cursed until the end of your next turn so your attacks against them deal an extra 1d6 necrotic damage (half damage only on a success).
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#death%20and%20decay_wow).
+
+---
+
+### Serpent Sting
+
+```yaml
+id: v2_pestilence_serpent_sting
+tier: 3rd
+facets: venom
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: bonus action
+```
+
+Immediately after hitting with a weapon, the target takes an extra 4d6 poison damage and is poisoned for up to 1 minute, taking 2d6 poison damage at the end of each of its turns on a failed Constitution save until a success ends the spell.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#serpent%20sting_wow).
+

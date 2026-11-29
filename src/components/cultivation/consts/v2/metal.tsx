@@ -391,6 +391,18 @@ export const metalSpells = [
     author: "D&D 5e (Arcana Unleashed)",
     activation: "action",
     concentration: true,
+  },
+  {
+    id: "v2_metal_sigil_of_chains",
+    name: "Sigil of Chains",
+    description: "A sigil erupts in a 20-foot-radius sphere within 90 feet. Creatures that fail a Dexterity save take 5d6 force damage, are pulled 10 feet toward its center, and are restrained until the end of your next turn; on a success, they take half damage and lose 10 feet of speed.\n\nSource reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#sigil%20of%20chains_wow).",
+    tier: "5th",
+    isActive: false,
+    isPassive: false,
+    isSpell: true,
+    isCantrip: false,
+    author: "D&D 5e (World of Warcraft)",
+    activation: "action",
   }
 ];
 

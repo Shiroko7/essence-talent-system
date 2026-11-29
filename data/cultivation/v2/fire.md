@@ -636,4 +636,140 @@ A 20-foot-radius cloud of embers within 150 feet drifts each turn and deals 10d8
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#incendiary%20cloud_xphb).
 
+---
+
+### Infernal Strike
+
+```yaml
+id: v2_fire_infernal_strike
+tier: 1st
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+You leap up to 30 feet without provoking opportunity attacks and land in a 10-foot fiery blast. Creatures there take 2d6 fire damage and have disadvantage on attacks against anyone but you until your next turn on a failed Dexterity save, or half damage on a success.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#infernal%20strike_wow).
+
+---
+
+### Sigil of Flame
+
+```yaml
+id: v2_fire_sigil_of_flame
+tier: 2nd
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+A fiery sigil burns a creature within 90 feet for 2d8 fire damage on a failed Constitution save, or half on a success. Pass or fail, it radiates a 10-foot heat aura that deals 1d8 fire damage to itself and nearby creatures on a failed Constitution save at the start of its next turn.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#sigil%20of%20flame_wow).
+
+---
+
+### Blistering Scales
+
+```yaml
+id: v2_fire_blistering_scales
+tier: 3rd
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: bonus action
+concentration: true
+```
+
+Five explosive scales cover a willing creature within 30 feet for up to 1 minute, giving it +1 AC. Each melee hit against it pops a scale for 1d8 fire damage to the attacker, and the spell ends when no scales remain.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#blistering%20scales_wow).
+
+---
+
+### Rain of Fire
+
+```yaml
+id: v2_fire_rain_of_fire
+tier: 3rd
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+concentration: true
+```
+
+Hellfire rains in a 20-foot-radius cylinder within 120 feet for up to 1 minute, dealing 3d8 fire damage on a failed Dexterity save (or half on a success), and you can move it 60 feet as an action. Your spell attacks against creatures inside have advantage and deal an extra 1d6 necrotic damage.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#rain%20of%20fire_wow).
+
+---
+
+### Emberstorm
+
+```yaml
+id: v2_fire_emberstorm
+tier: 4th
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+White-hot embers fill a 20-foot-radius sphere within 60 feet for 6d8 fire damage on a failed Constitution save, or half on a success, and set creatures and unattended flammable objects there burning for 1d8 fire damage each turn.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#emberstorm_wow).
+
+---
+
+### Combustion
+
+```yaml
+id: v2_fire_combustion
+tier: 6th
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+Flames engulf you for 1 minute, granting immunity to fire damage and advantage on spell attack rolls. At the end of each of your turns, creatures of your choice within 5 feet take 3d8 fire damage.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#combustion_wow).
+
+---
+
+### Lay Waste
+
+```yaml
+id: v2_fire_lay_waste
+tier: 7th
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+Molten cinders roar down a 120-foot-long, 10-foot-wide line for 12d6 fire damage on a failed Dexterity save, or half on a success, and you teleport to a space within 5 feet of the end of the line.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#lay%20waste_wow).
+
+
 

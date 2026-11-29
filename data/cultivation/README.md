@@ -4,28 +4,28 @@ The canonical catalog intended for V2 groups campaign-relevant paths into **Prim
 
 Each named spell or cantrip belongs to exactly one path. The generator rejects duplicate spell and cantrip titles and duplicate ability IDs. Spellcasting paths need at least one cantrip and one leveled spell; Heart is explicitly marked as a custom-talent path without a spell list.
 
-The catalog contains 269 custom talents (189 active and 80 passive), 47 cantrips, and 433 leveled spells, for 749 entries. Path totals range from 24 to 79 entries. These counts measure available choices; they do not rate mechanical power.
+The catalog contains 269 custom talents (189 active and 80 passive), 47 cantrips, and 471 leveled spells, for 787 entries. Path totals range from 24 to 80 entries. These counts measure available choices; they do not rate mechanical power.
 
 | Family | Path | Active / passive | Cantrips | Spells | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Primordial | Wood | 5 / 5 | 4 | 30 | 44 |
-| Primordial | Fire | 5 / 4 | 5 | 20 | 34 |
-| Primordial | Earth | 6 / 9 | 2 | 23 | 40 |
-| Primordial | Metal | 11 / 1 | 2 | 17 | 31 |
-| Primordial | Water | 8 / 4 | 3 | 28 | 43 |
+| Primordial | Wood | 5 / 5 | 4 | 31 | 45 |
+| Primordial | Fire | 5 / 4 | 5 | 27 | 41 |
+| Primordial | Earth | 6 / 9 | 2 | 24 | 41 |
+| Primordial | Metal | 11 / 1 | 2 | 18 | 32 |
+| Primordial | Water | 8 / 4 | 3 | 32 | 47 |
 | Primordial | Sky | 12 / 5 | 4 | 29 | 50 |
-| Divine | Lunar | 13 / 4 | 3 | 23 | 43 |
+| Divine | Lunar | 13 / 4 | 3 | 24 | 44 |
 | Divine | Navigation | 12 / 6 | 1 | 14 | 33 |
-| Divine | Providence | 7 / 2 | 3 | 22 | 34 |
+| Divine | Providence | 7 / 2 | 3 | 28 | 40 |
 | Divine | Love | 2 / 0 | 2 | 20 | 24 |
 | Divine | Tempest | 11 / 1 | 1 | 18 | 31 |
 | Divine | Undertow | 7 / 3 | 2 | 20 | 32 |
-| Divine | Ruin | 11 / 3 | 3 | 25 | 42 |
-| Divine | Pestilence | 9 / 4 | 2 | 24 | 39 |
-| Divine | Shadow | 6 / 6 | 1 | 31 | 44 |
-| Immortal | Alchemy | 25 / 12 | 3 | 39 | 79 |
+| Divine | Ruin | 11 / 3 | 3 | 31 | 48 |
+| Divine | Pestilence | 9 / 4 | 2 | 27 | 42 |
+| Divine | Shadow | 6 / 6 | 1 | 35 | 48 |
+| Immortal | Alchemy | 25 / 12 | 3 | 40 | 80 |
 | Immortal | Heart | 24 / 8 | 1 | 0 | 33 |
-| Immortal | Mysteries | 3 / 1 | 2 | 23 | 29 |
+| Immortal | Mysteries | 3 / 1 | 2 | 26 | 32 |
 | Immortal | Wisdom | 12 / 3 | 3 | 21 | 39 |
 
 ## Path boundaries

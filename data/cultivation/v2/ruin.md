@@ -903,4 +903,126 @@ Each bloodied creature in a 30-foot cone that fails a Constitution save dies and
 
 Source reference: [Cthulhu by Torchlight on 5e.tools](https://5e.tools/spells.html#wave%20of%20oblivion_cthulhutorchlight).
 
+---
+
+### Consume Soul
+
+```yaml
+id: v2_ruin_consume_soul
+tier: 1st
+facets: murder
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+You drain the essence from a creature within 60 feet. On a failed Constitution save, it takes 4d4 force damage and you gain temporary hit points equal to half the damage dealt (half damage only on a success).
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#consume%20soul_wow).
+
+---
+
+### Death Grip
+
+```yaml
+id: v2_ruin_death_grip
+tier: 1st
+facets: murder
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: bonus action
+```
+
+Runic energy binds a creature within 30 feet. On a failed Strength save, it is pulled straight toward you to the nearest unoccupied space within 5 feet.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#death%20grip_wow).
+
+---
+
+### Shadow Word: Pain
+
+```yaml
+id: v2_ruin_shadow_word_pain
+tier: 1st
+facets: pain
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+A word of Void power wracks a creature within 60 feet for 1d10 + your spellcasting modifier psychic damage on a failed Wisdom save (half on a success) and curses it for 1 minute to take 1d10 psychic damage each turn until it succeeds on the save.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#shadow%20word%3A%20pain_wow).
+
+---
+
+### Vampiric Blood
+
+```yaml
+id: v2_ruin_vampiric_blood
+tier: 1st
+facets: murder
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+concentration: true
+```
+
+For up to 1 minute, your hit point maximum increases by 10, and whenever you regain hit points you regain an extra 1d6 hit points.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#vampiric%20blood_wow).
+
+---
+
+### Leeching Strike
+
+```yaml
+id: v2_ruin_leeching_strike
+tier: 3rd
+facets: murder
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: bonus action
+```
+
+Immediately after hitting with a melee weapon or unarmed strike, you deal an extra 3d8 necrotic damage and regain 3d4 hit points.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#leeching%20strike_wow).
+
+---
+
+### Bonestorm
+
+```yaml
+id: v2_ruin_bonestorm
+tier: 5th
+facets: murder
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+A whirl of bone and gore erupts in a 10-foot emanation around you. You regain 4d6 hit points, and creatures there take 4d8 necrotic damage on a failed Constitution save, or half on a success.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#bonestorm_wow).
+
+
 
