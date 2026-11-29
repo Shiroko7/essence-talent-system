@@ -1093,6 +1093,20 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["acid"],
+  },
+  {
+    id: "v2_alchemy_explosive_trap",
+    name: "Explosive Trap",
+    description: "An invisible explosive trap waits on the ground within 60 feet for up to 1 minute. The first creature to come within 5 feet triggers a 20-foot-radius blast: creatures that fail a Dexterity save take 8d6 fire damage and (if Huge or smaller) are pushed 20 feet away.\n\nSource reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#explosive%20trap_wow).",
+    tier: "5th",
+    isActive: false,
+    isPassive: false,
+    isSpell: true,
+    isCantrip: false,
+    author: "D&D 5e (World of Warcraft)",
+    activation: "action",
+    concentration: true,
+    facets: ["explosives"],
   }
 ];
 

@@ -533,6 +533,19 @@ export const woodSpells = [
     author: "D&D 5e (PHB)",
     activation: "action",
     concentration: true,
+  },
+  {
+    id: "v2_wood_emerald_blossom",
+    name: "Emerald Blossom",
+    description: "A spectral bulb sprouts from the ground within 60 feet for up to 1 minute. At the end of each of your turns, chosen allies within 10 feet of it regain 5 hit points, until it has restored 20 hit points in total.\n\nSource reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#emerald%20blossom_wow).",
+    tier: "3rd",
+    isActive: false,
+    isPassive: false,
+    isSpell: true,
+    isCantrip: false,
+    author: "D&D 5e (World of Warcraft)",
+    activation: "bonus action",
+    concentration: true,
   }
 ];
 

@@ -891,4 +891,86 @@ A 200-foot mountain of ice erupts within 1 mile, wrecking structures and burying
 
 Source reference: [The Elemental Spellbook on 5e.tools](https://5e.tools/spells.html#ice%20mountain_theelementalspellbookspellsoficefireandlightning).
 
+---
+
+### Chains of Ice
+
+```yaml
+id: v2_water_chains_of_ice
+tier: 1st
+facets: ice
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+Chains of ice bind a creature within 30 feet for 1d10 cold damage and halve its speed until the end of its next turn on a failed Dexterity save, or half damage on a success.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#chains%20of%20ice_wow).
+
+---
+
+### Freezing Trap
+
+```yaml
+id: v2_water_freezing_trap
+tier: 1st
+facets: ice
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+concentration: true
+```
+
+An invisible frost trap waits on the ground within 60 feet for up to 1 minute. The first creature to come within 5 feet sets it off and is restrained for 1 minute on a failed Constitution save, ending early if it takes any damage.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#freezing%20trap_wow).
+
+---
+
+### Frost Nova
+
+```yaml
+id: v2_water_frost_nova
+tier: 1st
+facets: ice
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+A burst of frost fills a 15-foot emanation around you. Creatures of your choice take 2d6 cold damage and are restrained until the end of your next turn on a failed Constitution save, or half damage on a success.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#frost%20nova_wow).
+
+---
+
+### Remorseless Winter
+
+```yaml
+id: v2_water_remorseless_winter
+tier: 3rd
+facets: ice
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+You drain the warmth from creatures of your choice in a 30-foot emanation for 6d6 cold damage on a failed Constitution save, or half on a success. Pass or fail, clinging frost cuts their speed to 10 feet until the end of their next turn.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#remorseless%20winter_wow).
+
+
 

@@ -595,4 +595,24 @@ A willing creature you touch turns to living metal: resistance to bludgeoning, f
 
 Source reference: [D&D 5e (Arcana Unleashed) on 5e.tools](https://5e.tools/spells.html#iron%20body_au).
 
+---
+
+### Sigil of Chains
+
+```yaml
+id: v2_metal_sigil_of_chains
+tier: 5th
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+A sigil erupts in a 20-foot-radius sphere within 90 feet. Creatures that fail a Dexterity save take 5d6 force damage, are pulled 10 feet toward its center, and are restrained until the end of your next turn; on a success, they take half damage and lose 10 feet of speed.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#sigil%20of%20chains_wow).
+
+
 

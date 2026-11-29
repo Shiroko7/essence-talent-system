@@ -7,13 +7,15 @@ import PatchV2_0 from './patchNotes/PatchV2_0';
 import PatchV2_1 from './patchNotes/PatchV2_1';
 import PatchV2_1_1 from './patchNotes/PatchV2_1_1';
 import PatchV2_2 from './patchNotes/PatchV2_2';
+import PatchV2_2_1 from './patchNotes/PatchV2_2_1';
 
 /** Each patch's notes, by slug. Register new patches here and in data/patchNotes. */
 const PATCH_PAGES: Record<string, React.FC> = {
   'v2-0': PatchV2_0,
   'v2-1': PatchV2_1,
   'v2-1-1': PatchV2_1_1,
-  'v2-2': PatchV2_2
+  'v2-2': PatchV2_2,
+  'v2-2-1': PatchV2_2_1
 };
 
 /**

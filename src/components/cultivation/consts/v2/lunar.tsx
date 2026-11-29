@@ -600,6 +600,19 @@ export const lunarSpells = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     facets: ["lycanthropy"],
+  },
+  {
+    id: "v2_lunar_moonfire",
+    name: "Moonfire",
+    description: "A beam of lunar light strikes a creature within 60 feet. On a failed Dexterity save, it takes 2d8 radiant damage, sheds dim light, can't benefit from invisibility until the end of its next turn, and takes 1d8 more radiant damage then (half the initial damage on a success).\n\nSource reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#moonfire_wow).",
+    tier: "1st",
+    isActive: false,
+    isPassive: false,
+    isSpell: true,
+    isCantrip: false,
+    author: "D&D 5e (World of Warcraft)",
+    activation: "bonus action",
+    facets: ["moonlight"],
   }
 ];
 

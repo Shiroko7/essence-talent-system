@@ -1682,3 +1682,23 @@ Make a melee spell attack against a Medium or smaller creature within 5 feet. On
 Source reference: [Elminster's Guide to Magic on 5e.tools](https://5e.tools/spells.html#bite%20of%20the%20king_elminsters%20guide%20to%20magic).
 
 ---
+
+### Explosive Trap
+
+```yaml
+id: v2_alchemy_explosive_trap
+tier: 5th
+facets: explosives
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+concentration: true
+```
+
+An invisible explosive trap waits on the ground within 60 feet for up to 1 minute. The first creature to come within 5 feet triggers a 20-foot-radius blast: creatures that fail a Dexterity save take 8d6 fire damage and (if Huge or smaller) are pushed 20 feet away.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#explosive%20trap_wow).
+

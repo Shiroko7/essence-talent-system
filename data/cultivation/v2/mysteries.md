@@ -588,4 +588,62 @@ A creature within 90 feet takes 10d12 necrotic damage on a failed Constitution s
 
 Source reference: [D&D 5e (EGW) on 5e.tools](https://5e.tools/spells.html#time%20ravage_egw).
 
+---
+
+### Soul Reap
+
+```yaml
+id: v2_mysteries_soul_reap
+tier: 3rd
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: action
+```
+
+You cut a rift in reality and send a bolt of cosmic matter at a creature within 60 feet, ignoring half and three-quarters cover. A ranged spell attack deals 6d6 force damage, and each 6 rolled lets you add another d6 (up to your spellcasting modifier extra dice).
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#soul%20reap_wow).
+
+---
+
+### Time Dilation
+
+```yaml
+id: v2_mysteries_time_dilation
+tier: 4th
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: reaction
+```
+
+As a reaction when you or a creature within 60 feet takes damage, you reduce that damage by 4d8. The target then loses 1d8 hit points at the end of each of its turns until it has lost 4d8 hit points in total.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#time%20dilation_wow).
+
+---
+
+### Rescue
+
+```yaml
+id: v2_mysteries_rescue
+tier: 5th
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: bonus action
+```
+
+You teleport up to 120 feet to an unoccupied space you can see, and one willing creature within 60 feet of the space you left teleports to a space within 5 feet of your destination.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#rescue_wow).
+
+
 

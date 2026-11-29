@@ -836,4 +836,25 @@ For up to 1 hour you take the form of any creature you've seen with a CR up to y
 
 Source reference: [D&D 5e PHB on 5e.tools](https://5e.tools/spells.html#shapechange_phb).
 
+---
+
+### Emerald Blossom
+
+```yaml
+id: v2_wood_emerald_blossom
+tier: 3rd
+isActive: false
+isPassive: false
+isSpell: true
+isCantrip: false
+author: D&D 5e (World of Warcraft)
+activation: bonus action
+concentration: true
+```
+
+A spectral bulb sprouts from the ground within 60 feet for up to 1 minute. At the end of each of your turns, chosen allies within 10 feet of it regain 5 hit points, until it has restored 20 hit points in total.
+
+Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#emerald%20blossom_wow).
+
+
 
