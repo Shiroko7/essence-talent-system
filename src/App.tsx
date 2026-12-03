@@ -7,6 +7,8 @@ import RulesPage from './pages/RulesPage';
 import MerchantsPage from './pages/MerchantsPage';
 import MerchantCatalogPage from './pages/MerchantCatalogPage';
 import PotionsPage from './pages/PotionsPage';
+import ClassesPage from './pages/ClassesPage';
+import ClassPage from './pages/ClassPage';
 import './App.css';
 
 // Create a client for React Query
@@ -45,6 +47,10 @@ function App() {
           <Route path="/merchants" element={<MerchantsPage />} />
           <Route path="/merchants/:merchantId" element={<MerchantCatalogPage />} />
           <Route path="/potions" element={<PotionsPage />} />
+          <Route path="/classes" element={<ClassesPage />} />
+          <Route path="/classes/:slug" element={<ClassPage key="class" kind="class" />} />
+          <Route path="/prestige-classes" element={<Navigate to="/classes#prestige" replace />} />
+          <Route path="/prestige-classes/:slug" element={<ClassPage key="prestige" kind="prestige" />} />
         </Routes>
       </Router>
     </QueryClientProvider>

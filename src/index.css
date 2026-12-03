@@ -598,3 +598,107 @@ a {
 a:hover {
   color: var(--color-gold-bright);
 }
+
+/* ================================================
+   CLASS PAGES (rendered from data/classes/*.md)
+   ================================================ */
+
+.class-doc h2,
+.class-doc h3,
+.class-doc h4,
+.class-doc h5,
+.class-doc h6 {
+  scroll-margin-top: 1.5rem;
+  line-height: 1.25;
+}
+
+.class-doc > section.class-section-2:first-child > h2 { margin-top: 0.5rem; }
+
+.class-doc h2 {
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.6rem;
+  font-size: 1.65rem;
+  color: var(--color-gold-bright);
+  border-bottom: 1px solid rgba(201, 169, 89, 0.25);
+}
+
+.class-doc h3 { margin: 2rem 0 0.6rem; font-size: 1.25rem; color: var(--color-ivory); }
+.class-doc h4 { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; color: var(--color-gold); }
+.class-doc h5,
+.class-doc h6 { margin: 1.25rem 0 0.4rem; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-gold-dim); }
+
+/* A "Level N: Feature" heading and its text, as a card. */
+.class-doc section.class-feature {
+  margin: 1rem 0;
+  padding: 0.9rem 1.15rem 0.6rem;
+  border: 1px solid rgba(201, 169, 89, 0.14);
+  border-left: 2px solid rgba(201, 169, 89, 0.45);
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(30, 30, 42, 0.7) 0%, rgba(21, 21, 32, 0.55) 100%);
+}
+
+.class-doc section.class-feature section.class-feature {
+  background: rgba(255, 255, 255, 0.015);
+  border-left-color: rgba(201, 169, 89, 0.25);
+}
+
+.class-doc section.class-feature > :is(h2, h3, h4, h5, h6) {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.25rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.12rem;
+  color: var(--color-ivory);
+  text-transform: none;
+  letter-spacing: 0.03em;
+}
+
+.class-doc .class-level-badge {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.35rem;
+  border: 1px solid rgba(201, 169, 89, 0.45);
+  border-radius: 999px;
+  background: rgba(201, 169, 89, 0.1);
+  color: var(--color-gold-bright);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+.class-doc section.class-feature > p:last-child,
+.class-doc section.class-feature > ul:last-child { margin-bottom: 0.4rem; }
+
+/* Level column of class tables. */
+.class-doc .class-table td:first-child {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+
+/* "# Slayer Subclasses": a part divider between the class and its options. */
+.class-doc h2.class-part {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 4.5rem 0 1.5rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.9rem;
+  color: var(--color-gold-bright);
+}
+
+.class-doc h2.class-part::before,
+.class-doc h2.class-part::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 89, 0.45));
+}
+
+.class-doc h2.class-part::after { background: linear-gradient(90deg, rgba(201, 169, 89, 0.45), transparent); }
