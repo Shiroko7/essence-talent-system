@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Sparkles, Menu, X, Github, FlaskConical, Store, Layers, Megaphone, BookOpen } from 'lucide-react';
+import { Sparkles, Menu, X, Github, FlaskConical, Store, Layers, Megaphone, BookOpen, Swords } from 'lucide-react';
 
 const Header: React.FC = () => {
   const location = useLocation();
@@ -9,6 +9,7 @@ const Header: React.FC = () => {
   const navItems = [
     { to: '/', label: 'Talents', icon: Layers },
     { to: '/rules', label: 'Rules', icon: BookOpen },
+    { to: '/classes', label: 'Classes', icon: Swords },
     { to: '/patch-notes', label: 'Patch Notes', icon: Megaphone },
     { to: '/merchants', label: 'Merchants', icon: Store },
     { to: '/potions', label: 'Alchemy', icon: FlaskConical },
@@ -16,6 +17,7 @@ const Header: React.FC = () => {
 
   const isActive = (path: string) => {
     if (path === '/') return ['/', '/essence', '/summary', '/migration'].includes(location.pathname) || location.pathname.startsWith('/v1');
+    if (path === '/classes') return location.pathname.startsWith('/classes') || location.pathname.startsWith('/prestige-classes');
     if (path === '/patch-notes') return location.pathname.startsWith(path) || location.pathname.startsWith('/changelog');
     return location.pathname.startsWith(path);
   };
