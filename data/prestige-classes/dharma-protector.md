@@ -46,7 +46,7 @@ Dharma Protector is a half-caster class.
 
 **Spell Slots.** When determining your spell slots under the multiclassing rules, add half your Dharma Protector level, rounded up, to your combined spellcaster level.
 
-**Spells.** When you enter this class, choose one of your existing spellcasting classes. For the purposes of learning and preparing spells from that class, treat your level in it as being higher by half your Dharma Protector level, rounded up. This increases the number and level of spells you can learn or prepare as normal for that class, but doesn't grant its other class features or further increase your spell slots.
+**Spells.** When you enter this class, choose one of your existing spellcasting classes. For learning and preparing spells from that class, treat your level in it as higher by your Dharma Protector level. You can't learn or prepare spells of a level higher than your highest-level spell slot. This doesn't grant that class's other features, and your spell slots come only from Spell Slots above.
 
 ### Level 1: Dharma Weapons
 
