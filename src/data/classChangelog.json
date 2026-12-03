@@ -1,6 +1,23 @@
 {
   "entries": [
     {
+      "commit": "3fe6f769bdbee31ac4674ca8cf9aea1e93272e45",
+      "date": "2026-12-02T23:13:58-03:00",
+      "message": "Spells counts your full Dharma Protector level, capped by your spell slots",
+      "slug": "dharma-protector",
+      "kind": "prestige",
+      "id": "3fe6f769bdbee31ac4674ca8cf9aea1e93272e45-dharma-protector",
+      "event": "changed",
+      "changes": [
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features › Spellcasting",
+          "before": "Dharma Protector is a half-caster class.\n\n**Spell Slots.** When determining your spell slots under the multiclassing rules, add half your Dharma Protector level, rounded up, to your combined spellcaster level.\n\n**Spells.** When you enter this class, choose one of your existing spellcasting classes. For the purposes of learning and preparing spells from that class, treat your level in it as being higher by half your Dharma Protector level, rounded up. This increases the number and level of spells you can learn or prepare as normal for that class, but doesn't grant its other class features or further increase your spell slots.",
+          "after": "Dharma Protector is a half-caster class.\n\n**Spell Slots.** When determining your spell slots under the multiclassing rules, add half your Dharma Protector level, rounded up, to your combined spellcaster level.\n\n**Spells.** When you enter this class, choose one of your existing spellcasting classes. For learning and preparing spells from that class, treat your level in it as higher by your Dharma Protector level. You can't learn or prepare spells of a level higher than your highest-level spell slot. This doesn't grant that class's other features, and your spell slots come only from Spell Slots above."
+        }
+      ]
+    },
+    {
       "commit": "ee35212bd1aecb2f3896082ccd2101aebdad0484",
       "date": "2026-12-02T21:58:55-03:00",
       "message": "Half caster, matched pairs, and Shared Resonance",
