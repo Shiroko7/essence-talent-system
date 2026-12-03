@@ -1,3 +1,191 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "commit": "ee35212bd1aecb2f3896082ccd2101aebdad0484",
+      "date": "2026-12-02T21:58:55-03:00",
+      "message": "Half caster, matched pairs, and Shared Resonance",
+      "slug": "dharma-protector",
+      "kind": "prestige",
+      "id": "ee35212bd1aecb2f3896082ccd2101aebdad0484-dharma-protector",
+      "event": "changed",
+      "changes": [
+        {
+          "type": "modified",
+          "section": "Dharma Protector",
+          "before": "_First the weapon, then the hand that wields it. Always the guardian of those you're bound to._\n\nA Dharma Protector's soul is bound to their weapons and to the people they choose to protect. Some learned that bond by serving as another's weapon; others forged it with a weapon of their own. Either way, they understand it from both sides. They can become a weapon for someone they trust, fight with weapons that answer their will, and lend their strength to the companions they've sworn to guard.\n\n**Hit Die:** d10",
+          "after": "*First the weapon, then the hand that wields it. Always the guardian of those you're bound to.*\n\nA Dharma Protector's soul is bound to their weapons and to the people they choose to protect. Some learned that bond by serving as another's weapon; others forged it with a weapon of their own. Either way, they understand it from both sides. They can become a weapon for someone they trust, fight with weapons that answer their will, and lend their strength to the companions they've sworn to guard.\n\n**Hit Die:** d10"
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Dharma Protector table",
+          "before": "|   |   |   |   |\n|---|---|---|---|\n|Level|Features|Resonance Die|Spellcasting|\n|1st|Dharma Weapons, Weapon Form|—|—|\n|2nd|Resonance|d4|+1|\n|3rd|Flying Weapon|d4|—|\n|4th|Ability Score Improvement|d4|+1|\n|5th|Protective Resonance|d6|—|\n|6th|Undying Vessel|d6|+1|\n|7th|Fight as One|d6|—|\n|8th|Ability Score Improvement|d8|+1|\n|9th|Weapon Spirit|d8|—|\n|10th|Dharma Avatar, Boundless Bond|d8|+1|",
+          "after": "| Level | Features                      | Resonance Die |\n| ----- | ----------------------------- | ------------- |\n| 1st   | Dharma Weapons, Weapon Form   | —             |\n| 2nd   | Resonance                     | d4            |\n| 3rd   | Flying Weapon                 | d4            |\n| 4th   | Ability Score Improvement     | d4            |\n| 5th   | Protective Resonance          | d6            |\n| 6th   | Undying Vessel                | d6            |\n| 7th   | Fight as One                  | d6            |\n| 8th   | Ability Score Improvement     | d8            |\n| 9th   | Weapon Spirit                 | d8            |\n| 10th  | Dharma Avatar, Boundless Bond | d8            |"
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features",
+          "before": "**Key terms.** These words mean the same thing in every feature below.\n\n- **Body Form:** your normal body.\n- **Weapon Form:** you, transformed into one of your dharma weapons.\n- **Partner:** someone bonded to you through Resonance.\n- **Wielder:** whoever is holding you while you're in Weapon Form.",
+          "after": "**Key terms.** These words mean the same thing in every feature below.\n\n- **Body Form:** your normal body.\n- **Weapon Form:** you, transformed into one or both of your dharma weapons.\n- **Partner:** someone bonded to you through Resonance.\n- **Wielder:** whoever is holding you while you're in Weapon Form."
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features › Spellcasting",
+          "before": "Each +1 in the Spellcasting column counts as one level of a full spellcaster for your spell slots, even if your other spellcasting class is a half caster. Add these levels to your caster levels from other classes (half your Paladin or Ranger levels, rounded up, and so on). Each +1 also adds one prepared spell to a spellcasting class you already have, and that class can prepare spells or learn of any level for which you have spell slots.",
+          "after": "Dharma Protector is a half-caster class.\n\n**Spell Slots.** When determining your spell slots under the multiclassing rules, add half your Dharma Protector level, rounded up, to your combined spellcaster level.\n\n**Spells.** When you enter this class, choose one of your existing spellcasting classes. For the purposes of learning and preparing spells from that class, treat your level in it as being higher by half your Dharma Protector level, rounded up. This increases the number and level of spells you can learn or prepare as normal for that class, but doesn't grant its other class features or further increase your spell slots."
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features › Level 1: Dharma Weapons",
+          "before": "Through a 1-hour ritual during a rest, you bond with up to two weapons you're holding. These are your dharma weapons, and a sentient weapon must agree to the bond. Anyone can bond with you the same way if you allow it; while you're in Weapon Form, you count as one of their dharma weapons.\n\nA dharma weapon grants whoever is bonded to it these benefits:\n\n- **Magic.** It's a magic weapon, and they can use their Wisdom or Charisma modifier for its attack and damage rolls. The one you choose is your **Dharma ability**.\n- **Recall.** It can't be taken from them, and they can call it to their hand from up to 1 mile away whenever they draw a weapon. You can refuse to be called.\n- **Mastery.** After each Short or Long Rest, they choose its mastery property from Cleave, Graze, Nick, Push, Sap, Slow, Topple and Vex, and can use it without the Weapon Mastery feature. In Weapon Form, your own mastery is always your choice.\n\n**Soul Vessel.** If you die, your soul can retreat into one of your dharma weapons instead of moving on. You stay aware there and can speak telepathically with anyone holding it, until you choose to move on.",
+          "after": "Through a 1-hour ritual during a rest, you bond with up to two weapons you're holding. These are your dharma weapons, and a sentient weapon must agree to the bond. Anyone can bond with you the same way if you allow it; while you're in Weapon Form, you count as one of their dharma weapons.\n\nA dharma weapon grants whoever is bonded to it these benefits:\n\n- **Magic.** It's a magic weapon, and they can use their Wisdom or Charisma modifier for its attack and damage rolls. The one you choose is your **Dharma ability**.\n- **Recall.** It can't be taken from them, and they can call it to their hand from up to 1 mile away whenever they draw a weapon. You can refuse to be called.\n- **Mastery.** After each Short or Long Rest, they choose its mastery property from Cleave, Graze, Nick, Push, Sap, Slow, Topple and Vex, and can use it without the Weapon Mastery feature. A dharma weapon can have any mastery property, regardless of its weapon type or properties. In Weapon Form, your own mastery is always your choice.\n\n**Soul Vessel.** If you die, your soul can retreat into one of your dharma weapons instead of moving on. You stay aware there and can speak telepathically with anyone holding it, until you choose to move on."
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features › Level 1: Weapon Form",
+          "before": "**Shifting.** Once per turn, you can shift between Body Form and Weapon Form without taking an action. To become a weapon, you must be holding a dharma weapon. If you're holding two, you become both, as a matched pair that can be wielded together.\n\n**Becoming the weapon.** Choose your shape: any Simple or Martial weapon, keeping the dharma weapon's magic and mastery. You stay in your space, or land in the hand of someone willing within your reach. Your gear merges into you or drops, as you choose.\n\n**Changing back.** You appear next to your wielder, or where you lay, and your weapon returns to its usual shape. You also change back if you drop to 0 Hit Points.\n\n**While in Weapon Form:**\n\n- Your size is that of the weapon you've become, scaled to fit whoever wields you. You keep your statistics, Hit Points and saving throws, and you can be targeted and damaged like a creature.\n- You have a Fly Speed equal to your Speed and can hover, Blindsight 60 ft., and telepathy with anyone within 120 feet.\n- You're immune to the Grappled, Prone and Restrained conditions.\n- You take your turns normally. You attack with yourself, and you can speak and cast spells. Your spells need no Somatic components, and you are your own spellcasting focus. You can't use other weapons or items.\n\n**Your wielder.** Anyone you allow can wield you. While they do:\n\n- They're proficient with you and can use your mastery property.\n- You move with them, sharing their space.\n- On your turn, you act from their space.\n- **Shared Body.** When they take damage, you can take a Reaction to take half of it instead.",
+          "after": "**Shifting.** Once on your turn, you can shift between Body Form and Weapon Form without taking an action. To become a weapon, you must be holding a dharma weapon. If you're holding two, you become both, as a matched pair that can be wielded together.\n\n**Becoming the weapon.** Choose your shape: any Simple or Martial weapon, keeping the dharma weapon's magic and mastery. You stay in your space, or land in the hand of someone willing within your reach. Your gear merges into you or drops, as you choose. Merged gear retains its passive magical benefits. Unless otherwise specified, you can't activate magic items or physically use equipment while it is merged into you.\n\n**Matched pair.** If you become two weapons, both must be wielded by the same creature. Choose a shape for each weapon as normal. You remain a single creature, sharing one space, one set of statistics and one pool of Hit Points. An effect that would affect both weapons at once affects you only once.\n\n**Changing back.** You appear next to your wielder, or where you lay, and your dharma weapons return to their usual shapes. You also change back if you drop to 0 Hit Points.\n\n**While in Weapon Form:**\n\n- Your size is that of the weapon you've become, scaled to fit whoever wields you. You keep your statistics, Hit Points and saving throws, and you can be targeted and damaged like a creature.\n- You have a Fly Speed equal to your Speed and can hover, Blindsight 60 ft., and telepathy with anyone within 120 feet.\n- You're immune to the Grappled, Prone and Restrained conditions.\n- You take your turns normally. You attack with yourself, and you can speak and cast spells. Your spells need no Somatic components, and you are your own spellcasting focus. You provide Verbal components normally and must still provide any costly or consumed Material components. You can't physically use other weapons or items, except to provide required spell components or as otherwise specified by a feature.\n- Shifting forms doesn't end your Concentration. You remain a creature for the purposes of attacks, spells, healing and other effects, and use your own statistics rather than those of an object.\n\n**Your wielder.** Anyone you allow can wield you. While they do:\n\n- They're proficient with you and can use your mastery property.\n- You move with them, sharing their space.\n- On your turn, you act from their space. You can leave their grasp and move on your own turn without taking an action, using your own movement as normal. If they become Unconscious, you can leave their grasp and hover in their space without taking an action.\n- **Shared Body.** When they take damage, you can take a Reaction to take half of it instead."
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features › Level 2: Resonance",
+          "before": "Through a 10-minute ritual during a rest, you bond with a willing creature as your partner. You can have any number of partners; the DM decides whether a bond is real, and your companions qualify by default. You and your partners can speak telepathically with each other within 1 mile.\n\n**Resonance Dice.** To resonate, you expend a spell slot and roll one Resonance Die per level of that slot, of the size shown in the Resonance Die column. Once per turn, after seeing an attack roll or a damage roll, you can resonate and add the dice to it. Whose rolls you can affect depends on your form:\n\n- **Body Form:** only your own.\n- **Weapon Form:** yours, and those of partners within 120 feet of you.\n- **Your wielder** can also resonate for their own rolls, once per turn, by expending their own spell slots.",
+          "after": "Through a 10-minute ritual during a rest, you bond with a willing creature as your partner. You can have any number of partners; the DM decides whether a bond is real, and your companions qualify by default. You and your partners can speak telepathically with each other within 1 mile.\n\n**Resonance Dice.** To resonate, you expend a spell slot and roll Resonance Dice of the size shown in the Resonance Die column. If you're affecting a weapon damage roll, roll one Resonance Die per level of the spell slot expended. Otherwise, roll a number of Resonance Dice equal to half the slot's level, rounded up.\n\nOnce per turn, after seeing an attack roll or a weapon damage roll, you can resonate and add the dice to it without taking an action. Whose rolls you can affect depends on your form:\n\n- **Body Form:** only your own.\n- **Weapon Form:** yours, and those of partners within 120 feet of you.\n- **Your wielder** can also resonate once per turn for their own attack rolls and weapon damage rolls, expending their own spell slots and using your Resonance Die. They can expend spell slots of any level they have available, regardless of your own spell slots.\n\n**Shared Resonance.** You and your wielder can resonate at the same time, adding your respective Resonance Dice to the same roll."
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features › Level 5: Protective Resonance",
+          "before": "You can also resonate as a Reaction, separately from your once-per-turn use, to protect anyone whose rolls you can affect in your current form:\n\n- **Ward.** When they make a saving throw, add the dice to it after seeing the roll.\n- **Shield.** When an attack roll hits them, add the dice to their AC against that attack, possibly turning the hit into a miss.\n\nYour wielder can do the same for themselves, using their own Reaction and spell slots.",
+          "after": "You can also resonate as a Reaction, separately from your once-per-turn use, to protect anyone whose rolls you can affect in your current form:\n\n- **Ward.** When they make a saving throw, add the Resonance Dice to it after seeing the roll.\n- **Shield.** When an attack roll hits them, add the dice to their AC against that attack, possibly turning the hit into a miss.\n\nYour wielder can do the same for themselves, using their own Reaction and spell slots of any level they have available. You and your wielder can use Protective Resonance on the same saving throw or against the same attack."
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features › Level 6: Undying Vessel",
+          "before": "When you're reduced to 0 Hit Points and not killed outright, you can drop to 1 Hit Point instead and enter Weapon Form, or stay in it. You appear in the hand of a willing partner within 60 feet of you, or where you fell if no partner is that close. Once you do this, you can't again until you finish a Long Rest, unless you expend a spell slot of level 3 or higher.",
+          "after": "When you're reduced to 0 Hit Points and not killed outright, you can drop to 1 Hit Point instead and enter Weapon Form, or stay in it. You can enter Weapon Form this way even outside your turn and without holding a dharma weapon. You appear in the hand of a willing partner within 60 feet of you, or where you fell if no partner is that close. Once you do this, you can't again until you finish a Long Rest, unless you expend a spell slot of level 3 or higher."
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features › Level 7: Fight as One",
+          "before": "This works in both directions, once per turn each:\n\n- **When you hit,** one partner or your wielder who can see the target can take a Reaction to make one attack against it or cast a cantrip that targets only it.\n- **When a partner or your wielder hits,** you can take a Reaction to make one attack against the target. In Body Form, you attack with a dharma weapon you're holding, or command a released one within 120 feet of you to fly up to 60 feet and strike. In Weapon Form, you attack as yourself, from where you are or from your wielder's space.",
+          "after": "This works in both directions, once per turn each:\n\n- **When you hit,** one partner or your wielder who can see the target can take a Reaction to make one attack against it or cast a cantrip that targets only it.\n- **When a partner or your wielder hits,** you can take a Reaction to make one attack against the target. In Body Form, you attack with a dharma weapon you're holding, or command a released one within 120 feet of you to fly up to 60 feet and strike. In Weapon Form, you attack as yourself, from where you are or from your wielder's space.\n\nFight as One can't trigger itself recursively. An attack or spell granted by this feature can't trigger another use of Fight as One."
+        },
+        {
+          "type": "modified",
+          "section": "Dharma Protector › Class features › Level 10: Dharma Avatar (法相)",
+          "before": "As a Magic action, you manifest a colossal spirit for 1 minute. Its effect depends on your form, and shifting forms ends it.\n\n- **Body Form, the Colossus.** You become Large, Huge or Gargantuan (your choice, if there's room), and your reach increases by 5 feet for each size above Medium. You have Resistance to all damage and Advantage on Strength checks and on all saving throws. When you hit a creature smaller than you, you can push it up to 15 feet or knock it Prone.\n- **Weapon Form, the Heavenly Weapon.** Every attack roll and damage roll made with you, by you or your wielder, adds one Resonance Die without expending a spell slot. When an attack with you hits, each other creature of the attacker's choice within 10 feet of the target takes damage equal to a roll of your Resonance Die. Each partner within 120 feet of you can also, once per turn, add one Resonance Die to a single attack roll, damage roll or saving throw without expending a spell slot.\n\nOnce you use this feature, you can't again until you finish a Long Rest, unless you expend a spell slot of level 4 or higher.\n\n**Boundless Bond.** You can see and hear through your dharma weapons, and you and your partners can speak telepathically, from anywhere on the same plane instead of within 1 mile. Calling a dharma weapon, or calling you, from more than 1 mile away requires the caller or you to expend a spell slot of level 5 or higher.",
+          "after": "As a Magic action, you manifest a colossal spirit for 1 minute. Its effect depends on your form, and shifting forms ends it.\n\n- **Body Form, the Colossus.** You become Large, Huge or Gargantuan (your choice, if there's room), and your reach increases by 5 feet for each size above Medium. You have Resistance to all damage and Advantage on Strength checks and on all saving throws. When you hit a creature smaller than you, you can push it up to 15 feet or knock it Prone.\n- **Weapon Form, the Heavenly Weapon.** Every attack roll and weapon damage roll made with you, by you or your wielder, adds one Resonance Die without expending a spell slot. When an attack with you hits, each other creature of the attacker's choice within 10 feet of the target takes damage equal to a roll of your Resonance Die. Each partner within 120 feet of you can also, once per turn, add one Resonance Die to a single attack roll, weapon damage roll or saving throw without expending a spell slot. These free Resonance Dice can be added to a roll even if you, your wielder or a partner also resonate on that roll. They don't count toward anyone's normal once-per-turn use of Resonance.\n\nOnce you use this feature, you can't again until you finish a Long Rest, unless you expend a spell slot of level 4 or higher.\n\n**Boundless Bond.** You can see and hear through your dharma weapons, and you and your partners can speak telepathically, from anywhere on the same plane instead of within 1 mile. Calling a dharma weapon, or calling you, from more than 1 mile away requires the caller or you to expend a spell slot of level 5 or higher."
+        }
+      ]
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "alchemist",
+      "kind": "class",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-alchemist",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "animist",
+      "kind": "class",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-animist",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "bloodrager",
+      "kind": "class",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-bloodrager",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "slayer",
+      "kind": "class",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-slayer",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "thaumaturge",
+      "kind": "class",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-thaumaturge",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "arcane-archer",
+      "kind": "prestige",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-arcane-archer",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "arcane-trickster",
+      "kind": "prestige",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-arcane-trickster",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "dharma-protector",
+      "kind": "prestige",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-dharma-protector",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "dragon-disciple",
+      "kind": "prestige",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-dragon-disciple",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "duelist",
+      "kind": "prestige",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-duelist",
+      "event": "class-added",
+      "changes": []
+    },
+    {
+      "commit": "22aeda864c4621091a35e77efcb1f4b2139ff014",
+      "date": "2026-12-02T21:58:54-03:00",
+      "message": "Add homebrew classes and prestige classes pages",
+      "slug": "loremaster",
+      "kind": "prestige",
+      "id": "22aeda864c4621091a35e77efcb1f4b2139ff014-loremaster",
+      "event": "class-added",
+      "changes": []
+    }
+  ]
 }
