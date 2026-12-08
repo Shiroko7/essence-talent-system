@@ -79,7 +79,7 @@ export const metalAbilities = [
   {
     id: "metal_initiate_loom_of_the_bronze_conduit_i",
     name: "Loom of the Bronze Conduit I",
-    description: "As an action, you weave a Loom: bronze threads that tie you to willing creatures within 30 feet whose names you know, up to a number equal to your proficiency bonus. You and they are the linked creatures. For up to 1 minute, every linked creature can speak telepathically with any other linked creature. A creature that understands no language can't use the telepathy.\n\nEach thread breaks on its own and leaves the others intact. A creature's thread breaks when it ends its turn more than 60 feet from you, drops to 0 hit points, or chooses to break it (no action required). The Loom ends when your concentration ends or no other linked creature remains.",
+    description: "As an action, you weave a Loom: bronze threads that tie you to willing creatures within 30 feet whose names you know, up to a number equal to your proficiency bonus. You and they are the linked creatures. For up to 10 minutes, every linked creature can speak telepathically with any other linked creature. A creature that understands no language can't use the telepathy.\n\nEach thread breaks on its own and leaves the others intact. A creature's thread breaks when it ends its turn more than 60 feet from you, drops to 0 hit points, or chooses to break it (no action required). The Loom ends when your concentration ends or no other linked creature remains.",
     tier: "initiate",
     isActive: true,
     isPassive: false,
@@ -146,7 +146,7 @@ export const metalAbilities = [
   {
     id: "metal_adept_loom_of_the_bronze_conduit_ii",
     name: "Loom of the Bronze Conduit II",
-    description: "Any linked creature can use a bonus action to see and hear through another linked creature's senses until the start of its next turn, and it gains any special senses that creature has.\n\nYour Loom now lasts up to 10 minutes, and its threads hold out to 120 feet.",
+    description: "Any linked creature can use a bonus action to see and hear through another linked creature's senses until the start of its next turn, and it gains any special senses that creature has.\n\nYour Loom now lasts up to 1 hour, and its threads hold out to 120 feet.",
     tier: "adept",
     isActive: true,
     isPassive: false,
@@ -186,7 +186,7 @@ export const metalAbilities = [
   {
     id: "metal_master_loom_of_the_bronze_conduit_iii",
     name: "Loom of the Bronze Conduit III",
-    description: "When a linked creature takes damage, any linked creature can use its reaction to share the burden. Every other linked creature chooses whether to join, and the damage is divided equally between the creature that took it and every creature that joined, rounded down.\n\nYour Loom now lasts up to 1 hour, and its threads hold out to 300 feet.",
+    description: "When a linked creature takes damage, any linked creature can use its reaction to share the burden. Every other linked creature chooses whether to join, and the damage is divided equally between the creature that took it and every creature that joined, rounded down.\n\nYour Loom now lasts up to 8 hours, and its threads hold out to 300 feet.",
     tier: "master",
     isActive: true,
     isPassive: false,
