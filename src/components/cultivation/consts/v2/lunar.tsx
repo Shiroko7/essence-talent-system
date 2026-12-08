@@ -119,7 +119,7 @@ export const lunarAbilities = [
   {
     id: "lunar_master_phases_of_the_moon",
     name: "Phases of the Moon",
-    description: "As a bonus action, you touch a willing creature and mark it with the moon for up to 1 minute. It starts at New Moon and moves to the next phase at the end of each of its turns, returning to New Moon after Waning Moon.\n- **New Moon:** It's invisible until it attacks or casts a spell.\n- **Waxing Moon:** Its attacks deal an extra 2d6 radiant damage on a hit.\n- **Full Moon:** Its attacks deal an extra 2d6 radiant damage on a hit, it sheds bright light in a 20-foot radius, and it regains hit points equal to twice your PB at the start of each of its turns.\n- **Waning Moon:** It has resistance to all damage.",
+    description: "As a bonus action, you mark yourself with the rising moon for up to 1 minute. You start at New Moon and move to the next phase at the end of each of your turns, other than the turn you mark yourself. You keep what each earlier phase gave you. The technique ends at the end of your Full Moon turn.\n- **New Moon:** At the start of each of your turns, you have the Invisible condition. The condition ends immediately after you make an attack roll, deal damage, or cast a spell.\n- **Crescent Moon:** You have a flying speed equal to your walking speed and can hover. You can take the Dash, Disengage, or Dodge action as a bonus action.\n- **Half Moon:** When you deal damage on your turn, you regain hit points equal to half the damage dealt.\n- **Full Moon:** You can take one additional action on your turn.",
     tier: "master",
     isActive: true,
     isPassive: false,
@@ -129,8 +129,6 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     concentration: true,
-    domain: "expansion",
-    domainText: "You choose its starting phase.",
     facets: ["moonlight"],
   },
   {

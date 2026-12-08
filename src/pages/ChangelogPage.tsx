@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ScrollText, ChevronDown, ChevronRight, History } from 'lucide-react';
+import { ArrowLeft, ScrollText, ChevronDown, ChevronRight, History, Megaphone } from 'lucide-react';
+import { PATCHES, patchDate } from '../data/patchNotes';
 import Layout from '../components/layout/Layout';
 import ChangelogFilters from '../components/changelog/ChangelogFilters';
 import ChangelogTimeline from '../components/changelog/ChangelogTimeline';
@@ -148,6 +149,27 @@ const ChangelogPage: React.FC = () => {
             Track all changes to essence abilities across commits.
           </p>
         </div>
+
+        {/* Every patch's notes; the patch notes page itself only shows the newest few. */}
+        <section aria-labelledby="all-patches" className="arcane-panel p-4 md:p-5 mb-8">
+          <h2 id="all-patches" className="flex items-center gap-2 mb-3 font-display text-sm tracking-[0.2em] uppercase text-gold">
+            <Megaphone size={14} /> All patch notes
+          </h2>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {PATCHES.map(p => (
+              <li key={p.slug}>
+                <Link
+                  to={`/patch-notes/${p.slug}`}
+                  className="block h-full rounded border border-gold-subtle px-3 py-2 text-sm transition-colors hover:border-gold/50 group"
+                >
+                  <span className="font-display tracking-wide text-ivory">{p.version}</span>
+                  <span className="text-fog group-hover:text-ivory"> · {p.name}</span>
+                  <span className="block text-xs text-mist">{patchDate(p)}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Filters */}
         <ChangelogFilters

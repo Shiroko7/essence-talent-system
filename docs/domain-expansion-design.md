@@ -334,7 +334,7 @@ The vessel wards climb one per tier: Watch Star (Initiate) warns of boarders, Cl
 
 Tears of Selûne uses a saving throw on purpose. Hadal Domain's pressure, which no roll avoids, stays the exception. By the Lunar and Navigation test it could be a body, but the shards are what sailors steer by, so it stays with Navigation.
 
-**Lunar:** 13 techniques below Grandmaster, 9 with a line (69%, target 40%): 8 Domain Expansions and 1 restore. Selûne's Unveiling and Moonfall Condemnation are domain-bound at Grandmaster. Its 26 spells and cantrips have no domain lines. Its Consecrated Ground is Under the Night Sky.
+**Lunar:** 13 techniques below Grandmaster, 8 with a line (62%, target 40%): 7 Domain Expansions and 1 restore. Selûne's Unveiling and Moonfall Condemnation are domain-bound at Grandmaster. Its 26 spells and cantrips have no domain lines. Its Consecrated Ground is Under the Night Sky.
 
 | Tier | Technique | Kind | On Consecrated Ground | Weight |
 | --- | --- | --- | --- | :-: |
@@ -343,7 +343,6 @@ Tears of Selûne uses a saving throw on purpose. Hadal Domain's pressure, which 
 | Initiate | Keen Scent | Domain Expansion | The range is 300 feet. | ½ |
 | Adept | Hunter's Moon | Domain Expansion | The range is 5 miles. | ½ |
 | Master | Aspect of the Moon | Domain Expansion | You're one size larger, and your reach is 10 feet longer. | 1 |
-| Master | Phases of the Moon | Domain Expansion | You choose its starting phase. | ½ |
 | Master | Moonburst | Domain Expansion | You choose which creatures in the area it affects. | ½ |
 | Master | Howl of the Pack | Domain Expansion | The range is 300 feet. | ½ |
 | Master | Waning Moon Sabers | Restore | You can use it as a bonus action instead. | – |

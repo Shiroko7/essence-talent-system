@@ -9,6 +9,7 @@ import PatchV2_1_1 from './patchNotes/PatchV2_1_1';
 import PatchV2_2 from './patchNotes/PatchV2_2';
 import PatchV2_2_1 from './patchNotes/PatchV2_2_1';
 import PatchV2_2_2 from './patchNotes/PatchV2_2_2';
+import PatchV2_2_3 from './patchNotes/PatchV2_2_3';
 
 /** Each patch's notes, by slug. Register new patches here and in data/patchNotes. */
 const PATCH_PAGES: Record<string, React.FC> = {
@@ -17,8 +18,12 @@ const PATCH_PAGES: Record<string, React.FC> = {
   'v2-1-1': PatchV2_1_1,
   'v2-2': PatchV2_2,
   'v2-2-1': PatchV2_2_1,
-  'v2-2-2': PatchV2_2_2
+  'v2-2-2': PatchV2_2_2,
+  'v2-2-3': PatchV2_2_3
 };
+
+/** How many of the newest patches the bar above each patch shows. */
+const RECENT_PATCHES = 3;
 
 /**
  * Every patch lives at /patch-notes/<slug>. /patch-notes and unknown slugs go to the latest,
@@ -39,14 +44,17 @@ const PatchNotesPage: React.FC = () => {
 
   if (!patch) return <Navigate to={`/patch-notes/${LATEST_PATCH.slug}`} replace />;
   const Page = PATCH_PAGES[patch.slug];
+  // The bar shows only the newest patches; older ones are listed on the changelog page.
+  const shown = PATCHES.slice(0, RECENT_PATCHES);
+  if (!shown.includes(patch)) shown.push(patch);
 
   return (
     <Layout>
       <div className="max-w-[1200px] mx-auto">
         <div className="mb-6 flex flex-wrap items-center gap-2">
           {PATCHES.length > 1 && (
-            <nav aria-label="Patches" className="flex flex-wrap gap-2">
-              {PATCHES.map(p => {
+            <nav aria-label="Recent patches" className="flex flex-wrap gap-2">
+              {shown.map(p => {
                 const current = p.slug === patch.slug;
                 return (
                   <Link
@@ -66,7 +74,7 @@ const PatchNotesPage: React.FC = () => {
             to="/changelog"
             className="ml-auto inline-flex items-center gap-2 rounded border border-gold-subtle px-3 py-1.5 font-display text-sm tracking-wide text-fog transition-colors hover:text-ivory hover:border-gold/50"
           >
-            <ScrollText size={15} className="text-gold" /> Changelog
+            <ScrollText size={15} className="text-gold" /> {PATCHES.length > RECENT_PATCHES ? 'All patches & changelog' : 'Changelog'}
           </Link>
         </div>
         <Page />

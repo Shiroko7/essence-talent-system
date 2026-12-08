@@ -110,6 +110,27 @@ activation: on hit
 
 When you strike a metallic object with a melee weapon, you can create a ringing sound that echoes in a 10-foot radius. Creatures in the area must succeed on a Constitution saving throw or be deafened until the end of their next turn.
 
+### Loom of the Bronze Conduit I
+
+```yaml
+id: metal_initiate_loom_of_the_bronze_conduit_i
+tier: initiate
+series: loom_of_the_bronze_conduit
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+activation: action
+concentration: true
+```
+
+As an action, you weave a Loom: bronze threads that tie you to willing creatures within 30 feet whose names you know, up to a number equal to your proficiency bonus. You and they are the linked creatures. For up to 10 minutes, every linked creature can speak telepathically with any other linked creature. A creature that understands no language can't use the telepathy.
+
+Each thread breaks on its own and leaves the others intact. A creature's thread breaks when it ends its turn more than 60 feet from you, drops to 0 hit points, or chooses to break it (no action required). The Loom ends when your concentration ends or no other linked creature remains.
+
+---
+
 ## Adept Tier
 
 ---
@@ -186,6 +207,26 @@ As an action, you lock yourself into an immovable, crystalline gem-like shell, g
 
 ---
 
+### Loom of the Bronze Conduit II
+
+```yaml
+id: metal_adept_loom_of_the_bronze_conduit_ii
+tier: adept
+series: loom_of_the_bronze_conduit
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+activation: bonus action
+```
+
+Any linked creature can use a bonus action to see and hear through another linked creature's senses until the start of its next turn, and it gains any special senses that creature has.
+
+Your Loom now lasts up to 1 hour, and its threads hold out to 120 feet.
+
+---
+
 ### Weight of Lives
 
 ```yaml
@@ -223,6 +264,26 @@ activation: action
 ```
 
 As an action, you touch a construct, object, structure, or magical wall or barrier (such as a door, vehicle, fortification, or a wall or barrier created by a spell). The target gains temporary hit points equal to 10 × your proficiency bonus + 10. While the target possesses any of these temporary hit points, it gains resistance to all damage.
+
+### Loom of the Bronze Conduit III
+
+```yaml
+id: metal_master_loom_of_the_bronze_conduit_iii
+tier: master
+series: loom_of_the_bronze_conduit
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+activation: reaction
+```
+
+When a linked creature takes damage, any linked creature can use its reaction to share the burden. Every other linked creature chooses whether to join, and the damage is divided equally between the creature that took it and every creature that joined, rounded down.
+
+Your Loom now lasts up to 8 hours, and its threads hold out to 300 feet.
+
+---
 
 ## Cantrips
 
