@@ -4,14 +4,14 @@ The canonical catalog intended for V2 groups campaign-relevant paths into **Prim
 
 Each named spell or cantrip belongs to exactly one path. The generator rejects duplicate spell and cantrip titles and duplicate ability IDs. Spellcasting paths need at least one cantrip and one leveled spell; Heart is explicitly marked as a custom-talent path without a spell list.
 
-The catalog contains 269 custom talents (189 active and 80 passive), 47 cantrips, and 471 leveled spells, for 787 entries. Path totals range from 24 to 80 entries. These counts measure available choices; they do not rate mechanical power.
+The catalog contains 272 custom talents (192 active and 80 passive), 47 cantrips, and 471 leveled spells, for 790 entries. Path totals range from 24 to 80 entries. These counts measure available choices; they do not rate mechanical power.
 
 | Family | Path | Active / passive | Cantrips | Spells | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Primordial | Wood | 5 / 5 | 4 | 31 | 45 |
 | Primordial | Fire | 5 / 4 | 5 | 27 | 41 |
 | Primordial | Earth | 6 / 9 | 2 | 24 | 41 |
-| Primordial | Metal | 11 / 1 | 2 | 18 | 32 |
+| Primordial | Metal | 14 / 1 | 2 | 18 | 35 |
 | Primordial | Water | 8 / 4 | 3 | 32 | 47 |
 | Primordial | Sky | 12 / 5 | 4 | 29 | 50 |
 | Divine | Lunar | 13 / 4 | 3 | 24 | 44 |
