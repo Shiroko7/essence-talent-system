@@ -46,6 +46,10 @@ function actionOf(ability: Ability) {
   if (table.range) out.range = table.range
   if (table.area) out.area = table.area
   if (table.duration) out.duration = table.duration
+  for (const key of ['traits', 'durationFormula', 'turnStartHeal', 'alliesOnly', 'includeSelf', 'chooseTargets',
+    'teleport', 'resource', 'negateHit', 'tempHpRounds', 'distanceAmounts', 'summon'] as const) {
+    if (table[key] !== undefined) out[key] = table[key]
+  }
   if (table.condition) out.condition = table.condition
   if (table.icon) out.icon = table.icon
   if (table.note) out.note = table.note
@@ -89,8 +93,14 @@ export function buildCatalog(site: string) {
       if (tags.length) out.tags = tags
       if (ability.author || ability.location) out.source = [ability.author, ability.location].filter(Boolean).join(', ')
       if (requires.length) out.requires = requires
-      if (freeWith.length) out.freeWith = freeWith
+      if (freeWith.length) {
+        out.freeWith = freeWith
+        // Free lower active stages still count towards maximum Essence (calculatePathEssenceStatus).
+        if (ability.isActive || ability.isSpell) out.groupValue = getTierCost(ability.tier)
+      }
+      if (ability.table?.shell) out.shell = true
       if (ability.table?.icon) out.icon = ability.table.icon
+      if (ability.table?.passive) out.passive = ability.table.passive
       const action = actionOf(ability)
       if (action) out.action = action
       return out

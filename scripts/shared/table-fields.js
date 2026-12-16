@@ -1,0 +1,99 @@
+/** Validate structured table fields before generating any client or reference data. */
+const text = (value, max = 200) => typeof value === 'string' && Boolean(value.trim()) && value.length <= max;
+const key = value => text(value, 64) && /^[\w-]+$/.test(value);
+const count = (value, max = 10000) => Number.isInteger(value) && value > 0 && value <= max;
+const list = (items, max = 16) => Array.isArray(items) && items.length > 0 && items.length <= max;
+const words = (items, chars = 40) => list(items) && items.every(word => text(word, chars));
+
+function validateModifiers(data, fail) {
+  const valid = {
+    resistDamage: words, immuneDamage: words, vulnerableDamage: words, saveAdvantage: words,
+    nextAttackDisadvantage: value => text(value, 40),
+    aura: value => Number.isFinite(value) && value > 0 && value <= 10000,
+    speedDelta: value => Number.isFinite(value) && Math.abs(value) <= 10000,
+    speedFactor: value => Number.isFinite(value) && value >= 0 && value <= 10,
+    speedCap: value => Number.isFinite(value) && value >= 0 && value <= 10000,
+    swimSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
+    swimAsWalk: value => value === true,
+    ac: value => Number.isInteger(value) && value >= 0 && value <= 99,
+  };
+  if (!data || !Object.keys(data).length) fail('provide at least one modifier.');
+  for (const [name, value] of Object.entries(data)) {
+    if (!Object.hasOwn(valid, name) || !valid[name](value)) fail(`invalid modifier "${name}".`);
+  }
+}
+
+function validateSummon(table, fail) {
+  const summon = table.summon;
+  if (!key(summon?.key) || !['create', 'burst', 'swap'].includes(summon.op)) fail('a summon needs a key and op (create, burst or swap).');
+  if (summon.op === 'burst') {
+    if (!table.area || table.use !== 'save' || !text(summon.amount)) fail('a burst needs an area save and an amount formula.');
+    return;
+  }
+  if (table.use !== 'effect' || table.area || table.self) fail('create and swap are targeted effects.');
+  if (summon.op === 'swap') return;
+  if (!table.range || !text(summon.name, 40) || !count(summon.rounds) || !count(summon.max, 20)
+      || ![summon.ac, summon.maxHp, summon.speed].every(value => text(value))) fail('check summon range, name, rounds, max and stat formulas.');
+  for (const field of ['immune', 'resist', 'vulnerable']) {
+    if (summon[field] !== undefined && !words(summon[field], 24)) fail(`invalid summon ${field} damage types.`);
+  }
+  if (summon.channel !== undefined && !(list(summon.channel, 4) && summon.channel.every(kind => ['spell', 'cantrip', 'active', 'passive'].includes(kind)))) {
+    fail('channel must list ability kinds.');
+  }
+  if (!Array.isArray(summon.attacks) || summon.attacks.length > 12) fail('provide up to 12 summon attacks.');
+  const seen = new Set();
+  for (const attack of summon.attacks) {
+    if (!key(attack?.id) || attack.id.length > 50 || attack.id.startsWith('paired-') || seen.has(attack.id)
+        || !text(attack.name, 50) || !count(attack.range) || !text(attack.roll) || !text(attack.amount)
+        || (attack.damageType !== undefined && !text(attack.damageType, 24))) fail('check summon attack IDs, names, ranges, rolls and damage.');
+    seen.add(attack.id);
+  }
+  if (summon.utilities !== undefined && !list(summon.utilities, 12)) fail('provide up to 12 summon utilities.');
+  for (const utility of summon.utilities ?? []) {
+    if (!key(utility?.id) || utility.id.length > 50 || utility.id.startsWith('paired-') || seen.has(utility.id)
+        || !text(utility.name, 50) || !text(utility.condition?.name, 40)
+        || (utility.condition.rounds !== undefined && !count(utility.condition.rounds, 14400))) fail('check summon utility IDs, names and conditions.');
+    validateExtensions({ condition: utility.condition }, fail);
+    seen.add(utility.id);
+  }
+  if (summon.upgrades !== undefined && !list(summon.upgrades, 12)) fail('provide up to 12 upgrades.');
+  for (const upgrade of summon.upgrades ?? []) {
+    if (!key(upgrade?.learned) || (upgrade.max !== undefined && !count(upgrade.max, 20))
+        || (upgrade.paired !== undefined && upgrade.paired !== true) || (upgrade.rounds !== undefined && !count(upgrade.rounds))
+        || (upgrade.dim !== undefined && !count(upgrade.dim, 300))) fail('check summon upgrade ID, max, paired, rounds and dim.');
+  }
+}
+
+export function validateExtensions(table, fail) {
+  const { condition, resource, distanceAmounts, durationFormula } = table;
+  if (table.passive !== undefined) validateModifiers(table.passive, fail);
+  if (condition?.modifiers !== undefined) validateModifiers(condition.modifiers, fail);
+  if (condition?.endsOn !== undefined && !(condition.rounds && ['source', 'targetEnd', 'sourceEnd'].includes(condition.endsOn))) {
+    fail('endsOn requires a timed condition and source, targetEnd or sourceEnd.');
+  }
+  if (condition?.evenOnSave !== undefined && (!table.save || condition.evenOnSave !== true)) fail('evenOnSave needs a save and must be true.');
+  if (table.traits !== undefined && !words(table.traits)) fail('use a list of up to 16 traits.');
+  if (table.summon !== undefined) validateSummon(table, fail);
+  for (const field of ['alliesOnly', 'includeSelf', 'teleport', 'negateHit']) {
+    if (table[field] !== undefined && table[field] !== true) fail(`${field} is true or left out.`);
+  }
+  if (table.teleport && (table.use !== 'effect' || table.area || !table.range)) fail('teleport requires a ranged effect.');
+  if (table.negateHit && !table.self) fail('negateHit requires a self effect.');
+  if (resource !== undefined) {
+    if (!table.self || !text(resource?.label, 60) || !list(resource.stats, 20) || new Set(resource.stats).size !== resource.stats.length
+        || resource.stats.some(id => !text(id, 24) || !/^[a-zA-Z]\w*$/.test(id))) fail('resource needs a self effect, a label and up to 20 distinct stats.');
+  }
+  if (table.tempHpRounds !== undefined && !(table.tempHp && count(table.tempHpRounds))) fail('tempHpRounds needs temporary HP for 1 to 10000 rounds.');
+  if (table.chooseTargets !== undefined && !count(table.chooseTargets, 100)) fail('choose 1 to 100 targets.');
+  if ((table.chooseTargets || table.alliesOnly || table.includeSelf) && !table.area) fail('target filters need an area.');
+  if (durationFormula !== undefined && (!table.area || !text(durationFormula) || table.duration)) fail('use a duration formula or fixed duration on an area.');
+  if (table.turnStartHeal !== undefined && (!table.area || table.use !== 'effect' || !count(table.turnStartHeal, 9999))) fail('turnStartHeal needs an area effect that restores 1 to 9999 HP.');
+  if (distanceAmounts !== undefined) {
+    if (table.use !== 'attack' || !table.damage || !list(distanceAmounts, 20)) fail('distanceAmounts needs attack damage and up to 20 bands.');
+    let previous = 0;
+    for (const band of distanceAmounts) {
+      if (!count(band?.range) || band.range <= previous || !text(band.amount)) fail('list each range and amount in ascending distance order.');
+      previous = band.range;
+    }
+  }
+}
