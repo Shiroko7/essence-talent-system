@@ -24,6 +24,10 @@ const SPELL_TIER: Record<SpellLevel, TierId> = {
 }
 /** The tier an ability counts as for the prerequisite of the next one (spells count by their level). */
 const tierOf = (ability: Ability): TierId => (TIER_IDS as string[]).includes(ability.tier) ? ability.tier as TierId : SPELL_TIER[ability.tier as SpellLevel]
+/** How an ability's activation reads beside its cost on a table: "free" alone would read as a price. */
+const ACTIVATION_TAGS: Record<NonNullable<Ability['activation']>, string> = {
+  action: 'action', 'bonus action': 'bonus action', reaction: 'reaction', free: 'free action', attack: 'part of an attack', 'on hit': 'on hit',
+}
 const kindOf = (ability: Ability) => ability.isCantrip ? 'cantrip' : ability.isSpell ? 'spell' : ability.isPassive && !ability.isActive ? 'passive' : 'active'
 
 /** The action a table resolves for an ability with table fields, in Puzzle Slop's SheetAction shape. */
@@ -71,7 +75,7 @@ export function buildCatalog(site: string) {
         : []
       // The lowest level it opens at, once its tier's prerequisite is met (every ability of the path learned).
       const minLevel = Array.from({ length: 20 }, (_, i) => i + 1).find(level => isTierUnlocked(ability.tier, inPath.map(other => other.id), inPath, level)) ?? 20
-      const tags = [ability.activation, ability.concentration && 'concentration', ability.ritual && 'ritual', ability.oncePerTurn && 'once per turn']
+      const tags = [ability.activation && ACTIVATION_TAGS[ability.activation], ability.concentration && 'concentration', ability.ritual && 'ritual', ability.oncePerTurn && 'once per turn']
         .filter((tag): tag is string => Boolean(tag))
       const out: Record<string, unknown> = {
         id: ability.id, name: ability.name, group: path.id, kind: kindOf(ability),
