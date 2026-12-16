@@ -8,6 +8,7 @@ Facets: Water, Ice
 
 ```yaml
 id: water_initiate_echoes_of_the_deep
+icon: circling-fish
 tier: initiate
 facets: water
 isActive: false
@@ -27,6 +28,7 @@ You can communicate with aquatic creatures or spirits of water, allowing you to 
 
 ```yaml
 id: water_initiate_ice_form
+icon: ice-golem
 tier: initiate
 facets: ice
 isActive: true
@@ -52,6 +54,7 @@ As a bonus action, you can turn your body into ice for 1 minute. You gain resist
 
 ```yaml
 id: water_adept_tides_reflection_art_i
+icon: mirror-mirror
 tier: initiate
 series: tides_reflection_art
 stages: add
@@ -135,6 +138,7 @@ As a bonus action, you can command the clone to move and take one of the followi
 
 ```yaml
 id: water_initiate_restorative_rain
+icon: heavy-rain
 tier: initiate
 facets: water
 isActive: true
@@ -164,6 +168,7 @@ As an action, you create a 20-foot radius of gentle rain centered on you that la
 
 ```yaml
 id: water_adept_aqua_agility
+icon: swimfins
 tier: adept
 facets: water
 isActive: false
@@ -184,6 +189,7 @@ Your swimming speed equals your walking speed. Additionally, you gain the abilit
 
 ```yaml
 id: water_adept_tidal_surge
+icon: heart-drop
 tier: adept
 facets: water
 isActive: true
@@ -208,6 +214,7 @@ You can summon a powerful wave of water that heals and revitalizes. As an action
 
 ```yaml
 id: water_adept_glacial_shield
+icon: ice-shield
 tier: adept
 facets: ice
 isActive: true
@@ -235,6 +242,7 @@ As a reaction, you can spend one spell slot and encase yourself in a barrier of 
 
 ```yaml
 id: water_adept_hydroportation
+icon: water-splash
 tier: adept
 facets: water
 isActive: true
@@ -258,6 +266,7 @@ As a bonus action, you can teleport up to 60 feet to a space you can see within 
 
 ```yaml
 id: wind_adept_misty_escape
+icon: fog
 tier: adept
 facets: water
 isActive: false
@@ -283,6 +292,7 @@ When you take damage, you can use your reaction to turn into a cloud of mist, ca
 
 ```yaml
 id: water_adept_tides_reflection_art_ii
+icon: ice-bomb
 tier: adept
 series: tides_reflection_art
 stages: add
@@ -320,6 +330,7 @@ In addition, you can now summon up to two Water Clones simultaneously. When they
 
 ```yaml
 id: water_master_aura_of_the_deep_bulwark
+icon: trident-shield
 tier: master
 facets: water
 isActive: true
@@ -349,6 +360,7 @@ While inside this aura, you and friendly creatures gain resistance to fire damag
 
 ```yaml
 id: water_adept_tides_reflection_art_iii
+icon: twin-shell
 tier: master
 series: tides_reflection_art
 stages: add
@@ -381,6 +393,7 @@ In addition, your mastery deepens:
 
 ```yaml
 id: water_cantrip_frostbite
+icon: brain-freeze
 tier: cantrip
 facets: ice
 isActive: false
@@ -409,6 +422,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#frostb
 
 ```yaml
 id: water_cantrip_ray_of_frost
+icon: ice-bolt
 tier: cantrip
 facets: ice
 isActive: false
@@ -437,6 +451,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#r
 
 ```yaml
 id: water_cantrip_shape_water
+icon: water-recycling
 tier: cantrip
 facets: water, ice
 isActive: false
@@ -459,6 +474,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#shape%
 
 ```yaml
 id: water_1st_level_create_or_destroy_water
+icon: water-gallon
 tier: 1st
 facets: water
 isActive: false
@@ -479,6 +495,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#c
 
 ```yaml
 id: water_2nd_level_rimes_binding_ice
+icon: ice-cubes
 tier: 2nd
 facets: ice
 isActive: false
@@ -508,6 +525,7 @@ Source reference: [D&D 5e (FTD) on 5e.tools](https://5e.tools/spells.html#rime's
 
 ```yaml
 id: water_3rd_level_water_walk
+icon: wave-surfer
 tier: 3rd
 facets: water
 isActive: false
@@ -534,6 +552,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 
 ```yaml
 id: water_4th_level_control_water
+icon: water-diviner-stick
 tier: 4th
 facets: water
 isActive: false
@@ -559,6 +578,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#c
 
 ```yaml
 id: tempest_5th_cone_of_cold
+icon: ice-spell-cast
 tier: 5th
 facets: ice
 isActive: false
@@ -586,6 +606,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#c
 
 ```yaml
 id: water_3rd_level_wall_of_water
+icon: waterfall
 tier: 3rd
 facets: water
 isActive: false
@@ -607,6 +628,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#wall%2
 
 ```yaml
 id: water_3rd_level_water_breathing
+icon: bubbles
 tier: 3rd
 facets: water
 isActive: false
@@ -633,6 +655,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 
 ```yaml
 id: water_3rd_level_conjure_ocean
+icon: wave-crest
 tier: 3rd
 facets: water
 isActive: false
@@ -661,6 +684,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_1st_level_bubble_lift
+icon: bubble-field
 tier: 1st
 facets: water
 isActive: false
@@ -682,6 +706,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_1st_level_frost_fingers
+icon: frostfire
 tier: 1st
 facets: ice
 isActive: false
@@ -709,6 +734,7 @@ Source reference: [D&D 5e (IDRotF) on 5e.tools](https://5e.tools/spells.html#fro
 
 ```yaml
 id: water_1st_level_ice_knife
+icon: ice-spear
 tier: 1st
 facets: ice
 isActive: false
@@ -735,6 +761,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#ice%20
 
 ```yaml
 id: water_1st_level_water_bullet
+icon: water-bolt
 tier: 1st
 facets: water
 isActive: false
@@ -765,6 +792,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_1st_level_whelm_weapon
+icon: drop-weapon
 tier: 1st
 facets: water
 isActive: false
@@ -790,6 +818,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_2nd_level_snillocs_snowball_swarm
+icon: snowing
 tier: 2nd
 facets: ice
 isActive: false
@@ -817,6 +846,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#snillo
 
 ```yaml
 id: water_3rd_level_freedom_of_the_waves
+icon: wave-strike
 tier: 3rd
 facets: water
 isActive: false
@@ -845,6 +875,7 @@ Source reference: [Tal'Dorei Campaign Setting Reborn on 5e.tools](https://5e.too
 
 ```yaml
 id: water_4th_level_watery_sphere
+icon: water-drop
 tier: 4th
 facets: water
 isActive: false
@@ -872,6 +903,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#watery
 
 ```yaml
 id: water_6th_level_crustacean_form
+icon: fish-scales
 tier: 6th
 facets: water
 isActive: false
@@ -900,6 +932,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_6th_level_investiture_of_ice
+icon: icicles-aura
 tier: 6th
 facets: ice
 isActive: false
@@ -928,6 +961,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#invest
 
 ```yaml
 id: wind_6th_level_otilukes_freezing_sphere
+icon: snow-bottle
 tier: 6th
 facets: ice
 isActive: false
@@ -956,6 +990,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#o
 
 ```yaml
 id: water_6th_level_wall_of_ice
+icon: ice-cube
 tier: 6th
 facets: ice
 isActive: false
@@ -985,6 +1020,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 
 ```yaml
 id: v2_water_ice_soldiers
+icon: snowman
 tier: 7th
 facets: ice
 isActive: false
@@ -1006,6 +1042,7 @@ Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_triumph_of_ice
+icon: ice-iris
 tier: 7th
 facets: ice
 isActive: false
@@ -1028,6 +1065,7 @@ Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_glacial_cascade
+icon: droplet-splash
 tier: 8th
 facets: ice
 isActive: false
@@ -1054,6 +1092,7 @@ Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_great_wave
+icon: big-wave
 tier: 8th
 facets: water
 isActive: false
@@ -1076,6 +1115,7 @@ Source reference: [Spells That Don't Suck on 5e.tools](https://5e.tools/spells.h
 
 ```yaml
 id: v2_water_grand_flood
+icon: flood
 tier: 9th
 facets: water
 isActive: false
@@ -1097,6 +1137,7 @@ Source reference: [The Elements and Beyond on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_glacial_tide
+icon: waves
 tier: 9th
 facets: water, ice
 isActive: false
@@ -1125,6 +1166,7 @@ Source reference: [The Elements and Beyond: Spell Variants on 5e.tools](https://
 
 ```yaml
 id: v2_water_deep_freeze
+icon: melting-ice-cube
 tier: 9th
 facets: ice
 isActive: false
@@ -1154,6 +1196,7 @@ Source reference: [The Elements and Beyond on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_ice_mountain
+icon: snowflake-2
 tier: 9th
 facets: ice
 isActive: false
@@ -1175,6 +1218,7 @@ Source reference: [The Elemental Spellbook on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_chains_of_ice
+icon: tension-snowflake
 tier: 1st
 facets: ice
 isActive: false
@@ -1205,6 +1249,7 @@ Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spel
 
 ```yaml
 id: v2_water_freezing_trap
+icon: fishing-net
 tier: 1st
 facets: ice
 isActive: false
@@ -1231,6 +1276,7 @@ Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spel
 
 ```yaml
 id: v2_water_frost_nova
+icon: snowflake-1
 tier: 1st
 facets: ice
 isActive: false
@@ -1260,6 +1306,7 @@ Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spel
 
 ```yaml
 id: v2_water_remorseless_winter
+icon: grouped-drops
 tier: 3rd
 facets: ice
 isActive: false
