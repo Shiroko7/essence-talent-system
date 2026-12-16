@@ -19,6 +19,13 @@ location: Sirius
 domain: expansion
 domainText: Its damage dice are d12s.
 activation: action
+use: save
+save: wisSave
+damage: 2d10
+damageType: psychic
+onSave: half
+range: 60
+condition: Can't hide from you 1
 ```
 
 As an action, you call a creature by its name. Choose a creature within 60 feet whose name you know, even if you can't see it. If you know it only by a false name or a nickname, it has advantage on the saving throw. It makes a Wisdom saving throw against your essence ability save DC. On a failure, it takes 2d10 psychic damage, and until the end of your next turn it can't hide from you and gains no benefit from being invisible against you. On a success, it takes half as much damage only.
@@ -58,6 +65,13 @@ location: Sirius
 domain: expansion
 domainText: The target has disadvantage on the saving throw.
 activation: action
+use: save
+save: intSave
+damage: 2d8
+damageType: psychic
+onSave: half
+range: 60
+note: On a failure it loses concentration.
 ```
 
 As an action, you pull a thought out of the mind of a creature you can see within 60 feet before it can finish it. It makes an Intelligence saving throw against your essence ability save DC. On a failure, it takes 2d8 psychic damage and forgets what it was doing, losing concentration. On a success, it takes half as much damage only.
@@ -102,6 +116,9 @@ location: Sirius
 domain: expansion
 domainText: You can read one more creature.
 activation: bonus action
+use: effect
+range: 60
+condition: Foreseen 1
 ```
 
 As a bonus action, you read where a creature you can see within 60 feet will go next. Until the start of your next turn, taking the Disengage action doesn't stop it from provoking opportunity attacks from you and your allies.
@@ -123,6 +140,10 @@ location: Sirius
 domain: expansion
 domainText: It lasts up to 1 minute instead, and the target repeats the saving throw at the end of each of its turns, ending the effect on a success.
 activation: bonus action
+use: save
+save: wisSave
+range: 60
+condition: Habit named 1
 ```
 
 As a bonus action, you name one action, spell, or special ability you have seen a creature you can see within 60 feet use during this fight. It makes a Wisdom saving throw against your essence ability save DC. On a failure, it can't use what you named until the end of its next turn.
@@ -164,6 +185,13 @@ location: Sirius
 domain: expansion
 domainText: Its damage dice are d12s.
 activation: action
+use: save
+save: wisSave
+damage: 4d8
+damageType: psychic
+onSave: half
+range: 60
+condition: No reactions 1
 ```
 
 As an action, you flood the mind of a creature you can see within 60 feet with every memory it has ever made, all at once. It makes a Wisdom saving throw against your essence ability save DC. On a failure, it takes 4d8 psychic damage and can't take reactions until the start of its next turn. On a success, it takes half as much damage only.
@@ -185,6 +213,13 @@ isCantrip: false
 author: Harphonia "Harpy"
 location: Sirius
 activation: action
+use: save
+save: wisSave
+damage: 6d8
+damageType: force
+onSave: half
+area: sphere 30
+note: 6d12 instead if you name someone it wronged.
 ```
 
 As an action, you recite the names of the dead. Each enemy of your choice within 30 feet of you relives the memory of everyone who died with a grievance against it, and makes a Wisdom saving throw against your essence ability save DC. It takes 6d8 force damage on a failure, or half as much on a success. If you speak the name of someone it killed or gravely wronged, it takes 6d12 instead. A creature that has wronged no one who died is unaffected.
@@ -224,6 +259,11 @@ location: Sirius
 domain: expansion
 domainText: The target has disadvantage on the saving throw.
 activation: action
+use: save
+save: chaSave
+range: 60
+condition: Oath-bound 10
+note: 4d10 force each time it knowingly breaks it.
 ```
 
 As an action, you bind a creature you can see within 60 feet that can hear you to a prohibition of up to ten words, such as "Do not harm the child" or "Do not leave this hall." It makes a Charisma saving throw against your essence ability save DC. On a failure, it is bound for 1 minute, and each time it knowingly breaks the prohibition it takes 4d10 force damage. A prohibition that leaves it no choice but to break it, or that would kill it, has no effect.
@@ -281,6 +321,10 @@ isCantrip: false
 author: Harphonia "Harpy"
 location: Sirius
 activation: action
+use: save
+save: chaSave
+range: 60
+condition: Titled 4800
 ```
 
 As an action, you give a creature you can see within 60 feet a title, and for 8 hours it becomes true. A willing creature accepts it. An unwilling one makes a Charisma saving throw against your essence ability save DC and is unaffected on a success. Greater Restoration ends a title. Choose the title:
@@ -311,6 +355,13 @@ isCantrip: false
 author: Harphonia "Harpy"
 location: Sirius
 activation: action
+use: save
+save: intSave
+damage: 10d10
+damageType: psychic
+onSave: half
+range: 60
+condition: Incapacitated 1
 ```
 
 As an action, you show a creature you can see within 60 feet every life it could have lived and every path it did not take. It makes an Intelligence saving throw against your essence ability save DC. On a failure, it takes 10d10 psychic damage and is incapacitated with regret until the end of its next turn. On a success, it takes half as much damage only.
@@ -370,6 +421,12 @@ isSpell: false
 isCantrip: true
 author: Blackstaff's Book of 1000 Spells
 activation: action
+use: save
+save: intSave
+damage: 1d6
+damageType: psychic
+onSave: none
+condition: Disadvantage on Wis checks 1
 ```
 
 A creature you can see or hear relives a stressful memory, taking 1d6 psychic damage and disadvantage on its next Wisdom check on a failed Intelligence save.

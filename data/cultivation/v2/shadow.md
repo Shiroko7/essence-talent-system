@@ -15,6 +15,14 @@ isCantrip: false
 author: Shadow Sect
 location: Sirius
 activation: action
+use: save
+save: chaSave
+damage: 10d10
+damageType: fire and necrotic
+onSave: half
+range: 60
+condition: Unconscious 1
+note: On a success it takes only the fire half.
 ```
 
 As an action, you hurl a swirling torrent of flames laced with negative energy at one creature within 60 feet. The target must make a Charisma saving throw against your essence ability save DC:
@@ -151,6 +159,11 @@ isCantrip: false
 author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Leatrux
 activation: action
+use: save
+save: chaSave
+damage: 2d10
+damageType: force
+onSave: half
 ```
 
 As an action, you can move up to half your speed, then channel the crushing emptiness of the void into a strike against a single creature within a distance equal to half your speed. The target must make a Charisma saving throw against your essence ability save DC.
@@ -174,6 +187,9 @@ isCantrip: false
 author: Kwon Jae-Hwan
 location: Sirius
 activation: bonus action
+use: effect
+self: true
+condition: Umbral Form 100
 ```
 
 As a bonus action, you flatten and dissolve your physical form into a living shadow for up to 10 minutes. You can dismiss this effect at any time at will (no action required). The effect ends immediately if you make an attack roll or cast a spell.
@@ -197,6 +213,9 @@ isCantrip: false
 author: Portfolio (Darkness / Shar)
 location: Leatrux
 activation: action
+use: effect
+self: true
+condition: Armor of Darkness (+2 AC) 600
 ```
 
 As an action, you summon a suit of armor woven from solidified shadow that wreathes your form for 1 hour. This armor provides a shadowy veil that grants you a **+2 bonus to your Armor Class** and resistance to **necrotic and radiant damage**.
@@ -220,6 +239,13 @@ author: Portfolio (Darkness / Shar)
 location: Leatrux
 activation: action
 concentration: true
+use: attack
+toHit: 1d20 + @spellAttack
+save: conSave
+damage: 5d8
+damageType: force
+range: 120
+condition: Silenced 10
 ```
 
 As an action, you create a 4-inch beam of darkness that streaks toward a creature within 120 feet. Make a ranged spell attack. On a hit, the target takes **5d8 force damage** and must make a Constitution saving throw. On a failed save, the target is **silenced for up to 1 minute** and cannot speak or cast spells with verbal components. The target can repeat the saving throw at the end of each of its turns, ending the silence on a success.
@@ -549,6 +575,9 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: effect
+self: true
+condition: Echoing Footsteps 100
 ```
 
 You can move with such speed and silence that your footsteps echo faintly. You gain advantage on Stealth checks, and creatures within 100 feet of you have disadvantage on Wisdom (Perception) checks to hear you. This effect lasts for 10 minutes.

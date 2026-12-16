@@ -38,7 +38,9 @@ function actionOf(ability: Ability) {
   if (table.toHit) out.roll = table.toHit
   if (table.damage) out.amount = table.damage
   if (table.heal) out.heal = true
-  if (table.use === 'save') { out.dc = table.dc ?? '@spellDc'; out.save = table.save }
+  if (table.tempHp) out.tempHp = true
+  if (table.self) out.self = true
+  if (table.use === 'save' || (['attack', 'effect'].includes(table.use) && table.save)) { out.dc = table.dc ?? '@spellDc'; out.save = table.save }
   if (table.onSave) out.onSave = table.onSave
   if (table.damageType) out.damageType = table.damageType
   if (table.range) out.range = table.range
@@ -46,6 +48,7 @@ function actionOf(ability: Ability) {
   if (table.duration) out.duration = table.duration
   if (table.condition) out.condition = table.condition
   if (table.icon) out.icon = table.icon
+  if (table.note) out.note = table.note
   return out
 }
 

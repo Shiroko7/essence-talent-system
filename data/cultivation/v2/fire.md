@@ -91,6 +91,10 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: free
+use: effect
+damage: 2d6
+damageType: fire
+area: sphere 5
 ```
 
 When you use the Disengage action, you create a burst of fire around you. Each creature within 5 feet of you takes 2d6 fire damage.
@@ -109,6 +113,11 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
+use: effect
+damage: 2d6
+damageType: fire
+self: true
+note: Reroll the saving throw you failed.
 ```
 
 As a reaction when you fail a saving throw, you can reroll the saving throw die. If you do so, you take 2d6 fire damage.
@@ -127,6 +136,10 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: free
+use: effect
+area: line 60x10
+duration: 10
+note: A creature entering or ending its turn in it makes a Dexterity save, taking your total fire essences in fire damage (half on a success).
 ```
 
 When you take the Dash action, you can leave a trail of fire in your wake. For the duration of your movement, any creature that enters or ends its turn within the 10-foot-wide line of fire you create takes fire damage equal to your total fire essences. The creature must make a Dexterity saving throw, taking half damage on a success. This trail lasts for 1 minute or until you choose to end it.
@@ -145,6 +158,11 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: effect
+range: 120
+area: sphere 20
+duration: 10
+note: Difficult terrain. A creature starting its turn in it takes 4d6 + your spellcasting modifier fire damage.
 ```
 
 As an action, you can cause a 20-foot radius area on the ground to become superheated within 120 feet of you for 1 minute. Creatures that start their turn in this area take fire damage equal to 4d6 + your spellcasting ability modifier. The area is difficult terrain, and the fire persists even if you move away from it.
@@ -197,6 +215,14 @@ isSpell: false
 isCantrip: true
 activation: action
 concentration: true
+use: save
+save: dexSave
+damage: 1d8
+damageType: fire
+onSave: none
+range: 60
+area: cube 5
+duration: 10
 ```
 
 A bonfire fills a 5-foot cube within 60 feet and deals 1d8 fire damage to creatures in or entering it on a failed Dexterity save.
@@ -215,6 +241,11 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d10
+damageType: fire
+range: 120
 ```
 
 A ranged spell attack within 120 feet deals 1d10 fire damage and ignites flammable objects.
@@ -233,6 +264,11 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+use: effect
+damage: @castMod
+damageType: fire
+range: 5
+note: After your weapon attack hits, used on a second creature within 5 feet of the target.
 ```
 
 You make a melee weapon attack. On a hit, green fire leaps to a second creature within 5 feet for fire damage equal to your spellcasting modifier.
@@ -421,6 +457,11 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB 2024)
 activation: bonus action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d8
+damageType: fire
+range: 60
 ```
 
 A flame in your hand sheds light, and you can hurl it as a ranged spell attack within 60 feet for 1d8 fire damage.

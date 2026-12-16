@@ -70,6 +70,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "It works within 1 mile.",
     facets: ["wayfinding"],
+    table: {"use":"save","save":"conSave","range":60,"condition":{"name":"Zenith Mark","rounds":600}},
   },
   {
     id: "navigation_initiate_watch_star",
@@ -117,6 +118,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "If the attack misses, the target still takes half damage.",
     facets: ["starlight"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"3d6 + @castMod","damageType":"radiant","range":120},
   },
   {
     id: "navigation_adept_hold_the_course",
@@ -157,6 +159,7 @@ export const navigationAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     facets: ["travel"],
+    table: {"use":"effect","self":true,"condition":{"name":"Safest Course","rounds":1}},
   },
   {
     id: "navigation_master_fixed_star",
@@ -188,6 +191,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "You choose which creatures the lines ignore.",
     facets: ["starlight"],
+    table: {"use":"save","save":"dexSave","damage":"5d8","damageType":"radiant","onSave":"half","area":{"shape":"line","size":30},"duration":10,"note":"Five lines; place one for each."},
   },
   {
     id: "navigation_master_star_road",
@@ -202,6 +206,7 @@ export const navigationAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["travel"],
+    table: {"use":"effect","area":{"shape":"line","size":120,"width":10},"duration":100},
   },
   {
     id: "navigation_grandmaster_tears_of_selune",
@@ -217,6 +222,7 @@ export const navigationAbilities = [
     activation: "bonus action",
     domain: "bound",
     facets: ["starlight"],
+    table: {"use":"save","save":"dexSave","damage":"5d8","damageType":"radiant","onSave":"half","range":300,"area":{"shape":"circle","size":10},"note":"Up to three tears each round; use it once for each."},
   },
   {
     id: "navigation_grandmaster_voyage_among_the_stars",
@@ -277,6 +283,7 @@ export const navigationCantrips = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["starlight"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"radiant","range":60,"condition":{"name":"Glowing","rounds":1}},
   }
 ];
 

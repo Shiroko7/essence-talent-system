@@ -50,6 +50,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
+    table: {"use":"effect","self":true,"condition":{"name":"Keen Edge (+1)","rounds":600}},
   },
   {
     id: "metal_initiate_magnetic_focus",
@@ -92,6 +93,7 @@ export const metalAbilities = [
     series: "loom_of_the_bronze_conduit",
     stage: 1,
     stages: "add",
+    table: {"use":"effect","self":true,"condition":{"name":"Loom of the Bronze Conduit","rounds":100},"note":"Linked creatures speak telepathically."},
   },
   {
     id: "metal_adept_enhanced_armor",
@@ -105,6 +107,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"effect","self":true,"condition":{"name":"Enhanced Armor","rounds":600},"note":"Resistance to the damage type you chose while you wear armor."},
   },
   {
     id: "metal_adept_magnetic_shield",
@@ -118,6 +121,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
+    table: {"use":"roll","toHit":"1d10 + @conMod"},
   },
   {
     id: "metal_adept_steel_tornado",
@@ -131,6 +135,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"save","save":"dexSave","damage":"7d6","damageType":"slashing","onSave":"half","area":{"shape":"circle","size":30}},
   },
   {
     id: "metal_adept_gem_cocoon",
@@ -144,6 +149,7 @@ export const metalAbilities = [
     author: "Min Gyu",
     location: "Sirius",
     activation: "action",
+    table: {"use":"effect","damage":"10 * @prof + 10","tempHp":true,"self":true,"condition":{"name":"Gem Cocoon"},"note":"Speed 0, no actions or reactions while the temporary hit points last."},
   },
   {
     id: "metal_adept_loom_of_the_bronze_conduit_ii",
@@ -158,6 +164,7 @@ export const metalAbilities = [
     series: "loom_of_the_bronze_conduit",
     stage: 2,
     stages: "add",
+    table: {"use":"effect","self":true,"condition":{"name":"Shared Senses","rounds":1}},
   },
   {
     id: "metal_master_weight_of_lives",
@@ -171,6 +178,7 @@ export const metalAbilities = [
     author: "Shadow Sect",
     location: "Sirius",
     activation: "action",
+    table: {"use":"save","save":"chaSave","damage":"2d8","damageType":"force","onSave":"half","range":60,"condition":{"name":"Restrained"},"note":"2d8 for each karmic debt you discern (up to 18d8); roll the rest by hand. You gain the damage dealt as temporary hit points."},
   },
   {
     id: "metal_master_black_tortoise_iron_bulwark",
@@ -184,6 +192,7 @@ export const metalAbilities = [
     author: "Min Gyu",
     location: "Sirius",
     activation: "action",
+    table: {"use":"effect","damage":"10 * @prof + 10","tempHp":true,"range":5,"note":"Resistance to all damage while it has them."},
   },
   {
     id: "metal_master_loom_of_the_bronze_conduit_iii",
@@ -213,6 +222,7 @@ export const metalCantrips = [
     isCantrip: true,
     activation: "action",
     concentration: true,
+    table: {"use":"effect","self":true,"condition":{"name":"Blade Ward","rounds":10}},
   },
   {
     id: "metal_cantrip_sword_burst",
@@ -224,6 +234,7 @@ export const metalCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
+    table: {"use":"save","save":"dexSave","damage":"1d6","damageType":"force","onSave":"none","area":{"shape":"circle","size":5}},
   }
 ];
 

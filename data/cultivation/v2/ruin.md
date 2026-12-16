@@ -94,6 +94,10 @@ activation: bonus action
 concentration: true
 domain: restore
 domainText: It doesn't require concentration.
+use: save
+save: wisSave
+range: 60
+condition: Marked for Death 10
 ```
 
 As a bonus action, you mark one creature you can see within 60 feet for assassination. The target must make a Wisdom saving throw. On a success, nothing happens. On a failure, the target is doomed to die and gains the following effects for up to 1 minute (concentration):
@@ -122,6 +126,13 @@ isCantrip: false
 author: Bhaal / Portfolio (Murder)
 location: Leatrux
 activation: action
+use: save
+save: conSave
+damage: 5d10
+damageType: necrotic
+onSave: half
+range: 60
+area: sphere 30
 ```
 
 As an action, you release a wave of necrotic energy from a point you can see within 60 feet. Choose up to six creatures within 30 feet of that point. Each must make a Constitution saving throw against your essence ability save DC, taking 5d10 necrotic damage on a failed save, or half as much on a successful one.
@@ -146,6 +157,10 @@ author: Bhaal / Portfolio (Murder)
 location: Leatrux
 activation: bonus action
 domain: bound
+use: save
+save: wisSave
+condition: Marked for Doom
+note: It lasts 24 hours; take it off when they pass.
 ```
 
 As a bonus action, you mark a single creature on the same plane for death, at any distance, while holding an object that belongs to it or blood from one of its relatives. The target must make a Wisdom saving throw. On a success, nothing happens and the object or blood is consumed.
@@ -174,6 +189,13 @@ isSpell: false
 isCantrip: true
 author: Cleric / Necromancy
 activation: action
+use: save
+save: wisSave
+damage: 1d8
+damageType: necrotic
+onSave: none
+range: 60
+note: 1d12 instead if it is missing any hit points.
 ```
 
 A creature within 60 feet takes 1d8 necrotic damage on a failed Wisdom save, or 1d12 if it's missing any hit points.
@@ -194,6 +216,12 @@ isSpell: false
 isCantrip: true
 author: Cleric (Death Domain) / Necromancy
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d10
+damageType: necrotic
+range: 5
+condition: Can't regain hit points 1
 ```
 
 A melee spell attack deals 1d10 necrotic damage, and the target can't regain hit points until the end of your next turn.
@@ -363,6 +391,12 @@ activation: on hit
 oncePerTurn: true
 domain: expansion
 domainText: It deals extra damage equal to your PB.
+use: effect
+save: wisSave
+damage: 1d6
+damageType: piercing
+condition: Disadvantage on next attack 1
+note: After your attack hits.
 ```
 
 You channel vitality through inflicting suffering. Once per turn, when you hit a creature with an attack, you can invoke barbed ethereal lashes to lacerate the foe, dealing an additional 1d6 piercing damage. The target must succeed on a Wisdom saving throw or have disadvantage on its next attack roll.
@@ -426,6 +460,13 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: Its range is 60 feet.
+use: save
+save: conSave
+damage: 6d6
+damageType: fire
+onSave: half
+range: 15
+note: Only on a bloodied creature. At 0 hit points from it, it dies.
 ```
 
 As an action, you can target one bloodied creature you can see within 15 feet of you. The target must make a Constitution saving throw, taking 6d6 fire damage on a failed save, or half as much damage on a successful one. If this damage reduces the target to 0 hit points, its heart is crushed and it dies instantly.
@@ -526,6 +567,9 @@ isCantrip: false
 author: Maiden of Pain (Loviatar)
 location: Leatrux
 activation: bonus action
+use: effect
+self: true
+condition: Crown of Agony 10
 ```
 
 As a bonus action, you wreathe yourself in a mantle of barbed needles and psychic torment for 1 minute. Any creature that hits you with a melee attack takes psychic damage equal to the damage dealt or 3d8 (whichever is lower), and cannot take reactions until the start of its next turn.
@@ -544,6 +588,13 @@ isSpell: false
 isCantrip: true
 author: Enchantment / Psionic
 activation: action
+use: save
+save: intSave
+damage: 1d6
+damageType: psychic
+onSave: none
+range: 60
+condition: -1d4 on next save 1
 ```
 
 A creature within 60 feet takes 1d6 psychic damage on a failed Intelligence save and subtracts 1d4 from its next saving throw.
@@ -589,6 +640,10 @@ location: Leatrux
 activation: bonus action
 domain: expansion
 domainText: The extra damage is 3d6 instead of 2d6.
+use: effect
+self: true
+condition: Assassin's Shroud 10
+note: Your first hit deals an extra 2d6 necrotic and ends it.
 ```
 
 As a bonus action, you cloak yourself in deceptive shadows for 1 minute. While cloaked, you make no sound when moving and leave behind neither physical footprints nor forensic trace. The first attack you hit while cloaked deals an extra 2d6 necrotic damage and ends the cloak.
@@ -610,6 +665,8 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: You have advantage on the Intimidation check.
+use: roll
+toHit: 1d20 + @intimidation
 ```
 
 As a bonus action, you can attempt an Intimidation check. If successful, the creature is unsettled and has disadvantage on saving throws against being frightened or charmed by you for 1 minute.
@@ -631,6 +688,11 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: Its save DC is 2 higher.
+use: save
+save: wisSave
+area: sphere 10
+condition: Frightened 1
+note: You also have advantage on Intimidation checks.
 ```
 
 Your fiery aura gives you a commanding presence. You can use your action to create a burst of heat and light, giving you advantage on Intimidation checks and causing those who fail a Wisdom saving throw to be frightened until the end of your next turn.

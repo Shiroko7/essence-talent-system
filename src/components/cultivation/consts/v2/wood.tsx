@@ -23,6 +23,7 @@ export const woodAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"save","save":"strSave","range":30,"condition":{"name":"Restrained"},"note":"Grappled instead, if you choose. Barriers make a 10-foot square of difficult terrain for 1 minute."},
   },
   {
     id: "wood_initiate_fertile_ground_resilience",
@@ -48,6 +49,7 @@ export const woodAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
+    table: {"use":"effect","damage":"4d4","damageType":"piercing","range":5,"note":"Used on the attacker that hit you in melee."},
   },
   {
     id: "wood_initiate_woodcraft",
@@ -97,6 +99,7 @@ export const woodAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
+    table: {"use":"effect","self":true,"condition":{"name":"Verdant Armor","rounds":10},"note":"Regain 1d6 hit points at the start of each of your turns while it lasts."},
   },
   {
     id: "wood_adept_needle_barrage",
@@ -110,6 +113,7 @@ export const woodAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"save","save":"dexSave","damage":"8d4","damageType":"piercing","onSave":"half","condition":{"name":"Speed halved","rounds":1}},
   },
   {
     id: "wood_adept_tree_form",
@@ -123,6 +127,7 @@ export const woodAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"effect","damage":"2 * @level","tempHp":true,"self":true,"condition":{"name":"Tree Form","rounds":10},"note":"AC 17, a +6 slam for 2d6 + 4 bludgeoning, and a rooted stance. Once per long rest."},
   }
 ];
 
@@ -137,6 +142,7 @@ export const woodCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d6","damageType":"piercing","range":30,"note":"A Large or smaller target is pulled 10 feet toward you."},
   },
   {
     id: "wood_cantrip_shillelagh",
@@ -148,6 +154,7 @@ export const woodCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "bonus action",
+    table: {"use":"effect","self":true,"condition":{"name":"Shillelagh","rounds":10},"note":"Your club or quarterstaff uses your spellcasting ability and deals a d8."},
   },
   {
     id: "wood_cantrip_root_grab",
@@ -159,6 +166,7 @@ export const woodCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "reaction",
+    table: {"use":"effect","range":5,"condition":{"name":"Speed -10 ft","rounds":1}},
   },
   {
     id: "v2_wood_druidcraft",

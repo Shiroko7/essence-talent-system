@@ -85,6 +85,13 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: save
+save: dexSave
+damage: 4d4
+damageType: bludgeoning
+onSave: none
+range: 30
+condition: Prone
 ```
 
 As an action, you hurl a barrage of pebbles at a creature within 30 feet. The target must make a Dexterity saving throw. On a failed save, the creature takes 4d4 bludgeoning damage and is knocked prone.
@@ -156,6 +163,10 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+range: 30
+condition: Restrained 10
+note: It makes a Strength save at the end of each of its turns, ending it on a success.
 ```
 
 As a bonus action, you cause hands of compacted earth to grasp a creature within 30 feet, restraining it for 1 minute. The restrained creature can make a Strength saving throw at the end of each of its turns, ending the effect on a success.
@@ -174,6 +185,10 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Stone Armor 10
+note: Resistance to bludgeoning, piercing and slashing.
 ```
 
 As a bonus action, you can encase yourself in a layer of stone, granting you resistance to bludgeoning, piercing, and slashing damage for 1 minute.
@@ -227,6 +242,9 @@ isCantrip: false
 author: Shadow Sect
 location: Sirius
 activation: action
+use: effect
+self: true
+condition: Immovable Mountain 10
 ```
 
 For 1 minute, you become an unyielding force:
@@ -269,6 +287,10 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
+use: effect
+damage: 1d10 + @conMod
+tempHp: true
+self: true
 ```
 
 As a reaction, a surge of earth magic momentarily hardens your form. You gain temporary hit points equal to 1d10 + your Constitution modifier.
@@ -287,6 +309,11 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: bonus action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d6 + @castMod
+damageType: bludgeoning
+range: 60
 ```
 
 Up to three pebbles you touch become weapons for ranged spell attacks, each dealing 1d6 + your spellcasting modifier bludgeoning damage.

@@ -17,6 +17,13 @@ isCantrip: false
 author: Lesbian Dragons
 location: Leatrux
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+save: conSave
+damage: 6d6
+damageType: radiant and poison
+range: 60
+condition: Blinded and poisoned 1
 ```
 
 As an action, you fire a beam of toxic moonlight at a creature within 60 feet. Make a ranged spell attack:
@@ -40,6 +47,8 @@ isCantrip: false
 author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Leatrux
 activation: reaction
+use: roll
+toHit: 2d8 + @castMod
 ```
 
 As a reaction when you or creatures within 30 feet are subjected to a Dexterity saving throw against an ability that deals damage, you summon a protective wave of water guided by lunar force. All affected creatures reduce the damage taken by 2d8 + your spellcasting modifier. The water then dissipates harmlessly.
@@ -60,6 +69,14 @@ author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Leatrux
 domain: bound
 activation: action
+use: save
+save: dexSave
+damage: 9d8
+damageType: radiant and cold
+onSave: half
+range: 120
+condition: Restrained 1
+note: At 50 hit points or fewer after it, a failed Constitution save petrifies it.
 ```
 
 As an action, you target one creature within 120 feet. A pillar of concentrated moonlight descends, requiring a Dexterity saving throw against your essence ability save DC:
@@ -84,6 +101,15 @@ isCantrip: false
 author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Leatrux
 activation: action
+use: save
+save: conSave
+damage: 6d8
+damageType: radiant
+onSave: half
+range: 150
+area: sphere 30
+duration: 10
+condition: Lifted 1
 ```
 
 As an action, you target a point within 150 feet. A cylinder of swirling, moonlight-infused winds erupts in a 30-foot radius and 60-foot height for 1 minute.
@@ -116,6 +142,14 @@ location: Leatrux
 domain: restore
 domainText: You can use it as a bonus action instead.
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+save: conSave
+damage: 1d4 + 1
+damageType: radiant
+range: 150
+condition: Blinded 1
+note: Up to three sabers; use it once for each.
 ```
 
 As an action, launch up to three crescent-shaped energy blades that travel up to 150 feet. The sabers curve around cover, ignoring half and three-quarters cover.
@@ -514,6 +548,13 @@ location: Leatrux
 activation: action
 domain: expansion
 domainText: The cone is 60 feet.
+use: save
+save: dexSave
+damage: 3d6
+damageType: radiant
+onSave: half
+area: cone 15
+condition: Disadvantage on next attack 1
 ```
 
 As an action, you fling a spray of tiny shooting stars in a 15-foot cone. Each creature there makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 3d6 radiant damage and has disadvantage on its next attack roll before the end of its next turn. On a success, it takes half as much damage only.
@@ -534,6 +575,9 @@ author: Selûne
 location: Leatrux
 activation: bonus action
 concentration: true
+use: effect
+self: true
+condition: Phases of the Moon 4
 ```
 
 As a bonus action, you mark yourself with the rising moon for up to 1 minute. You start at New Moon and move to the next phase at the end of each of your turns, other than the turn you mark yourself. You keep what each earlier phase gave you. The technique ends at the end of your Full Moon turn.
@@ -559,6 +603,13 @@ location: Leatrux
 domain: expansion
 domainText: You choose which creatures in the area it affects.
 activation: action
+use: save
+save: dexSave
+damage: 6d8
+damageType: radiant
+onSave: half
+range: 120
+area: sphere 20
 ```
 
 As an action, a globe of chilling moonlight explodes in a 20-foot-radius sphere centered on a point within 120 feet. Each creature there makes a Dexterity saving throw against your essence ability save DC, taking 6d8 radiant damage on a failure or half as much on a success. Magical darkness in the area ends.
@@ -579,6 +630,9 @@ author: Selûne
 location: Leatrux
 domain: bound
 activation: bonus action
+use: effect
+self: true
+condition: Full Moon 10
 ```
 
 As a bonus action on your Consecrated Ground, you flood the entire domain with moonlight for 1 minute. While it shines, nothing there can stay hidden: no creature can benefit from the Invisible condition or hide, illusions are visibly false, magical darkness ends, creatures on the Ethereal Plane are visible, and shapechangers return to their true form and can't change shape. Any number of allies you can see there are exempt from any of these effects you choose.
@@ -598,6 +652,12 @@ isCantrip: false
 author: Selûne
 location: Leatrux
 activation: action
+use: effect
+damage: 10 * @level
+tempHp: true
+self: true
+condition: Great Wolf of Selune 600
+note: The wolf's hit points; when they run out, you revert.
 ```
 
 As an action, you transform into the Great Wolf of Selûne, a Huge celestial wolf, for 1 hour, or until you revert as a bonus action. You use the statistics below, but you keep your Intelligence, Wisdom, and Charisma scores, your personality, and your memories.
@@ -635,6 +695,13 @@ isSpell: false
 isCantrip: true
 author: Kobold Press Deep Magic
 activation: action
+use: save
+save: chaSave
+damage: 1d8
+damageType: radiant
+onSave: none
+range: 60
+area: cube 5
 ```
 
 A mote of starlight explodes in a 5-foot cube within 60 feet for 1d8 radiant damage on a failed Charisma save.
@@ -820,6 +887,9 @@ location: Leatrux
 domain: expansion
 domainText: You're one size larger, and your reach is 10 feet longer.
 activation: bonus action
+use: effect
+self: true
+condition: Moonbound Form 600
 ```
 
 As a bonus action, you take the hybrid shape of a wolf for 1 hour, or until you end it (no action required) or are knocked unconscious. Your speed increases by 15 feet, your unarmed strikes become claws and fangs that deal 2d8 slashing or piercing damage, and your carrying capacity and the weight you can push, drag, or lift are doubled.
@@ -859,6 +929,9 @@ location: Leatrux
 domain: expansion
 domainText: The range is 5 miles.
 activation: bonus action
+use: effect
+range: 60
+condition: Scented 600
 ```
 
 As a bonus action, you take the scent of a creature you can see or smell. For 1 hour, you know the direction and distance to it while it's within 1 mile of you.
@@ -880,6 +953,10 @@ location: Leatrux
 domain: expansion
 domainText: The range is 300 feet.
 activation: bonus action
+use: effect
+self: true
+condition: Selune's Pack 1
+note: You and allies within 120 feet have advantage on saves.
 ```
 
 As a bonus action, you howl. You and each ally within 120 feet of you who can hear you have advantage on saving throws until the start of your next turn.

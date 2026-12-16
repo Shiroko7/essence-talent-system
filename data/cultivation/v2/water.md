@@ -35,6 +35,10 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Ice Form 10
+note: Resistance to cold and fire; speed -10 feet.
 ```
 
 As a bonus action, you can turn your body into ice for 1 minute. You gain resistance to cold and fire damage and your movement speed is reduced by 10 feet.
@@ -56,6 +60,12 @@ isCantrip: false
 author: Selûne
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d8 + @castMod
+damageType: cold
+range: 10
+note: The clone's melee attack. Its ranged attack deals 1d6 + your spellcasting modifier cold at 60 feet.
 ```
 
 As a bonus action, you summon a Water Clone in an unoccupied space you can see within 30 feet. The clone lasts for 1 minute or until destroyed. The clone is linked to your senses, allowing you to cast spells through it as if you were in its space.
@@ -87,6 +97,10 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: effect
+area: sphere 20
+duration: 10
+note: Creatures in it regain 1 hit point at the start of each of their turns.
 ```
 
 As an action, you create a 20-foot radius of gentle rain centered on you that lasts for a number of rounds equal to your maximum Water essences. At the start of each of their turns while in the rain, they regain 1 hit point.
@@ -129,6 +143,10 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: effect
+damage: 3d8 + @castMod
+heal: true
+area: sphere 30
 ```
 
 You can summon a powerful wave of water that heals and revitalizes. As an action, you create a wave that washes over allies in a 30-foot radius, restoring hit points equal to 3d8 + your spellcasting ability modifier.
@@ -148,6 +166,11 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
+use: effect
+damage: 10 + @castMod
+tempHp: true
+self: true
+note: Ten temporary hit points for each level of the slot spent; add 10 for each level above the first.
 ```
 
 As a reaction, you can spend one spell slot and encase yourself in a barrier of ice, granting you temporary hit points equal to ten times the spell level used plus your spell casting modifier. This lasts for 1 hour.
@@ -206,6 +229,13 @@ isCantrip: false
 author: Selûne
 location: Phudara / Isle of Whispers
 activation: reaction
+use: save
+save: dexSave
+damage: floor(@maxHp / 4)
+damageType: cold
+onSave: half
+range: 60
+area: sphere 10
 ```
 
 As a reaction, you can cause one of your Water Clones to detonate in a 10-foot radius burst of frigid water. Each creature in range must make a Dexterity saving throw, taking cold damage equal to half the clone's maximum hit points on a failed save, or half as much on a successful one.
@@ -229,6 +259,10 @@ isCantrip: false
 author: Kwon Jae-Hwan
 location: Sirius
 activation: action
+use: effect
+self: true
+condition: Aura of the Deep Bulwark 10
+note: You and friendly creatures within 120 feet resist fire and force damage.
 ```
 
 As an action, you radiate a massive, pressurized sphere of dampening aqueous vapor extending from you in a 120-foot radius for 1 minute.
@@ -275,6 +309,13 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+use: save
+save: conSave
+damage: 1d6
+damageType: cold
+onSave: none
+range: 60
+condition: Disadvantage on next attack 1
 ```
 
 A creature within 60 feet takes 1d6 cold damage on a failed Constitution save and has disadvantage on its next weapon attack.
@@ -294,6 +335,12 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d8
+damageType: cold
+range: 60
+condition: Speed -10 ft 1
 ```
 
 A ranged spell attack within 60 feet deals 1d8 cold damage and reduces the target's speed by 10 feet until your next turn.

@@ -11,6 +11,7 @@ export const shadowAbilities = [
     author: "Shadow Sect",
     location: "Sirius",
     activation: "action",
+    table: {"use":"save","save":"chaSave","damage":"10d10","damageType":"fire and necrotic","onSave":"half","range":60,"condition":{"name":"Unconscious","rounds":1},"note":"On a success it takes only the fire half."},
   },
   {
     id: "void_adept_netherdark_fist_ii",
@@ -81,6 +82,7 @@ export const shadowAbilities = [
     series: "netherdark_fist",
     stage: 1,
     stages: "add",
+    table: {"use":"save","save":"chaSave","damage":"2d10","damageType":"force","onSave":"half"},
   },
   {
     id: "wind_adept_umbral_form",
@@ -94,6 +96,7 @@ export const shadowAbilities = [
     author: "Kwon Jae-Hwan",
     location: "Sirius",
     activation: "bonus action",
+    table: {"use":"effect","self":true,"condition":{"name":"Umbral Form","rounds":100}},
   },
   {
     id: "void_adept_armor_of_darkness",
@@ -107,6 +110,7 @@ export const shadowAbilities = [
     author: "Portfolio (Darkness / Shar)",
     location: "Leatrux",
     activation: "action",
+    table: {"use":"effect","self":true,"condition":{"name":"Armor of Darkness (+2 AC)","rounds":600}},
   },
   {
     id: "void_adept_darkbolt",
@@ -121,6 +125,7 @@ export const shadowAbilities = [
     location: "Leatrux",
     activation: "action",
     concentration: true,
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"5d8","damageType":"force","range":120,"condition":{"name":"Silenced","rounds":10}},
   },
   {
     id: "void_grandmaster_netherdark_fist_iv",
@@ -164,6 +169,7 @@ export const shadowAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"effect","self":true,"condition":{"name":"Echoing Footsteps","rounds":100}},
   }
 ];
 

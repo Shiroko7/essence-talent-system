@@ -11,6 +11,7 @@ export const undertowAbilities = [
     author: "Yhal'etsu",
     location: "Sirius / Forbidden Sea",
     activation: "bonus action",
+    table: {"use":"save","save":"conSave","area":{"shape":"circle","size":10},"duration":1,"condition":{"name":"Blinded","rounds":1}},
   },
   {
     id: "undertow_initiate_siphon_jet",
@@ -54,6 +55,7 @@ export const undertowAbilities = [
     activation: "action",
     domain: "expansion",
     domainText: "Its damage dice are d12s.",
+    table: {"use":"save","save":"strSave","damage":"3d8","damageType":"bludgeoning","onSave":"half","range":30,"condition":{"name":"Grappled","rounds":10}},
   },
   {
     id: "undertow_adept_ink_jet",
@@ -69,6 +71,7 @@ export const undertowAbilities = [
     activation: "reaction",
     domain: "expansion",
     domainText: "You move up to your full speed instead.",
+    table: {"use":"save","save":"dexSave","range":10,"condition":{"name":"Blinded","rounds":1}},
   },
   {
     id: "undertow_adept_drag_below",
@@ -82,6 +85,7 @@ export const undertowAbilities = [
     author: "Yhal'etsu",
     location: "Sirius / Forbidden Sea",
     activation: "action",
+    table: {"use":"save","save":"strSave","damage":"4d10","damageType":"bludgeoning","onSave":"half","range":15,"condition":{"name":"Can't breathe","rounds":1}},
   },
   {
     id: "undertow_adept_anglers_lure",
@@ -97,6 +101,7 @@ export const undertowAbilities = [
     activation: "action",
     domain: "expansion",
     domainText: "Creatures that can't be charmed are affected too.",
+    table: {"use":"save","save":"wisSave","range":60,"area":{"shape":"circle","size":30},"duration":10,"condition":{"name":"Lured","rounds":1}},
   },
   {
     id: "undertow_master_krakens_grasp",
@@ -110,6 +115,7 @@ export const undertowAbilities = [
     author: "Yhal'etsu",
     location: "Sirius / Forbidden Sea",
     activation: "action",
+    table: {"use":"save","save":"strSave","damage":"6d10","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"circle","size":20},"condition":{"name":"Restrained"}},
   },
   {
     id: "undertow_master_drowning_grip",
@@ -136,6 +142,7 @@ export const undertowAbilities = [
     location: "Sirius / Forbidden Sea",
     activation: "bonus action",
     domain: "bound",
+    table: {"use":"effect","damage":"3d8","damageType":"bludgeoning","note":"Each creature of your choice in your domain, at initiative count 20; use it once for each."},
   }
 ];
 
@@ -151,6 +158,7 @@ export const undertowCantrips = [
     isCantrip: true,
     author: "Kobold Press Expanding Codex",
     activation: "action",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","save":"dexSave","damage":"1d6","damageType":"poison","range":30,"condition":{"name":"Blinded","rounds":1}},
   },
   {
     id: "v2_undertow_water_whip",
@@ -163,6 +171,7 @@ export const undertowCantrips = [
     isCantrip: true,
     author: "Heliana's Guide to Monster Hunting",
     activation: "action",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d6","damageType":"slashing","range":60,"note":"On a failed Strength save it is pulled 10 feet toward the water."},
   }
 ];
 

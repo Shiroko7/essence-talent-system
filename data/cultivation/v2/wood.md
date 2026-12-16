@@ -50,6 +50,11 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: save
+save: strSave
+range: 30
+condition: Restrained
+note: Grappled instead, if you choose. Barriers make a 10-foot square of difficult terrain for 1 minute.
 ```
 
 You gain the ability to manipulate vines and roots within 30 feet of you.
@@ -89,6 +94,11 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
+use: effect
+damage: 4d4
+damageType: piercing
+range: 5
+note: Used on the attacker that hit you in melee.
 ```
 
 When a creature hits you with a melee attack, you can use your reaction to cause thorns to erupt from your skin. The attacker takes 4d4 piercing damage.
@@ -158,6 +168,10 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Verdant Armor 10
+note: Regain 1d6 hit points at the start of each of your turns while it lasts.
 ```
 
 As a bonus action, you encase yourself in a layer of living wood and leaves for 1 minute. At the start of each of your turns while this armor is active, you regain hit points equal to 1d6.
@@ -176,6 +190,12 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: save
+save: dexSave
+damage: 8d4
+damageType: piercing
+onSave: half
+condition: Speed halved 1
 ```
 
 You unleash a torrent of wooden needles that streak toward one creature you can see within range. The target must make a Dexterity saving throw:
@@ -196,6 +216,12 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: effect
+damage: 2 * @level
+tempHp: true
+self: true
+condition: Tree Form 10
+note: AC 17, a +6 slam for 2d6 + 4 bludgeoning, and a rooted stance. Once per long rest.
 ```
 
 You can use your action to transform into a treelike creature for 1 minute or until you use your action to revert to your normal form (usable once per long rest).
@@ -220,6 +246,12 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d6
+damageType: piercing
+range: 30
+note: A Large or smaller target is pulled 10 feet toward you.
 ```
 
 A thorny vine makes a melee spell attack within 30 feet for 1d6 piercing damage and pulls a Large or smaller target 10 feet toward you.
@@ -238,6 +270,10 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: bonus action
+use: effect
+self: true
+condition: Shillelagh 10
+note: Your club or quarterstaff uses your spellcasting ability and deals a d8.
 ```
 
 For 1 minute your club or quarterstaff uses your spellcasting ability for attacks and deals a d8 force or normal damage.
@@ -256,6 +292,9 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: reaction
+use: effect
+range: 5
+condition: Speed -10 ft 1
 ```
 
 As a reaction to a creature provoking your opportunity attack, roots reduce its speed by 10 feet until your next turn.

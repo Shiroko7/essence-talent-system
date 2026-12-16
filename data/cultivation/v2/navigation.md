@@ -95,6 +95,10 @@ location: Leatrux
 domain: expansion
 domainText: It works within 1 mile.
 activation: action
+use: save
+save: conSave
+range: 60
+condition: Zenith Mark 600
 ```
 
 As an action, you set a tiny star circling a creature you can see within 60 feet. It makes a Constitution saving throw against your essence ability save DC, and a willing creature can choose to fail. On a failure, the star stays with it and marks it for 1 hour: while it's within 1,000 feet of you, you know the direction to it. When you set the mark, choose whether the star shines, shedding bright light in a 10-foot radius and dim light for an additional 10 feet, or stays hidden, so that only you can perceive it.
@@ -159,6 +163,11 @@ domain: expansion
 domainText: If the attack misses, the target still takes half damage.
 activation: attack
 oncePerTurn: true
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 3d6 + @castMod
+damageType: radiant
+range: 120
 ```
 
 When you take the Attack action, you can replace one ranged weapon attack with a shooting star: make a ranged spell attack against a creature within 120 feet. The star curves around anything in its way, so the attack ignores half and three-quarters cover, and even total cover if there's an open path to the target within range. On a hit, it takes 3d6 + your essence ability modifier radiant damage.
@@ -216,6 +225,9 @@ isCantrip: false
 author: Selûne
 location: Leatrux
 activation: bonus action
+use: effect
+self: true
+condition: Safest Course 1
 ```
 
 As a bonus action, you read the safest course and move up to your speed. This movement doesn't provoke opportunity attacks, and difficult terrain doesn't slow it. If your route would enter a trap or hazard you don't know about, the DM tells you before you reach it, and you can choose another route.
@@ -257,6 +269,14 @@ domain: expansion
 domainText: You choose which creatures the lines ignore.
 activation: action
 concentration: true
+use: save
+save: dexSave
+damage: 5d8
+damageType: radiant
+onSave: half
+area: line 30
+duration: 10
+note: Five lines; place one for each.
 ```
 
 As an action, you trace a constellation: five 30-foot lines of burning starlight, each starting at you or at the end of an earlier line, all within 150 feet of you. They last for up to 1 minute and don't harm you. A creature that starts its turn on a line or crosses one on its turn makes a Dexterity saving throw against your essence ability save DC, taking 5d8 radiant damage on a failure or half as much on a success. A creature makes this save only once per turn, however many lines it touches.
@@ -276,6 +296,9 @@ isCantrip: false
 author: Selûne
 location: Leatrux
 activation: action
+use: effect
+area: line 120x10
+duration: 100
 ```
 
 As an action, you lay a 10-foot-wide road of starlight from a point within 30 feet, running up to 120 feet in a straight line, level or sloping up to 45 degrees. It hangs in the air without support and lasts 10 minutes. You and your allies can walk on it, and it bears any weight, so a ship can sail it and a wagon can roll along it. Other creatures and objects pass through it.
@@ -298,6 +321,14 @@ author: Selûne
 location: Leatrux
 domain: bound
 activation: bonus action
+use: save
+save: dexSave
+damage: 5d8
+damageType: radiant
+onSave: half
+range: 300
+area: sphere 10
+note: Up to three tears each round; use it once for each.
 ```
 
 Named for the trail of glittering shards that follows Selûne's moon across the sky. As a bonus action on your Consecrated Ground, you bare the night sky for 1 minute, whatever the hour and even through stone.
@@ -381,6 +412,12 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB 2024)
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d8
+damageType: radiant
+range: 60
+condition: Glowing 1
 ```
 
 A ranged spell attack within 60 feet deals 1d8 radiant damage. Until the end of your next turn, the target glows and can't benefit from the Invisible condition.

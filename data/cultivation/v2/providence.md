@@ -16,6 +16,9 @@ isSpell: false
 isCantrip: true
 author: Cleric / Necromancy
 activation: action
+use: effect
+range: 15
+condition: Stable
 ```
 
 A creature within 15 feet at 0 hit points becomes stable.
@@ -55,6 +58,11 @@ isCantrip: false
 author: Ilmater / Portfolio (Endurance)
 location: Leatrux
 activation: action
+use: effect
+damage: 1d4
+tempHp: true
+range: 5
+note: It may repeat a save against being poisoned or one level of exhaustion.
 ```
 
 As an action, you touch a willing creature, granting it immediate relief from minor physical burdens. The target gains **1d4 temporary hit points** and can immediately repeat a saving throw against one condition affecting it: **poisoned** or **one level of exhaustion**. If the target succeeds, the condition or exhaustion level ends.
@@ -75,6 +83,9 @@ author: Ilmater / Portfolio (Endurance)
 location: Leatrux
 activation: action
 concentration: true
+use: effect
+range: 60
+condition: Boon of Fortitude 10
 ```
 
 As an action, choose one creature you can see within 60 feet. For up to 1 minute, the target gains **advantage on saving throws against the frightened and charmed conditions**.
@@ -98,6 +109,11 @@ isCantrip: false
 author: Ilmater / Portfolio (Endurance)
 location: Leatrux
 activation: action
+use: effect
+damage: 10d10
+heal: true
+range: 5
+note: You take necrotic damage equal to half of it.
 ```
 
 As an action, you touch a living, willing creature. The target instantly regains **10d10 hit points**. You take **necrotic damage equal to half the number of hit points restored**. If this damage reduces you to 0 hit points, you immediately stabilize, but you gain **one level of exhaustion**.
@@ -118,6 +134,11 @@ author: Ilmater / Portfolio (Endurance)
 location: Leatrux
 activation: action
 concentration: true
+use: effect
+damage: 40
+tempHp: true
+range: 5
+condition: Endurance of Ilmater 10
 ```
 
 As an action, you touch a willing creature, which gains **40 temporary hit points** for up to 1 minute. While the target has these temporary hit points, it has **advantage on Strength and Constitution saving throws**, and **advantage on death saving throws**.
@@ -140,6 +161,10 @@ author: Mario (Ilmater's Chosen)
 location: Leatrux
 concentration: true
 activation: action
+use: effect
+self: true
+condition: Martyr's Flame Aura 10
+note: Allies within 30 feet resist fire, and gain 2d6 + your Charisma modifier temporary hit points as they enter it or start their turn in it.
 ```
 
 You wreathe yourself in holy fire for up to 1 minute (requires concentration), creating a 30-foot protective aura centered on you:
@@ -163,6 +188,10 @@ isCantrip: false
 author: Mario (Ilmater's Chosen)
 location: Leatrux
 activation: action
+use: effect
+self: true
+condition: Unyielding Force 10
+note: Up to six creatures within 60 feet each end one condition and have advantage against it for 1 minute.
 ```
 
 A cleansing wind sweeps from you to creatures within 60 feet. Choose up to six targets:
@@ -190,6 +219,9 @@ isCantrip: true
 author: Cleric / Divination
 activation: action
 concentration: true
+use: effect
+range: 5
+condition: Guidance (+1d4) 10
 ```
 
 A willing creature you touch adds 1d4 to ability checks with one skill you choose, for up to 1 minute.
@@ -211,6 +243,9 @@ isCantrip: true
 author: Cleric / Abjuration
 activation: action
 concentration: true
+use: effect
+range: 5
+condition: Resistance (-1d4) 10
 ```
 
 A willing creature you touch reduces damage of one type you choose by 1d4, once per turn, for up to 1 minute.
@@ -336,6 +371,14 @@ author: Ilmater / Portfolio (Endurance)
 location: Leatrux
 activation: action
 concentration: true
+use: save
+save: wisSave
+damage: 4d10
+damageType: necrotic
+onSave: half
+range: 120
+condition: Stunned 1
+note: The first save has disadvantage. It repeats the save each turn for up to 4 rounds.
 ```
 
 As an action, you strike one creature you can see within 120 feet with a beam of gray energy. The target makes a **Wisdom saving throw with disadvantage**. On a failed save, the target takes **4d10 necrotic damage** and is **stunned by blinding pain** until the start of your next turn. On a successful save, the target takes half damage and is not stunned, and the effect ends.

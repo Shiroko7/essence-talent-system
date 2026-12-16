@@ -11,6 +11,7 @@ export const loveAbilities = [
     author: "Cyric (source technique; emotional manipulation)",
     location: "Leatrux",
     activation: "action",
+    table: {"use":"save","save":"chaSave","range":5,"condition":{"name":"Attraction or Disdain","rounds":600}},
   },
   {
     id: "water_adept_tide_of_emotions",
@@ -24,6 +25,7 @@ export const loveAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"save","save":"wisSave","area":{"shape":"circle","size":30},"condition":{"name":"Overwhelmed","rounds":600}},
   }
 ];
 
@@ -40,6 +42,7 @@ export const loveCantrips = [
     author: "Enchantment / Emotional influence",
     activation: "action",
     concentration: true,
+    table: {"use":"save","save":"wisSave","range":10,"condition":{"name":"Charmed","rounds":10}},
   },
   {
     id: "torment_cantrip_vicious_mockery",
@@ -52,6 +55,7 @@ export const loveCantrips = [
     isCantrip: true,
     author: "Enchantment / Torment",
     activation: "action",
+    table: {"use":"save","save":"wisSave","damage":"1d6","damageType":"psychic","onSave":"none","range":60,"condition":{"name":"Disadvantage on next attack","rounds":1}},
   }
 ];
 

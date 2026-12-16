@@ -89,15 +89,19 @@ export interface AbilityTable {
   use?: 'attack' | 'save' | 'effect' | 'roll';
   /** attack: the roll to hit; roll: what is rolled. */
   toHit?: string;
-  /** save: the difficulty (the table's own default is the spell save DC). */
+  /** save, or an attack's save on a hit: the difficulty (the table's own default is the spell save DC). */
   dc?: string;
-  /** save: the stat the target rolls. */
+  /** save: the stat the target rolls. An attack or an effect with one asks it of a creature it lands on, against its condition. */
   save?: string;
   /** attack, save, effect: what it takes off, or gives back with heal. */
   damage?: string;
   damageType?: string;
   onSave?: 'half' | 'none';
   heal?: true;
+  /** effect: gives the damage as temporary hit points instead. */
+  tempHp?: true;
+  /** effect: used on its user, with no target to pick. */
+  self?: true;
   /** Range in feet. */
   range?: number;
   /** save, effect: the area it covers, in feet. */
@@ -106,6 +110,8 @@ export interface AbilityTable {
   duration?: number;
   /** A condition it puts on those it lands on, and for how many rounds. */
   condition?: { name: string; rounds?: number };
+  /** What the table cannot work out by itself, shown with it ("1d12 instead if it is missing hit points"). */
+  note?: string;
 }
 
 /** A sub-theme within a path, such as Alchemy's poisons or Water's ice. */

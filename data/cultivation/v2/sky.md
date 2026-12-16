@@ -15,6 +15,11 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: save
+save: conSave
+area: sphere 10
+condition: Deafened 10
+note: A failure also pushes it 10 feet away.
 ```
 
 You can let out a powerful roar that creates a shockwave, forcing all creatures within 10 feet to make a Constitution saving throw or be pushed 10 feet away from you and become deafened for 1 minute.
@@ -69,6 +74,12 @@ isCantrip: false
 author: Lei Zhen
 location: Phudara / Isle of Whispers
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 5d12
+damageType: lightning
+range: 60
+condition: No reactions 1
 ```
 
 You hurl a javelin of pure lightning at a target within 60 feet. Make a ranged spell attack:
@@ -88,6 +99,13 @@ isCantrip: false
 author: Nethan (Nilo's Father)
 location: Leatrux
 activation: action
+use: save
+save: dexSave
+damage: 3d8
+damageType: lightning
+onSave: half
+range: 120
+note: On a failure it leaps to another creature within 30 feet; use it again on that one.
 ```
 
 Choose a creature within 120 feet. The target must make a Dexterity saving throw, taking 3d8 lightning damage on a failed save, or half as much on a successful one.
@@ -129,6 +147,11 @@ isCantrip: false
 author: Lei Zhen
 location: Phudara / Isle of Whispers
 activation: on hit
+use: effect
+damage: 2d12
+damageType: lightning
+range: 5
+note: After your melee attack hits.
 ```
 
 When you hit a creature with a melee attack, you can choose to deal an extra 2d12 lightning damage.
@@ -148,6 +171,12 @@ isSpell: false
 isCantrip: true
 author: Evocation / Tempest
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d8
+damageType: lightning
+range: 5
+condition: No opportunity attacks 1
 ```
 
 A melee spell attack deals 1d8 lightning damage, and the target can't make opportunity attacks until its next turn.
@@ -170,6 +199,9 @@ isCantrip: false
 author: Lei Zhen
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Lightning Step 1
 ```
 
 As a bonus action, you can harness the power of lightning to enhance your movement. Your jump distance is tripled, and your movement does not provoke opportunity attacks until the end of your turn.
@@ -205,6 +237,12 @@ isCantrip: false
 author: Nethan (Nilo's Father)
 location: Leatrux
 activation: action
+use: effect
+range: 90
+area: cube 30
+duration: 10
+condition: Caged 10
+note: Speed halved and no reactions inside. Passing through the bars deals 4d10 lightning.
 ```
 
 You conjure a crackling triangular cage of lightning in a 30-foot area centered on a point within 90 feet, lasting for 1 minute:
@@ -286,6 +324,9 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+area: sphere 30
+condition: Calm Breeze 100
 ```
 
 You can use a bonus action to create a soothing breeze that relaxes and calms creatures within a 30-foot radius, providing them with advantage on saving throws against being frightened or charmed. This effect lasts for 10 minutes.
@@ -306,6 +347,10 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: save
+save: conSave
+area: sphere 30
+condition: Stunned 1
 ```
 
 You can use an action to make a sudden, loud noise, creating a brief but intense thunderclap that can be heard up to 300 feet away. Creatures within 30 feet of you must make a Constitution saving throw or be stunned until the end of your next turn.
@@ -324,6 +369,10 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
+use: effect
+self: true
+condition: Wind Barrier 1
+note: +2 AC and saves; attacks against you have disadvantage.
 ```
 
 As a reaction to being targeted by an attack or harmful spell, you can summon a barrier of wind around you. You gain a +2 bonus to AC and saving throws until the start of your next turn. Additionally, attacks against you have disadvantage.
@@ -376,6 +425,10 @@ isSpell: false
 isCantrip: true
 author: Transmutation / Wind
 activation: action
+use: save
+save: strSave
+range: 30
+note: On a failure it is pushed 5 feet.
 ```
 
 You push a Medium or smaller creature 5 feet on a failed Strength save, push a small object 10 feet, or make a harmless gust within 30 feet.
@@ -528,6 +581,12 @@ isSpell: false
 isCantrip: true
 author: Cleric / Evocation
 activation: action
+use: save
+save: conSave
+damage: 1d6
+damageType: thunder
+onSave: none
+area: sphere 5
 ```
 
 Each creature within 5 feet of you takes 1d6 thunder damage on a failed Constitution save.
@@ -588,6 +647,10 @@ author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: free
 oncePerTurn: true
+use: effect
+self: true
+condition: Wind Sprint
+note: Lasts as many rounds as your proficiency bonus.
 ```
 
 You can double your movement speed for a number of rounds equal to your proficiency bonus.
@@ -606,6 +669,9 @@ isCantrip: false
 author: Wang Tianbao (Shadow Sect)
 location: Sirius
 activation: reaction
+use: effect
+self: true
+condition: Wind Form 1
 ```
 
 As a reaction, you dissolve into wind until the start of your next turn, passing through solid objects, becoming immune to nonmagical slashing, piercing, and bludgeoning damage and resistant to magical slashing, piercing, and bludgeoning damage.

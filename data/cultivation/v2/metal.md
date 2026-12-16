@@ -74,6 +74,9 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Keen Edge (+1) 600
 ```
 
 As a bonus action, you can temporarily sharpen a weapon or ammunition, granting it a +1 bonus to attack and damage rolls for the next hour.
@@ -133,6 +136,10 @@ isSpell: false
 isCantrip: false
 activation: action
 concentration: true
+use: effect
+self: true
+condition: Loom of the Bronze Conduit 100
+note: Linked creatures speak telepathically.
 ```
 
 As an action, you weave a Loom: bronze threads that tie you to willing creatures within 30 feet whose names you know, up to a number equal to your proficiency bonus. You and they are the linked creatures. For up to 10 minutes, every linked creature can speak telepathically with any other linked creature. A creature that understands no language can't use the telepathy.
@@ -157,6 +164,10 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: effect
+self: true
+condition: Enhanced Armor 600
+note: Resistance to the damage type you chose while you wear armor.
 ```
 
 You can spend 10 minutes to reinforce any armor. For the next hour, you gain resistance to one type of damage (chosen when you use this ability) while wearing armor.
@@ -175,6 +186,8 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
+use: roll
+toHit: 1d10 + @conMod
 ```
 
 As a reaction when you are hit by an attack, you can create a magnetic field that reduces the damage by 1d10 + your Constitution modifier. If the attacker is wielding a metal weapon, they must make a Strength saving throw or be disarmed.
@@ -193,6 +206,12 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: save
+save: dexSave
+damage: 7d6
+damageType: slashing
+onSave: half
+area: sphere 30
 ```
 
 As an action, you can create a whirlwind of metallic shards in a 30-foot radius around you. Each creature within the area must make a Dexterity saving throw, taking 7d6 slashing damage on a failed save, or half as much damage on a successful one.
@@ -211,6 +230,12 @@ isCantrip: false
 author: Min Gyu
 location: Sirius
 activation: action
+use: effect
+damage: 10 * @prof + 10
+tempHp: true
+self: true
+condition: Gem Cocoon
+note: Speed 0, no actions or reactions while the temporary hit points last.
 ```
 
 As an action, you lock yourself into an immovable, crystalline gem-like shell, gaining temporary hit points equal to 10 × your proficiency bonus + 10. While you possess any of these temporary hit points, your speed is 0, you cannot move or be moved by external forces, and you cannot take actions or reactions. You can dismiss this ability at will on your turn (no action required), losing any remaining temporary hit points. When this ability ends or when the temporary hit points are reduced to 0, you immediately regain normal movement and actions.
@@ -229,6 +254,9 @@ isPassive: false
 isSpell: false
 isCantrip: false
 activation: bonus action
+use: effect
+self: true
+condition: Shared Senses 1
 ```
 
 Any linked creature can use a bonus action to see and hear through another linked creature's senses until the start of its next turn, and it gains any special senses that creature has.
@@ -249,6 +277,14 @@ isCantrip: false
 author: Shadow Sect
 location: Sirius
 activation: action
+use: save
+save: chaSave
+damage: 2d8
+damageType: force
+onSave: half
+range: 60
+condition: Restrained
+note: 2d8 for each karmic debt you discern (up to 18d8); roll the rest by hand. You gain the damage dealt as temporary hit points.
 ```
 
 As an action, target a creature within 60 feet to make a Charisma saving throw. The creature takes 2d8 force damage per karmic debt you discern (up to a maximum of 18d8):
@@ -271,6 +307,11 @@ isCantrip: false
 author: Min Gyu
 location: Sirius
 activation: action
+use: effect
+damage: 10 * @prof + 10
+tempHp: true
+range: 5
+note: Resistance to all damage while it has them.
 ```
 
 As an action, you touch a construct, object, structure, or magical wall or barrier (such as a door, vehicle, fortification, or a wall or barrier created by a spell). The target gains temporary hit points equal to 10 × your proficiency bonus + 10. While the target possesses any of these temporary hit points, it gains resistance to all damage.
@@ -310,6 +351,9 @@ isSpell: false
 isCantrip: true
 activation: action
 concentration: true
+use: effect
+self: true
+condition: Blade Ward 10
 ```
 
 For up to 1 minute, attackers subtract 1d4 from attack rolls against you.
@@ -328,6 +372,12 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+use: save
+save: dexSave
+damage: 1d6
+damageType: force
+onSave: none
+area: sphere 5
 ```
 
 Spectral blades sweep around you. Each other creature within 5 feet takes 1d6 force damage on a failed Dexterity save.

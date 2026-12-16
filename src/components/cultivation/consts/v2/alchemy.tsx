@@ -14,6 +14,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "You choose which creatures in the area it affects.",
     facets: ["explosives","acid"],
+    table: {"use":"save","save":"dexSave","damage":"4d6","damageType":"acid","onSave":"half","range":30,"area":{"shape":"circle","size":10}},
   },
   {
     id: "acid_initiate_acidic_insight",
@@ -82,6 +83,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "Its radius is 20 feet.",
     facets: ["acid"],
+    table: {"use":"save","save":"conSave","damage":"6d6","damageType":"acid","onSave":"none","area":{"shape":"circle","size":10},"duration":10,"condition":{"name":"Blinded","rounds":1}},
   },
   {
     id: "acid_adept_acidic_embrace",
@@ -98,6 +100,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "If you're wielding two weapons, it coats both.",
     facets: ["acid"],
+    table: {"use":"effect","self":true,"condition":{"name":"Acidic Embrace","rounds":10},"note":"Your weapon deals an extra 2d4 acid on a hit."},
   },
   {
     id: "poison_adept_enhanced_mutagen",
@@ -112,6 +115,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
+    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Str, -2 Int)","rounds":100}},
   },
   {
     id: "poison_adept_enhanced_mutagen_dexterity",
@@ -126,6 +130,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
+    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Dex, -2 Wis)","rounds":100}},
   },
   {
     id: "poison_adept_enhanced_mutagen_constitution",
@@ -140,6 +145,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
+    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Con, -2 Cha)","rounds":100}},
   },
   {
     id: "poison_adept_enhanced_mutagen_intelligence",
@@ -154,6 +160,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
+    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Int, -2 Str)","rounds":100}},
   },
   {
     id: "poison_adept_enhanced_mutagen_wisdom",
@@ -168,6 +175,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
+    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Wis, -2 Dex)","rounds":100}},
   },
   {
     id: "poison_adept_enhanced_mutagen_charisma",
@@ -182,6 +190,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
+    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Cha, -2 Con)","rounds":100}},
   },
   {
     id: "acid_adept_chemical_expertise",
@@ -211,6 +220,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "Your speed increases by 20 feet instead.",
     facets: ["medicine"],
+    table: {"use":"effect","self":true,"condition":{"name":"Quickened (+10 ft)","rounds":100}},
   },
   {
     id: "poison_initiate_vital_essence_sublimation_i",
@@ -302,6 +312,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["explosives"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"8d10","damageType":"force","range":120,"note":"At 0 hit points it makes a Constitution save; on a failure it bursts (X d10 + X force around it, Dexterity save for half)."},
   },
   {
     id: "alchemy_grandmaster_eight_trigrams_furnace",
@@ -317,6 +328,7 @@ export const alchemyAbilities = [
     activation: "action",
     domain: "bound",
     facets: ["transmutation"],
+    table: {"use":"save","save":"strSave","range":60,"condition":{"name":"Sealed in the furnace","rounds":10},"note":"6d10 fire at the start of each of its turns, then it repeats the save."},
   },
   {
     id: "alchemy_grandmaster_myriad_poison_sanctum",
@@ -332,6 +344,7 @@ export const alchemyAbilities = [
     activation: "bonus action",
     domain: "bound",
     facets: ["poison"],
+    table: {"use":"save","save":"conSave","area":{"shape":"circle","size":60},"condition":{"name":"Poisoned","rounds":10},"note":"Only creatures of your choice in your Sanctum. It repeats the save with disadvantage each turn."},
   },
   {
     id: "acid_master_erosion_of_being",
@@ -348,6 +361,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "It deals 8d8 acid damage instead of 6d8.",
     facets: ["acid"],
+    table: {"use":"save","save":"conSave","damage":"6d8","damageType":"acid","onSave":"half","range":60,"condition":{"name":"Banished","rounds":10},"note":"2d8 acid at the end of each of its turns while banished."},
   },
   {
     id: "acid_initiate_acidic_precision",
@@ -388,6 +402,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["medicine"],
+    table: {"use":"roll","toHit":"1d8"},
   },
   {
     id: "poison_initiate_strength_booster",
@@ -404,6 +419,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "The bonus is a d6 instead.",
     facets: ["transmutation"],
+    table: {"use":"effect","self":true,"condition":{"name":"Strength Booster (+1d4)","rounds":100}},
   },
   {
     id: "poison_initiate_enchanting_perfume",
@@ -420,6 +436,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "One ally within 30 feet also gains the benefit.",
     facets: ["medicine"],
+    table: {"use":"effect","self":true,"condition":{"name":"Enchanting Perfume (+1d4)","rounds":600}},
   },
   {
     id: "poison_adept_pill_of_focus",
@@ -434,6 +451,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["medicine"],
+    table: {"use":"effect","self":true,"condition":{"name":"Pill of Focus","rounds":600}},
   },
   {
     id: "alchemy_adept_lethargy_draught",
@@ -450,6 +468,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "It falls unconscious for 10 minutes instead.",
     facets: ["poison"],
+    table: {"use":"save","save":"conSave","range":30,"condition":{"name":"Lethargic","rounds":1},"note":"A second failure leaves it unconscious for 1 minute."},
   },
   {
     id: "alchemy_master_mindfog",
@@ -464,6 +483,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["poison"],
+    table: {"use":"save","save":"conSave","range":60,"area":{"shape":"circle","size":15},"condition":{"name":"Can't concentrate","rounds":1}},
   },
   {
     id: "alchemy_master_purple_worm_extract",
@@ -478,6 +498,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["poison"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"3d6","damageType":"piercing","range":5,"condition":{"name":"Poisoned","rounds":10},"note":"A failed save also takes 6d6 poison, a success half."},
   },
   {
     id: "alchemy_initiate_claw_graft",
@@ -494,6 +515,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "Its damage dice are d10s.",
     facets: ["transmutation"],
+    table: {"use":"effect","self":true,"condition":{"name":"Claw Graft","rounds":10},"note":"Unarmed strikes deal 1d8 slashing; climb at full speed."},
   },
   {
     id: "alchemy_master_wing_graft",
@@ -510,6 +532,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "It lasts 1 hour instead.",
     facets: ["transmutation"],
+    table: {"use":"effect","self":true,"condition":{"name":"Wing Graft","rounds":10},"note":"A flying speed equal to your walking speed."},
   },
   {
     id: "alchemy_adept_healing_bomb",
@@ -526,6 +549,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "It restores 4d8 + your essence ability modifier instead.",
     facets: ["medicine"],
+    table: {"use":"effect","damage":"2d8 + @castMod","heal":true,"range":60,"area":{"shape":"circle","size":10}},
   },
   {
     id: "poison_master_essence_snake_horror",
@@ -555,6 +579,7 @@ export const alchemyCantrips = [
     isCantrip: true,
     activation: "action",
     facets: ["acid"],
+    table: {"use":"save","save":"dexSave","damage":"1d6","damageType":"acid","onSave":"none","range":60,"area":{"shape":"circle","size":5}},
   },
   {
     id: "acid_cantrip_primal_savagery",
@@ -567,6 +592,7 @@ export const alchemyCantrips = [
     isCantrip: true,
     activation: "action",
     facets: ["transmutation","acid"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"acid","range":5},
   },
   {
     id: "v2_alchemy_mending",

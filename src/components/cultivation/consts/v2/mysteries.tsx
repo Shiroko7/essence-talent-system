@@ -11,6 +11,7 @@ export const mysteriesAbilities = [
     author: "Shadow Sect",
     location: "Sirius",
     activation: "bonus action",
+    table: {"use":"save","save":"dexSave","range":30,"condition":{"name":"Speed 0","rounds":1},"note":"On a success its speed is halved instead."},
   },
   {
     id: "mysteries_adept_illusory_and_real",
@@ -49,6 +50,7 @@ export const mysteriesAbilities = [
     author: "Netherdark Emperor \"Yuji\" (Shadow Sect)",
     location: "Sirius",
     activation: "action",
+    table: {"use":"save","save":"chaSave","damage":"8d10","damageType":"psychic","onSave":"half","range":120,"note":"Pluck. Or Hold (paralyzed) or Drown on a failure. A success takes 4d10."},
   }
 ];
 

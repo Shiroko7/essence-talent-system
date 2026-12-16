@@ -17,6 +17,11 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: save
+save: conSave
+range: 5
+condition: Poisoned 10
+note: 1d6 poison at the start of each of its turns until it saves.
 ```
 
 As an action, you can imbue your touch with a mild poison. A creature you touch must make a Constitution saving throw against your spell save DC or become poisoned for 1 minute. While poisoned this way, the creature takes 1d6 poison damage at the start of each of its turns until it succeeds a saving throw. The poison ends early if the creature receives any kind of healing.
@@ -36,6 +41,12 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+save: conSave
+damage: 2d6
+damageType: poison
+condition: Poisoned 10
+note: When your next weapon attack hits.
 ```
 
 As a bonus action, you can coat a weapon with a potent poison. The next attack you make with that weapon deals an additional 2d6 poison damage on a hit. The target must also succeed on a Constitution saving throw or be poisoned for 1 minute.
@@ -55,6 +66,13 @@ isCantrip: false
 author: Talona / Portfolio (Poison)
 location: Leatrux
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+save: conSave
+damage: 2d10
+damageType: poison
+range: 5
+condition: Poisoned, AC -1 1
 ```
 
 As an action, you wreathe your hand in sickly brown radiance and make a melee spell attack against a creature you can reach. On a hit, the target takes 2d10 poison damage. If the target fails a Constitution saving throw, it is also poisoned until the end of your next turn, and its AC is reduced by 1 as the corrosive magic eats through armor or clothing, leaving raw welts on exposed skin. This AC reduction lasts until the creature finishes a short or long rest or receives magical healing.
@@ -96,6 +114,11 @@ author: Talona / Portfolio (Poison)
 location: Leatrux
 activation: action
 concentration: true
+use: save
+save: conSave
+range: 60
+condition: Diseased (poisoned) 10
+note: It spreads to another creature within 60 feet when it fails again.
 ```
 
 As an action, you infect a creature you can see within 60 feet with a virulent disease. The target must succeed on a Constitution saving throw or become poisoned for up to 1 minute. While poisoned in this way, the creature is wracked with weakness and vulnerability—it takes an additional 1d6 poison damage whenever it takes poison damage from any source.
@@ -141,6 +164,15 @@ author: Talona / Portfolio (Poison)
 location: Leatrux
 activation: action
 concentration: true
+use: save
+save: conSave
+damage: 3d8
+damageType: poison
+onSave: half
+range: 90
+area: sphere 20
+duration: 10
+condition: Poisoned and slowed 1
 ```
 
 As an action, you create a 20-foot-radius sphere of yellowish-green vapors centered on a point you can see within 90 feet. The cloud spreads around corners and is heavily obscured. It lasts for up to 1 minute or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it.
@@ -164,6 +196,13 @@ isCantrip: false
 author: Talona / Portfolio (Poison)
 location: Leatrux
 activation: action
+use: save
+save: conSave
+damage: 5d10
+damageType: poison
+onSave: half
+range: 60
+condition: Restrained and poisoned 10
 ```
 
 As an action, you point at a creature within 60 feet, and sickly brown energy lashes out to infect it. The target must make a Constitution saving throw. On a failed save, the target takes 5d10 poison damage and becomes both restrained and poisoned for 1 minute as virulent toxins seize its body. On a successful save, the target takes half as much damage and is not restrained or poisoned.
@@ -207,6 +246,11 @@ isSpell: false
 isCantrip: true
 author: Cleric / Conjuration
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d12
+damageType: poison
+range: 30
 ```
 
 A ranged spell attack within 30 feet deals 1d12 poison damage.
@@ -227,6 +271,13 @@ isSpell: false
 isCantrip: true
 author: Cleric / Conjuration
 activation: action
+use: save
+save: conSave
+damage: 1d6
+damageType: poison
+onSave: none
+range: 30
+note: On a failure it moves 5 feet in a random direction.
 ```
 
 A creature within 30 feet takes 1d6 poison damage and moves 5 feet in a random direction on a failed Constitution save.
@@ -415,6 +466,9 @@ isCantrip: false
 author: Talona / Portfolio (Poison)
 location: Leatrux
 activation: action
+use: effect
+range: 5
+condition: Blessed Immunity 4800
 ```
 
 As an action, you touch a willing creature, granting it Talona's protection. For 8 hours, the target gains the following benefits:
@@ -444,6 +498,11 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: save
+save: wisSave
+range: 30
+condition: Hallucinating
+note: Only a poisoned creature; it lasts while it is poisoned.
 ```
 
 As a bonus action, you can target one poisoned creature within 30 feet. The target must succeed on a Wisdom saving throw or be subjected to vivid hallucinations for the duration of its poisoned condition. While affected by these hallucinations, the creature has disadvantage on Intelligence, Wisdom, and Charisma saving throws and ability checks. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
@@ -463,6 +522,11 @@ isCantrip: false
 author: Shadow Sect
 location: Sirius
 activation: bonus action
+use: save
+save: conSave
+range: 30
+condition: Vertigo
+note: Only a poisoned creature; it lasts while it is poisoned.
 ```
 
 As a bonus action, you can target one poisoned creature within 30 feet. The target must succeed on a Constitution saving throw or be overwhelmed by distorted bodily sensations (nausea, vertigo, and loss of coordination) for the duration of its poisoned condition. While affected, the creature has disadvantage on Strength, Dexterity, and Constitution saving throws and ability checks. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
