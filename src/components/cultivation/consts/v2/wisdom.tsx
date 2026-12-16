@@ -14,6 +14,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "Its damage dice are d12s.",
     facets: ["names"],
+    table: {"use":"save","save":"wisSave","damage":"2d10","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Can't hide from you","rounds":1}},
   },
   {
     id: "wisdom_initiate_gleaned_knowledge",
@@ -43,6 +44,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "The target has disadvantage on the saving throw.",
     facets: ["memory"],
+    table: {"use":"save","save":"intSave","damage":"2d8","damageType":"psychic","onSave":"half","range":60,"note":"On a failure it loses concentration."},
   },
   {
     id: "wisdom_initiate_remember_yourself",
@@ -75,6 +77,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "You can read one more creature.",
     facets: ["thoughts-deduction"],
+    table: {"use":"effect","range":60,"condition":{"name":"Foreseen","rounds":1}},
   },
   {
     id: "wisdom_adept_name_the_habit",
@@ -91,6 +94,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "It lasts up to 1 minute instead, and the target repeats the saving throw at the end of each of its turns, ending the effect on a success.",
     facets: ["names"],
+    table: {"use":"save","save":"wisSave","range":60,"condition":{"name":"Habit named","rounds":1}},
   },
   {
     id: "wisdom_adept_sworn_oath",
@@ -122,6 +126,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "Its damage dice are d12s.",
     facets: ["memory"],
+    table: {"use":"save","save":"wisSave","damage":"4d8","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"No reactions","rounds":1}},
   },
   {
     id: "wisdom_master_litany_of_names",
@@ -136,6 +141,7 @@ export const wisdomAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["names"],
+    table: {"use":"save","save":"wisSave","damage":"6d8","damageType":"force","onSave":"half","area":{"shape":"circle","size":30},"note":"6d12 instead if you name someone it wronged."},
   },
   {
     id: "wisdom_master_locked_archive",
@@ -165,6 +171,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "The target has disadvantage on the saving throw.",
     facets: ["names"],
+    table: {"use":"save","save":"chaSave","range":60,"condition":{"name":"Oath-bound","rounds":10},"note":"4d10 force each time it knowingly breaks it."},
   },
   {
     id: "wisdom_master_learned_at_a_glance",
@@ -205,6 +212,7 @@ export const wisdomAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["names"],
+    table: {"use":"save","save":"chaSave","range":60,"condition":{"name":"Titled","rounds":4800}},
   },
   {
     id: "wisdom_grandmaster_ten_thousand_lives_unlived",
@@ -219,6 +227,7 @@ export const wisdomAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["thoughts-deduction"],
+    table: {"use":"save","save":"intSave","damage":"10d10","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Incapacitated","rounds":1}},
   }
 ];
 
@@ -260,6 +269,7 @@ export const wisdomCantrips = [
     author: "Blackstaff's Book of 1000 Spells",
     activation: "action",
     facets: ["memory"],
+    table: {"use":"save","save":"intSave","damage":"1d6","damageType":"psychic","onSave":"none","condition":{"name":"Disadvantage on Wis checks","rounds":1}},
   }
 ];
 

@@ -19,6 +19,13 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: You choose which creatures in the area it affects.
+use: save
+save: dexSave
+damage: 4d6
+damageType: acid
+onSave: half
+range: 30
+area: sphere 10
 ```
 
 As an action, you can create a powerful, improvised explosive from available materials. Each creature in a 10-foot radius must make a Dexterity saving throw, taking 4d6 acid damage on a failed save, or half as much on a successful save.
@@ -112,6 +119,14 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: Its radius is 20 feet.
+use: save
+save: conSave
+damage: 6d6
+damageType: acid
+onSave: none
+area: sphere 10
+duration: 10
+condition: Blinded 1
 ```
 
 You can create a cloud of acidic mist in a 10-foot radius around you. Any creature that starts its turn within the cloud must make a Constitution saving throw or take 6d6 acid damage and be blinded until the end of its next turn.
@@ -133,6 +148,10 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: If you're wielding two weapons, it coats both.
+use: effect
+self: true
+condition: Acidic Embrace 10
+note: Your weapon deals an extra 2d4 acid on a hit.
 ```
 
 You can magically coat a weapon or object in a layer of corrosive acid. The weapon deals an additional 2d4 acid damage on a successful hit, and the object corrodes any non-magical material it touches. This effect lasts for 1 minute.
@@ -152,6 +171,9 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Mutagen (+2 Str, -2 Int) 100
 ```
 
 As a bonus action, when you drink a mutagen, you gain a +2 bonus to Strength for 10 minutes, and you take a –2 penalty to Intelligence for the same duration.
@@ -171,6 +193,9 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Mutagen (+2 Dex, -2 Wis) 100
 ```
 
 As a bonus action, when you drink a mutagen, you gain a +2 bonus to Dexterity for 10 minutes, and you take a –2 penalty to Wisdom for the same duration.
@@ -190,6 +215,9 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Mutagen (+2 Con, -2 Cha) 100
 ```
 
 As a bonus action, when you drink a mutagen, you gain a +2 bonus to Constitution for 10 minutes, and you take a –2 penalty to Charisma for the same duration.
@@ -209,6 +237,9 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Mutagen (+2 Int, -2 Str) 100
 ```
 
 As a bonus action, when you drink a mutagen, you gain a +2 bonus to Intelligence for 10 minutes, and you take a –2 penalty to Strength for the same duration.
@@ -228,6 +259,9 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Mutagen (+2 Wis, -2 Dex) 100
 ```
 
 As a bonus action, when you drink a mutagen, you gain a +2 bonus to Wisdom for 10 minutes, and you take a –2 penalty to Dexterity for the same duration.
@@ -247,6 +281,9 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Mutagen (+2 Cha, -2 Con) 100
 ```
 
 As a bonus action, when you drink a mutagen, you gain a +2 bonus to Charisma for 10 minutes, and you take a –2 penalty to Constitution for the same duration.
@@ -284,6 +321,13 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+use: save
+save: dexSave
+damage: 1d6
+damageType: acid
+onSave: none
+range: 60
+area: sphere 5
 ```
 
 An acid bubble bursts in a 5-foot-radius sphere within 60 feet: each creature there takes 1d6 acid damage on a failed Dexterity save.
@@ -384,6 +428,11 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d10
+damageType: acid
+range: 5
 ```
 
 Your teeth or nails sharpen for a melee spell attack against a creature within 5 feet, dealing 1d10 acid damage.
@@ -489,6 +538,9 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: Your speed increases by 20 feet instead.
+use: effect
+self: true
+condition: Quickened (+10 ft) 100
 ```
 
 As a bonus action, by drinking a specially prepared potion, you gain an additional 10 feet of movement speed for 10 minutes.
@@ -673,6 +725,12 @@ isCantrip: false
 author: Nilo
 location: Phudara / Isle of Whispers
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 8d10
+damageType: force
+range: 120
+note: At 0 hit points it makes a Constitution save; on a failure it bursts (X d10 + X force around it, Dexterity save for half).
 ```
 
 As an action, you flick a burning fuse into a creature within 120 feet. Make a ranged spell attack. On a hit, it takes 8d10 force damage.
@@ -703,6 +761,11 @@ author: Nilo
 location: Phudara / Isle of Whispers
 domain: bound
 activation: action
+use: save
+save: strSave
+range: 60
+condition: Sealed in the furnace 10
+note: 6d10 fire at the start of each of its turns, then it repeats the save.
 ```
 
 As an action, you seal a furnace around a creature you can see within 60 feet. It makes a Strength saving throw against your essence ability save DC. On a failure, it's sealed inside for up to 1 minute.
@@ -726,6 +789,11 @@ author: Nilo
 location: Phudara / Isle of Whispers
 domain: bound
 activation: bonus action
+use: save
+save: conSave
+area: sphere 60
+condition: Poisoned 10
+note: Only creatures of your choice in your Sanctum. It repeats the save with disadvantage each turn.
 ```
 
 As a bonus action, you poison your Sanctum for 1 minute. Any number of creatures you choose there make a Constitution saving throw against your essence ability save DC, becoming poisoned for the duration on a failure. A creature poisoned this way repeats the save at the start of each of its turns, with disadvantage, ending the effect on a success.
@@ -751,6 +819,14 @@ location: Sirius
 activation: action
 domain: expansion
 domainText: It deals 8d8 acid damage instead of 6d8.
+use: save
+save: conSave
+damage: 6d8
+damageType: acid
+onSave: half
+range: 60
+condition: Banished 10
+note: 2d8 acid at the end of each of its turns while banished.
 ```
 
 As an action, target a creature within 60 feet to make a Constitution saving throw, taking 6d8 acid damage on a failed save or half as much on a success.
@@ -816,6 +892,8 @@ isCantrip: false
 author: Fendral
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: roll
+toHit: 1d8
 ```
 
 As a bonus action, you drink one of your seven elixirs and roll 1d8 to determine the effect. On a 1–7, you gain the corresponding elixir’s effect. On an 8, you may choose any of the seven:
@@ -845,6 +923,9 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: The bonus is a d6 instead.
+use: effect
+self: true
+condition: Strength Booster (+1d4) 100
 ```
 
 As a bonus action, you can drink a mutagen to gain a 1d4 bonus to strength based ability checks for 10 minutes.
@@ -866,6 +947,9 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: One ally within 30 feet also gains the benefit.
+use: effect
+self: true
+condition: Enchanting Perfume (+1d4) 600
 ```
 
 As an action, you can apply a specially crafted perfume that enhances your charm and charisma. For the next hour, you gain a 1d4 bonus to Charisma (Persuasion) and Charisma (Deception) checks.
@@ -885,6 +969,9 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+self: true
+condition: Pill of Focus 600
 ```
 
 As a bonus action, you can consume a pill to gain advantage on concentration checks for the next hour.
@@ -906,6 +993,11 @@ location: Phudara / Isle of Whispers
 domain: expansion
 domainText: It falls unconscious for 10 minutes instead.
 activation: action
+use: save
+save: conSave
+range: 30
+condition: Lethargic 1
+note: A second failure leaves it unconscious for 1 minute.
 ```
 
 As an action, you throw a needle tipped with a lethargy draught at a creature you can see within 30 feet. It makes a Constitution saving throw against your essence ability save DC. On a failure, its speed is halved and it can't take reactions until the end of its next turn, when it repeats the saving throw. If it fails again, it falls unconscious for 1 minute, until it takes damage, or until another creature uses an action to shake it awake. A creature immune to poison is unaffected.
@@ -925,6 +1017,11 @@ isCantrip: false
 author: Nilo
 location: Phudara / Isle of Whispers
 activation: action
+use: save
+save: conSave
+range: 60
+area: sphere 15
+condition: Can't concentrate 1
 ```
 
 As an action, you break a vial of mindfog into a 15-foot-radius cloud centered on a point you can see within 60 feet. Each creature there that breathes makes a Constitution saving throw against your essence ability save DC. On a failure, it loses concentration and can't concentrate until the end of its next turn. A creature immune to poison is unaffected.
@@ -944,6 +1041,14 @@ isCantrip: false
 author: Nilo
 location: Phudara / Isle of Whispers
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+save: conSave
+damage: 3d6
+damageType: piercing
+range: 5
+condition: Poisoned 10
+note: A failed save also takes 6d6 poison, a success half.
 ```
 
 As an action, you make a melee spell attack against a creature within your reach with a stinger dipped in purple worm extract. On a hit, it takes 3d6 piercing damage and makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 6d6 poison damage and is poisoned for 1 minute. On a success, it takes half as much poison damage only.
@@ -965,6 +1070,10 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: Its damage dice are d10s.
+use: effect
+self: true
+condition: Claw Graft 10
+note: Unarmed strikes deal 1d8 slashing; climb at full speed.
 ```
 
 As a bonus action, you rewrite the flesh of your hands, and they split into hooked claws. For 1 minute, your unarmed strikes deal 1d8 slashing damage, and you can climb at your full speed.
@@ -986,6 +1095,10 @@ location: Phudara / Isle of Whispers
 domain: expansion
 domainText: It lasts 1 hour instead.
 activation: bonus action
+use: effect
+self: true
+condition: Wing Graft 10
+note: A flying speed equal to your walking speed.
 ```
 
 As a bonus action, you rewrite your shoulders, and a pair of leathery wings tears free of your back. For 1 minute, you have a flying speed equal to your walking speed.
@@ -1007,6 +1120,11 @@ location: Phudara / Isle of Whispers
 domain: expansion
 domainText: It restores 4d8 + your essence ability modifier instead.
 activation: action
+use: effect
+damage: 2d8 + @castMod
+heal: true
+range: 60
+area: sphere 10
 ```
 
 As an action, you throw a vial of healing elixir that bursts at a point you can see within 60 feet. Each creature you choose within 10 feet of that point regains hit points equal to 2d8 + your essence ability modifier.

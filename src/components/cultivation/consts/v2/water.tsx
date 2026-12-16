@@ -25,6 +25,7 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["ice"],
+    table: {"use":"effect","self":true,"condition":{"name":"Ice Form","rounds":10},"note":"Resistance to cold and fire; speed -10 feet."},
   },
   {
     id: "water_adept_tides_reflection_art_i",
@@ -42,6 +43,7 @@ export const waterAbilities = [
     series: "tides_reflection_art",
     stage: 1,
     stages: "add",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8 + @castMod","damageType":"cold","range":10,"note":"The clone's melee attack. Its ranged attack deals 1d6 + your spellcasting modifier cold at 60 feet."},
   },
   {
     id: "water_initiate_restorative_rain",
@@ -56,6 +58,7 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["water"],
+    table: {"use":"effect","area":{"shape":"circle","size":20},"duration":10,"note":"Creatures in it regain 1 hit point at the start of each of their turns."},
   },
   {
     id: "water_adept_aqua_agility",
@@ -83,6 +86,7 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["water"],
+    table: {"use":"effect","damage":"3d8 + @castMod","heal":true,"area":{"shape":"circle","size":30}},
   },
   {
     id: "water_adept_glacial_shield",
@@ -97,6 +101,7 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
     facets: ["ice"],
+    table: {"use":"effect","damage":"10 + @castMod","tempHp":true,"self":true,"note":"Ten temporary hit points for each level of the slot spent; add 10 for each level above the first."},
   },
   {
     id: "water_adept_hydroportation",
@@ -141,6 +146,7 @@ export const waterAbilities = [
     series: "tides_reflection_art",
     stage: 2,
     stages: "add",
+    table: {"use":"save","save":"dexSave","damage":"floor(@maxHp / 4)","damageType":"cold","onSave":"half","range":60,"area":{"shape":"circle","size":10}},
   },
   {
     id: "water_master_aura_of_the_deep_bulwark",
@@ -155,6 +161,7 @@ export const waterAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["water"],
+    table: {"use":"effect","self":true,"condition":{"name":"Aura of the Deep Bulwark","rounds":10},"note":"You and friendly creatures within 120 feet resist fire and force damage."},
   },
   {
     id: "water_adept_tides_reflection_art_iii",
@@ -186,6 +193,7 @@ export const waterCantrips = [
     isCantrip: true,
     activation: "action",
     facets: ["ice"],
+    table: {"use":"save","save":"conSave","damage":"1d6","damageType":"cold","onSave":"none","range":60,"condition":{"name":"Disadvantage on next attack","rounds":1}},
   },
   {
     id: "water_cantrip_ray_of_frost",
@@ -198,6 +206,7 @@ export const waterCantrips = [
     isCantrip: true,
     activation: "action",
     facets: ["ice"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"cold","range":60,"condition":{"name":"Speed -10 ft","rounds":1}},
   },
   {
     id: "water_cantrip_shape_water",

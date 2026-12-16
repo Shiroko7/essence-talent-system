@@ -57,7 +57,8 @@ function parseMarkdownFile(content, pathName) {
       domainText: metadata.domainText || undefined,
       facets: metadata.facets ? splitList(metadata.facets).map(facetId) : undefined,
       series: metadata.series || undefined,
-      stages: metadata.stages || undefined
+      stages: metadata.stages || undefined,
+      table: tableOf(metadata)
     };
     if (ability.isCantrip) cantrips.push(ability);
     else if (ability.isSpell) spells.push(ability);
@@ -67,6 +68,60 @@ function parseMarkdownFile(content, pathName) {
 }
 
 const splitList = value => (value ? value.split(',').map(item => item.trim()).filter(Boolean) : []);
+
+/**
+ * How a virtual tabletop resolves the ability (Puzzle Slop reads them from the catalog, scripts/catalog.ts): optional
+ * fields beside the tags, written against the table's 5e stat list (`@spellDc`, `dexSave`). See data/cultivation/README.md.
+ */
+const TABLE_FIELDS = ['icon', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self', 'range', 'area', 'duration', 'condition', 'note'];
+const TABLE_USES = ['attack', 'save', 'effect', 'roll'];
+const AREA_SHAPES = { sphere: 'circle', circle: 'circle', radius: 'circle', cone: 'cone', cube: 'cube', line: 'line' };
+
+function tableOf(metadata) {
+  const table = {};
+  for (const key of TABLE_FIELDS) if (metadata[key] !== undefined && metadata[key] !== '') table[key] = metadata[key];
+  if (!Object.keys(table).length) return undefined;
+  for (const key of ['range', 'duration']) if (table[key] !== undefined) table[key] = Number(table[key]);
+  if (table.area !== undefined) {
+    const match = String(table.area).trim().match(/^(\w+)\s+(\d+)(?:\s*x\s*(\d+))?$/i);
+    const shape = match && AREA_SHAPES[match[1].toLowerCase()];
+    table.area = shape ? { shape, size: Number(match[2]), ...(match[3] ? { width: Number(match[3]) } : {}) } : { invalid: String(table.area) };
+  }
+  if (table.condition !== undefined) {
+    const match = String(table.condition).trim().match(/^(.+?)(?:\s+(\d+))?$/);
+    table.condition = { name: match[1].trim(), ...(match[2] ? { rounds: Number(match[2]) } : {}) };
+  }
+  return table;
+}
+
+/** The table fields must be ones a tabletop can resolve. */
+function validateTable(ability, where) {
+  const table = ability.table;
+  if (!table) return;
+  const fail = message => { throw new Error(`"${ability.name}" in ${where}: ${message}`); };
+  if (table.icon !== undefined && !/^[a-z0-9-]{1,64}$/.test(table.icon)) fail(`icon "${table.icon}" must be a game-icons.net name such as magnet.`);
+  const mechanics = Object.keys(table).some(key => key !== 'icon');
+  if (mechanics && !TABLE_USES.includes(table.use)) fail(`use must be one of ${TABLE_USES.join(', ')} when it has table fields.`);
+  if (table.use === 'attack' && !table.toHit) fail('an attack needs toHit, such as 1d20 + @spellAttack.');
+  if (table.use === 'roll' && !table.toHit) fail('a roll needs toHit: what is rolled.');
+  if (table.use === 'save' && !table.save) fail('a save needs save: the stat the target rolls, such as dexSave.');
+  if (['attack', 'effect'].includes(table.use) && table.save && !table.condition) fail('an attack or an effect asks for a save once it lands only against its condition: give it one.');
+  if (table.use === 'effect' && !table.damage && !table.condition && !table.area) fail('an effect needs damage (what it takes off or gives back), a condition it puts on, or an area it marks out.');
+  if (table.note !== undefined && String(table.note).length > 500) fail('keep the note under 500 characters.');
+  if (table.condition && table.condition.name.length > 40) fail(`keep the condition's name "${table.condition.name}" under 40 characters.`);
+  if (table.condition?.rounds !== undefined && !(table.condition.rounds >= 1 && table.condition.rounds <= 10000)) fail('a condition lasts 1 to 10000 rounds; leave the rounds out for one that lasts until taken off.');
+  if (table.damageType && String(table.damageType).length > 24) fail('keep damageType under 24 characters.');
+  if (table.onSave !== undefined && !['half', 'none'].includes(table.onSave)) fail('onSave is half or none.');
+  for (const key of ['heal', 'tempHp', 'self']) if (table[key] !== undefined && table[key] !== true) fail(`${key} is true or left out.`);
+  for (const key of ['heal', 'tempHp', 'self']) if (table[key] && table.use !== 'effect') fail(`${key} is for an effect.`);
+  if ((table.heal || table.tempHp) && !table.damage) fail('heal and tempHp need damage: what it gives.');
+  if (table.heal && table.tempHp) fail('an effect heals or gives temporary hit points, not both.');
+  if (table.self && table.area) fail('self is for an effect on its user alone: an area centred on the user has no range instead.');
+  for (const key of ['range', 'duration']) if (table[key] !== undefined && !(Number.isInteger(table[key]) && table[key] > 0)) fail(`${key} must be a whole number above 0.`);
+  if (table.area?.invalid) fail(`area "${table.area.invalid}" must be a shape and feet: sphere 20, cone 15, cube 10, line 60 or line 60x5.`);
+  if (table.area && !['save', 'effect'].includes(table.use)) fail('only a save or an effect covers an area.');
+  if (table.duration && !table.area) fail('duration is how long an area stays: give it an area.');
+}
 const facetId = label => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const escapeString = value => value.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r');
@@ -83,6 +138,7 @@ function formatAbility(ability) {
   if (ability.domainText) out += `\n    domainText: "${escapeString(ability.domainText)}",`;
   if (ability.facets) out += `\n    facets: ${JSON.stringify(ability.facets)},`;
   if (ability.series) out += `\n    series: "${ability.series}",\n    stage: ${ability.stage},\n    stages: "${ability.stages}",`;
+  if (ability.table) out += `\n    table: ${JSON.stringify(ability.table)},`;
   return `${out}\n  }`;
 }
 
@@ -291,6 +347,7 @@ function main() {
         abilityIds.set(ability.id, pathName);
         validateDomain(ability, `${version}/${pathName}`);
         validateTags(ability, `${version}/${pathName}`);
+        validateTable(ability, `${version}/${pathName}`);
         validateFacets(ability, parsed.facets, `${version}/${pathName}`);
       }
       assignStages([...parsed.abilities, ...parsed.cantrips, ...parsed.spells], `${version}/${pathName}`, seriesOwners);

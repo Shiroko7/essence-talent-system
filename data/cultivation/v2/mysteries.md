@@ -15,6 +15,11 @@ isCantrip: false
 author: Shadow Sect
 location: Sirius
 activation: bonus action
+use: save
+save: dexSave
+range: 30
+condition: Speed 0 1
+note: On a success its speed is halved instead.
 ```
 
 As a bonus action, you open the mouth of a well beneath a creature you can see within 30 feet. For a moment the ground becomes still, dark water that holds the creature's reflection, and space folds inward around it. The target must make a Dexterity saving throw against your essence ability save DC:
@@ -85,6 +90,13 @@ isCantrip: false
 author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Sirius
 activation: action
+use: save
+save: chaSave
+damage: 8d10
+damageType: psychic
+onSave: half
+range: 120
+note: Pluck. Or Hold (paralyzed) or Drown on a failure. A success takes 4d10.
 ```
 
 A monkey sees the moon in a well and reaches for it, and every child knows the moon is not there. You reach anyway, and the moon comes up in your hand.

@@ -12,6 +12,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["moonlight"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"6d6","damageType":"radiant and poison","range":60,"condition":{"name":"Blinded and poisoned","rounds":1}},
   },
   {
     id: "water_master_lunar_tide",
@@ -26,6 +27,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "reaction",
     facets: ["moonlight"],
+    table: {"use":"roll","toHit":"2d8 + @castMod"},
   },
   {
     id: "water_master_moonfall_condemnation",
@@ -41,6 +43,7 @@ export const lunarAbilities = [
     activation: "action",
     domain: "bound",
     facets: ["moonlight"],
+    table: {"use":"save","save":"dexSave","damage":"9d8","damageType":"radiant and cold","onSave":"half","range":120,"condition":{"name":"Restrained","rounds":1},"note":"At 50 hit points or fewer after it, a failed Constitution save petrifies it."},
   },
   {
     id: "wind_master_essence_lunar_wind_spiral",
@@ -55,6 +58,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["moonlight"],
+    table: {"use":"save","save":"conSave","damage":"6d8","damageType":"radiant","onSave":"half","range":150,"area":{"shape":"circle","size":30},"duration":10,"condition":{"name":"Lifted","rounds":1}},
   },
   {
     id: "wind_master_essence_waning_moon_sabers",
@@ -71,6 +75,7 @@ export const lunarAbilities = [
     domain: "restore",
     domainText: "You can use it as a bonus action instead.",
     facets: ["moonlight"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"1d4 + 1","damageType":"radiant","range":150,"condition":{"name":"Blinded","rounds":1},"note":"Up to three sabers; use it once for each."},
   },
   {
     id: "water_master_draconic_regeneration_emerald_moon",
@@ -115,6 +120,7 @@ export const lunarAbilities = [
     domain: "expansion",
     domainText: "The cone is 60 feet.",
     facets: ["stars"],
+    table: {"use":"save","save":"dexSave","damage":"3d6","damageType":"radiant","onSave":"half","area":{"shape":"cone","size":15},"condition":{"name":"Disadvantage on next attack","rounds":1}},
   },
   {
     id: "lunar_master_phases_of_the_moon",
@@ -130,6 +136,7 @@ export const lunarAbilities = [
     activation: "bonus action",
     concentration: true,
     facets: ["moonlight"],
+    table: {"use":"effect","self":true,"condition":{"name":"Phases of the Moon","rounds":4}},
   },
   {
     id: "lunar_master_moonburst",
@@ -146,6 +153,7 @@ export const lunarAbilities = [
     domain: "expansion",
     domainText: "You choose which creatures in the area it affects.",
     facets: ["moonlight"],
+    table: {"use":"save","save":"dexSave","damage":"6d8","damageType":"radiant","onSave":"half","range":120,"area":{"shape":"circle","size":20}},
   },
   {
     id: "lunar_grandmaster_full_moon",
@@ -161,6 +169,7 @@ export const lunarAbilities = [
     activation: "bonus action",
     domain: "bound",
     facets: ["moonlight"],
+    table: {"use":"effect","self":true,"condition":{"name":"Full Moon","rounds":10}},
   },
   {
     id: "lunar_grandmaster_great_wolf_of_selune",
@@ -175,6 +184,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["lycanthropy"],
+    table: {"use":"effect","damage":"10 * @level","tempHp":true,"self":true,"condition":{"name":"Great Wolf of Selune","rounds":600},"note":"The wolf's hit points; when they run out, you revert."},
   },
   {
     id: "lunar_initiate_moonblood",
@@ -206,6 +216,7 @@ export const lunarAbilities = [
     domain: "expansion",
     domainText: "You're one size larger, and your reach is 10 feet longer.",
     facets: ["lycanthropy"],
+    table: {"use":"effect","self":true,"condition":{"name":"Moonbound Form","rounds":600}},
   },
   {
     id: "lunar_adept_moonblood",
@@ -235,6 +246,7 @@ export const lunarAbilities = [
     domain: "expansion",
     domainText: "The range is 5 miles.",
     facets: ["lycanthropy"],
+    table: {"use":"effect","range":60,"condition":{"name":"Scented","rounds":600}},
   },
   {
     id: "lunar_master_selunes_pack",
@@ -251,6 +263,7 @@ export const lunarAbilities = [
     domain: "expansion",
     domainText: "The range is 300 feet.",
     facets: ["lycanthropy"],
+    table: {"use":"effect","self":true,"condition":{"name":"Selune's Pack","rounds":1},"note":"You and allies within 120 feet have advantage on saves."},
   }
 ];
 
@@ -281,6 +294,7 @@ export const lunarCantrips = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     facets: ["stars"],
+    table: {"use":"save","save":"chaSave","damage":"1d8","damageType":"radiant","onSave":"none","range":60,"area":{"shape":"cube","size":5}},
   },
   {
     id: "v2_lunar_howl",

@@ -47,6 +47,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"icon":"whiplash","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d6 + @castMod","damageType":"fire","range":15,"condition":{"name":"Dazzled","rounds":1}},
   },
   {
     id: "fire_initiate_inferno_disengage",
@@ -60,6 +61,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "free",
+    table: {"use":"effect","damage":"2d6","damageType":"fire","area":{"shape":"circle","size":5}},
   },
   {
     id: "fire_adept_embers_resilience",
@@ -73,6 +75,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
+    table: {"use":"effect","damage":"2d6","damageType":"fire","self":true,"note":"Reroll the saving throw you failed."},
   },
   {
     id: "fire_adept_blazing_trail",
@@ -86,6 +89,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "free",
+    table: {"use":"effect","area":{"shape":"line","size":60,"width":10},"duration":10,"note":"A creature entering or ending its turn in it makes a Dexterity save, taking your total fire essences in fire damage (half on a success)."},
   },
   {
     id: "fire_adept_scorched_ground",
@@ -99,6 +103,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"effect","range":120,"area":{"shape":"circle","size":20},"duration":10,"note":"Difficult terrain. A creature starting its turn in it takes 4d6 + your spellcasting modifier fire damage."},
   },
   {
     id: "fire_adept_burning_fury",
@@ -137,6 +142,7 @@ export const fireCantrips = [
     isCantrip: true,
     activation: "action",
     concentration: true,
+    table: {"use":"save","save":"dexSave","damage":"1d8","damageType":"fire","onSave":"none","range":60,"area":{"shape":"cube","size":5},"duration":10},
   },
   {
     id: "fire_cantrip_fire_bolt",
@@ -148,6 +154,7 @@ export const fireCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"fire","range":120},
   },
   {
     id: "fire_cantrip_green_flame_blade",
@@ -159,6 +166,7 @@ export const fireCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
+    table: {"use":"effect","damage":"@castMod","damageType":"fire","range":5,"note":"After your weapon attack hits, used on a second creature within 5 feet of the target."},
   },
   {
     id: "fire_cantrip_produce_flame",
@@ -171,6 +179,7 @@ export const fireCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB 2024)",
     activation: "bonus action",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"fire","range":60},
   }
 ];
 

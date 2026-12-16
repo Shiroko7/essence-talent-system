@@ -11,6 +11,7 @@ export const skyAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"save","save":"conSave","area":{"shape":"circle","size":10},"condition":{"name":"Deafened","rounds":10},"note":"A failure also pushes it 10 feet away."},
   },
   {
     id: "lightning_initiate_static_reflexes",
@@ -48,6 +49,7 @@ export const skyAbilities = [
     author: "Lei Zhen",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"5d12","damageType":"lightning","range":60,"condition":{"name":"No reactions","rounds":1}},
   },
   {
     id: "lightning_essence_arc_chain",
@@ -61,6 +63,7 @@ export const skyAbilities = [
     author: "Nethan (Nilo's Father)",
     location: "Leatrux",
     activation: "action",
+    table: {"use":"save","save":"dexSave","damage":"3d8","damageType":"lightning","onSave":"half","range":120,"note":"On a failure it leaps to another creature within 30 feet; use it again on that one."},
   },
   {
     id: "lightning_adept_conductive_touch",
@@ -74,6 +77,7 @@ export const skyAbilities = [
     author: "Lei Zhen",
     location: "Phudara / Isle of Whispers",
     activation: "on hit",
+    table: {"use":"effect","damage":"2d12","damageType":"lightning","range":5,"note":"After your melee attack hits."},
   },
   {
     id: "lightning_initiate_lightning_step",
@@ -87,6 +91,7 @@ export const skyAbilities = [
     author: "Lei Zhen",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
+    table: {"use":"effect","self":true,"condition":{"name":"Lightning Step","rounds":1}},
   },
   {
     id: "lightning_adept_lightning_sense",
@@ -112,6 +117,7 @@ export const skyAbilities = [
     author: "Nethan (Nilo's Father)",
     location: "Leatrux",
     activation: "action",
+    table: {"use":"effect","range":90,"area":{"shape":"cube","size":30},"duration":10,"condition":{"name":"Caged","rounds":10},"note":"Speed halved and no reactions inside. Passing through the bars deals 4d10 lightning."},
   },
   {
     id: "wind_adept_calm_breeze",
@@ -125,6 +131,7 @@ export const skyAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
+    table: {"use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Calm Breeze","rounds":100}},
   },
   {
     id: "wind_adept_thunderstep",
@@ -138,6 +145,7 @@ export const skyAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"save","save":"conSave","area":{"shape":"circle","size":30},"condition":{"name":"Stunned","rounds":1}},
   },
   {
     id: "wind_adept_wind_barrier",
@@ -151,6 +159,7 @@ export const skyAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
+    table: {"use":"effect","self":true,"condition":{"name":"Wind Barrier","rounds":1},"note":"+2 AC and saves; attacks against you have disadvantage."},
   },
   {
     id: "wind_adept_whispering_winds",
@@ -202,6 +211,7 @@ export const skyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "free",
     oncePerTurn: true,
+    table: {"use":"effect","self":true,"condition":{"name":"Wind Sprint"},"note":"Lasts as many rounds as your proficiency bonus."},
   },
   {
     id: "wind_master_essence_just_passing_by",
@@ -215,6 +225,7 @@ export const skyAbilities = [
     author: "Wang Tianbao (Shadow Sect)",
     location: "Sirius",
     activation: "reaction",
+    table: {"use":"effect","self":true,"condition":{"name":"Wind Form","rounds":1}},
   }
 ];
 
@@ -230,6 +241,7 @@ export const skyCantrips = [
     isCantrip: true,
     author: "Evocation / Tempest",
     activation: "action",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"lightning","range":5,"condition":{"name":"No opportunity attacks","rounds":1}},
   },
   {
     id: "tempest_cantrip_gust",
@@ -242,6 +254,7 @@ export const skyCantrips = [
     isCantrip: true,
     author: "Transmutation / Wind",
     activation: "action",
+    table: {"use":"save","save":"strSave","range":30,"note":"On a failure it is pushed 5 feet."},
   },
   {
     id: "v2_sky_message",
@@ -266,6 +279,7 @@ export const skyCantrips = [
     isCantrip: true,
     author: "Cleric / Evocation",
     activation: "action",
+    table: {"use":"save","save":"conSave","damage":"1d6","damageType":"thunder","onSave":"none","area":{"shape":"circle","size":5}},
   }
 ];
 

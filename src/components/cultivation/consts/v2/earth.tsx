@@ -59,6 +59,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"use":"save","save":"dexSave","damage":"4d4","damageType":"bludgeoning","onSave":"none","range":30,"condition":{"name":"Prone"}},
   },
   {
     id: "earth_adept_earthen_resilience",
@@ -108,6 +109,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
+    table: {"use":"effect","range":30,"condition":{"name":"Restrained","rounds":10},"note":"It makes a Strength save at the end of each of its turns, ending it on a success."},
   },
   {
     id: "earth_adept_stone_armor",
@@ -121,6 +123,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
+    table: {"use":"effect","self":true,"condition":{"name":"Stone Armor","rounds":10},"note":"Resistance to bludgeoning, piercing and slashing."},
   },
   {
     id: "earth_adept_sandstorm",
@@ -134,6 +137,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"icon":"sandstorm","use":"save","save":"conSave","damage":"3d6","damageType":"slashing","onSave":"half","area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Blinded","rounds":1}},
   },
   {
     id: "earth_essence_immovable_mountain",
@@ -147,6 +151,7 @@ export const earthAbilities = [
     author: "Shadow Sect",
     location: "Sirius",
     activation: "action",
+    table: {"use":"effect","self":true,"condition":{"name":"Immovable Mountain","rounds":10}},
   },
   {
     id: "earth_master_essence_moves_mountains",
@@ -172,6 +177,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
+    table: {"use":"effect","damage":"1d10 + @conMod","tempHp":true,"self":true},
   },
   {
     id: "metal_adept_gemsight",
@@ -198,6 +204,7 @@ export const earthCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "bonus action",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d6 + @castMod","damageType":"bludgeoning","range":60},
   },
   {
     id: "earth_cantrip_mold_earth",

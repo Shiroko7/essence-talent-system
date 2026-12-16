@@ -10,6 +10,7 @@ import { TIERS, calculateEssencePoints, getTierCost, type SpellLevel } from '../
 import type { CultivationPath } from '../src/types/cultivation'
 import { importCultivationData } from '../src/utils/cultivationData'
 import { isTierUnlocked, missingPreviousStage } from '../src/utils/cultivationUtils'
+import { buildCatalog } from './catalog'
 
 const BASE = '/reference/v2/'
 const SPELL_LEVELS: SpellLevel[] = ['cantrip', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th']
@@ -179,6 +180,8 @@ ${document.sections.map(section => `<section aria-labelledby="${escape(section.i
 </body></html>\n`)
   }
   write(`${BASE}reference.css`, readFileSync(new URL('./reference.css', import.meta.url), 'utf8'))
+  // The same catalog for a virtual tabletop (Puzzle Slop), so it reads the abilities and rules from here (scripts/catalog.ts).
+  write(`${BASE}catalog.json`, `${JSON.stringify(buildCatalog(site))}\n`)
   write(`${BASE}404.html`, '<!doctype html><html lang="en"><meta charset="utf-8"><title>Reference not found</title><h1>Reference not found</h1><a href="/reference/v2/">Browse all V2 rules and paths</a></html>\n')
   write('/llms.txt', `# Essence Dao — V2\n\n> Complete rules and abilities for the current V2 cultivation catalog. V1 and archived catalogs are separate; use the reference below for V2.\n\n## Complete reference\n\n- [All rules and all paths in one document](${site}/llms-full.txt): Complete descriptions and metadata; no JavaScript required.\n\n## Rules and paths\n\n${documents.map(document => `- [${document.title}](${site}${document.route}index.md): ${document.description}`).join('\n')}\n\nHTML versions are available at the same URLs without index.md. Each HTML ability heading has a stable anchor matching its ability ID.\n`)
   write('/llms-full.txt', documents.map(document => documentMarkdown(document, site)).join('\n---\n\n'))
@@ -190,7 +193,7 @@ ${document.sections.map(section => `<section aria-labelledby="${escape(section.i
   writeFileSync(redirects, `${rewrites}\n${BASE}*    ${BASE}404.html    404\n${readFileSync(redirects, 'utf8')}`)
   const headers = resolve(outDir, '_headers')
   const existingHeaders = existsSync(headers) ? readFileSync(headers, 'utf8') : ''
-  write('/_headers', `${existingHeaders}\n${BASE}*\n  X-Content-Type-Options: nosniff\n${noindex ? '  X-Robots-Tag: noindex\n' : ''}\n${BASE}*.md\n  Content-Type: text/markdown; charset=utf-8\n\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n${noindex ? '  X-Robots-Tag: noindex\n' : ''}\n/robots.txt\n  Content-Type: text/plain; charset=utf-8\n\n/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n`)
+  write('/_headers', `${existingHeaders}\n${BASE}*\n  X-Content-Type-Options: nosniff\n${noindex ? '  X-Robots-Tag: noindex\n' : ''}\n${BASE}*.md\n  Content-Type: text/markdown; charset=utf-8\n\n${BASE}catalog.json\n  Content-Type: application/json; charset=utf-8\n  Access-Control-Allow-Origin: *\n\n/llms*.txt\n  Content-Type: text/plain; charset=utf-8\n${noindex ? '  X-Robots-Tag: noindex\n' : ''}\n/robots.txt\n  Content-Type: text/plain; charset=utf-8\n\n/sitemap.xml\n  Content-Type: application/xml; charset=utf-8\n`)
   console.log(`Generated V2 reference: ${documents.length - 2} paths, rules, Markdown, llms.txt, llms-full.txt, and sitemap.`)
 }
 

@@ -293,6 +293,10 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: The rain's radius is 60 feet.
+use: effect
+area: sphere 30
+duration: 100
+note: Lightly obscured; disadvantage on sight-based Perception; puts out fires.
 ```
 
 You can call forth a light rain within a 30-foot radius centered on you for 10 minutes. This rain lightly obscures the area, granting disadvantage on Perception checks relying on sight and extinguishing fires.
@@ -349,6 +353,13 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (TCE)
 activation: action
+use: save
+save: strSave
+damage: 1d8
+damageType: lightning
+onSave: none
+range: 15
+note: Pulled 10 feet toward you; the damage only if it ends within 5 feet.
 ```
 
 A creature within 15 feet is pulled 10 feet toward you on a failed Strength save and takes 1d8 lightning damage if it ends within 5 feet.
@@ -408,6 +419,10 @@ author: Lei Zhen
 location: Phudara / Isle of Whispers
 activation: on hit
 oncePerTurn: true
+use: save
+save: conSave
+condition: Stunned 1
+note: After your melee weapon hit.
 ```
 
 When you hit a creature with a melee weapon attack, you can channel the force of a thunderstorm into your strike. The target must succeed on a Constitution saving throw or be stunned until the end of your next turn. This ability can only be used once per turn, and once a creature is stunned by this ability, it cannot be stunned again by it for 1 minute.
@@ -428,6 +443,10 @@ location: Leatrux
 activation: bonus action
 domain: expansion
 domainText: The lightning damage dice are d10s.
+use: effect
+damage: 4d8
+damageType: lightning
+note: When your next ranged weapon attack hits. On a miss, half.
 ```
 
 As a bonus action, you gather storm lightning that lasts until the end of your turn. Your next ranged attack with a weapon against a creature releases it. On a hit, the attack deals an extra 4d8 lightning damage. On a miss, the target takes half as much lightning damage.
@@ -448,6 +467,13 @@ isCantrip: false
 author: Nethan (Nilo's Father)
 location: Leatrux
 activation: action
+icon: lightning-branches
+use: save
+save: dexSave
+damage: 6d12
+damageType: lightning
+onSave: half
+area: cone 60
 ```
 
 As an action, unleash consuming black lightning in a 60-foot cone. Each creature in the area must make a Dexterity saving throw, taking 6d12 lightning damage on a failed save, or half as much on a successful one.
@@ -470,6 +496,13 @@ location: Leatrux
 activation: action
 domain: expansion
 domainText: On a failed save, you can knock the target 30 feet in any direction you choose before it falls prone.
+use: save
+save: conSave
+damage: 8d10
+damageType: lightning
+onSave: half
+range: 120
+condition: Prone
 ```
 
 As an action, you gather a thunderhead around one creature you can see within 120 feet and strike it with lightning from all sides. The target makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 8d10 lightning damage and the thunderclap knocks it prone. On a success, it takes half as much damage only.
@@ -490,6 +523,12 @@ location: Leatrux
 activation: action
 domain: expansion
 domainText: You can choose a point within 300 feet.
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 2d8
+damageType: lightning
+range: 120
+note: Up to four bolts; use it once for each.
 ```
 
 As an action, you gather a bank of storm clouds over a point you can see within 120 feet and bring down up to four lightning bolts in quick succession. For each bolt, choose one creature you can see within 20 feet of that point and make a ranged spell attack against it. On a hit, the bolt deals 2d8 lightning damage. Resolve each bolt before choosing the next target. You can target the same creature with multiple bolts.
@@ -511,6 +550,10 @@ author: Umberlee
 location: Leatrux
 domain: bound
 activation: bonus action
+use: effect
+self: true
+condition: Sea Storm 10
+note: Chosen creatures and vehicles are pushed 15 feet at initiative count 20.
 ```
 
 As a bonus action on your Consecrated Ground, you raise a sea storm across the entire domain for 1 minute. When you raise the storm, choose any number of creatures and land, water, or air vehicles you can see there. The gales make the domain difficult terrain for those targets until you choose again or the storm ends.
@@ -535,6 +578,15 @@ location: Leatrux
 activation: action
 domain: expansion
 domainText: You can choose a point within 300 feet.
+use: save
+save: dexSave
+damage: 6d12
+damageType: lightning
+onSave: half
+range: 120
+area: sphere 30
+condition: Cursed
+note: Hits on a cursed creature deal an extra 2d8 lightning.
 ```
 
 As an action, you call down a bolt of red lightning that bursts in a 30-foot-radius sphere centered on a point you can see within 120 feet. Each creature in the sphere makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 6d12 lightning damage and is cursed. On a success, it takes half as much damage only.
@@ -557,6 +609,11 @@ location: Leatrux
 activation: action
 concentration: true
 domain: bound
+use: save
+save: intSave
+range: 60
+condition: Incapacitated 10
+note: 8d10 psychic at the start of each of its turns.
 ```
 
 As an action on your Consecrated Ground, you show one creature you can see within 60 feet an illusion of its own shipwreck, with each wave tearing it from the wreckage. The target makes an Intelligence saving throw against your essence ability save DC. On a failure, the illusion incapacitates it while you concentrate, up to 1 minute.

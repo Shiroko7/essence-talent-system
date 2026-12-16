@@ -40,6 +40,10 @@ isCantrip: false
 author: Kelemvor
 location: Leatrux
 activation: attack
+use: effect
+damage: 1d6
+damageType: radiant
+note: The extra damage of your weapon attack, made with advantage, when it hits.
 ```
 
 **Weapon Requirement:** Any weapon.
@@ -85,6 +89,11 @@ isCantrip: false
 author: Kelemvor
 location: Leatrux
 activation: attack
+use: effect
+damage: 2d6
+damageType: radiant
+condition: AC -2 1
+note: The extra damage of your weapon attack when it hits.
 ```
 
 *Prerequisite: Radiant Vein Blade I*
@@ -132,6 +141,13 @@ isCantrip: false
 author: Kelemvor
 location: Leatrux
 activation: attack
+use: save
+save: dexSave
+damage: 3d8
+damageType: radiant
+onSave: half
+area: cone 15
+note: The primary target saves with disadvantage. On a failure each is pushed 10 feet.
 ```
 
 *Prerequisite: Radiant Vein Blade II*
@@ -159,6 +175,12 @@ isCantrip: false
 author: Yoo Tae-yang
 location: Sirius
 activation: reaction
+use: effect
+save: strSave
+damage: 4d10
+damageType: thunder
+condition: Prone
+note: After your weapon attack hits. On a failure it falls up to 60 feet.
 ```
 
 As a reaction when a creature within 60 feet is airborne or suspended, teleport to an adjacent empty space in the air. Make one piercing melee weapon attack against it. On a hit, the target suffers the attack's normal damage plus an extra 4d10 thunder damage. The target must succeed on a Strength saving throw against your essence ability save DC or fall up to 60 feet, land prone, and take the normal falling damage. On a successful save, it remains airborne.
@@ -217,6 +239,9 @@ isSpell: false
 isCantrip: true
 author: Divination / Assassination
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+note: On a hit, roll your weapon's damage (radiant if you like).
 ```
 
 You make one weapon attack using your spellcasting ability for attack and damage, and it can deal radiant damage instead.
@@ -238,6 +263,9 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: effect
+self: true
+condition: Frozen Insight 600
 ```
 
 You can temporarily turn your thoughts into ice, allowing you to gain deep insight into a complex problem or puzzle. For 1 hour, you gain advantage on Intelligence checks related to solving mysteries or understanding arcane knowledge.
@@ -257,6 +285,11 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: action
+use: save
+save: strSave
+range: 120
+condition: Grappled
+note: Up to five creatures, 1 Essence each; use it once for each.
 ```
 
 As an action, you can target up to five creatures you can see within 120 feet, expending 1 point of Essence for each creature targeted. An unwilling target must make a Strength or Dexterity saving throw (your choice, DC determined by your abilities). On a failed save, the creature is grappled. This grapple ignores the creature's weight, unless the creature is one size larger than you.
@@ -294,6 +327,10 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: attack
+use: attack
+toHit: 1d20 + @meleeAttack
+range: 30
+note: Move up to 30 feet first. On a hit, roll your weapon's damage.
 ```
 
 **Weapon Requirement:** Any melee weapon that deals piercing damage (such as a spear, pike, rapier, shortsword, trident, or dagger).
@@ -315,6 +352,11 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: bonus action
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 1d4 + @strMod
+damageType: bludgeoning
+range: 5
 ```
 
 **Weapon Requirement:** Any sword (such as a greatsword, longsword, or shortsword) wielded with two hands or with your other hand empty.
@@ -336,6 +378,10 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: on hit
+use: save
+save: conSave
+condition: Bleeding 10
+note: After your slashing hit. 1d4 necrotic at the start of each of its turns.
 ```
 
 **Weapon Requirement:** Any melee weapon that deals slashing damage (such as a battleaxe, greataxe, greatsword, scimitar, longsword, sickle, or handaxe).
@@ -359,6 +405,10 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: free
+use: save
+save: strSave
+area: line 60x20
+condition: Prone
 ```
 
 When you use the Dash action, you can create a swirling vortex of wind around you. Creatures within 10 feet of your path must make a Strength saving throw or be knocked prone. The wind dissipates at the end of your movement.
@@ -378,6 +428,9 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: on hit
+use: save
+save: strSave
+note: After your hit. On a failure it is pushed 10 feet.
 ```
 
 When you hit a creature of your size or smaller, or any creature one size category larger than you, with an attack or spell, you can create a gust of wind that forces the creature to make a Strength saving throw. On a failed save, the creature is pushed 10 feet in any direction you choose.
@@ -398,6 +451,13 @@ author: Yoo Tae-yang
 location: Sirius
 activation: attack
 oncePerTurn: true
+use: save
+save: strSave
+damage: 3d10
+damageType: thunder
+onSave: none
+range: 5
+condition: Suspended (restrained) 1
 ```
 
 When taking the Attack action with a piercing melee weapon, you can replace one attack to strike a creature within reach (usable once per turn).
@@ -419,6 +479,9 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: bonus action
+use: effect
+self: true
+condition: Iron Stance 1
 ```
 
 **Weapon Requirement:** A melee weapon with the Heavy or Reach property (such as a pike, glaive, halberd, greatsword, or maul), or a two-handed ranged weapon (such as a heavy crossbow or longbow).
@@ -442,6 +505,12 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: attack
+use: effect
+save: conSave
+damage: 1d8
+damageType: bludgeoning
+condition: Dazed 1
+note: The extra damage of your weapon attack when it hits.
 ```
 
 **Weapon Requirement:** Any melee weapon that deals bludgeoning damage (such as a warhammer, maul, mace, flail, club, greatclub, or light hammer).
@@ -463,6 +532,8 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: attack
+use: roll
+toHit: 1d20 + @finesseAttack
 ```
 
 **Weapon Requirement:** Any melee weapon with the Finesse property (such as a rapier, scimitar, or shortsword) or a weapon with the Reach property (such as a trident, pike, or halberd).
@@ -484,6 +555,9 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: bonus action
+use: attack
+toHit: 1d20 + @finesseAttack
+note: On a hit, roll your weapon's damage.
 ```
 
 **Weapon Requirement:** Any ranged weapon with the Light property (such as a hand crossbow) or a shortbow.
@@ -508,6 +582,10 @@ author: Kwon Jae-Hwan
 location: Sirius
 activation: action
 concentration: true
+use: save
+save: chaSave
+range: 60
+condition: In the static dimension 10
 ```
 
 As an action, you fold space around yourself to step into a static pocket dimension for up to 1 minute (requires concentration).
@@ -541,6 +619,11 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: attack
+use: effect
+save: conSave
+damage: 2d8
+condition: Maimed 10
+note: The extra damage of your weapon attack when it hits. On a success its speed is halved instead.
 ```
 
 **Weapon Requirement:** Any melee weapon that deals slashing or piercing damage (such as a battleaxe, war pick, longsword, rapier, or halberd).
@@ -566,6 +649,10 @@ isCantrip: false
 author: Ha Yeon-ae
 location: Sirius
 activation: action
+use: effect
+range: 60
+condition: Heart Exchange 600
+note: You share damage and healing with the target, and both have advantage on saves.
 ```
 
 As an action, choose a willing creature within 60 feet. You exchange hearts—roots of life intertwining your essences in profound gratitude.
@@ -596,6 +683,12 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: attack
+use: effect
+save: conSave
+damage: 4d10
+damageType: bludgeoning
+condition: Chest Trauma 10
+note: The extra damage of your weapon attack when it hits. On a success it takes half and is stunned until the end of your turn.
 ```
 
 **Weapon Requirement:** A melee weapon that deals bludgeoning damage with the Heavy or Versatile property (such as a maul, warhammer, morningstar, or flail).
@@ -660,6 +753,14 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: attack
+use: save
+save: dexSave
+damage: 8d10
+damageType: bludgeoning and cold
+onSave: half
+area: line 60x10
+condition: Prone
+note: On a failure it is pushed 15 feet to the side.
 ```
 
 **Weapon Requirement:** Any melee weapon that deals slashing or bludgeoning damage with the Heavy or Versatile property (such as a greatsword, greataxe, maul, halberd, or glaive).
@@ -685,6 +786,14 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: bonus action
+use: save
+save: strSave
+damage: 8d10
+damageType: cold and bludgeoning
+onSave: half
+area: line 60x20
+condition: Prone
+note: Then one natural weapon attack with advantage dealing an extra 4d8.
 ```
 
 **Prerequisite:** Must currently be in a Draconic Form (such as under a dragon transformation, *Dragon Form*, wild shape, or draconic avatar).
@@ -734,6 +843,13 @@ isCantrip: false
 author: Vajra from the Espora Tribe
 location: Phudara / Isle of Whispers
 activation: attack
+use: attack
+toHit: 1d20 + @meleeAttack
+save: conSave
+damage: 1d12
+damageType: piercing
+range: 5
+condition: Poisoned 10
 ```
 
 When you take the Attack action, you can replace one of your attacks with a bite attack, imbuing it with a potent venom. Make a melee weapon attack against a creature within your reach. On a hit, the target takes 1d12 piercing damage and must succeed on a Constitution saving throw against your essence ability save DC or become poisoned for 1 minute. The bite attack is considered magical for the purposes of overcoming resistance and immunity to nonmagical attacks.

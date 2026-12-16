@@ -25,6 +25,7 @@ export const providenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["endurance"],
+    table: {"use":"effect","damage":"1d4","tempHp":true,"range":5,"note":"It may repeat a save against being poisoned or one level of exhaustion."},
   },
   {
     id: "providence_initiate_boon_of_fortitude",
@@ -40,6 +41,7 @@ export const providenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["endurance"],
+    table: {"use":"effect","range":60,"condition":{"name":"Boon of Fortitude","rounds":10}},
   },
   {
     id: "providence_adept_gift_of_enduring_faith",
@@ -54,6 +56,7 @@ export const providenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["martyrdom"],
+    table: {"use":"effect","damage":"10d10","heal":true,"range":5,"note":"You take necrotic damage equal to half of it."},
   },
   {
     id: "providence_adept_endurance_of_ilmater",
@@ -69,6 +72,7 @@ export const providenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["endurance"],
+    table: {"use":"effect","damage":"40","tempHp":true,"range":5,"condition":{"name":"Endurance of Ilmater","rounds":10}},
   },
   {
     id: "fire_essence_martyrs_flame_aura",
@@ -84,6 +88,7 @@ export const providenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["martyrdom","wards"],
+    table: {"use":"effect","self":true,"condition":{"name":"Martyr's Flame Aura","rounds":10},"note":"Allies within 30 feet resist fire, and gain 2d6 + your Charisma modifier temporary hit points as they enter it or start their turn in it."},
   },
   {
     id: "wind_master_essence_liberations_gale",
@@ -98,6 +103,7 @@ export const providenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["wards"],
+    table: {"use":"effect","self":true,"condition":{"name":"Unyielding Force","rounds":10},"note":"Up to six creatures within 60 feet each end one condition and have advantage against it for 1 minute."},
   },
   {
     id: "providence_master_agony_of_the_martyr",
@@ -113,6 +119,7 @@ export const providenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["martyrdom"],
+    table: {"use":"save","save":"wisSave","damage":"4d10","damageType":"necrotic","onSave":"half","range":120,"condition":{"name":"Stunned","rounds":1},"note":"The first save has disadvantage. It repeats the save each turn for up to 4 rounds."},
   },
   {
     id: "wind_adept_fortune_favors_the_swift",
@@ -142,6 +149,7 @@ export const providenceCantrips = [
     author: "Cleric / Necromancy",
     activation: "action",
     facets: ["endurance"],
+    table: {"use":"effect","range":15,"condition":{"name":"Stable"}},
   },
   {
     id: "providence_cantrip_guidance",
@@ -156,6 +164,7 @@ export const providenceCantrips = [
     activation: "action",
     concentration: true,
     facets: ["endurance"],
+    table: {"use":"effect","range":5,"condition":{"name":"Guidance (+1d4)","rounds":10}},
   },
   {
     id: "providence_cantrip_resistance",
@@ -170,6 +179,7 @@ export const providenceCantrips = [
     activation: "action",
     concentration: true,
     facets: ["wards"],
+    table: {"use":"effect","range":5,"condition":{"name":"Resistance (-1d4)","rounds":10}},
   }
 ];
 

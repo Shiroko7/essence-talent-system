@@ -19,6 +19,10 @@ isCantrip: false
 author: Cyric (source technique; emotional manipulation)
 location: Leatrux
 activation: action
+use: save
+save: chaSave
+range: 5
+condition: Attraction or Disdain 600
 ```
 
 As an action, choose attraction or disdain. The effect lasts 1 hour.
@@ -45,6 +49,10 @@ isCantrip: true
 author: Enchantment / Emotional influence
 activation: action
 concentration: true
+use: save
+save: wisSave
+range: 10
+condition: Charmed 10
 ```
 
 A creature within 10 feet is charmed for 1 minute on a failed Wisdom save. It knows it was charmed when the spell ends.
@@ -279,6 +287,13 @@ isSpell: false
 isCantrip: true
 author: Enchantment / Torment
 activation: action
+use: save
+save: wisSave
+damage: 1d6
+damageType: psychic
+onSave: none
+range: 60
+condition: Disadvantage on next attack 1
 ```
 
 A creature within 60 feet takes 1d6 psychic damage on a failed Wisdom save and has disadvantage on its next attack roll.
@@ -299,6 +314,10 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: save
+save: wisSave
+area: sphere 30
+condition: Overwhelmed 600
 ```
 
 By channelling the ebb and flow of water, you can influence the emotions of others within a 30-foot radius. Choose one emotion (calm, fear, or joy); affected creatures must succeed on a Wisdom saving throw or be overwhelmed by that emotion for 1 hour.

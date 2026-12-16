@@ -28,6 +28,7 @@ export const tempestAbilities = [
     activation: "action",
     domain: "expansion",
     domainText: "The rain's radius is 60 feet.",
+    table: {"use":"effect","area":{"shape":"circle","size":30},"duration":100,"note":"Lightly obscured; disadvantage on sight-based Perception; puts out fires."},
   },
   {
     id: "lightning_initiate_lightning_insight",
@@ -67,6 +68,7 @@ export const tempestAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "on hit",
     oncePerTurn: true,
+    table: {"use":"save","save":"conSave","condition":{"name":"Stunned","rounds":1},"note":"After your melee weapon hit."},
   },
   {
     id: "tempest_adept_stormshot",
@@ -82,6 +84,7 @@ export const tempestAbilities = [
     activation: "bonus action",
     domain: "expansion",
     domainText: "The lightning damage dice are d10s.",
+    table: {"use":"effect","damage":"4d8","damageType":"lightning","note":"When your next ranged weapon attack hits. On a miss, half."},
   },
   {
     id: "lightning_essence_extinguishing_lightning",
@@ -95,6 +98,7 @@ export const tempestAbilities = [
     author: "Nethan (Nilo's Father)",
     location: "Leatrux",
     activation: "action",
+    table: {"icon":"lightning-branches","use":"save","save":"dexSave","damage":"6d12","damageType":"lightning","onSave":"half","area":{"shape":"cone","size":60}},
   },
   {
     id: "tempest_master_thunderhead_judgment",
@@ -110,6 +114,7 @@ export const tempestAbilities = [
     activation: "action",
     domain: "expansion",
     domainText: "On a failed save, you can knock the target 30 feet in any direction you choose before it falls prone.",
+    table: {"use":"save","save":"conSave","damage":"8d10","damageType":"lightning","onSave":"half","range":120,"condition":{"name":"Prone"}},
   },
   {
     id: "tempest_master_storm_broadside",
@@ -125,6 +130,7 @@ export const tempestAbilities = [
     activation: "action",
     domain: "expansion",
     domainText: "You can choose a point within 300 feet.",
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"2d8","damageType":"lightning","range":120,"note":"Up to four bolts; use it once for each."},
   },
   {
     id: "tempest_grandmaster_terrain_of_tempest",
@@ -139,6 +145,7 @@ export const tempestAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     domain: "bound",
+    table: {"use":"effect","self":true,"condition":{"name":"Sea Storm","rounds":10},"note":"Chosen creatures and vehicles are pushed 15 feet at initiative count 20."},
   },
   {
     id: "tempest_grandmaster_red_lightning_of_punishment",
@@ -154,6 +161,7 @@ export const tempestAbilities = [
     activation: "action",
     domain: "expansion",
     domainText: "You can choose a point within 300 feet.",
+    table: {"use":"save","save":"dexSave","damage":"6d12","damageType":"lightning","onSave":"half","range":120,"area":{"shape":"circle","size":30},"condition":{"name":"Cursed"},"note":"Hits on a cursed creature deal an extra 2d8 lightning."},
   },
   {
     id: "tempest_grandmaster_the_last_shipwreck",
@@ -169,6 +177,7 @@ export const tempestAbilities = [
     activation: "action",
     concentration: true,
     domain: "bound",
+    table: {"use":"save","save":"intSave","range":60,"condition":{"name":"Incapacitated","rounds":10},"note":"8d10 psychic at the start of each of its turns."},
   }
 ];
 
@@ -184,6 +193,7 @@ export const tempestCantrips = [
     isCantrip: true,
     author: "D&D 5e (TCE)",
     activation: "action",
+    table: {"use":"save","save":"strSave","damage":"1d8","damageType":"lightning","onSave":"none","range":15,"note":"Pulled 10 feet toward you; the damage only if it ends within 5 feet."},
   }
 ];
 

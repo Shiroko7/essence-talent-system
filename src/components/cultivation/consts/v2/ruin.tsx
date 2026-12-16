@@ -58,6 +58,7 @@ export const ruinAbilities = [
     domain: "restore",
     domainText: "It doesn't require concentration.",
     facets: ["murder"],
+    table: {"use":"save","save":"wisSave","range":60,"condition":{"name":"Marked for Death","rounds":10}},
   },
   {
     id: "ruin_master_mass_inflict_wounds",
@@ -72,6 +73,7 @@ export const ruinAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["murder"],
+    table: {"use":"save","save":"conSave","damage":"5d10","damageType":"necrotic","onSave":"half","range":60,"area":{"shape":"circle","size":30}},
   },
   {
     id: "ruin_grandmaster_mark_of_doom",
@@ -87,6 +89,7 @@ export const ruinAbilities = [
     activation: "bonus action",
     domain: "bound",
     facets: ["murder"],
+    table: {"use":"save","save":"wisSave","condition":{"name":"Marked for Doom"},"note":"It lasts 24 hours; take it off when they pass."},
   },
   {
     id: "torment_initiate_whips_kiss",
@@ -104,6 +107,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "It deals extra damage equal to your PB.",
     facets: ["pain"],
+    table: {"use":"effect","save":"wisSave","damage":"1d6","damageType":"piercing","condition":{"name":"Disadvantage on next attack","rounds":1},"note":"After your attack hits."},
   },
   {
     id: "fire_initiate_heart_crusher_grip",
@@ -120,6 +124,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "Its range is 60 feet.",
     facets: ["murder"],
+    table: {"use":"save","save":"conSave","damage":"6d6","damageType":"fire","onSave":"half","range":15,"note":"Only on a bloodied creature. At 0 hit points from it, it dies."},
   },
   {
     id: "fire_adept_frightful_pursuit",
@@ -162,6 +167,7 @@ export const ruinAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     facets: ["pain"],
+    table: {"use":"effect","self":true,"condition":{"name":"Crown of Agony","rounds":10}},
   },
   {
     id: "ruin_adept_assassins_shroud",
@@ -178,6 +184,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "The extra damage is 3d6 instead of 2d6.",
     facets: ["murder"],
+    table: {"use":"effect","self":true,"condition":{"name":"Assassin's Shroud","rounds":10},"note":"Your first hit deals an extra 2d6 necrotic and ends it."},
   },
   {
     id: "fire_initiate_searing_gaze",
@@ -194,6 +201,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "You have advantage on the Intimidation check.",
     facets: ["strife"],
+    table: {"use":"roll","toHit":"1d20 + @intimidation"},
   },
   {
     id: "fire_adept_blazing_presence",
@@ -210,6 +218,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "Its save DC is 2 higher.",
     facets: ["strife"],
+    table: {"use":"save","save":"wisSave","area":{"shape":"circle","size":10},"condition":{"name":"Frightened","rounds":1},"note":"You also have advantage on Intimidation checks."},
   }
 ];
 
@@ -226,6 +235,7 @@ export const ruinCantrips = [
     author: "Cleric / Necromancy",
     activation: "action",
     facets: ["murder"],
+    table: {"use":"save","save":"wisSave","damage":"1d8","damageType":"necrotic","onSave":"none","range":60,"note":"1d12 instead if it is missing any hit points."},
   },
   {
     id: "ruin_cantrip_chill_touch",
@@ -239,6 +249,7 @@ export const ruinCantrips = [
     author: "Cleric (Death Domain) / Necromancy",
     activation: "action",
     facets: ["murder"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"necrotic","range":5,"condition":{"name":"Can't regain hit points","rounds":1}},
   },
   {
     id: "torment_cantrip_mind_sliver",
@@ -252,6 +263,7 @@ export const ruinCantrips = [
     author: "Enchantment / Psionic",
     activation: "action",
     facets: ["strife"],
+    table: {"use":"save","save":"intSave","damage":"1d6","damageType":"psychic","onSave":"none","range":60,"condition":{"name":"-1d4 on next save","rounds":1}},
   }
 ];
 

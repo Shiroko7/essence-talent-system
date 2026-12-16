@@ -12,6 +12,7 @@ export const pestilenceAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["venom"],
+    table: {"use":"save","save":"conSave","range":5,"condition":{"name":"Poisoned","rounds":10},"note":"1d6 poison at the start of each of its turns until it saves."},
   },
   {
     id: "poison_adept_venomous_strike",
@@ -26,6 +27,7 @@ export const pestilenceAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["venom"],
+    table: {"use":"effect","save":"conSave","damage":"2d6","damageType":"poison","condition":{"name":"Poisoned","rounds":10},"note":"When your next weapon attack hits."},
   },
   {
     id: "pestilence_initiate_corrosive_touch",
@@ -40,6 +42,7 @@ export const pestilenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["disease"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"2d10","damageType":"poison","range":5,"condition":{"name":"Poisoned, AC -1","rounds":1}},
   },
   {
     id: "poison_adept_toxic_skin_secretion_1",
@@ -72,6 +75,7 @@ export const pestilenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["disease"],
+    table: {"use":"save","save":"conSave","range":60,"condition":{"name":"Diseased (poisoned)","rounds":10},"note":"It spreads to another creature within 60 feet when it fails again."},
   },
   {
     id: "poison_adept_toxic_skin_secretion_2",
@@ -104,6 +108,7 @@ export const pestilenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["disease"],
+    table: {"use":"save","save":"conSave","damage":"3d8","damageType":"poison","onSave":"half","range":90,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Poisoned and slowed","rounds":1}},
   },
   {
     id: "pestilence_adept_lingering_touch",
@@ -118,6 +123,7 @@ export const pestilenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["disease"],
+    table: {"use":"save","save":"conSave","damage":"5d10","damageType":"poison","onSave":"half","range":60,"condition":{"name":"Restrained and poisoned","rounds":10}},
   },
   {
     id: "poison_adept_toxic_skin_secretion_3",
@@ -149,6 +155,7 @@ export const pestilenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["disease","venom"],
+    table: {"use":"effect","range":5,"condition":{"name":"Blessed Immunity","rounds":4800}},
   },
   {
     id: "poison_adept_hallucinogenic_trance",
@@ -163,6 +170,7 @@ export const pestilenceAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["venom"],
+    table: {"use":"save","save":"wisSave","range":30,"condition":{"name":"Hallucinating"},"note":"Only a poisoned creature; it lasts while it is poisoned."},
   },
   {
     id: "poison_adept_vestibular_trance",
@@ -177,6 +185,7 @@ export const pestilenceAbilities = [
     location: "Sirius",
     activation: "bonus action",
     facets: ["venom"],
+    table: {"use":"save","save":"conSave","range":30,"condition":{"name":"Vertigo"},"note":"Only a poisoned creature; it lasts while it is poisoned."},
   },
   {
     id: "poison_adept_venomous_precision",
@@ -206,6 +215,7 @@ export const pestilenceCantrips = [
     author: "Cleric / Conjuration",
     activation: "action",
     facets: ["venom"],
+    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d12","damageType":"poison","range":30},
   },
   {
     id: "pestilence_cantrip_infestation",
@@ -219,6 +229,7 @@ export const pestilenceCantrips = [
     author: "Cleric / Conjuration",
     activation: "action",
     facets: ["disease"],
+    table: {"use":"save","save":"conSave","damage":"1d6","damageType":"poison","onSave":"none","range":30,"note":"On a failure it moves 5 feet in a random direction."},
   }
 ];
 

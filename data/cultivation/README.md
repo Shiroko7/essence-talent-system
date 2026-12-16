@@ -78,6 +78,54 @@ oncePerTurn: true      # techniques only, never on a reaction
 
 A spell's tags and summary come from its 5etools entry, linked in its `Source reference` line. The generator rejects spell-style stat blocks (Casting Time, Range, Components…) in a technique's text.
 
+## Table fields
+
+Optional fields tell a virtual tabletop how to resolve an ability. [Puzzle Slop](https://github.com/Shiroko7/puzzle-slop) reads them from the catalog. Write formulas against the table's 5e stat list, such as `@spellAttack`, `@spellDc`, `@castMod`, `dexSave` and `level`:
+
+```yaml
+icon: sandstorm            # a game-icons.net icon name
+use: save                  # attack, save, effect or roll
+toHit: 1d20 + @spellAttack # attack: the roll to hit; roll: what is rolled
+dc: "@spellDc"             # save: the difficulty (default: @spellDc)
+save: conSave              # save: the stat the target rolls; attack, effect: a save it asks once it lands
+damage: 3d6                # attack, save, effect: what it takes off (formulas too: 10 * @prof + 10)
+damageType: slashing
+onSave: half               # half or none
+heal: true                 # an effect that gives hit points back
+tempHp: true               # an effect that gives temporary hit points
+self: true                 # an effect used on its user, with no target to pick
+range: 60                  # feet
+area: sphere 20            # sphere, cone, cube or line, in feet (line 60x5 sets its width)
+duration: 10               # rounds the area stays; none: until the end of the user's turn
+condition: Blinded 1       # a condition it puts on, and for how many rounds (1 to 10000; none: until taken off)
+note: 1d12 instead if it is missing any hit points   # what the table cannot count by itself
+```
+
+How each kind is resolved on the table:
+
+- **attack**: the user rolls `toHit` against the target's AC, then the damage on a hit. With `save`, a creature it hits then owes that save against its `condition`.
+- **save**: the user rolls the damage; each target owes the save, and the DM resolves it.
+- **effect**: it always lands: damage, healing (`heal`) or temporary hit points (`tempHp`). An effect with only a `condition` is a buff or a mark (`self: true` puts it on the user). An effect with only an `area` marks a zone out, such as burning ground. With `save`, a creature it lands on then owes that save against its `condition`.
+- **roll**: `toHit` is rolled in the tray and logged, nothing more (a damage reduction, a check, a table to roll on).
+
+Weapon techniques give only their extra damage, as an effect used on the creature the weapon hit. An attack without `damage` rolls only to hit, with a note to roll the weapon's own damage.
+
+An ability without these fields still shows on the table, as a card that its owner resolves by hand. That suits abilities with nothing to roll: utility cantrips, rituals, senses and movement.
+
+Any field but `icon` needs `use`. Only a save or an effect covers an area, and a duration needs an area. `heal`, `tempHp` and `self` are for effects. A `save` on an attack or an effect needs a `condition`. Keep a condition's name under 40 characters and a note under 500. Write values without `: ` or ` #`, since the block is YAML.
+
+## The catalog for tabletops
+
+The build publishes the whole V2 catalog as `/reference/v2/catalog.json` (`scripts/catalog.ts`, format `puzzle-slop-addon/1`). For each ability it gives:
+
+- the kind and the text;
+- the cost in Essence points and the lowest level the ability opens at;
+- its prerequisites, as groups of ids of which one must be learned (the tier before it in the path, the stage before it in a series);
+- the higher stages that make it free (`freeWith`);
+- the action built from its table fields.
+
+It also gives the Essence points a character has at each level. A table enforces learning from those numbers, so a change here reaches it with the next deploy and nothing is copied by hand.
+
 ## Facets
 
 A path can declare facets, its sub-themes, in its header. The talent tree then shows a filter chip for each:
