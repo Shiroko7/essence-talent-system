@@ -448,6 +448,13 @@ isCantrip: false
 author: Nethan (Nilo's Father)
 location: Leatrux
 activation: action
+icon: lightning-branches
+use: save
+save: dexSave
+damage: 6d12
+damageType: lightning
+onSave: half
+area: cone 60
 ```
 
 As an action, unleash consuming black lightning in a 60-foot cone. Each creature in the area must make a Dexterity saving throw, taking 6d12 lightning damage on a failed save, or half as much on a successful one.

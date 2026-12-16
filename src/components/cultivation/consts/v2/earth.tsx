@@ -134,6 +134,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"icon":"sandstorm","use":"save","save":"conSave","damage":"3d6","damageType":"slashing","onSave":"half","area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Blinded","rounds":1}},
   },
   {
     id: "earth_essence_immovable_mountain",

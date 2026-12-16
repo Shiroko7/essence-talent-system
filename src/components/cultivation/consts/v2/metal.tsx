@@ -23,6 +23,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
+    table: {"icon":"magnet","use":"save","save":"strSave","range":60},
   },
   {
     id: "metal_initiate_metal_sense",
@@ -75,6 +76,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "on hit",
+    table: {"icon":"ringing-bell","use":"save","save":"conSave","range":5,"area":{"shape":"circle","size":10},"condition":{"name":"Deafened","rounds":1}},
   },
   {
     id: "metal_initiate_loom_of_the_bronze_conduit_i",

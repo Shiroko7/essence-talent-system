@@ -1,0 +1,107 @@
+/**
+ * The V2 catalog as a virtual tabletop add-on (Puzzle Slop's `puzzle-slop-addon/1` format), published beside the
+ * reference at /reference/v2/catalog.json so the table always reads the same abilities and rules as this site: one
+ * source of truth, the Markdown under data/cultivation/v2. Everything a table needs to enforce learning is worked out
+ * here with the planner's own rules, so the table never keeps a copy of them:
+ *
+ *   cost      Essence points to learn it (getTierCost)
+ *   minLevel  the lowest character level it opens at (isTierUnlocked)
+ *   requires  every group must have one learned: the tier before it in the path, the stage before it in a series
+ *   freeWith  learned beside any of these (a higher stage of its series), it costs nothing
+ *   points    the Essence points a character has at each level (calculateEssencePoints)
+ *
+ * An ability with table fields (data/cultivation/README.md) also carries the action the table resolves.
+ */
+import { TIERS, calculateEssencePoints, getTierCost, type Ability, type SpellLevel, type TierId } from '../src/types/essence'
+import { importCultivationData } from '../src/utils/cultivationData'
+import { isTierUnlocked } from '../src/utils/cultivationUtils'
+
+const BASE = '/reference/v2/'
+const TIER_IDS = TIERS.map(tier => tier.id)
+const SPELL_TIER: Record<SpellLevel, TierId> = {
+  cantrip: 'initiate', '1st': 'initiate', '2nd': 'initiate', '3rd': 'adept', '4th': 'adept',
+  '5th': 'master', '6th': 'master', '7th': 'grandmaster', '8th': 'grandmaster', '9th': 'greatgrandmaster',
+}
+/** The tier an ability counts as for the prerequisite of the next one (spells count by their level). */
+const tierOf = (ability: Ability): TierId => (TIER_IDS as string[]).includes(ability.tier) ? ability.tier as TierId : SPELL_TIER[ability.tier as SpellLevel]
+const kindOf = (ability: Ability) => ability.isCantrip ? 'cantrip' : ability.isSpell ? 'spell' : ability.isPassive && !ability.isActive ? 'passive' : 'active'
+
+/** The action a table resolves for an ability with table fields, in Puzzle Slop's SheetAction shape. */
+function actionOf(ability: Ability) {
+  const table = ability.table
+  if (!table?.use) return undefined
+  const out: Record<string, unknown> = { id: ability.id, name: ability.name, kind: table.use }
+  if (table.toHit) out.roll = table.toHit
+  if (table.damage) out.amount = table.damage
+  if (table.heal) out.heal = true
+  if (table.use === 'save') { out.dc = table.dc ?? '@spellDc'; out.save = table.save }
+  if (table.onSave) out.onSave = table.onSave
+  if (table.damageType) out.damageType = table.damageType
+  if (table.range) out.range = table.range
+  if (table.area) out.area = table.area
+  if (table.duration) out.duration = table.duration
+  if (table.condition) out.condition = table.condition
+  if (table.icon) out.icon = table.icon
+  return out
+}
+
+export function buildCatalog(site: string) {
+  const data = importCultivationData('v2')
+  const groups = [
+    ...data.groups.map(group => ({ id: group.id, name: group.label })),
+    ...data.paths.map(path => ({ id: path.id, name: path.name, parent: path.tradition, description: `${path.concept}. ${path.description}` })),
+  ]
+  const abilities = data.paths.flatMap(path => {
+    const inPath = [...data.abilities[path.id], ...data.cantrips[path.id], ...data.spells[path.id]]
+    return inPath.map(ability => {
+      const tierIndex = TIER_IDS.indexOf(tierOf(ability))
+      const requires: string[][] = []
+      // A tier past the first needs one ability of the tier before it in this path (spells and cantrips count).
+      if (!ability.isSpell && !ability.isCantrip && tierIndex > 0) {
+        const before = inPath.filter(other => tierOf(other) === TIER_IDS[tierIndex - 1]).map(other => other.id)
+        if (before.length) requires.push(before)
+      }
+      // Every stage of a series needs the one before it.
+      if (ability.series && ability.stage && ability.stage > 1) {
+        const previous = inPath.find(other => other.series === ability.series && other.stage === ability.stage! - 1)
+        if (previous) requires.push([previous.id])
+      }
+      const freeWith = ability.series
+        ? inPath.filter(other => other.series === ability.series && (other.stage ?? 0) > (ability.stage ?? 0)).map(other => other.id)
+        : []
+      // The lowest level it opens at, once its tier's prerequisite is met (every ability of the path learned).
+      const minLevel = Array.from({ length: 20 }, (_, i) => i + 1).find(level => isTierUnlocked(ability.tier, inPath.map(other => other.id), inPath, level)) ?? 20
+      const tags = [ability.activation, ability.concentration && 'concentration', ability.ritual && 'ritual', ability.oncePerTurn && 'once per turn']
+        .filter((tag): tag is string => Boolean(tag))
+      const out: Record<string, unknown> = {
+        id: ability.id, name: ability.name, group: path.id, kind: kindOf(ability),
+        tier: TIERS.find(tier => tier.id === ability.tier)?.name ?? ability.tier,
+        text: ability.description, link: `${site}${BASE}paths/${path.id}/#${ability.id}`,
+        cost: getTierCost(ability.tier), minLevel,
+      }
+      if (tags.length) out.tags = tags
+      if (ability.author || ability.location) out.source = [ability.author, ability.location].filter(Boolean).join(', ')
+      if (requires.length) out.requires = requires
+      if (freeWith.length) out.freeWith = freeWith
+      if (ability.table?.icon) out.icon = ability.table.icon
+      const action = actionOf(ability)
+      if (action) out.action = action
+      return out
+    })
+  })
+  return {
+    format: 'puzzle-slop-addon/1',
+    id: 'essence-v2',
+    name: 'Essence (V2 cultivation)',
+    homepage: `${site}${BASE}`,
+    credit: 'Essence Dao by Shiroko7. Spells link to 5e.tools.',
+    groups,
+    learning: {
+      points: 'Essence points',
+      /** The stat that gives a character's level, as the table's 5e stat list names it. */
+      levelStat: 'level',
+      byLevel: Array.from({ length: 20 }, (_, i) => calculateEssencePoints(i + 1)),
+    },
+    abilities,
+  }
+}

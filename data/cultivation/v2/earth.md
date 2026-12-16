@@ -194,6 +194,15 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: action
+icon: sandstorm
+use: save
+save: conSave
+damage: 3d6
+damageType: slashing
+onSave: half
+area: sphere 20
+duration: 10
+condition: Blinded 1
 ```
 
 As an action, you create a swirling storm of sand in a 20-foot radius centered on you that lasts for 1 minute.

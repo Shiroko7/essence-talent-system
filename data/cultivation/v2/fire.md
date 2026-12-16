@@ -66,6 +66,13 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: action
+icon: whiplash
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 4d6 + @castMod
+damageType: fire
+range: 15
+condition: Dazzled 1
 ```
 
 You can use your action to create a whip-like tendril of fire that extends up to 15 feet. Make a melee spell attack against a creature within range. On a hit, the target takes fire damage equal to 4d6 + your spellcasting ability modifier. The intense heat also causes the target to become dazzled, giving them disadvantage on their next attack roll.

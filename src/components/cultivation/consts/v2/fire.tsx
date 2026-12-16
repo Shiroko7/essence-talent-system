@@ -47,6 +47,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"icon":"whiplash","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d6 + @castMod","damageType":"fire","range":15,"condition":{"name":"Dazzled","rounds":1}},
   },
   {
     id: "fire_initiate_inferno_disengage",

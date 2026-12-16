@@ -32,6 +32,10 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+icon: magnet
+use: save
+save: strSave
+range: 60
 ```
 
 As a bonus action, you can pull or push a metal object weighing up to 10 pounds within 60 feet, moving it up to 10 feet toward or away from you:
@@ -106,6 +110,12 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: on hit
+icon: ringing-bell
+use: save
+save: conSave
+range: 5
+area: sphere 10
+condition: Deafened 1
 ```
 
 When you strike a metallic object with a melee weapon, you can create a ringing sound that echoes in a 10-foot radius. Creatures in the area must succeed on a Constitution saving throw or be deafened until the end of their next turn.

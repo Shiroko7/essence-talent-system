@@ -78,6 +78,40 @@ oncePerTurn: true      # techniques only, never on a reaction
 
 A spell's tags and summary come from its 5etools entry, linked in its `Source reference` line. The generator rejects spell-style stat blocks (Casting Time, Range, Components…) in a technique's text.
 
+## Table fields
+
+Optional fields tell a virtual tabletop how to resolve an ability. [Puzzle Slop](https://github.com/Shiroko7/puzzle-slop) reads them from the catalog. Write formulas against the table's 5e stat list, such as `@spellAttack`, `@spellDc`, `@castMod`, `dexSave` and `level`:
+
+```yaml
+icon: sandstorm            # a game-icons.net icon name
+use: save                  # attack, save, effect or roll
+toHit: 1d20 + @spellAttack # attack: the roll to hit; roll: what is rolled
+dc: "@spellDc"             # save: the difficulty (default: @spellDc)
+save: conSave              # save: the stat the target rolls
+damage: 3d6                # attack, save, effect: what it takes off
+damageType: slashing
+onSave: half               # half or none
+heal: true                 # an effect that gives hit points back
+range: 60                  # feet
+area: sphere 20            # sphere, cone, cube or line, in feet (line 60x5 sets its width)
+duration: 10               # rounds the area stays; none: until the end of the user's turn
+condition: Blinded 1       # a condition it puts on, and for how many rounds
+```
+
+An ability without them still shows on the table as a card that its owner resolves by hand. Any field but `icon` needs `use`. Only a save or an effect covers an area, and a duration needs an area.
+
+## The catalog for tabletops
+
+The build publishes the whole V2 catalog as `/reference/v2/catalog.json` (`scripts/catalog.ts`, format `puzzle-slop-addon/1`). For each ability it gives:
+
+- the kind and the text;
+- the cost in Essence points and the lowest level the ability opens at;
+- its prerequisites, as groups of ids of which one must be learned (the tier before it in the path, the stage before it in a series);
+- the higher stages that make it free (`freeWith`);
+- the action built from its table fields.
+
+It also gives the Essence points a character has at each level. A table enforces learning from those numbers, so a change here reaches it with the next deploy and nothing is copied by hand.
+
 ## Facets
 
 A path can declare facets, its sub-themes, in its header. The talent tree then shows a filter chip for each:

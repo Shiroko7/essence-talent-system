@@ -95,6 +95,7 @@ export const tempestAbilities = [
     author: "Nethan (Nilo's Father)",
     location: "Leatrux",
     activation: "action",
+    table: {"icon":"lightning-branches","use":"save","save":"dexSave","damage":"6d12","damageType":"lightning","onSave":"half","area":{"shape":"cone","size":60}},
   },
   {
     id: "tempest_master_thunderhead_judgment",

@@ -75,6 +75,37 @@ export interface Ability {
   stage?: number;
   /** 'replace': each stage is a stronger copy of the last, so a sheet shows only the highest. 'add': each stage is its own ability. */
   stages?: 'replace' | 'add';
+  /** How a virtual tabletop resolves it (data/cultivation/README.md, "Table fields"); published in the catalog. */
+  table?: AbilityTable;
+}
+
+/**
+ * How a virtual tabletop (Puzzle Slop) resolves an ability: what is rolled, against what, over which area and for how
+ * long. Formulas are written against the table's 5e stat list (`1d20 + @spellAttack`, `@spellDc`, `dexSave`).
+ */
+export interface AbilityTable {
+  /** A game-icons.net icon name, such as magnet. */
+  icon?: string;
+  use?: 'attack' | 'save' | 'effect' | 'roll';
+  /** attack: the roll to hit; roll: what is rolled. */
+  toHit?: string;
+  /** save: the difficulty (the table's own default is the spell save DC). */
+  dc?: string;
+  /** save: the stat the target rolls. */
+  save?: string;
+  /** attack, save, effect: what it takes off, or gives back with heal. */
+  damage?: string;
+  damageType?: string;
+  onSave?: 'half' | 'none';
+  heal?: true;
+  /** Range in feet. */
+  range?: number;
+  /** save, effect: the area it covers, in feet. */
+  area?: { shape: 'circle' | 'cone' | 'cube' | 'line'; size: number; width?: number };
+  /** How many rounds the area stays (none: until the end of the user's turn). */
+  duration?: number;
+  /** A condition it puts on those it lands on, and for how many rounds. */
+  condition?: { name: string; rounds?: number };
 }
 
 /** A sub-theme within a path, such as Alchemy's poisons or Water's ice. */
