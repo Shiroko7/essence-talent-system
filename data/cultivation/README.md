@@ -112,6 +112,16 @@ Weapon techniques give only their extra damage, as an effect used on the creatur
 
 An ability without these fields still shows on the table, as a card that its owner resolves by hand. That suits abilities with nothing to roll: utility cantrips, rituals, senses and movement.
 
+### Reusing mechanics across paths
+
+See the [Fire test guide and source differences](../../docs/fire-table.md). Author these fields on an ability in the path Markdown. The board receives the compiled catalog.
+
+- `afterHit: {"trait":"weapon"}` targets the creature just hit. Add `"adjacent":true` to choose a second creature within `range` of it. A passive with `slotDice: 1d12` and matching `damage` spends a slot for one die per level.
+- `upcast: {"attacks":3}` gives three attacks at base level and one more per higher level. `speedStep` increases a condition's speed bonus per level. `scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}` adds dice as a stat increases.
+- `sustain: true` and `focusRounds` turn a concentration attack into an activation followed by attacks. For a self condition, `options` can offer an array of alternative names and modifiers.
+- `zoneTrigger: later` defers a timed area's first save until the player chooses occupants. Use `again` to save at placement too, or `detonate` to resolve once on demand. `turnStartDamage` is an automatic damage roll at turn entry. `@groupMax` reads the path maximum.
+- `attackAdvantage` and `nextAttackDisadvantage` accept a trait or `*`. Use `acBonus` for an additive bonus. A passive can specify `onDamage` with a type, condition name, duration and attack advantage.
+
 ### Icon colours and shapes
 
 The tabletop uses the same palette for every path. In `scripts/catalog.ts`, `iconPalette` maps the first listed damage type to a colour. Keep the main hit first for mixed damage. The secondary hit does not add another colour. Healing is green, protection gold, movement teal, control violet, summons pink and utility silver. If a non-damaging ability needs an explicit category, add `iconRole: protection` or another role (`healing`, `movement`, `control`, `summon`, `utility`). This field has no rules effect.

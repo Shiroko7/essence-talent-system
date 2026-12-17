@@ -49,6 +49,26 @@ test('damage and effect colours are independent of path, shape and secondary dam
   expect(color('Tidespeech')).toBe(colors.utility)
 })
 
+test('Fire uses generic catalog effects, main damage colors, typed triggers and ranked slot attacks', () => {
+  const fire = catalog.abilities.filter(item => item.group === 'fire')
+  const entry = (name: string) => fire.find(item => item.name === name)!
+  expect(fire).toHaveLength(41)
+  expect(fire.filter(item => item.shell).map(item => item.name)).toEqual(['Control Flames', 'Continual Flame'])
+  expect(fire.filter(item => item.action || item.passive || item.shell)).toHaveLength(41)
+  expect(fire.every(item => item.art)).toBeTrue()
+  expect(new Set(fire.map(item => JSON.stringify(item.art))).size).toBe(41)
+  expect(entry('Ember Strike')).toMatchObject({ kind: 'passive', afterHit: { trait: 'weapon' }, pool: { cost: 0 }, payment: { minimum: 1 } })
+  expect((entry('Ember Strike').payment as { levels: unknown[] }).levels[8]).toEqual({ detail: '9d12', bonusDice: '8d12' })
+  expect(entry('Flame Blade')).toMatchObject({ sustain: true, concentration: { rounds: 100 }, action: { amount: '3d6 + @castMod' } })
+  expect(entry('Flame Blade').text).toContain('spellcasting ability modifier')
+  expect(entry('Scorched Ground').action).toMatchObject({ turnStartDamage: '4d6 + @castMod', duration: 10 })
+  expect(entry('Blazing Trail')).toMatchObject({ zoneTrigger: 'later', action: { amount: '@groupMax' } })
+  expect(entry('Burning Fury').passive).toMatchObject({ onDamage: { type: 'fire', attackAdvantage: '*' } })
+  expect((entry('Scorching Ray').payment as { levels: unknown[] }).levels[2]).toMatchObject({ attacks: 5 })
+  expect(entry('Fire Shield').options).toHaveLength(2)
+  expect(entry('Spellfire Storm').art).toMatchObject({ color: catalog.iconPalette.radiant })
+})
+
 test('activations publish statuses, instantaneous targeting and concentration rules separately', () => {
   const entry = (name: string) => water.find(item => item.name === name)!
   expect(entry('Tidespeech').action).toMatchObject({ self: true, toggleCondition: true, condition: { name: 'Tidespeech' } })

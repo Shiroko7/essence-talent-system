@@ -80,9 +80,9 @@ const splitList = value => (value ? value.split(',').map(item => item.trim()).fi
  * How a virtual tabletop resolves the ability (Puzzle Slop reads them from the catalog, scripts/catalog.ts): optional
  * fields beside the tags, written against the table's 5e stat list (`@spellDc`, `dexSave`). See data/cultivation/README.md.
  */
-const STRUCTURED_FIELDS = ['durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
+const STRUCTURED_FIELDS = ['afterHit', 'options', 'scaling', 'durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
 const TABLE_FIELDS = ['icon', 'iconRole', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self',
-  'range', 'area', 'duration', 'condition', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'followsUser', 'toggleCondition', 'transientArea', 'essenceCost', 'alliesOnly', 'includeSelf',
+  'range', 'area', 'duration', 'condition', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'turnStartDamage', 'zoneTrigger', 'focusRounds', 'sustain', 'slotDice', 'followsUser', 'toggleCondition', 'transientArea', 'essenceCost', 'alliesOnly', 'includeSelf',
   'shell', 'chooseTargets', 'teleport', 'negateHit', 'tempHpRounds', ...STRUCTURED_FIELDS];
 const TABLE_USES = ['attack', 'save', 'effect', 'roll'];
 const AREA_SHAPES = { sphere: 'circle', circle: 'circle', radius: 'circle', cone: 'cone', cube: 'cube', line: 'line' };
@@ -91,7 +91,7 @@ function tableOf(metadata) {
   const table = {};
   for (const key of TABLE_FIELDS) if (metadata[key] !== undefined && metadata[key] !== '') table[key] = metadata[key];
   if (!Object.keys(table).length) return undefined;
-  for (const key of ['range', 'duration', 'turnStartHeal', 'essenceCost', 'chooseTargets', 'tempHpRounds']) {
+  for (const key of ['range', 'duration', 'focusRounds', 'turnStartHeal', 'essenceCost', 'chooseTargets', 'tempHpRounds']) {
     if (table[key] !== undefined) table[key] = Number(table[key]);
   }
   if (table.area !== undefined) {
@@ -116,10 +116,12 @@ function tableOf(metadata) {
 function validateTable(ability, where) {
   const table = ability.table;
   if (ability.upcast !== undefined) {
-    const { dice, details } = ability.upcast ?? {};
+    const { dice, details, attacks, speedStep } = ability.upcast ?? {};
     const level = parseInt(ability.tier, 10);
     if (!ability.isSpell || level < 1 || level >= 9 || !Number.isInteger(level) || table?.resource ||
-        (!dice && !details) || (dice && (!table?.damage || !/^[1-9]d(?:4|6|8|10|12|20)$/.test(dice))) ||
+        (attacks !== undefined && (table?.use !== 'attack' || !Number.isInteger(attacks) || attacks < 1 || attacks > 10)) ||
+        (speedStep !== undefined && (!Number.isInteger(speedStep) || !table?.condition?.modifiers?.speedDelta)) ||
+        (!dice && !details && !attacks) || (dice && (!table?.damage || !/^[1-9]d(?:4|6|8|10|12|20)$/.test(dice))) ||
         (details && (!Array.isArray(details) || details.length !== 10 - level ||
           details.some(text => typeof text !== 'string' || !text.trim() || text.length > 90)))) {
       throw new Error(`Invalid upcast progression for ${ability.name} in ${where}.`);

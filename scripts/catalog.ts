@@ -15,6 +15,7 @@
 import { TIERS, calculateEssencePoints, getTierCost, type Ability, type SpellLevel, type TierId } from '../src/types/essence'
 import { importCultivationData } from '../src/utils/cultivationData'
 import { waterArt } from './water-art'
+import { fireArt } from './fire-art'
 import { isTierUnlocked } from '../src/utils/cultivationUtils'
 
 /** Shared by the tabletop's sheet actions and illustrations for every path.
@@ -41,6 +42,7 @@ function artColor(table: NonNullable<Ability['table']>) {
   return table.use === 'save' ? iconPalette.control : iconPalette.utility
 }
 
+const illustrations: Record<string, string[]> = { ...waterArt, ...fireArt }
 const BASE = '/reference/v2/'
 const TIER_IDS = TIERS.map(tier => tier.id)
 const SPELL_TIER: Record<SpellLevel, TierId> = {
@@ -71,7 +73,7 @@ function actionOf(ability: Ability) {
   if (table.range) out.range = table.range
   if (table.area) out.area = table.area
   if (table.duration) out.duration = table.duration
-  for (const key of ['traits', 'durationFormula', 'turnStartHeal', 'followsUser', 'toggleCondition', 'transientArea', 'alliesOnly', 'includeSelf', 'chooseTargets',
+  for (const key of ['traits', 'durationFormula', 'turnStartDamage', 'turnStartHeal', 'followsUser', 'toggleCondition', 'transientArea', 'alliesOnly', 'includeSelf', 'chooseTargets',
     'teleport', 'resource', 'negateHit', 'tempHpRounds', 'distanceAmounts', 'summon'] as const) {
     if (table[key] !== undefined) out[key] = table[key]
   }
@@ -97,8 +99,10 @@ function castLevels(ability: Ability) {
       return match && Number(match[2]) === sides ? (Number(match[1]) + count) + 'd' + sides : base + ' + ' + bonusDice
     }
     const amounts = [...(table?.distanceAmounts ?? []).map(band => band.amount), ...(table?.damage ? [table.damage] : [])]
-    const detail = upcast.details?.[i] ?? amounts.map(amount).join(' / ')
-    return { detail, ...(bonusDice && { bonusDice }) }
+    const attacks = upcast.attacks && upcast.attacks + i
+    const speed = upcast.speedStep && (table?.condition?.modifiers?.speedDelta ?? 0) + i * upcast.speedStep
+    const detail = upcast.details?.[i] ?? (attacks ? attacks + ' × ' : '') + amounts.map(amount).join(' / ')
+    return { detail, ...(bonusDice && { bonusDice }), ...(attacks && { attacks }), ...(speed && { speedDelta: speed }) }
   })
 }
 
@@ -147,9 +151,17 @@ export function buildCatalog(site: string) {
         out.payment = { poolAlternative: !!(ability.table?.essenceCost ?? contribution), label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)),
           minimum: parseInt(ability.tier, 10), ...(ability.upcast && { levels: castLevels(ability) }), ...(ability.ritual && { waiver: 'Ritual' }) }
       }
+      if (ability.table?.slotDice) {
+        const sides = ability.table.slotDice.slice(1)
+        out.payment = { label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)), minimum: 1,
+          levels: Array.from({ length: 9 }, (_, i) => ({ detail: (i + 1) + sides, ...(i && { bonusDice: i + sides }) })) }
+      }
+      for (const key of ['afterHit', 'options', 'sustain', 'scaling', 'zoneTrigger'] as const) {
+        if (ability.table?.[key]) out[key] = ability.table[key]
+      }
       if (ability.series) out.series = ability.series
       if (ability.concentration) {
-        const rounds = ability.table?.duration ?? ability.table?.condition?.rounds
+        const rounds = ability.table?.focusRounds ?? ability.table?.duration ?? ability.table?.condition?.rounds
         out.concentration = { check: { save: 'conSave', minimum: 10, divisor: 2, maximum: 30 }, ...(rounds && { rounds }) }
       }
       if (ability.activation) out.activation = ACTIVATION_TAGS[ability.activation]
@@ -165,7 +177,7 @@ export function buildCatalog(site: string) {
       if (ability.table) {
         const { icon } = ability.table
         if (icon) out.icon = icon
-        const paths = icon && waterArt[icon]
+        const paths = icon && illustrations[icon]
         const color = artColor(ability.table)
         if (Array.isArray(paths)) out.art = { paths, color }
         else out.iconColor = color
