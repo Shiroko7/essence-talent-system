@@ -13,8 +13,7 @@ Later ported into Baldur's Gate 3 as a playable mod:
 
 ## The system
 
-Essence is a second resource that runs parallel to spell slots rather than
-replacing them. Abilities are grouped into paths and laid out across tiers:
+A leveled spell can be paid for with its tier cost in Essence or an eligible spell slot. Abilities are grouped into paths and laid out across tiers:
 
 ```
 initiate → adept → master → grandmaster → great grandmaster

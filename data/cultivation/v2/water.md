@@ -8,6 +8,7 @@ Facets: Water, Ice
 
 ```yaml
 id: water_initiate_echoes_of_the_deep
+icon: circling-fish
 tier: initiate
 facets: water
 isActive: false
@@ -16,6 +17,10 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+use: effect
+self: true
+condition: Tidespeech
+toggleCondition: true
 ```
 
 You can communicate with aquatic creatures or spirits of water, allowing you to understand their language and gain information about underwater locations or hidden treasures.
@@ -26,6 +31,8 @@ You can communicate with aquatic creatures or spirits of water, allowing you to 
 
 ```yaml
 id: water_initiate_ice_form
+icon: ice-golem
+iconRole: protection
 tier: initiate
 facets: ice
 isActive: true
@@ -38,7 +45,9 @@ activation: bonus action
 use: effect
 self: true
 condition: Ice Form 10
-note: Resistance to cold and fire; speed -10 feet.
+modifiers:
+  resistDamage: [cold, fire]
+  speedDelta: -10
 ```
 
 As a bonus action, you can turn your body into ice for 1 minute. You gain resistance to cold and fire damage and your movement speed is reduced by 10 feet.
@@ -49,6 +58,7 @@ As a bonus action, you can turn your body into ice for 1 minute. You gain resist
 
 ```yaml
 id: water_adept_tides_reflection_art_i
+icon: mirror-mirror
 tier: initiate
 series: tides_reflection_art
 stages: add
@@ -60,12 +70,56 @@ isCantrip: false
 author: Selûne
 location: Phudara / Isle of Whispers
 activation: bonus action
-use: attack
-toHit: 1d20 + @spellAttack
-damage: 1d8 + @castMod
-damageType: cold
-range: 10
-note: The clone's melee attack. Its ranged attack deals 1d6 + your spellcasting modifier cold at 60 feet.
+use: effect
+range: 30
+summon:
+  op: create
+  key: water-clone
+  name: Water Clone
+  rounds: 10
+  max: 1
+  ac: "@spellDc"
+  maxHp: floor(@maxHp / 2)
+  speed: "@swim"
+  immune: [cold]
+  resist: [fire]
+  vulnerable: [lightning]
+  channel: [spell, cantrip]
+  attacks:
+    - id: melee
+      name: Melee
+      range: 10
+      roll: 1d20 + @spellAttack
+      amount: 1d8 + @castMod
+      damageType: cold
+    - id: ranged
+      name: Ranged
+      range: 60
+      roll: 1d20 + @spellAttack
+      amount: 1d6 + @castMod
+      damageType: cold
+  utilities:
+    - id: dash
+      name: Dash
+      condition:
+        name: Dash
+        rounds: 1
+        modifiers: {speedFactor: 2}
+    - id: dodge
+      name: Dodge
+      condition: {name: Dodge, rounds: 1}
+    - id: disengage
+      name: Disengage
+      condition: {name: Disengage, rounds: 1}
+  upgrades:
+    - learned: water_adept_tides_reflection_art_ii
+      max: 2
+      paired: true
+    - learned: water_adept_tides_reflection_art_iii
+      max: 3
+      rounds: 100
+      dim: 60
+note: Choose a visible, unoccupied space. Command the clone as a bonus action.
 ```
 
 As a bonus action, you summon a Water Clone in an unoccupied space you can see within 30 feet. The clone lasts for 1 minute or until destroyed. The clone is linked to your senses, allowing you to cast spells through it as if you were in its space.
@@ -88,6 +142,7 @@ As a bonus action, you can command the clone to move and take one of the followi
 
 ```yaml
 id: water_initiate_restorative_rain
+icon: heavy-rain
 tier: initiate
 facets: water
 isActive: true
@@ -99,8 +154,10 @@ location: Phudara / Isle of Whispers
 activation: action
 use: effect
 area: sphere 20
-duration: 10
-note: Creatures in it regain 1 hit point at the start of each of their turns.
+durationFormula: "@groupMax"
+turnStartHeal: 1
+followsUser: true
+note: Follows you for one round per point of maximum Water Essence. Heals every creature in the rain at the start of its turn.
 ```
 
 As an action, you create a 20-foot radius of gentle rain centered on you that lasts for a number of rounds equal to your maximum Water essences. At the start of each of their turns while in the rain, they regain 1 hit point.
@@ -116,6 +173,8 @@ As an action, you create a 20-foot radius of gentle rain centered on you that la
 
 ```yaml
 id: water_adept_aqua_agility
+icon: swimfins
+iconRole: movement
 tier: adept
 facets: water
 isActive: false
@@ -124,6 +183,8 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+passive:
+  swimAsWalk: true
 ```
 
 Your swimming speed equals your walking speed. Additionally, you gain the ability to breathe underwater and move through water at your normal speed without penalty.
@@ -134,6 +195,7 @@ Your swimming speed equals your walking speed. Additionally, you gain the abilit
 
 ```yaml
 id: water_adept_tidal_surge
+icon: heart-drop
 tier: adept
 facets: water
 isActive: true
@@ -146,7 +208,9 @@ activation: action
 use: effect
 damage: 3d8 + @castMod
 heal: true
+transientArea: true
 area: sphere 30
+alliesOnly: true
 ```
 
 You can summon a powerful wave of water that heals and revitalizes. As an action, you create a wave that washes over allies in a 30-foot radius, restoring hit points equal to 3d8 + your spellcasting ability modifier.
@@ -157,20 +221,24 @@ You can summon a powerful wave of water that heals and revitalizes. As an action
 
 ```yaml
 id: water_adept_glacial_shield
+icon: ice-shield
 tier: adept
 facets: ice
-isActive: true
-isPassive: false
+isActive: false
+isPassive: true
 isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
 use: effect
-damage: 10 + @castMod
+damage: 10 * @rank + @castMod
 tempHp: true
 self: true
-note: Ten temporary hit points for each level of the slot spent; add 10 for each level above the first.
+tempHpRounds: 600
+resource:
+  label: Spell slot
+  stats: [slots1, slots2, slots3, slots4, slots5, slots6, slots7, slots8, slots9]
 ```
 
 As a reaction, you can spend one spell slot and encase yourself in a barrier of ice, granting you temporary hit points equal to ten times the spell level used plus your spell casting modifier. This lasts for 1 hour.
@@ -181,6 +249,7 @@ As a reaction, you can spend one spell slot and encase yourself in a barrier of 
 
 ```yaml
 id: water_adept_hydroportation
+icon: water-splash
 tier: adept
 facets: water
 isActive: true
@@ -190,6 +259,10 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
+use: effect
+range: 60
+teleport: true
+note: Check that you touch water or mist and can see the destination within water or mist.
 ```
 
 As a bonus action, you can teleport up to 60 feet to a space you can see within a body of water or mist. You must be in contact with the water or mist to use this ability.
@@ -200,6 +273,7 @@ As a bonus action, you can teleport up to 60 feet to a space you can see within 
 
 ```yaml
 id: wind_adept_misty_escape
+icon: fog
 tier: adept
 facets: water
 isActive: false
@@ -208,6 +282,13 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+activation: reaction
+use: effect
+self: true
+negateHit: true
+resource:
+  label: Spell slot
+  stats: [slots1, slots2, slots3, slots4, slots5, slots6, slots7, slots8, slots9]
 ```
 
 When you take damage, you can use your reaction to turn into a cloud of mist, causing the attack to miss. You must spend a spell slot of 1st level or higher to use this ability.
@@ -218,6 +299,7 @@ When you take damage, you can use your reaction to turn into a cloud of mist, ca
 
 ```yaml
 id: water_adept_tides_reflection_art_ii
+icon: ice-bomb
 tier: adept
 series: tides_reflection_art
 stages: add
@@ -234,8 +316,14 @@ save: dexSave
 damage: floor(@maxHp / 4)
 damageType: cold
 onSave: half
-range: 60
+transientArea: true
 area: sphere 10
+traits: [explosion]
+summon:
+  op: burst
+  key: water-clone
+  amount: floor(@maxHp / 2)
+note: Pick one of your clones. The burst deals half of that clone's maximum hit points before saves.
 ```
 
 As a reaction, you can cause one of your Water Clones to detonate in a 10-foot radius burst of frigid water. Each creature in range must make a Dexterity saving throw, taking cold damage equal to half the clone's maximum hit points on a failed save, or half as much on a successful one.
@@ -250,6 +338,8 @@ In addition, you can now summon up to two Water Clones simultaneously. When they
 
 ```yaml
 id: water_master_aura_of_the_deep_bulwark
+icon: trident-shield
+iconRole: protection
 tier: master
 facets: water
 isActive: true
@@ -262,7 +352,11 @@ activation: action
 use: effect
 self: true
 condition: Aura of the Deep Bulwark 10
-note: You and friendly creatures within 120 feet resist fire and force damage.
+modifiers:
+  aura: 120
+  resistDamage: [fire, force]
+  saveAdvantage: [explosion, concussion]
+note: Check untagged sources for an explosion or concussive blast.
 ```
 
 As an action, you radiate a massive, pressurized sphere of dampening aqueous vapor extending from you in a 120-foot radius for 1 minute.
@@ -275,6 +369,7 @@ While inside this aura, you and friendly creatures gain resistance to fire damag
 
 ```yaml
 id: water_adept_tides_reflection_art_iii
+icon: twin-shell
 tier: master
 series: tides_reflection_art
 stages: add
@@ -285,6 +380,11 @@ isSpell: false
 isCantrip: false
 author: Selûne
 location: Phudara / Isle of Whispers
+activation: bonus action
+use: effect
+summon:
+  op: swap
+  key: water-clone
 ```
 
 As a bonus action, you can instantly swap places with one of your Water Clones without provoking opportunity attacks.
@@ -302,6 +402,7 @@ In addition, your mastery deepens:
 
 ```yaml
 id: water_cantrip_frostbite
+icon: brain-freeze
 tier: cantrip
 facets: ice
 isActive: false
@@ -315,7 +416,9 @@ damage: 1d6
 damageType: cold
 onSave: none
 range: 60
-condition: Disadvantage on next attack 1
+condition: Disadvantage on next weapon attack
+modifiers:
+  nextAttackDisadvantage: weapon
 ```
 
 A creature within 60 feet takes 1d6 cold damage on a failed Constitution save and has disadvantage on its next weapon attack.
@@ -328,6 +431,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#frostb
 
 ```yaml
 id: water_cantrip_ray_of_frost
+icon: ice-bolt
 tier: cantrip
 facets: ice
 isActive: false
@@ -341,6 +445,9 @@ damage: 1d8
 damageType: cold
 range: 60
 condition: Speed -10 ft 1
+endsOn: source
+modifiers:
+  speedDelta: -10
 ```
 
 A ranged spell attack within 60 feet deals 1d8 cold damage and reduces the target's speed by 10 feet until your next turn.
@@ -353,6 +460,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#r
 
 ```yaml
 id: water_cantrip_shape_water
+icon: water-recycling
 tier: cantrip
 facets: water, ice
 isActive: false
@@ -360,6 +468,7 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+shell: true
 ```
 
 You move, shape, color or freeze water in a 5-foot cube within 30 feet.
@@ -374,6 +483,8 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#shape%
 
 ```yaml
 id: water_1st_level_create_or_destroy_water
+upcast: {"details":["10 gallons or 30 ft cube","20 gallons or 35 ft cube","30 gallons or 40 ft cube","40 gallons or 45 ft cube","50 gallons or 50 ft cube","60 gallons or 55 ft cube","70 gallons or 60 ft cube","80 gallons or 65 ft cube","90 gallons or 70 ft cube"]}
+icon: water-gallon
 tier: 1st
 facets: water
 isActive: false
@@ -381,6 +492,7 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+shell: true
 ```
 
 You create up to 10 gallons of water or rain in a 30-foot cube within 30 feet, or destroy as much water or fog.
@@ -393,6 +505,8 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#c
 
 ```yaml
 id: water_2nd_level_rimes_binding_ice
+upcast: {"dice":"1d8"}
+icon: ice-cubes
 tier: 2nd
 facets: ice
 isActive: false
@@ -400,6 +514,17 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+use: save
+save: conSave
+damage: 3d8
+damageType: cold
+onSave: half
+transientArea: true
+area: cone 30
+condition: Frozen
+modifiers:
+  speedCap: 0
+note: Remove the condition when the ice breaks.
 ```
 
 A 30-foot cone of cold deals 3d8 cold damage and freezes creatures in place (speed 0) on a failed Constitution save, or half damage on a success.
@@ -412,6 +537,8 @@ Source reference: [D&D 5e (FTD) on 5e.tools](https://5e.tools/spells.html#rime's
 
 ```yaml
 id: water_3rd_level_water_walk
+icon: wave-surfer
+iconRole: movement
 tier: 3rd
 facets: water
 isActive: false
@@ -420,6 +547,13 @@ isSpell: true
 isCantrip: false
 activation: action
 ritual: true
+use: effect
+transientArea: true
+area: sphere 30
+chooseTargets: 10
+includeSelf: true
+condition: Water Walk 600
+note: Choose willing creatures. Adjudicate footing on water, mud, snow and lava.
 ```
 
 Up to ten willing creatures within 30 feet can walk on water, mud, snow and lava as if it were solid ground for 1 hour.
@@ -432,6 +566,8 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 
 ```yaml
 id: water_4th_level_control_water
+icon: water-diviner-stick
+iconRole: control
 tier: 4th
 facets: water
 isActive: false
@@ -440,6 +576,11 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: effect
+range: 300
+area: cube 100
+duration: 100
+note: Marks the maximum area. Resolve the water movement by hand.
 ```
 
 You control water in a cube up to 100 feet on a side within 300 feet for up to 10 minutes: flood, part, redirect or whirlpool.
@@ -452,6 +593,8 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#c
 
 ```yaml
 id: tempest_5th_cone_of_cold
+upcast: {"dice":"1d8"}
+icon: ice-spell-cast
 tier: 5th
 facets: ice
 isActive: false
@@ -460,6 +603,14 @@ isSpell: true
 isCantrip: false
 author: Evocation / Glacial Squall
 activation: action
+use: save
+save: conSave
+damage: 8d8
+damageType: cold
+onSave: half
+transientArea: true
+area: cone 60
+note: A creature killed becomes a frozen statue.
 ```
 
 A 60-foot cone of cold deals 8d8 cold damage on a failed Constitution save, or half on a success. A creature it kills becomes a frozen statue.
@@ -472,6 +623,8 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#c
 
 ```yaml
 id: water_3rd_level_wall_of_water
+icon: waterfall
+iconRole: protection
 tier: 3rd
 facets: water
 isActive: false
@@ -480,6 +633,7 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+shell: true
 ```
 
 A wall of water up to 30 feet long within 60 feet blocks fire, hinders ranged attacks and is difficult terrain to cross.
@@ -492,6 +646,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#wall%2
 
 ```yaml
 id: water_3rd_level_water_breathing
+icon: bubbles
 tier: 3rd
 facets: water
 isActive: false
@@ -500,6 +655,13 @@ isSpell: true
 isCantrip: false
 activation: action
 ritual: true
+use: effect
+transientArea: true
+area: sphere 30
+chooseTargets: 10
+includeSelf: true
+condition: Water Breathing 14400
+note: Choose willing creatures. They can breathe underwater.
 ```
 
 Up to ten willing creatures within 30 feet can breathe underwater for 24 hours.
@@ -512,6 +674,8 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 
 ```yaml
 id: water_3rd_level_conjure_ocean
+icon: wave-crest
+iconRole: control
 tier: 3rd
 facets: water
 isActive: false
@@ -520,6 +684,10 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: effect
+range: 60
+area: cube 20
+note: Marks the deep water. Carry affected creatures 30 feet when it ends.
 ```
 
 A 20-foot cube of deep-ocean water appears within 60 feet and holds its shape. When the spell ends it crashes down and carries creatures 30 feet.
@@ -536,6 +704,9 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_1st_level_bubble_lift
+upcast: {"details":["Up to 500 lb","Up to 1000 lb","Up to 1500 lb","Up to 2000 lb","Up to 2500 lb","Up to 3000 lb","Up to 3500 lb","Up to 4000 lb","Up to 4500 lb"]}
+icon: bubble-field
+iconRole: movement
 tier: 1st
 facets: water
 isActive: false
@@ -544,6 +715,7 @@ isSpell: true
 isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
+shell: true
 ```
 
 A bubble lifts an object of up to 500 pounds within 60 feet 4 feet off the ground, so it can be pushed along.
@@ -556,6 +728,8 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_1st_level_frost_fingers
+upcast: {"dice":"1d8"}
+icon: frostfire
 tier: 1st
 facets: ice
 isActive: false
@@ -564,6 +738,14 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (IDRotF)
 activation: action
+use: save
+save: conSave
+damage: 2d8
+damageType: cold
+onSave: half
+transientArea: true
+area: cone 15
+note: Freeze liquids in the area by hand.
 ```
 
 A 15-foot cone of cold deals 2d8 cold damage on a failed Constitution save, or half on a success, and freezes liquids.
@@ -576,6 +758,8 @@ Source reference: [D&D 5e (IDRotF) on 5e.tools](https://5e.tools/spells.html#fro
 
 ```yaml
 id: water_1st_level_ice_knife
+upcast: {"details":["2d6 cold explosion","3d6 cold explosion","4d6 cold explosion","5d6 cold explosion","6d6 cold explosion","7d6 cold explosion","8d6 cold explosion","9d6 cold explosion","10d6 cold explosion"]}
+icon: ice-spear
 tier: 1st
 facets: ice
 isActive: false
@@ -584,6 +768,12 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+range: 60
+damage: 1d10
+damageType: piercing
+note: Hit or miss, resolve a separate 5-foot explosion. Roll the selected level’s cold damage and apply on failed Dexterity saves.
 ```
 
 A ranged spell attack within 60 feet deals 1d10 piercing damage. Hit or miss, the shard explodes for 2d6 cold damage within 5 feet on a failed Dexterity save.
@@ -596,6 +786,8 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#ice%20
 
 ```yaml
 id: water_1st_level_water_bullet
+upcast: {"dice":"1d6"}
+icon: water-bolt
 tier: 1st
 facets: water
 isActive: false
@@ -604,6 +796,16 @@ isSpell: true
 isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+range: 90
+damage: 3d6
+damageType: bludgeoning
+distanceAmounts:
+  - range: 10
+    amount: 5d6
+  - range: 60
+    amount: 4d6
 ```
 
 A ranged spell attack within 90 feet deals 5d6 bludgeoning damage within 10 feet, 4d6 within 60 feet, or 3d6 beyond.
@@ -616,6 +818,9 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_1st_level_whelm_weapon
+upcast: {"details":["Up to 3 weapons","Up to 5 weapons","Up to 7 weapons","Up to 9 weapons","Up to 11 weapons","Up to 13 weapons","Up to 15 weapons","Up to 17 weapons","Up to 19 weapons"]}
+icon: drop-weapon
+iconRole: control
 tier: 1st
 facets: water
 isActive: false
@@ -625,6 +830,10 @@ isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
 concentration: true
+use: roll
+toHit: 1d4
+range: 60
+note: Choose weapons up to the selected level’s limit. Roll the reduction here and subtract it from weapon damage by hand.
 ```
 
 Up to three weapons within 60 feet are wrapped in water. Their damage is reduced by 1d4.
@@ -637,6 +846,8 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_2nd_level_snillocs_snowball_swarm
+upcast: {"dice":"1d6"}
+icon: snowing
 tier: 2nd
 facets: ice
 isActive: false
@@ -645,6 +856,14 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 activation: action
+use: save
+save: dexSave
+damage: 3d6
+damageType: cold
+onSave: half
+range: 90
+transientArea: true
+area: sphere 5
 ```
 
 Snowballs burst in a 5-foot-radius sphere within 90 feet for 3d6 cold damage on a failed Dexterity save, or half on a success.
@@ -657,6 +876,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#snillo
 
 ```yaml
 id: water_3rd_level_freedom_of_the_waves
+icon: wave-strike
 tier: 3rd
 facets: water
 isActive: false
@@ -665,6 +885,15 @@ isSpell: true
 isCantrip: false
 author: Tal'Dorei Campaign Setting Reborn
 activation: action
+use: save
+save: strSave
+damage: 2d8
+damageType: bludgeoning
+onSave: none
+range: 120
+transientArea: true
+area: sphere 15
+condition: Prone
 ```
 
 A 15-foot-radius deluge within 120 feet deals 2d8 bludgeoning damage and knocks creatures prone on a failed Strength save.
@@ -677,6 +906,7 @@ Source reference: [Tal'Dorei Campaign Setting Reborn on 5e.tools](https://5e.too
 
 ```yaml
 id: water_4th_level_watery_sphere
+icon: water-drop
 tier: 4th
 facets: water
 isActive: false
@@ -686,6 +916,12 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+use: save
+save: strSave
+range: 90
+area: sphere 5
+condition: Restrained
+note: Move the sphere up to 30 feet per turn and adjudicate later captures and releases.
 ```
 
 A 5-foot-radius sphere of water within 90 feet restrains creatures that fail a Strength save, and you can roll it 30 feet each turn.
@@ -698,6 +934,8 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#watery
 
 ```yaml
 id: water_6th_level_crustacean_form
+icon: fish-scales
+iconRole: protection
 tier: 6th
 facets: water
 isActive: false
@@ -707,6 +945,13 @@ isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
 concentration: true
+use: effect
+self: true
+condition: Crustacean Form
+modifiers:
+  ac: 20
+  swimSpeed: 40
+note: Handle blindsight and the bonus-action claw attack by hand.
 ```
 
 An ethereal crustacean shell gives you AC 20, a 40-foot swim speed, blindsight and a claw attack as a bonus action.
@@ -719,6 +964,8 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_6th_level_investiture_of_ice
+icon: icicles-aura
+iconRole: protection
 tier: 6th
 facets: ice
 isActive: false
@@ -728,6 +975,13 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+use: effect
+self: true
+condition: Investiture of Ice 100
+modifiers:
+  immuneDamage: [cold]
+  resistDamage: [fire]
+note: Track frozen ground and the 15-foot cone of cold for 4d6 damage.
 ```
 
 For up to 10 minutes you're immune to cold and resist fire, the ground around you freezes, and you can blast a 15-foot cone of cold for 4d6 damage.
@@ -740,6 +994,8 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#invest
 
 ```yaml
 id: wind_6th_level_otilukes_freezing_sphere
+upcast: {"dice":"1d6"}
+icon: snow-bottle
 tier: 6th
 facets: ice
 isActive: false
@@ -748,6 +1004,15 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: save
+save: conSave
+damage: 10d6
+damageType: cold
+onSave: half
+range: 300
+transientArea: true
+area: sphere 60
+traits: [explosion]
 ```
 
 A frigid globe explodes in a 60-foot-radius sphere within 300 feet for 10d6 cold damage on a failed Constitution save, or half on a success.
@@ -760,6 +1025,8 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#o
 
 ```yaml
 id: water_6th_level_wall_of_ice
+upcast: {"dice":"2d6","details":["10d6 wall, 5d6 air","12d6 wall, 6d6 air","14d6 wall, 7d6 air","16d6 wall, 8d6 air"]}
+icon: ice-cube
 tier: 6th
 facets: ice
 isActive: false
@@ -769,6 +1036,15 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: save
+save: dexSave
+damage: 10d6
+damageType: cold
+onSave: half
+transientArea: true
+area: sphere 120
+chooseTargets: 100
+note: The circle is your reach. Choose only creatures where the wall appears. Draw the wall or dome and track freezing air.
 ```
 
 A wall or dome of ice rises within 120 feet. Creatures it appears on take 10d6 cold damage on a failed Dexterity save, and breaking through leaves freezing air.
@@ -781,6 +1057,9 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 
 ```yaml
 id: v2_water_ice_soldiers
+upcast: {"details":["2 soldiers","3 soldiers","4 soldiers"]}
+icon: snowman
+iconRole: summon
 tier: 7th
 facets: ice
 isActive: false
@@ -789,6 +1068,7 @@ isSpell: true
 isCantrip: false
 author: Kobold Press Deep Magic
 activation: action
+shell: true
 ```
 
 Two ice soldiers appear within 30 feet and fight a target you name until it dies.
@@ -801,6 +1081,8 @@ Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_triumph_of_ice
+icon: ice-iris
+iconRole: control
 tier: 7th
 facets: ice
 isActive: false
@@ -810,6 +1092,7 @@ isCantrip: false
 author: Kobold Press Deep Magic
 activation: action
 concentration: true
+shell: true
 ```
 
 You turn one element within 100 feet into ice or snow, harming creatures of that element and neutralizing related magic.
@@ -822,6 +1105,7 @@ Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_glacial_cascade
+icon: droplet-splash
 tier: 8th
 facets: ice
 isActive: false
@@ -830,6 +1114,13 @@ isSpell: true
 isCantrip: false
 author: Kobold Press Deep Magic
 activation: action
+use: save
+save: conSave
+damage: 10d8
+damageType: cold
+onSave: half
+transientArea: true
+area: sphere 30
 ```
 
 Pure cold fills a 30-foot-radius sphere around you for 10d8 cold damage on a failed Constitution save, or half on a success.
@@ -842,6 +1133,8 @@ Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_great_wave
+icon: big-wave
+iconRole: control
 tier: 8th
 facets: water
 isActive: false
@@ -851,6 +1144,7 @@ isCantrip: false
 author: Spells That Don't Suck
 activation: action
 concentration: true
+shell: true
 ```
 
 A wall of water at least 50 feet long and high crashes down on everything in its path. Taking longer to cast makes it bigger.
@@ -863,6 +1157,8 @@ Source reference: [Spells That Don't Suck on 5e.tools](https://5e.tools/spells.h
 
 ```yaml
 id: v2_water_grand_flood
+icon: flood
+iconRole: control
 tier: 9th
 facets: water
 isActive: false
@@ -871,6 +1167,7 @@ isSpell: true
 isCantrip: false
 author: The Elements and Beyond
 activation: action
+shell: true
 ```
 
 Water rises 20 feet a round across a 1-mile area until it equals 20 feet of rainfall, flooding the land.
@@ -883,6 +1180,7 @@ Source reference: [The Elements and Beyond on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_glacial_tide
+icon: waves
 tier: 9th
 facets: water, ice
 isActive: false
@@ -891,6 +1189,15 @@ isSpell: true
 isCantrip: false
 author: The Elements and Beyond: Spell Variants
 activation: action
+use: save
+save: conSave
+damage: 11d10
+damageType: cold
+onSave: half
+transientArea: true
+area: line 500
+condition: Prone
+note: Also roll 11d10 force damage, halved on success. Push failures 50 feet. Check the line width before rolling.
 ```
 
 A 500-foot line of ice and water deals 11d10 cold and 11d10 force damage, pushes creatures 50 feet and knocks them prone on a failed Constitution save, or half on a success.
@@ -903,6 +1210,7 @@ Source reference: [The Elements and Beyond: Spell Variants on 5e.tools](https://
 
 ```yaml
 id: v2_water_deep_freeze
+icon: melting-ice-cube
 tier: 9th
 facets: ice
 isActive: false
@@ -912,6 +1220,14 @@ isCantrip: false
 author: The Elements and Beyond
 activation: action
 concentration: true
+use: save
+save: conSave
+damage: 7d10 + 30
+damageType: cold
+onSave: half
+range: 60
+condition: Paralyzed
+note: Repeat the saving throw each turn.
 ```
 
 A creature within 60 feet is paralyzed and takes 7d10 + 30 cold damage on a failed Constitution save, or half on a success, repeating the save each turn.
@@ -924,6 +1240,8 @@ Source reference: [The Elements and Beyond on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_ice_mountain
+icon: snowflake-2
+iconRole: control
 tier: 9th
 facets: ice
 isActive: false
@@ -932,6 +1250,7 @@ isSpell: true
 isCantrip: false
 author: The Elemental Spellbook
 activation: action
+shell: true
 ```
 
 A 200-foot mountain of ice erupts within 1 mile, wrecking structures and burying or hurling creatures where it rises.
@@ -944,6 +1263,8 @@ Source reference: [The Elemental Spellbook on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_chains_of_ice
+upcast: {"dice":"1d10"}
+icon: tension-snowflake
 tier: 1st
 facets: ice
 isActive: false
@@ -952,6 +1273,16 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+use: save
+save: dexSave
+damage: 1d10
+damageType: cold
+onSave: half
+range: 30
+condition: Chains of Ice 1
+endsOn: targetEnd
+modifiers:
+  speedFactor: 0.5
 ```
 
 Chains of ice bind a creature within 30 feet for 1d10 cold damage and halve its speed until the end of its next turn on a failed Dexterity save, or half damage on a success.
@@ -964,6 +1295,7 @@ Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spel
 
 ```yaml
 id: v2_water_freezing_trap
+icon: fishing-net
 tier: 1st
 facets: ice
 isActive: false
@@ -973,6 +1305,11 @@ isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
 concentration: true
+use: save
+save: conSave
+range: 60
+condition: Restrained 10
+note: Use on the first creature within 5 feet of the hidden trap. Track its 1-minute lifetime and remove the restraint on damage.
 ```
 
 An invisible frost trap waits on the ground within 60 feet for up to 1 minute. The first creature to come within 5 feet sets it off and is restrained for 1 minute on a failed Constitution save, ending early if it takes any damage.
@@ -985,6 +1322,8 @@ Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spel
 
 ```yaml
 id: v2_water_frost_nova
+upcast: {"dice":"1d6"}
+icon: snowflake-1
 tier: 1st
 facets: ice
 isActive: false
@@ -993,6 +1332,16 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+use: save
+save: conSave
+damage: 2d6
+damageType: cold
+onSave: half
+transientArea: true
+area: sphere 15
+chooseTargets: 100
+condition: Restrained 1
+endsOn: sourceEnd
 ```
 
 A burst of frost fills a 15-foot emanation around you. Creatures of your choice take 2d6 cold damage and are restrained until the end of your next turn on a failed Constitution save, or half damage on a success.
@@ -1005,6 +1354,8 @@ Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spel
 
 ```yaml
 id: v2_water_remorseless_winter
+upcast: {"dice":"1d6"}
+icon: grouped-drops
 tier: 3rd
 facets: ice
 isActive: false
@@ -1013,6 +1364,19 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+use: save
+save: conSave
+damage: 6d6
+damageType: cold
+onSave: half
+transientArea: true
+area: sphere 30
+chooseTargets: 100
+condition: Clinging frost 1
+endsOn: targetEnd
+evenOnSave: true
+modifiers:
+  speedCap: 10
 ```
 
 You drain the warmth from creatures of your choice in a 30-foot emanation for 6d6 cold damage on a failed Constitution save, or half on a success. Pass or fail, clinging frost cuts their speed to 10 feet until the end of their next turn.

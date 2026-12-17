@@ -1,6 +1,8 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
 import fs from 'fs';
+import { YAML } from 'bun';
+import { validateExtensions } from './shared/table-fields.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -29,11 +31,15 @@ function parseMarkdownFile(content, pathName) {
     const yaml = section.match(/```yaml\s*\n([\s\S]*?)\n```/);
     if (!yaml) continue;
     const metadata = {};
-    for (const line of yaml[1].split('\n')) {
-      const match = line.match(/^(\w+):\s*(.*)$/);
+    // Preserve existing unquoted formulas and notes. Parse nested fields as YAML, including indented lists.
+    for (const line of yaml[1].split(/\n(?=\w+:)/)) {
+      const match = line.match(/^(\w+):\s*([\s\S]*)$/);
       if (!match) continue;
       const [, key, raw] = match;
-      metadata[key] = raw === 'true' ? true : raw === 'false' ? false : raw;
+      if (key === 'upcast' || STRUCTURED_FIELDS.includes(key)) {
+        try { metadata[key] = YAML.parse(line)[key]; }
+        catch { throw new Error(`Invalid ${key} YAML for "${extractName(section)}" in ${pathName}.`); }
+      } else metadata[key] = raw === 'true' ? true : raw === 'false' ? false : raw;
     }
     // Section headings (## Master Tier, ## Spells...) belong to the file, not to the ability above them.
     const description = section.match(/```yaml[\s\S]*?```\s*\n\s*\n([\s\S]+)/)?.[1]
@@ -51,6 +57,7 @@ function parseMarkdownFile(content, pathName) {
       location: metadata.location || undefined,
       activation: metadata.activation || undefined,
       concentration: metadata.concentration || undefined,
+      upcast: metadata.upcast,
       oncePerTurn: metadata.oncePerTurn || undefined,
       ritual: metadata.ritual || undefined,
       domain: metadata.domain || undefined,
@@ -73,7 +80,10 @@ const splitList = value => (value ? value.split(',').map(item => item.trim()).fi
  * How a virtual tabletop resolves the ability (Puzzle Slop reads them from the catalog, scripts/catalog.ts): optional
  * fields beside the tags, written against the table's 5e stat list (`@spellDc`, `dexSave`). See data/cultivation/README.md.
  */
-const TABLE_FIELDS = ['icon', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self', 'range', 'area', 'duration', 'condition', 'note'];
+const STRUCTURED_FIELDS = ['durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
+const TABLE_FIELDS = ['icon', 'iconRole', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self',
+  'range', 'area', 'duration', 'condition', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'followsUser', 'toggleCondition', 'transientArea', 'essenceCost', 'alliesOnly', 'includeSelf',
+  'shell', 'chooseTargets', 'teleport', 'negateHit', 'tempHpRounds', ...STRUCTURED_FIELDS];
 const TABLE_USES = ['attack', 'save', 'effect', 'roll'];
 const AREA_SHAPES = { sphere: 'circle', circle: 'circle', radius: 'circle', cone: 'cone', cube: 'cube', line: 'line' };
 
@@ -81,7 +91,9 @@ function tableOf(metadata) {
   const table = {};
   for (const key of TABLE_FIELDS) if (metadata[key] !== undefined && metadata[key] !== '') table[key] = metadata[key];
   if (!Object.keys(table).length) return undefined;
-  for (const key of ['range', 'duration']) if (table[key] !== undefined) table[key] = Number(table[key]);
+  for (const key of ['range', 'duration', 'turnStartHeal', 'essenceCost', 'chooseTargets', 'tempHpRounds']) {
+    if (table[key] !== undefined) table[key] = Number(table[key]);
+  }
   if (table.area !== undefined) {
     const match = String(table.area).trim().match(/^(\w+)\s+(\d+)(?:\s*x\s*(\d+))?$/i);
     const shape = match && AREA_SHAPES[match[1].toLowerCase()];
@@ -91,25 +103,47 @@ function tableOf(metadata) {
     const match = String(table.condition).trim().match(/^(.+?)(?:\s+(\d+))?$/);
     table.condition = { name: match[1].trim(), ...(match[2] ? { rounds: Number(match[2]) } : {}) };
   }
+  for (const key of ['modifiers', 'endsOn', 'evenOnSave']) {
+    if (metadata[key] === undefined) continue;
+    if (!table.condition) throw new Error(`${metadata.id} needs a condition to use ${key}.`);
+    table.condition[key] = metadata[key];
+    delete table[key];
+  }
   return table;
 }
 
 /** The table fields must be ones a tabletop can resolve. */
 function validateTable(ability, where) {
   const table = ability.table;
+  if (ability.upcast !== undefined) {
+    const { dice, details } = ability.upcast ?? {};
+    const level = parseInt(ability.tier, 10);
+    if (!ability.isSpell || level < 1 || level >= 9 || !Number.isInteger(level) || table?.resource ||
+        (!dice && !details) || (dice && (!table?.damage || !/^[1-9]d(?:4|6|8|10|12|20)$/.test(dice))) ||
+        (details && (!Array.isArray(details) || details.length !== 10 - level ||
+          details.some(text => typeof text !== 'string' || !text.trim() || text.length > 90)))) {
+      throw new Error(`Invalid upcast progression for ${ability.name} in ${where}.`);
+    }
+  }
   if (!table) return;
   const fail = message => { throw new Error(`"${ability.name}" in ${where}: ${message}`); };
+  if (table.iconRole !== undefined && !['healing', 'protection', 'movement', 'control', 'summon', 'utility'].includes(table.iconRole))
+    fail('Unknown iconRole.');
   if (table.icon !== undefined && !/^[a-z0-9-]{1,64}$/.test(table.icon)) fail(`icon "${table.icon}" must be a game-icons.net name such as magnet.`);
-  const mechanics = Object.keys(table).some(key => key !== 'icon');
+  const mechanics = Object.keys(table).some(key => !['icon', 'iconRole', 'passive', 'shell'].includes(key));
+  if (table.shell !== undefined && (table.shell !== true || table.passive || mechanics)) fail('shell must be true and cannot carry mechanics.');
   if (mechanics && !TABLE_USES.includes(table.use)) fail(`use must be one of ${TABLE_USES.join(', ')} when it has table fields.`);
   if (table.use === 'attack' && !table.toHit) fail('an attack needs toHit, such as 1d20 + @spellAttack.');
   if (table.use === 'roll' && !table.toHit) fail('a roll needs toHit: what is rolled.');
   if (table.use === 'save' && !table.save) fail('a save needs save: the stat the target rolls, such as dexSave.');
   if (['attack', 'effect'].includes(table.use) && table.save && !table.condition) fail('an attack or an effect asks for a save once it lands only against its condition: give it one.');
-  if (table.use === 'effect' && !table.damage && !table.condition && !table.area) fail('an effect needs damage (what it takes off or gives back), a condition it puts on, or an area it marks out.');
+  if (table.use === 'effect' && !(table.damage || table.condition || table.area || table.summon || table.teleport || table.negateHit)) {
+    fail('an effect needs an amount, a condition, an area, a summon, a teleport or a reaction that negates a hit.');
+  }
+  validateExtensions(table, fail);
   if (table.note !== undefined && String(table.note).length > 500) fail('keep the note under 500 characters.');
   if (table.condition && table.condition.name.length > 40) fail(`keep the condition's name "${table.condition.name}" under 40 characters.`);
-  if (table.condition?.rounds !== undefined && !(table.condition.rounds >= 1 && table.condition.rounds <= 10000)) fail('a condition lasts 1 to 10000 rounds; leave the rounds out for one that lasts until taken off.');
+  if (table.condition?.rounds !== undefined && !(table.condition.rounds >= 1 && table.condition.rounds <= 14400)) fail('a condition lasts 1 to 14400 rounds; leave the rounds out for one that lasts until taken off.');
   if (table.damageType && String(table.damageType).length > 24) fail('keep damageType under 24 characters.');
   if (table.onSave !== undefined && !['half', 'none'].includes(table.onSave)) fail('onSave is half or none.');
   for (const key of ['heal', 'tempHp', 'self']) if (table[key] !== undefined && table[key] !== true) fail(`${key} is true or left out.`);
@@ -131,6 +165,7 @@ function formatAbility(ability) {
   if (ability.author) out += `\n    author: "${escapeString(ability.author)}",`;
   if (ability.location) out += `\n    location: "${escapeString(ability.location)}",`;
   if (ability.activation) out += `\n    activation: "${ability.activation}",`;
+  if (ability.upcast) out += `\n    upcast: ${JSON.stringify(ability.upcast)},`;
   if (ability.concentration) out += `\n    concentration: true,`;
   if (ability.oncePerTurn) out += `\n    oncePerTurn: true,`;
   if (ability.ritual) out += `\n    ritual: true,`;
@@ -349,6 +384,11 @@ function main() {
         validateTags(ability, `${version}/${pathName}`);
         validateTable(ability, `${version}/${pathName}`);
         validateFacets(ability, parsed.facets, `${version}/${pathName}`);
+      }
+      for (const ability of [...parsed.abilities, ...parsed.cantrips, ...parsed.spells]) {
+        for (const { learned } of ability.table?.summon?.upgrades ?? []) {
+          if (abilityIds.get(learned) !== pathName) throw new Error(`Unknown summon upgrade "${learned}" for ${ability.name} in ${pathName}.`);
+        }
       }
       assignStages([...parsed.abilities, ...parsed.cantrips, ...parsed.spells], `${version}/${pathName}`, seriesOwners);
       for (const ability of [...parsed.cantrips, ...parsed.spells]) {

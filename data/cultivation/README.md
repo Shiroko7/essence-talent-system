@@ -97,7 +97,7 @@ self: true                 # an effect used on its user, with no target to pick
 range: 60                  # feet
 area: sphere 20            # sphere, cone, cube or line, in feet (line 60x5 sets its width)
 duration: 10               # rounds the area stays; none: until the end of the user's turn
-condition: Blinded 1       # a condition it puts on, and for how many rounds (1 to 10000; none: until taken off)
+condition: Blinded 1       # a condition it puts on, and for how many rounds (1 to 14400; none: until taken off)
 note: 1d12 instead if it is missing any hit points   # what the table cannot count by itself
 ```
 
@@ -112,7 +112,60 @@ Weapon techniques give only their extra damage, as an effect used on the creatur
 
 An ability without these fields still shows on the table, as a card that its owner resolves by hand. That suits abilities with nothing to roll: utility cantrips, rituals, senses and movement.
 
-Any field but `icon` needs `use`. Only a save or an effect covers an area, and a duration needs an area. `heal`, `tempHp` and `self` are for effects. A `save` on an attack or an effect needs a `condition`. Keep a condition's name under 40 characters and a note under 500. Write values without `: ` or ` #`, since the block is YAML.
+### Icon colours and shapes
+
+The tabletop uses the same palette for every path. In `scripts/catalog.ts`, `iconPalette` maps the first listed damage type to a colour. Keep the main hit first for mixed damage. The secondary hit does not add another colour. Healing is green, protection gold, movement teal, control violet, summons pink and utility silver. If a non-damaging ability needs an explicit category, add `iconRole: protection` or another role (`healing`, `movement`, `control`, `summon`, `utility`). This field has no rules effect.
+
+Use `icon` to choose the silhouette. For custom artwork, supply SVG paths in a 32-unit square following `scripts/water-art.ts`. Give each ability a distinctive silhouette legible at 24 pixels. The first path is filled, then optional light linework, coloured strokes and light highlights. Leave colour out of the geometry. Illustrated icons and game-icons.net masks both take the same palette.
+
+### Field validation
+
+Fields other than `icon`, `iconRole`, `passive` and `shell` need `use`. Only a save or an effect covers an area, and a duration needs an area. `heal`, `tempHp` and `self` are for effects. A `save` on an attack or an effect needs a `condition`. Keep a condition's name under 40 characters and a note under 500. Write values without `: ` or ` #`, since the block is YAML.
+
+### Passive abilities, conditions and action choices
+
+Set `shell: true` for an explicitly manual card, including a passive that should be posted to the Combat log. A mechanical passive instead has a `passive` block. Its modifiers apply while learned. An action can apply the same fields through a `condition` and a `modifiers` block. These examples are separate entries.
+
+```yaml
+passive:
+  swimAsWalk: true
+```
+
+```yaml
+use: effect
+self: true
+condition: Protective aura 10
+modifiers:
+  aura: 120
+  resistDamage: [fire, force]
+  saveAdvantage: [explosion, concussion]
+```
+
+Use ordinary YAML indentation inside structured fields and quote a formula that starts with `@`. Distances are in feet. The generator checks the structure before publishing.
+
+- A timed condition normally ends at the start of its bearer's turn. Set `endsOn` to `source`, `sourceEnd` or `targetEnd` for the source's turn start, source's turn end or target's turn end. Use `evenOnSave: true` for a condition that also applies on a successful save.
+- Defenses use damage type lists in `resistDamage`, `immuneDamage` or `vulnerableDamage`. An `aura` shares defenses with friendly creatures in its radius. `saveAdvantage` lists action traits, and `nextAttackDisadvantage` names one attack trait. Give the triggering action its own `traits` list, such as `[weapon]` or `[explosion]`.
+- Movement fields are `speedDelta`, `speedFactor`, `speedCap`, `swimAsWalk` and `swimSpeed`. Set `ac` for an armour class override.
+- For a leveled spell, add `upcast: {"dice":"1d8"}` to increase the main roll and all distance bands by 1d8 per level above base. For an effect resolved by hand, supply `upcast: {"details":["2 soldiers","3 soldiers","4 soldiers"]}` with one label per level from the base through ninth. Combine both fields to describe a secondary effect alongside the scaled roll. Omit `upcast` for fixed effects.
+- The catalog publishes one shared counter per family. `essenceCost` overrides the normal activation cost without changing what a learned ability contributes or reserves. Essence can pay the tier cost for a spell at base level only. Upcasting requires a spell slot of the chosen level. Ritual casting waives the payment. A passive can still have a clickable action and its own payment.
+- On an area, `alliesOnly: true` filters by side. Use `includeSelf: true` to allow the caster in a self-centered area. `chooseTargets` lets the player pick up to the given number of creatures in the area, capped at 100. `turnStartHeal` heals at turn entry. `followsUser: true` makes a timed healing circle move with its caster. Set `durationFormula` instead of `duration` to calculate rounds from a formula. `"@groupMax"` gives the learned path's maximum Essence. The catalog supplies `groupValue` when a free lower active stage still adds its full cost.
+- A ranged effect with `teleport: true` moves the user to a point. A self effect with `negateHit: true` reverses a recent damaging attack. A self effect can spend one unit of a ranked resource. `@rank` is the selected stat's one-based index. Temporary hit points can expire after `tempHpRounds`.
+
+```yaml
+use: effect
+self: true
+tempHp: true
+tempHpRounds: 600
+damage: 10 * @rank + @castMod
+resource:
+  label: Spell slot
+  stats: [slots1, slots2, slots3]
+```
+
+- An attack's `distanceAmounts` is a list of `{range: 10, amount: 5d6}` entries in increasing range order. The first band containing the target wins. Beyond the last band use the normal `damage`.
+- For a `summon`, reuse a `key` across `op: create`, `op: swap` and `op: burst`. Creation takes a name, rounds, simultaneous maximum (`max`), formulas for `ac`, `maxHp` and `speed`, and an `attacks` list. Optional `utilities` give the summon self effects with an ID, name and nested condition. Set damage types in `immune`, `resist` and `vulnerable`. `channel` lists the kinds of learned abilities usable through the summon. An upgrade names a `learned` ID and can change `max`, `rounds`, add `paired` attacks or a `dim` radius. A burst uses an area save with an `amount` formula evaluated on the consumed summon. See [Tide's Reflection Art](v2/water.md#tides-reflection-art-i-thalassios) for all three operations.
+
+[Water testing checklist and rules questions](../../docs/water-table.md)
 
 ## The catalog for tabletops
 

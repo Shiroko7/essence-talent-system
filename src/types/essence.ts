@@ -50,6 +50,8 @@ export interface Ability {
   activation?: 'action' | 'bonus action' | 'reaction' | 'free' | 'attack' | 'on hit';
   /** The technique's effect needs concentration, shown as a tag. */
   concentration?: boolean;
+  /** Extra primary damage dice per level, or explicit per-level notes for manual effects. */
+  upcast?: { dice?: string; details?: string[] };
   /** The technique can be used only once per turn, shown as a tag. */
   oncePerTurn?: boolean;
   /** It can be performed as a ritual, shown as a tag. */
@@ -86,6 +88,8 @@ export interface Ability {
 export interface AbilityTable {
   /** A game-icons.net icon name, such as magnet. */
   icon?: string;
+  /** Visual role for a non-damaging effect that the table cannot infer. */
+  iconRole?: 'healing' | 'protection' | 'movement' | 'control' | 'summon' | 'utility';
   use?: 'attack' | 'save' | 'effect' | 'roll';
   /** attack: the roll to hit; roll: what is rolled. */
   toHit?: string;
@@ -109,10 +113,71 @@ export interface AbilityTable {
   /** How many rounds the area stays (none: until the end of the user's turn). */
   duration?: number;
   /** A condition it puts on those it lands on, and for how many rounds. */
-  condition?: { name: string; rounds?: number };
+  condition?: {
+    name: string;
+    rounds?: number;
+    endsOn?: 'source' | 'targetEnd' | 'sourceEnd';
+    evenOnSave?: true;
+    modifiers?: TableModifiers;
+  };
+  /** Explicitly keep a manual ability available as a card, including a passive. */
+  shell?: true;
+  passive?: TableModifiers;
+  traits?: string[];
+  durationFormula?: string;
+  turnStartHeal?: number;
+  followsUser?: true;
+  toggleCondition?: true;
+  transientArea?: true;
+  essenceCost?: number;
+  alliesOnly?: true;
+  includeSelf?: true;
+  chooseTargets?: number;
+  teleport?: true;
+  resource?: { label: string; stats: string[] };
+  negateHit?: true;
+  tempHpRounds?: number;
+  distanceAmounts?: { range: number; amount: string }[];
+  summon?: TableSummon;
   /** What the table cannot work out by itself, shown with it ("1d12 instead if it is missing hit points"). */
   note?: string;
 }
+
+export interface TableModifiers {
+  resistDamage?: string[];
+  immuneDamage?: string[];
+  vulnerableDamage?: string[];
+  speedDelta?: number;
+  speedFactor?: number;
+  speedCap?: number;
+  swimAsWalk?: true;
+  swimSpeed?: number;
+  ac?: number;
+  aura?: number;
+  saveAdvantage?: string[];
+  nextAttackDisadvantage?: string;
+}
+
+export type TableSummon =
+  | { op: 'swap'; key: string }
+  | { op: 'burst'; key: string; amount: string }
+  | {
+      op: 'create';
+      key: string;
+      name: string;
+      rounds: number;
+      max: number;
+      ac: string;
+      maxHp: string;
+      speed: string;
+      channel?: ('spell' | 'cantrip' | 'active' | 'passive')[];
+      immune?: string[];
+      resist?: string[];
+      vulnerable?: string[];
+      attacks: { id: string; name: string; range: number; roll: string; amount: string; damageType?: string }[];
+      utilities?: { id: string; name: string; condition: NonNullable<AbilityTable['condition']> }[];
+      upgrades?: { learned: string; max?: number; paired?: true; rounds?: number; dim?: number }[];
+    };
 
 /** A sub-theme within a path, such as Alchemy's poisons or Water's ice. */
 export interface PathFacet {

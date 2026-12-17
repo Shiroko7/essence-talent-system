@@ -11,6 +11,7 @@ export const waterAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["water"],
+    table: {"icon":"circling-fish","use":"effect","self":true,"condition":{"name":"Tidespeech"},"toggleCondition":true},
   },
   {
     id: "water_initiate_ice_form",
@@ -25,7 +26,7 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["ice"],
-    table: {"use":"effect","self":true,"condition":{"name":"Ice Form","rounds":10},"note":"Resistance to cold and fire; speed -10 feet."},
+    table: {"icon":"ice-golem","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Ice Form","rounds":10,"modifiers":{"resistDamage":["cold","fire"],"speedDelta":-10}}},
   },
   {
     id: "water_adept_tides_reflection_art_i",
@@ -43,7 +44,7 @@ export const waterAbilities = [
     series: "tides_reflection_art",
     stage: 1,
     stages: "add",
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8 + @castMod","damageType":"cold","range":10,"note":"The clone's melee attack. Its ranged attack deals 1d6 + your spellcasting modifier cold at 60 feet."},
+    table: {"icon":"mirror-mirror","use":"effect","range":30,"note":"Choose a visible, unoccupied space. Command the clone as a bonus action.","summon":{"op":"create","key":"water-clone","name":"Water Clone","rounds":10,"max":1,"ac":"@spellDc","maxHp":"floor(@maxHp / 2)","speed":"@swim","immune":["cold"],"resist":["fire"],"vulnerable":["lightning"],"channel":["spell","cantrip"],"attacks":[{"id":"melee","name":"Melee","range":10,"roll":"1d20 + @spellAttack","amount":"1d8 + @castMod","damageType":"cold"},{"id":"ranged","name":"Ranged","range":60,"roll":"1d20 + @spellAttack","amount":"1d6 + @castMod","damageType":"cold"}],"utilities":[{"id":"dash","name":"Dash","condition":{"name":"Dash","rounds":1,"modifiers":{"speedFactor":2}}},{"id":"dodge","name":"Dodge","condition":{"name":"Dodge","rounds":1}},{"id":"disengage","name":"Disengage","condition":{"name":"Disengage","rounds":1}}],"upgrades":[{"learned":"water_adept_tides_reflection_art_ii","max":2,"paired":true},{"learned":"water_adept_tides_reflection_art_iii","max":3,"rounds":100,"dim":60}]}},
   },
   {
     id: "water_initiate_restorative_rain",
@@ -58,7 +59,7 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["water"],
-    table: {"use":"effect","area":{"shape":"circle","size":20},"duration":10,"note":"Creatures in it regain 1 hit point at the start of each of their turns."},
+    table: {"icon":"heavy-rain","use":"effect","area":{"shape":"circle","size":20},"note":"Follows you for one round per point of maximum Water Essence. Heals every creature in the rain at the start of its turn.","turnStartHeal":1,"followsUser":true,"durationFormula":"@groupMax"},
   },
   {
     id: "water_adept_aqua_agility",
@@ -72,6 +73,7 @@ export const waterAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["water"],
+    table: {"icon":"swimfins","iconRole":"movement","passive":{"swimAsWalk":true}},
   },
   {
     id: "water_adept_tidal_surge",
@@ -86,22 +88,22 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["water"],
-    table: {"use":"effect","damage":"3d8 + @castMod","heal":true,"area":{"shape":"circle","size":30}},
+    table: {"icon":"heart-drop","use":"effect","damage":"3d8 + @castMod","heal":true,"area":{"shape":"circle","size":30},"transientArea":true,"alliesOnly":true},
   },
   {
     id: "water_adept_glacial_shield",
     name: "Glacial Shield",
     description: "As a reaction, you can spend one spell slot and encase yourself in a barrier of ice, granting you temporary hit points equal to ten times the spell level used plus your spell casting modifier. This lasts for 1 hour.",
     tier: "adept",
-    isActive: true,
-    isPassive: false,
+    isActive: false,
+    isPassive: true,
     isSpell: false,
     isCantrip: false,
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
     facets: ["ice"],
-    table: {"use":"effect","damage":"10 + @castMod","tempHp":true,"self":true,"note":"Ten temporary hit points for each level of the slot spent; add 10 for each level above the first."},
+    table: {"icon":"ice-shield","use":"effect","damage":"10 * @rank + @castMod","tempHp":true,"self":true,"tempHpRounds":600,"resource":{"label":"Spell slot","stats":["slots1","slots2","slots3","slots4","slots5","slots6","slots7","slots8","slots9"]}},
   },
   {
     id: "water_adept_hydroportation",
@@ -116,6 +118,7 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["water"],
+    table: {"icon":"water-splash","use":"effect","range":60,"note":"Check that you touch water or mist and can see the destination within water or mist.","teleport":true},
   },
   {
     id: "wind_adept_misty_escape",
@@ -128,7 +131,9 @@ export const waterAbilities = [
     isCantrip: false,
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
+    activation: "reaction",
     facets: ["water"],
+    table: {"icon":"fog","use":"effect","self":true,"negateHit":true,"resource":{"label":"Spell slot","stats":["slots1","slots2","slots3","slots4","slots5","slots6","slots7","slots8","slots9"]}},
   },
   {
     id: "water_adept_tides_reflection_art_ii",
@@ -146,7 +151,7 @@ export const waterAbilities = [
     series: "tides_reflection_art",
     stage: 2,
     stages: "add",
-    table: {"use":"save","save":"dexSave","damage":"floor(@maxHp / 4)","damageType":"cold","onSave":"half","range":60,"area":{"shape":"circle","size":10}},
+    table: {"icon":"ice-bomb","use":"save","save":"dexSave","damage":"floor(@maxHp / 4)","damageType":"cold","onSave":"half","area":{"shape":"circle","size":10},"note":"Pick one of your clones. The burst deals half of that clone's maximum hit points before saves.","transientArea":true,"traits":["explosion"],"summon":{"op":"burst","key":"water-clone","amount":"floor(@maxHp / 2)"}},
   },
   {
     id: "water_master_aura_of_the_deep_bulwark",
@@ -161,7 +166,7 @@ export const waterAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["water"],
-    table: {"use":"effect","self":true,"condition":{"name":"Aura of the Deep Bulwark","rounds":10},"note":"You and friendly creatures within 120 feet resist fire and force damage."},
+    table: {"icon":"trident-shield","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Aura of the Deep Bulwark","rounds":10,"modifiers":{"aura":120,"resistDamage":["fire","force"],"saveAdvantage":["explosion","concussion"]}},"note":"Check untagged sources for an explosion or concussive blast."},
   },
   {
     id: "water_adept_tides_reflection_art_iii",
@@ -174,10 +179,12 @@ export const waterAbilities = [
     isCantrip: false,
     author: "Selûne",
     location: "Phudara / Isle of Whispers",
+    activation: "bonus action",
     facets: ["water"],
     series: "tides_reflection_art",
     stage: 3,
     stages: "add",
+    table: {"icon":"twin-shell","use":"effect","summon":{"op":"swap","key":"water-clone"}},
   }
 ];
 
@@ -193,7 +200,7 @@ export const waterCantrips = [
     isCantrip: true,
     activation: "action",
     facets: ["ice"],
-    table: {"use":"save","save":"conSave","damage":"1d6","damageType":"cold","onSave":"none","range":60,"condition":{"name":"Disadvantage on next attack","rounds":1}},
+    table: {"icon":"brain-freeze","use":"save","save":"conSave","damage":"1d6","damageType":"cold","onSave":"none","range":60,"condition":{"name":"Disadvantage on next weapon attack","modifiers":{"nextAttackDisadvantage":"weapon"}}},
   },
   {
     id: "water_cantrip_ray_of_frost",
@@ -206,7 +213,7 @@ export const waterCantrips = [
     isCantrip: true,
     activation: "action",
     facets: ["ice"],
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"cold","range":60,"condition":{"name":"Speed -10 ft","rounds":1}},
+    table: {"icon":"ice-bolt","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"cold","range":60,"condition":{"name":"Speed -10 ft","rounds":1,"modifiers":{"speedDelta":-10},"endsOn":"source"}},
   },
   {
     id: "water_cantrip_shape_water",
@@ -219,6 +226,7 @@ export const waterCantrips = [
     isCantrip: true,
     activation: "action",
     facets: ["water","ice"],
+    table: {"icon":"water-recycling","shell":true},
   }
 ];
 
@@ -233,7 +241,9 @@ export const waterSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"details":["10 gallons or 30 ft cube","20 gallons or 35 ft cube","30 gallons or 40 ft cube","40 gallons or 45 ft cube","50 gallons or 50 ft cube","60 gallons or 55 ft cube","70 gallons or 60 ft cube","80 gallons or 65 ft cube","90 gallons or 70 ft cube"]},
     facets: ["water"],
+    table: {"icon":"water-gallon","shell":true},
   },
   {
     id: "water_2nd_level_rimes_binding_ice",
@@ -245,7 +255,9 @@ export const waterSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"dice":"1d8"},
     facets: ["ice"],
+    table: {"icon":"ice-cubes","use":"save","save":"conSave","damage":"3d8","damageType":"cold","onSave":"half","area":{"shape":"cone","size":30},"condition":{"name":"Frozen","modifiers":{"speedCap":0}},"note":"Remove the condition when the ice breaks.","transientArea":true},
   },
   {
     id: "water_3rd_level_water_walk",
@@ -259,6 +271,7 @@ export const waterSpells = [
     activation: "action",
     ritual: true,
     facets: ["water"],
+    table: {"icon":"wave-surfer","iconRole":"movement","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Water Walk","rounds":600},"note":"Choose willing creatures. Adjudicate footing on water, mud, snow and lava.","transientArea":true,"includeSelf":true,"chooseTargets":10},
   },
   {
     id: "water_4th_level_control_water",
@@ -272,6 +285,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
+    table: {"icon":"water-diviner-stick","iconRole":"control","use":"effect","range":300,"area":{"shape":"cube","size":100},"duration":100,"note":"Marks the maximum area. Resolve the water movement by hand."},
   },
   {
     id: "tempest_5th_cone_of_cold",
@@ -284,7 +298,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "Evocation / Glacial Squall",
     activation: "action",
+    upcast: {"dice":"1d8"},
     facets: ["ice"],
+    table: {"icon":"ice-spell-cast","use":"save","save":"conSave","damage":"8d8","damageType":"cold","onSave":"half","area":{"shape":"cone","size":60},"note":"A creature killed becomes a frozen statue.","transientArea":true},
   },
   {
     id: "water_3rd_level_wall_of_water",
@@ -298,6 +314,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
+    table: {"icon":"waterfall","iconRole":"protection","shell":true},
   },
   {
     id: "water_3rd_level_water_breathing",
@@ -311,6 +328,7 @@ export const waterSpells = [
     activation: "action",
     ritual: true,
     facets: ["water"],
+    table: {"icon":"bubbles","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Water Breathing","rounds":14400},"note":"Choose willing creatures. They can breathe underwater.","transientArea":true,"includeSelf":true,"chooseTargets":10},
   },
   {
     id: "water_3rd_level_conjure_ocean",
@@ -324,6 +342,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
+    table: {"icon":"wave-crest","iconRole":"control","use":"effect","range":60,"area":{"shape":"cube","size":20},"note":"Marks the deep water. Carry affected creatures 30 feet when it ends."},
   },
   {
     id: "water_1st_level_bubble_lift",
@@ -336,7 +355,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "Obojima: Tales from the Tall Grass",
     activation: "action",
+    upcast: {"details":["Up to 500 lb","Up to 1000 lb","Up to 1500 lb","Up to 2000 lb","Up to 2500 lb","Up to 3000 lb","Up to 3500 lb","Up to 4000 lb","Up to 4500 lb"]},
     facets: ["water"],
+    table: {"icon":"bubble-field","iconRole":"movement","shell":true},
   },
   {
     id: "water_1st_level_frost_fingers",
@@ -349,7 +370,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "D&D 5e (IDRotF)",
     activation: "action",
+    upcast: {"dice":"1d8"},
     facets: ["ice"],
+    table: {"icon":"frostfire","use":"save","save":"conSave","damage":"2d8","damageType":"cold","onSave":"half","area":{"shape":"cone","size":15},"note":"Freeze liquids in the area by hand.","transientArea":true},
   },
   {
     id: "water_1st_level_ice_knife",
@@ -362,7 +385,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     activation: "action",
+    upcast: {"details":["2d6 cold explosion","3d6 cold explosion","4d6 cold explosion","5d6 cold explosion","6d6 cold explosion","7d6 cold explosion","8d6 cold explosion","9d6 cold explosion","10d6 cold explosion"]},
     facets: ["ice"],
+    table: {"icon":"ice-spear","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"piercing","range":60,"note":"Hit or miss, resolve a separate 5-foot explosion. Roll the selected level’s cold damage and apply on failed Dexterity saves."},
   },
   {
     id: "water_1st_level_water_bullet",
@@ -375,7 +400,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "Obojima: Tales from the Tall Grass",
     activation: "action",
+    upcast: {"dice":"1d6"},
     facets: ["water"],
+    table: {"icon":"water-bolt","use":"attack","toHit":"1d20 + @spellAttack","damage":"3d6","damageType":"bludgeoning","range":90,"distanceAmounts":[{"range":10,"amount":"5d6"},{"range":60,"amount":"4d6"}]},
   },
   {
     id: "water_1st_level_whelm_weapon",
@@ -388,8 +415,10 @@ export const waterSpells = [
     isCantrip: false,
     author: "Obojima: Tales from the Tall Grass",
     activation: "action",
+    upcast: {"details":["Up to 3 weapons","Up to 5 weapons","Up to 7 weapons","Up to 9 weapons","Up to 11 weapons","Up to 13 weapons","Up to 15 weapons","Up to 17 weapons","Up to 19 weapons"]},
     concentration: true,
     facets: ["water"],
+    table: {"icon":"drop-weapon","iconRole":"control","use":"roll","toHit":"1d4","range":60,"note":"Choose weapons up to the selected level’s limit. Roll the reduction here and subtract it from weapon damage by hand."},
   },
   {
     id: "water_2nd_level_snillocs_snowball_swarm",
@@ -402,7 +431,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     activation: "action",
+    upcast: {"dice":"1d6"},
     facets: ["ice"],
+    table: {"icon":"snowing","use":"save","save":"dexSave","damage":"3d6","damageType":"cold","onSave":"half","range":90,"area":{"shape":"circle","size":5},"transientArea":true},
   },
   {
     id: "water_3rd_level_freedom_of_the_waves",
@@ -416,6 +447,7 @@ export const waterSpells = [
     author: "Tal'Dorei Campaign Setting Reborn",
     activation: "action",
     facets: ["water"],
+    table: {"icon":"wave-strike","use":"save","save":"strSave","damage":"2d8","damageType":"bludgeoning","onSave":"none","range":120,"area":{"shape":"circle","size":15},"condition":{"name":"Prone"},"transientArea":true},
   },
   {
     id: "water_4th_level_watery_sphere",
@@ -430,6 +462,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
+    table: {"icon":"water-drop","use":"save","save":"strSave","range":90,"area":{"shape":"circle","size":5},"condition":{"name":"Restrained"},"note":"Move the sphere up to 30 feet per turn and adjudicate later captures and releases."},
   },
   {
     id: "water_6th_level_crustacean_form",
@@ -444,6 +477,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
+    table: {"icon":"fish-scales","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Crustacean Form","modifiers":{"ac":20,"swimSpeed":40}},"note":"Handle blindsight and the bonus-action claw attack by hand."},
   },
   {
     id: "water_6th_level_investiture_of_ice",
@@ -458,6 +492,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["ice"],
+    table: {"icon":"icicles-aura","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Investiture of Ice","rounds":100,"modifiers":{"immuneDamage":["cold"],"resistDamage":["fire"]}},"note":"Track frozen ground and the 15-foot cone of cold for 4d6 damage."},
   },
   {
     id: "wind_6th_level_otilukes_freezing_sphere",
@@ -470,7 +505,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"dice":"1d6"},
     facets: ["ice"],
+    table: {"icon":"snow-bottle","use":"save","save":"conSave","damage":"10d6","damageType":"cold","onSave":"half","range":300,"area":{"shape":"circle","size":60},"transientArea":true,"traits":["explosion"]},
   },
   {
     id: "water_6th_level_wall_of_ice",
@@ -483,8 +520,10 @@ export const waterSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"dice":"2d6","details":["10d6 wall, 5d6 air","12d6 wall, 6d6 air","14d6 wall, 7d6 air","16d6 wall, 8d6 air"]},
     concentration: true,
     facets: ["ice"],
+    table: {"icon":"ice-cube","use":"save","save":"dexSave","damage":"10d6","damageType":"cold","onSave":"half","area":{"shape":"circle","size":120},"note":"The circle is your reach. Choose only creatures where the wall appears. Draw the wall or dome and track freezing air.","transientArea":true,"chooseTargets":100},
   },
   {
     id: "v2_water_ice_soldiers",
@@ -497,7 +536,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "Kobold Press Deep Magic",
     activation: "action",
+    upcast: {"details":["2 soldiers","3 soldiers","4 soldiers"]},
     facets: ["ice"],
+    table: {"icon":"snowman","iconRole":"summon","shell":true},
   },
   {
     id: "v2_water_triumph_of_ice",
@@ -512,6 +553,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["ice"],
+    table: {"icon":"ice-iris","iconRole":"control","shell":true},
   },
   {
     id: "v2_water_glacial_cascade",
@@ -525,6 +567,7 @@ export const waterSpells = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     facets: ["ice"],
+    table: {"icon":"droplet-splash","use":"save","save":"conSave","damage":"10d8","damageType":"cold","onSave":"half","area":{"shape":"circle","size":30},"transientArea":true},
   },
   {
     id: "v2_water_great_wave",
@@ -539,6 +582,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
+    table: {"icon":"big-wave","iconRole":"control","shell":true},
   },
   {
     id: "v2_water_grand_flood",
@@ -552,6 +596,7 @@ export const waterSpells = [
     author: "The Elements and Beyond",
     activation: "action",
     facets: ["water"],
+    table: {"icon":"flood","iconRole":"control","shell":true},
   },
   {
     id: "v2_water_glacial_tide",
@@ -565,6 +610,7 @@ export const waterSpells = [
     author: "The Elements and Beyond: Spell Variants",
     activation: "action",
     facets: ["water","ice"],
+    table: {"icon":"waves","use":"save","save":"conSave","damage":"11d10","damageType":"cold","onSave":"half","area":{"shape":"line","size":500},"condition":{"name":"Prone"},"note":"Also roll 11d10 force damage, halved on success. Push failures 50 feet. Check the line width before rolling.","transientArea":true},
   },
   {
     id: "v2_water_deep_freeze",
@@ -579,6 +625,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["ice"],
+    table: {"icon":"melting-ice-cube","use":"save","save":"conSave","damage":"7d10 + 30","damageType":"cold","onSave":"half","range":60,"condition":{"name":"Paralyzed"},"note":"Repeat the saving throw each turn."},
   },
   {
     id: "v2_water_ice_mountain",
@@ -592,6 +639,7 @@ export const waterSpells = [
     author: "The Elemental Spellbook",
     activation: "action",
     facets: ["ice"],
+    table: {"icon":"snowflake-2","iconRole":"control","shell":true},
   },
   {
     id: "v2_water_chains_of_ice",
@@ -604,7 +652,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    upcast: {"dice":"1d10"},
     facets: ["ice"],
+    table: {"icon":"tension-snowflake","use":"save","save":"dexSave","damage":"1d10","damageType":"cold","onSave":"half","range":30,"condition":{"name":"Chains of Ice","rounds":1,"modifiers":{"speedFactor":0.5},"endsOn":"targetEnd"}},
   },
   {
     id: "v2_water_freezing_trap",
@@ -619,6 +669,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["ice"],
+    table: {"icon":"fishing-net","use":"save","save":"conSave","range":60,"condition":{"name":"Restrained","rounds":10},"note":"Use on the first creature within 5 feet of the hidden trap. Track its 1-minute lifetime and remove the restraint on damage."},
   },
   {
     id: "v2_water_frost_nova",
@@ -631,7 +682,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    upcast: {"dice":"1d6"},
     facets: ["ice"],
+    table: {"icon":"snowflake-1","use":"save","save":"conSave","damage":"2d6","damageType":"cold","onSave":"half","area":{"shape":"circle","size":15},"condition":{"name":"Restrained","rounds":1,"endsOn":"sourceEnd"},"transientArea":true,"chooseTargets":100},
   },
   {
     id: "v2_water_remorseless_winter",
@@ -644,7 +697,9 @@ export const waterSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    upcast: {"dice":"1d6"},
     facets: ["ice"],
+    table: {"icon":"grouped-drops","use":"save","save":"conSave","damage":"6d6","damageType":"cold","onSave":"half","area":{"shape":"circle","size":30},"condition":{"name":"Clinging frost","rounds":1,"modifiers":{"speedCap":10},"endsOn":"targetEnd","evenOnSave":true},"transientArea":true,"chooseTargets":100},
   }
 ];
 

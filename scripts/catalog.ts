@@ -14,7 +14,32 @@
  */
 import { TIERS, calculateEssencePoints, getTierCost, type Ability, type SpellLevel, type TierId } from '../src/types/essence'
 import { importCultivationData } from '../src/utils/cultivationData'
+import { waterArt } from './water-art'
 import { isTierUnlocked } from '../src/utils/cultivationUtils'
+
+/** Shared by the tabletop's sheet actions and illustrations for every path.
+ * The first damage type is the primary one. These colours have no rules effect. */
+export const iconPalette = {
+  acid: '#c6ec51', bludgeoning: '#f2ac70', cold: '#5ecbff', fire: '#ff7145',
+  force: '#fb72b4', lightning: '#929eff', necrotic: '#bb83e6', piercing: '#ff847c',
+  poison: '#82d254', psychic: '#f187ee', radiant: '#fff093', slashing: '#f35768', thunder: '#8295ea',
+  healing: '#4ee491', protection: '#ffd065', movement: '#36e1d1', control: '#b391ff',
+  summon: '#f398d2', utility: '#c2d3e3', damage: '#e59480',
+}
+
+function artColor(table: NonNullable<Ability['table']>) {
+  if (table.heal || table.turnStartHeal) return iconPalette.healing
+  if (table.tempHp || table.negateHit) return iconPalette.protection
+  if (table.damageType) {
+    const primary = table.damageType.toLowerCase().trim().split(/\s+and\s+|\s*[,/+&]\s*/)[0]
+    return Object.hasOwn(iconPalette, primary) ? iconPalette[primary as keyof typeof iconPalette] : iconPalette.damage
+  }
+  if (table.iconRole) return iconPalette[table.iconRole]
+  if (table.teleport || table.summon?.op === 'swap') return iconPalette.movement
+  if (table.summon?.op === 'create') return iconPalette.summon
+  if (table.damage) return iconPalette.damage
+  return table.use === 'save' ? iconPalette.control : iconPalette.utility
+}
 
 const BASE = '/reference/v2/'
 const TIER_IDS = TIERS.map(tier => tier.id)
@@ -46,10 +71,35 @@ function actionOf(ability: Ability) {
   if (table.range) out.range = table.range
   if (table.area) out.area = table.area
   if (table.duration) out.duration = table.duration
+  for (const key of ['traits', 'durationFormula', 'turnStartHeal', 'followsUser', 'toggleCondition', 'transientArea', 'alliesOnly', 'includeSelf', 'chooseTargets',
+    'teleport', 'resource', 'negateHit', 'tempHpRounds', 'distanceAmounts', 'summon'] as const) {
+    if (table[key] !== undefined) out[key] = table[key]
+  }
   if (table.condition) out.condition = table.condition
   if (table.icon) out.icon = table.icon
   if (table.note) out.note = table.note
   return out
+}
+
+/** Expand the source's progression once. The tabletop needs no spell names or tier rules. */
+function castLevels(ability: Ability) {
+  const { upcast, table } = ability
+  if (!upcast) return undefined
+  const minimum = parseInt(ability.tier, 10)
+  const [step, sides] = upcast.dice?.split('d').map(Number) ?? []
+  const levels = Object.keys(SPELL_TIER).filter(key => parseInt(key, 10) >= minimum) as SpellLevel[]
+  return levels.map((_, i) => {
+    const count = step ? i * step : 0
+    const bonusDice = count ? count + 'd' + sides : undefined
+    const amount = (base: string) => {
+      if (!bonusDice) return base
+      const match = base.match(/^(\d+)d(\d+)$/)
+      return match && Number(match[2]) === sides ? (Number(match[1]) + count) + 'd' + sides : base + ' + ' + bonusDice
+    }
+    const amounts = [...(table?.distanceAmounts ?? []).map(band => band.amount), ...(table?.damage ? [table.damage] : [])]
+    const detail = upcast.details?.[i] ?? amounts.map(amount).join(' / ')
+    return { detail, ...(bonusDice && { bonusDice }) }
+  })
 }
 
 export function buildCatalog(site: string) {
@@ -82,15 +132,45 @@ export function buildCatalog(site: string) {
         .filter((tag): tag is string => Boolean(tag))
       const out: Record<string, unknown> = {
         id: ability.id, name: ability.name, group: path.id, kind: kindOf(ability),
+        progressionTier: TIERS.find(tier => tier.id === tierOf(ability))?.name,
         tier: TIERS.find(tier => tier.id === ability.tier)?.name ?? ability.tier,
         text: ability.description, link: `${site}${BASE}paths/${path.id}/#${ability.id}`,
         cost: getTierCost(ability.tier), minLevel,
       }
+      // The family, capacity and per-use payment are independent of the activation (a passive may have a reaction).
+      const contribution = ability.isActive || ability.isSpell ? getTierCost(ability.tier) : 0
+      out.pool = {
+        stat: 'pool_' + path.tradition, label: path.traditionLabel + ' Essence',
+        contribution, cost: ability.table?.essenceCost ?? contribution,
+      }
+      if (ability.isSpell && !ability.isCantrip && !ability.table?.resource) {
+        out.payment = { poolAlternative: !!(ability.table?.essenceCost ?? contribution), label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)),
+          minimum: parseInt(ability.tier, 10), ...(ability.upcast && { levels: castLevels(ability) }), ...(ability.ritual && { waiver: 'Ritual' }) }
+      }
+      if (ability.series) out.series = ability.series
+      if (ability.concentration) {
+        const rounds = ability.table?.duration ?? ability.table?.condition?.rounds
+        out.concentration = { check: { save: 'conSave', minimum: 10, divisor: 2, maximum: 30 }, ...(rounds && { rounds }) }
+      }
+      if (ability.activation) out.activation = ACTIVATION_TAGS[ability.activation]
       if (tags.length) out.tags = tags
       if (ability.author || ability.location) out.source = [ability.author, ability.location].filter(Boolean).join(', ')
       if (requires.length) out.requires = requires
-      if (freeWith.length) out.freeWith = freeWith
-      if (ability.table?.icon) out.icon = ability.table.icon
+      if (freeWith.length) {
+        out.freeWith = freeWith
+        // Free lower active stages still count towards maximum Essence (calculatePathEssenceStatus).
+        if (ability.isActive || ability.isSpell) out.groupValue = getTierCost(ability.tier)
+      }
+      if (ability.table?.shell) out.shell = true
+      if (ability.table) {
+        const { icon } = ability.table
+        if (icon) out.icon = icon
+        const paths = icon && waterArt[icon]
+        const color = artColor(ability.table)
+        if (Array.isArray(paths)) out.art = { paths, color }
+        else out.iconColor = color
+      }
+      if (ability.table?.passive) out.passive = ability.table.passive
       const action = actionOf(ability)
       if (action) out.action = action
       return out
@@ -103,6 +183,7 @@ export function buildCatalog(site: string) {
     homepage: `${site}${BASE}`,
     credit: 'Essence Dao by Shiroko7. Spells link to 5e.tools.',
     groups,
+    iconPalette,
     learning: {
       points: 'Essence points',
       /** The stat that gives a character's level, as the table's 5e stat list names it. */

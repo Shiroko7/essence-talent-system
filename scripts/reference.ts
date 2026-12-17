@@ -57,7 +57,8 @@ export function referenceDocuments(): Document[] {
           `Learning cost: ${cost} Essence point${cost === 1 ? '' : 's'}${ability.series ? ' (only the highest learned stage in this series costs points)' : ''}`,
           ability.isPassive || ability.isCantrip
             ? `Essence reserved while learned: ${cost}${ability.series ? ' (only the highest learned stage reserves Essence)' : ''}`
-            : `Essence cost per use: ${cost}; adds ${cost} to the family's usable Essence capacity while learned`,
+            : `Use cost: ${ability.table?.essenceCost ?? cost} Essence${ability.isSpell ? ' or one eligible spell slot' : ''}${ability.table?.resource ? ' plus one ' + ability.table.resource.label.toLowerCase() : ''}. Adds ${cost} to the family's usable Essence capacity while learned.`,
+          ...(ability.isPassive && ability.table?.resource ? ['Activation cost: one ' + ability.table.resource.label.toLowerCase()] : []),
           ...(tierIndex > 0 ? [`Tier prerequisite: learn at least one ability in ${TIERS[tierIndex - 1].name} in this path; spells and cantrips in that tier count.`] : []),
           ...(previous ? [`Stage prerequisite: [${previous.name}](#${previous.id})`] : []),
           ...(ability.activation ? [`Activation: ${ability.activation}`] : []),
@@ -94,9 +95,9 @@ export function referenceDocuments(): Document[] {
         table(['Character level', 'Essence points'], Array.from({ length: 20 }, (_, i) => [i + 1, calculateEssencePoints(i + 1)]))
       ].join('\n\n') },
       { id: 'essence', title: 'Essence pools and recovery', content: list([
-        'Essence is a second resource alongside spell slots rather than replacing them. Normal D&D rules and the individual ability descriptions still apply.',
+        'For a leveled spell, spend either its tier cost from the path’s family pool or one eligible spell slot. Ritual casting waives both costs. Specific ability descriptions can override normal payment.',
         'V2 has three shared Essence pools: Primordial, Divine, and Immortal. Each path contributes to its family; an ability spends from its own family pool.',
-        'Each learned active technique and spell contributes its tier cost to the usable capacity of its family pool. Using it spends that cost from the pool.',
+        'Each learned active technique and spell contributes its tier cost to the usable capacity of its family pool. An active technique normally spends that cost from the pool.',
         'Passives and cantrips reserve their tier cost while learned. They do not require a per-use Essence payment and their reserved Essence is unavailable to active techniques and spells.',
         'A long rest refills every Essence pool. Attunement can restore the corresponding family pool on a short rest in your chosen domain; see the attunements below.',
         'Activation, concentration, ritual, and once-per-turn tags apply where specified. The ability description states its effects and exceptions.'

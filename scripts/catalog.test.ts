@@ -1,0 +1,165 @@
+import { expect, test } from 'bun:test'
+import { buildCatalog } from './catalog'
+import { validateExtensions } from './shared/table-fields.js'
+import { importCultivationData } from '../src/utils/cultivationData'
+import { calculatePathEssenceStatus } from '../src/utils/cultivationUtils'
+
+const catalog = buildCatalog('https://example.test')
+const water = catalog.abilities.filter(item => item.group === 'water')
+const find = (id: string) => {
+  const entry = water.find(item => item.id === id)
+  if (!entry) throw new Error(`Missing Water entry ${id}`)
+  return entry
+}
+
+test('every Water entry has a stable catalog ID and one of the expected table roles', () => {
+  const source = importCultivationData('v2')
+  const ids = [...source.abilities.water, ...source.cantrips.water, ...source.spells.water].map(item => item.id)
+  expect(water.map(item => item.id)).toEqual(ids)
+  expect(water.filter(item => item.action)).toHaveLength(37)
+  expect(water.filter(item => item.passive)).toEqual([expect.objectContaining({
+    id: 'water_adept_aqua_agility', passive: { swimAsWalk: true },
+  })])
+  expect(water.filter(item => !item.action && !item.passive)).toEqual(water.filter(item => item.shell))
+  expect(water.filter(item => item.shell).map(item => item.name)).toEqual([
+    'Shape Water', 'Create or Destroy Water', 'Wall of Water', 'Bubble Lift',
+    'Ice Soldiers', 'Triumph of Ice', 'Great Wave', 'Grand Flood', 'Ice Mountain',
+  ])
+})
+
+test('damage and effect colours are independent of path, shape and secondary damage', () => {
+  const colors = catalog.iconPalette
+  const color = (name: string) => (water.find(item => item.name === name)?.art as { color: string }).color
+  for (const item of catalog.abilities) {
+    const type = (item.action as { damageType?: string } | undefined)?.damageType
+    if (!type) continue
+    const main = type.split(' and ')[0] as keyof typeof colors
+    expect(colors[main]).toBeDefined()
+    expect((item.art as { color: string } | undefined)?.color ?? item.iconColor).toBe(colors[main])
+  }
+  expect(color('Ice Knife')).toBe(colors.piercing)
+  expect(color('Glacial Tide')).toBe(colors.cold)
+  expect(color('Water Bullet')).toBe(colors.bludgeoning)
+  expect(color('Restorative Rain')).toBe(colors.healing)
+  expect(color('Tidal Surge')).toBe(colors.healing)
+  expect(color('Glacial Shield')).toBe(colors.protection)
+  expect(color('Hydroportation')).toBe(colors.movement)
+  expect(color('Freezing Trap')).toBe(colors.control)
+  expect(color('Ice Soldiers')).toBe(colors.summon)
+  expect(color('Tidespeech')).toBe(colors.utility)
+})
+
+test('activations publish statuses, instantaneous targeting and concentration rules separately', () => {
+  const entry = (name: string) => water.find(item => item.name === name)!
+  expect(entry('Tidespeech').action).toMatchObject({ self: true, toggleCondition: true, condition: { name: 'Tidespeech' } })
+  expect(entry('Tidal Surge').action).toMatchObject({ transientArea: true })
+  expect(entry('Control Water').concentration).toEqual({ rounds: 100, check: { save: 'conSave', minimum: 10, divisor: 2, maximum: 30 } })
+  expect(entry('Wall of Water').concentration).toBeDefined()
+  expect(entry('Watery Sphere').action).not.toHaveProperty('transientArea')
+})
+
+test('every higher clone stage remains a distinct action and upgrades creation by stable ID', () => {
+  const ids = ['i', 'ii', 'iii'].map(stage => 'water_adept_tides_reflection_art_' + stage)
+  const [first, second, third] = ids.map(find)
+  expect(first.action).toMatchObject({ kind: 'effect', range: 30, summon: {
+    op: 'create', key: 'water-clone', rounds: 10, max: 1, channel: ['spell', 'cantrip'],
+    upgrades: [{ learned: ids[1], max: 2, paired: true }, { learned: ids[2], max: 3, rounds: 100, dim: 60 }],
+  } })
+  expect(first.action).toMatchObject({ summon: { utilities: [
+    { id: 'dash', condition: { rounds: 1, modifiers: { speedFactor: 2 } } },
+    { id: 'dodge', condition: { name: 'Dodge' } }, { id: 'disengage', condition: { name: 'Disengage' } },
+  ] } })
+  expect(second.action).toMatchObject({ kind: 'save', summon: { op: 'burst', key: 'water-clone', amount: 'floor(@maxHp / 2)' } })
+  expect(third.action).toMatchObject({ kind: 'effect', summon: { op: 'swap', key: 'water-clone' } })
+  expect(first.freeWith).toEqual(ids.slice(1))
+  expect(first.groupValue).toBe(1)
+  expect(second.groupValue).toBe(2)
+  expect(third.groupValue).toBeUndefined()
+  expect(third.requires).toContainEqual([ids[1]])
+  const data = importCultivationData('v2')
+  const character = { selectedAbilities: ids, activeEssenceByPath: {}, level: 20 }
+  expect(calculatePathEssenceStatus('water', character, data.abilities, data.cantrips, data.spells).max).toBe(6)
+})
+
+test('area triggers, targeting and ranked costs survive catalog generation', () => {
+  expect(find('water_initiate_restorative_rain').action).toMatchObject({
+    area: { shape: 'circle', size: 20 }, durationFormula: '@groupMax', turnStartHeal: 1, followsUser: true,
+  })
+  expect(find('water_adept_tidal_surge').action).toMatchObject({ heal: true, alliesOnly: true, amount: '3d8 + @castMod' })
+  const resource = { label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)) }
+  expect(find('water_adept_glacial_shield').action).toMatchObject({ resource, self: true, tempHp: true, tempHpRounds: 600, amount: '10 * @rank + @castMod' })
+  expect(find('wind_adept_misty_escape').action).toMatchObject({ resource, self: true, negateHit: true })
+  expect(find('water_adept_hydroportation').action).toMatchObject({ teleport: true, range: 60 })
+  expect(find('water_1st_level_water_bullet').action).toMatchObject({
+    distanceAmounts: [{ range: 10, amount: '5d6' }, { range: 60, amount: '4d6' }], amount: '3d6',
+  })
+})
+
+test('timed modifiers ride on conditions and preserve zero values', () => {
+  expect(find('water_initiate_ice_form').action).toMatchObject({
+    condition: { rounds: 10, modifiers: { speedDelta: -10, resistDamage: ['cold', 'fire'] } },
+  })
+  expect(find('water_master_aura_of_the_deep_bulwark').action).toMatchObject({
+    condition: { modifiers: { aura: 120, saveAdvantage: ['explosion', 'concussion'] } },
+  })
+  expect(find('water_2nd_level_rimes_binding_ice').action).toMatchObject({ condition: { modifiers: { speedCap: 0 } } })
+  expect(find('v2_water_remorseless_winter').action).toMatchObject({
+    condition: { evenOnSave: true, endsOn: 'targetEnd', modifiers: { speedCap: 10 } },
+  })
+})
+
+test('pool contributions match the planner across all families, independent of activation and payment', () => {
+  const data = importCultivationData('v2')
+  expect(new Set(water.map(item => JSON.stringify(item.art))).size).toBe(47)
+  for (const item of water) expect(item.art).toBeDefined()
+  for (const path of data.paths) {
+    const entries = catalog.abilities.filter(item => item.group === path.id)
+    const selectedAbilities = entries.map(item => String(item.id))
+    const status = calculatePathEssenceStatus(path.id, { selectedAbilities, activeEssenceByPath: {}, level: 20 },
+      data.abilities, data.cantrips, data.spells)
+    let capacity = 0
+    for (const item of entries) {
+      const pool = item.pool as { stat: string; contribution: number }
+      expect(pool.stat).toBe('pool_' + path.tradition)
+      capacity += pool.contribution
+    }
+    expect(capacity).toBe(status.available)
+  }
+  expect(find('wind_adept_misty_escape')).toMatchObject({ activation: 'reaction', pool: { cost: 0 } })
+  expect(find('water_adept_glacial_shield')).toMatchObject({ kind: 'passive', activation: 'reaction', pool: { cost: 0, contribution: 0 } })
+  expect(find('water_adept_tides_reflection_art_ii')).toMatchObject({ activation: 'reaction', series: 'tides_reflection_art', pool: { cost: 2 } })
+  expect(find('water_1st_level_water_bullet')).toMatchObject({ payment: { minimum: 1, poolAlternative: true }, pool: { cost: 1 } })
+})
+
+test('each level offers a spell slot or its tier cost from the shared family', () => {
+  const costs = [1, 1, 2, 2, 3, 3, 4, 4, 5]
+  const levels = new Set<number>()
+  for (const item of water.filter(item => item.kind === 'spell')) {
+    const level = parseInt(String(item.tier))
+    levels.add(level)
+    expect(item).toMatchObject({ payment: { minimum: level, poolAlternative: true }, pool: { cost: costs[level - 1] } })
+  }
+  expect(levels.size).toBe(9)
+})
+
+test('Water spells declare each casting level, including changes to secondary effects and distance bands', () => {
+  const levels = (id: string) => (find(id).payment as { levels?: unknown[] }).levels
+  expect(water.filter(item => (item.payment as { levels?: unknown[] } | undefined)?.levels)).toHaveLength(15)
+  expect(levels('water_2nd_level_rimes_binding_ice')?.[0]).toEqual({ detail: '3d8' })
+  expect(levels('water_2nd_level_rimes_binding_ice')?.[1]).toEqual({ detail: '4d8', bonusDice: '1d8' })
+  expect(levels('water_1st_level_water_bullet')?.[2]).toMatchObject({ detail: '7d6 / 6d6 / 5d6', bonusDice: '2d6' })
+  expect(levels('water_6th_level_wall_of_ice')?.[3]).toEqual({ detail: '16d6 wall, 8d6 air', bonusDice: '6d6' })
+  expect(levels('water_1st_level_ice_knife')?.[2]).toEqual({ detail: '4d6 cold explosion' })
+  expect(levels('v2_water_ice_soldiers')?.[2]).toEqual({ detail: '4 soldiers' })
+  expect(levels('water_3rd_level_water_walk')).toBeUndefined()
+})
+
+test('invalid nested fields fail generation', () => {
+  const fail = (message: string) => { throw new Error(message) }
+  for (const invalid of [
+    { passive: { swimAsWalk: 'yes' } }, { traits: 'weapon' }, { condition: { modifiers: { speedCap: -1 } } },
+    { self: true, resource: { label: 'Uses', stats: ['foo', 'foo'] } }, { summon: { op: 'create', key: 'copy' } },
+    { durationFormula: '@groupMax' }, { area: {}, chooseTargets: 101 }, { tempHpRounds: 600 },
+    { use: 'attack', damage: '1d6', distanceAmounts: [{ range: 20, amount: '2d6' }, { range: 10, amount: '3d6' }] },
+  ]) expect(() => validateExtensions(invalid, fail)).toThrow()
+})
