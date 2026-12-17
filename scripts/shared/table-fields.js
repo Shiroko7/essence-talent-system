@@ -74,7 +74,7 @@ export function validateExtensions(table, fail) {
   if (condition?.evenOnSave !== undefined && (!table.save || condition.evenOnSave !== true)) fail('evenOnSave needs a save and must be true.');
   if (table.traits !== undefined && !words(table.traits)) fail('use a list of up to 16 traits.');
   if (table.summon !== undefined) validateSummon(table, fail);
-  for (const field of ['alliesOnly', 'includeSelf', 'teleport', 'negateHit']) {
+  for (const field of ['followsUser', 'alliesOnly', 'includeSelf', 'teleport', 'negateHit']) {
     if (table[field] !== undefined && table[field] !== true) fail(`${field} is true or left out.`);
   }
   if (table.teleport && (table.use !== 'effect' || table.area || !table.range)) fail('teleport requires a ranged effect.');
@@ -87,6 +87,8 @@ export function validateExtensions(table, fail) {
   if (table.chooseTargets !== undefined && !count(table.chooseTargets, 100)) fail('choose 1 to 100 targets.');
   if ((table.chooseTargets || table.alliesOnly || table.includeSelf) && !table.area) fail('target filters need an area.');
   if (durationFormula !== undefined && (!table.area || !text(durationFormula) || table.duration)) fail('use a duration formula or fixed duration on an area.');
+  if (table.essenceCost !== undefined && !(table.essenceCost === 0 || count(table.essenceCost, 1000))) fail('essenceCost must be 0 to 1000.');
+  if (table.followsUser && (table.area?.shape !== 'circle' || table.range || !table.turnStartHeal || !(durationFormula || table.duration))) fail('followsUser needs a timed healing circle on its user.');
   if (table.turnStartHeal !== undefined && (!table.area || table.use !== 'effect' || !count(table.turnStartHeal, 9999))) fail('turnStartHeal needs an area effect that restores 1 to 9999 HP.');
   if (distanceAmounts !== undefined) {
     if (table.use !== 'attack' || !table.damage || !list(distanceAmounts, 20)) fail('distanceAmounts needs attack damage and up to 20 bands.');

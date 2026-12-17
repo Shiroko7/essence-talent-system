@@ -52,7 +52,7 @@ test('every higher clone stage remains a distinct action and upgrades creation b
 
 test('area triggers, targeting and ranked costs survive catalog generation', () => {
   expect(find('water_initiate_restorative_rain').action).toMatchObject({
-    area: { shape: 'circle', size: 20 }, durationFormula: '@groupMax', turnStartHeal: 1,
+    area: { shape: 'circle', size: 20 }, durationFormula: '@groupMax', turnStartHeal: 1, followsUser: true,
   })
   expect(find('water_adept_tidal_surge').action).toMatchObject({ heal: true, alliesOnly: true, amount: '3d8 + @castMod' })
   const resource = { label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)) }
@@ -75,6 +75,29 @@ test('timed modifiers ride on conditions and preserve zero values', () => {
   expect(find('v2_water_remorseless_winter').action).toMatchObject({
     condition: { evenOnSave: true, endsOn: 'targetEnd', modifiers: { speedCap: 10 } },
   })
+})
+
+test('pool contributions match the planner across all families, independent of activation and payment', () => {
+  const data = importCultivationData('v2')
+  expect(new Set(water.map(item => JSON.stringify(item.art))).size).toBe(47)
+  for (const item of water) expect(item.art).toBeDefined()
+  for (const path of data.paths) {
+    const entries = catalog.abilities.filter(item => item.group === path.id)
+    const selectedAbilities = entries.map(item => String(item.id))
+    const status = calculatePathEssenceStatus(path.id, { selectedAbilities, activeEssenceByPath: {}, level: 20 },
+      data.abilities, data.cantrips, data.spells)
+    let capacity = 0
+    for (const item of entries) {
+      const pool = item.pool as { stat: string; contribution: number }
+      expect(pool.stat).toBe('pool_' + path.tradition)
+      capacity += pool.contribution
+    }
+    expect(capacity).toBe(status.available)
+  }
+  expect(find('wind_adept_misty_escape')).toMatchObject({ activation: 'reaction', pool: { cost: 0 } })
+  expect(find('water_adept_glacial_shield')).toMatchObject({ pool: { cost: 2 } })
+  expect(find('water_adept_tides_reflection_art_ii')).toMatchObject({ activation: 'reaction', series: 'tides_reflection_art', pool: { cost: 2 } })
+  expect(find('water_1st_level_water_bullet')).toMatchObject({ payment: { minimum: 1 }, pool: { cost: 1 } })
 })
 
 test('invalid nested fields fail generation', () => {

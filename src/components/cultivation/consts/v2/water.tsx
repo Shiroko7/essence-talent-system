@@ -59,7 +59,7 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["water"],
-    table: {"icon":"heavy-rain","use":"effect","area":{"shape":"circle","size":20},"note":"Lasts one round per point of maximum Water Essence. Heals every creature in the rain at the start of its turn.","turnStartHeal":1,"durationFormula":"@groupMax"},
+    table: {"icon":"heavy-rain","use":"effect","area":{"shape":"circle","size":20},"note":"Follows you for one round per point of maximum Water Essence. Heals every creature in the rain at the start of its turn.","turnStartHeal":1,"followsUser":true,"durationFormula":"@groupMax"},
   },
   {
     id: "water_adept_aqua_agility",

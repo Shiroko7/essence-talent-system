@@ -81,7 +81,7 @@ const splitList = value => (value ? value.split(',').map(item => item.trim()).fi
  */
 const STRUCTURED_FIELDS = ['durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
 const TABLE_FIELDS = ['icon', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self',
-  'range', 'area', 'duration', 'condition', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'alliesOnly', 'includeSelf',
+  'range', 'area', 'duration', 'condition', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'followsUser', 'essenceCost', 'alliesOnly', 'includeSelf',
   'shell', 'chooseTargets', 'teleport', 'negateHit', 'tempHpRounds', ...STRUCTURED_FIELDS];
 const TABLE_USES = ['attack', 'save', 'effect', 'roll'];
 const AREA_SHAPES = { sphere: 'circle', circle: 'circle', radius: 'circle', cone: 'cone', cube: 'cube', line: 'line' };

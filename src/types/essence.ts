@@ -122,6 +122,8 @@ export interface AbilityTable {
   traits?: string[];
   durationFormula?: string;
   turnStartHeal?: number;
+  followsUser?: true;
+  essenceCost?: number;
   alliesOnly?: true;
   includeSelf?: true;
   chooseTargets?: number;

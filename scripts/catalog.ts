@@ -14,6 +14,7 @@
  */
 import { TIERS, calculateEssencePoints, getTierCost, type Ability, type SpellLevel, type TierId } from '../src/types/essence'
 import { importCultivationData } from '../src/utils/cultivationData'
+import { waterArt } from './water-art'
 import { isTierUnlocked } from '../src/utils/cultivationUtils'
 
 const BASE = '/reference/v2/'
@@ -46,7 +47,7 @@ function actionOf(ability: Ability) {
   if (table.range) out.range = table.range
   if (table.area) out.area = table.area
   if (table.duration) out.duration = table.duration
-  for (const key of ['traits', 'durationFormula', 'turnStartHeal', 'alliesOnly', 'includeSelf', 'chooseTargets',
+  for (const key of ['traits', 'durationFormula', 'turnStartHeal', 'followsUser', 'alliesOnly', 'includeSelf', 'chooseTargets',
     'teleport', 'resource', 'negateHit', 'tempHpRounds', 'distanceAmounts', 'summon'] as const) {
     if (table[key] !== undefined) out[key] = table[key]
   }
@@ -90,6 +91,18 @@ export function buildCatalog(site: string) {
         text: ability.description, link: `${site}${BASE}paths/${path.id}/#${ability.id}`,
         cost: getTierCost(ability.tier), minLevel,
       }
+      // The family, capacity and per-use payment are independent of the activation (a passive may have a reaction).
+      const contribution = ability.isActive || ability.isSpell ? getTierCost(ability.tier) : 0
+      out.pool = {
+        stat: 'pool_' + path.tradition, label: path.traditionLabel + ' Essence',
+        contribution, cost: ability.table?.essenceCost ?? contribution,
+      }
+      if (ability.isSpell && !ability.isCantrip && !ability.table?.resource) {
+        out.payment = { label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)),
+          minimum: parseInt(ability.tier, 10), ...(ability.ritual && { waiver: 'Ritual' }) }
+      }
+      if (ability.series) out.series = ability.series
+      if (ability.activation) out.activation = ACTIVATION_TAGS[ability.activation]
       if (tags.length) out.tags = tags
       if (ability.author || ability.location) out.source = [ability.author, ability.location].filter(Boolean).join(', ')
       if (requires.length) out.requires = requires
@@ -99,7 +112,10 @@ export function buildCatalog(site: string) {
         if (ability.isActive || ability.isSpell) out.groupValue = getTierCost(ability.tier)
       }
       if (ability.table?.shell) out.shell = true
-      if (ability.table?.icon) out.icon = ability.table.icon
+      if (ability.table?.icon) {
+        out.icon = ability.table.icon
+        if (path.id === 'water') out.art = waterArt[ability.table.icon]
+      }
       if (ability.table?.passive) out.passive = ability.table.passive
       const action = actionOf(ability)
       if (action) out.action = action

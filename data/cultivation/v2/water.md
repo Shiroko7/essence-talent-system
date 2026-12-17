@@ -152,7 +152,8 @@ use: effect
 area: sphere 20
 durationFormula: "@groupMax"
 turnStartHeal: 1
-note: Lasts one round per point of maximum Water Essence. Heals every creature in the rain at the start of its turn.
+followsUser: true
+note: Follows you for one round per point of maximum Water Essence. Heals every creature in the rain at the start of its turn.
 ```
 
 As an action, you create a 20-foot radius of gentle rain centered on you that lasts for a number of rounds equal to your maximum Water essences. At the start of each of their turns while in the rain, they regain 1 hit point.
