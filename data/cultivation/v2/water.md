@@ -222,8 +222,8 @@ id: water_adept_glacial_shield
 icon: ice-shield
 tier: adept
 facets: ice
-isActive: true
-isPassive: false
+isActive: false
+isPassive: true
 isSpell: false
 isCantrip: false
 author: Lluvia Tribe

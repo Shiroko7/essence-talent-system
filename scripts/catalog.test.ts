@@ -104,9 +104,20 @@ test('pool contributions match the planner across all families, independent of a
     expect(capacity).toBe(status.available)
   }
   expect(find('wind_adept_misty_escape')).toMatchObject({ activation: 'reaction', pool: { cost: 0 } })
-  expect(find('water_adept_glacial_shield')).toMatchObject({ pool: { cost: 2 } })
+  expect(find('water_adept_glacial_shield')).toMatchObject({ kind: 'passive', activation: 'reaction', pool: { cost: 0, contribution: 0 } })
   expect(find('water_adept_tides_reflection_art_ii')).toMatchObject({ activation: 'reaction', series: 'tides_reflection_art', pool: { cost: 2 } })
-  expect(find('water_1st_level_water_bullet')).toMatchObject({ payment: { minimum: 1 }, pool: { cost: 1 } })
+  expect(find('water_1st_level_water_bullet')).toMatchObject({ payment: { minimum: 1, poolAlternative: true }, pool: { cost: 1 } })
+})
+
+test('each level offers a spell slot or its tier cost from the shared family', () => {
+  const costs = [1, 1, 2, 2, 3, 3, 4, 4, 5]
+  const levels = new Set<number>()
+  for (const item of water.filter(item => item.kind === 'spell')) {
+    const level = parseInt(String(item.tier))
+    levels.add(level)
+    expect(item).toMatchObject({ payment: { minimum: level, poolAlternative: true }, pool: { cost: costs[level - 1] } })
+  }
+  expect(levels.size).toBe(9)
 })
 
 test('invalid nested fields fail generation', () => {

@@ -99,7 +99,7 @@ export function buildCatalog(site: string) {
         contribution, cost: ability.table?.essenceCost ?? contribution,
       }
       if (ability.isSpell && !ability.isCantrip && !ability.table?.resource) {
-        out.payment = { label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)),
+        out.payment = { poolAlternative: !!(ability.table?.essenceCost ?? contribution), label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)),
           minimum: parseInt(ability.tier, 10), ...(ability.ritual && { waiver: 'Ritual' }) }
       }
       if (ability.series) out.series = ability.series
