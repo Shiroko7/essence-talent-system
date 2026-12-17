@@ -112,7 +112,15 @@ Weapon techniques give only their extra damage, as an effect used on the creatur
 
 An ability without these fields still shows on the table, as a card that its owner resolves by hand. That suits abilities with nothing to roll: utility cantrips, rituals, senses and movement.
 
-Fields other than `icon`, `passive` and `shell` need `use`. Only a save or an effect covers an area, and a duration needs an area. `heal`, `tempHp` and `self` are for effects. A `save` on an attack or an effect needs a `condition`. Keep a condition's name under 40 characters and a note under 500. Write values without `: ` or ` #`, since the block is YAML.
+### Icon colours and shapes
+
+The tabletop uses the same palette for every path. In `scripts/catalog.ts`, `iconPalette` maps the first listed damage type to a colour. Keep the main hit first for mixed damage. The secondary hit does not add another colour. Healing is green, protection gold, movement teal, control violet, summons pink and utility silver. If a non-damaging ability needs an explicit category, add `iconRole: protection` or another role (`healing`, `movement`, `control`, `summon`, `utility`). This field has no rules effect.
+
+Use `icon` to choose the silhouette. For custom artwork, supply SVG paths in a 32-unit square following `scripts/water-art.ts`. Give each ability a distinctive silhouette legible at 24 pixels. The first path is filled, then optional light linework, coloured strokes and light highlights. Leave colour out of the geometry. Illustrated icons and game-icons.net masks both take the same palette.
+
+### Field validation
+
+Fields other than `icon`, `iconRole`, `passive` and `shell` need `use`. Only a save or an effect covers an area, and a duration needs an area. `heal`, `tempHp` and `self` are for effects. A `save` on an attack or an effect needs a `condition`. Keep a condition's name under 40 characters and a note under 500. Write values without `: ` or ` #`, since the block is YAML.
 
 ### Passive abilities, conditions and action choices
 

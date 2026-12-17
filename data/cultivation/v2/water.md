@@ -32,6 +32,7 @@ You can communicate with aquatic creatures or spirits of water, allowing you to 
 ```yaml
 id: water_initiate_ice_form
 icon: ice-golem
+iconRole: protection
 tier: initiate
 facets: ice
 isActive: true
@@ -173,6 +174,7 @@ As an action, you create a 20-foot radius of gentle rain centered on you that la
 ```yaml
 id: water_adept_aqua_agility
 icon: swimfins
+iconRole: movement
 tier: adept
 facets: water
 isActive: false
@@ -337,6 +339,7 @@ In addition, you can now summon up to two Water Clones simultaneously. When they
 ```yaml
 id: water_master_aura_of_the_deep_bulwark
 icon: trident-shield
+iconRole: protection
 tier: master
 facets: water
 isActive: true
@@ -535,6 +538,7 @@ Source reference: [D&D 5e (FTD) on 5e.tools](https://5e.tools/spells.html#rime's
 ```yaml
 id: water_3rd_level_water_walk
 icon: wave-surfer
+iconRole: movement
 tier: 3rd
 facets: water
 isActive: false
@@ -563,6 +567,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 ```yaml
 id: water_4th_level_control_water
 icon: water-diviner-stick
+iconRole: control
 tier: 4th
 facets: water
 isActive: false
@@ -619,6 +624,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#c
 ```yaml
 id: water_3rd_level_wall_of_water
 icon: waterfall
+iconRole: protection
 tier: 3rd
 facets: water
 isActive: false
@@ -669,6 +675,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 ```yaml
 id: water_3rd_level_conjure_ocean
 icon: wave-crest
+iconRole: control
 tier: 3rd
 facets: water
 isActive: false
@@ -699,6 +706,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 id: water_1st_level_bubble_lift
 upcast: {"details":["Up to 500 lb","Up to 1000 lb","Up to 1500 lb","Up to 2000 lb","Up to 2500 lb","Up to 3000 lb","Up to 3500 lb","Up to 4000 lb","Up to 4500 lb"]}
 icon: bubble-field
+iconRole: movement
 tier: 1st
 facets: water
 isActive: false
@@ -812,6 +820,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 id: water_1st_level_whelm_weapon
 upcast: {"details":["Up to 3 weapons","Up to 5 weapons","Up to 7 weapons","Up to 9 weapons","Up to 11 weapons","Up to 13 weapons","Up to 15 weapons","Up to 17 weapons","Up to 19 weapons"]}
 icon: drop-weapon
+iconRole: control
 tier: 1st
 facets: water
 isActive: false
@@ -926,6 +935,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#watery
 ```yaml
 id: water_6th_level_crustacean_form
 icon: fish-scales
+iconRole: protection
 tier: 6th
 facets: water
 isActive: false
@@ -955,6 +965,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 ```yaml
 id: water_6th_level_investiture_of_ice
 icon: icicles-aura
+iconRole: protection
 tier: 6th
 facets: ice
 isActive: false
@@ -1048,6 +1059,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 id: v2_water_ice_soldiers
 upcast: {"details":["2 soldiers","3 soldiers","4 soldiers"]}
 icon: snowman
+iconRole: summon
 tier: 7th
 facets: ice
 isActive: false
@@ -1070,6 +1082,7 @@ Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.
 ```yaml
 id: v2_water_triumph_of_ice
 icon: ice-iris
+iconRole: control
 tier: 7th
 facets: ice
 isActive: false
@@ -1121,6 +1134,7 @@ Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.
 ```yaml
 id: v2_water_great_wave
 icon: big-wave
+iconRole: control
 tier: 8th
 facets: water
 isActive: false
@@ -1144,6 +1158,7 @@ Source reference: [Spells That Don't Suck on 5e.tools](https://5e.tools/spells.h
 ```yaml
 id: v2_water_grand_flood
 icon: flood
+iconRole: control
 tier: 9th
 facets: water
 isActive: false
@@ -1226,6 +1241,7 @@ Source reference: [The Elements and Beyond on 5e.tools](https://5e.tools/spells.
 ```yaml
 id: v2_water_ice_mountain
 icon: snowflake-2
+iconRole: control
 tier: 9th
 facets: ice
 isActive: false

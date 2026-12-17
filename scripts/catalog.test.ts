@@ -27,6 +27,28 @@ test('every Water entry has a stable catalog ID and one of the expected table ro
   ])
 })
 
+test('damage and effect colours are independent of path, shape and secondary damage', () => {
+  const colors = catalog.iconPalette
+  const color = (name: string) => (water.find(item => item.name === name)?.art as { color: string }).color
+  for (const item of catalog.abilities) {
+    const type = (item.action as { damageType?: string } | undefined)?.damageType
+    if (!type) continue
+    const main = type.split(' and ')[0] as keyof typeof colors
+    expect(colors[main]).toBeDefined()
+    expect((item.art as { color: string } | undefined)?.color ?? item.iconColor).toBe(colors[main])
+  }
+  expect(color('Ice Knife')).toBe(colors.piercing)
+  expect(color('Glacial Tide')).toBe(colors.cold)
+  expect(color('Water Bullet')).toBe(colors.bludgeoning)
+  expect(color('Restorative Rain')).toBe(colors.healing)
+  expect(color('Tidal Surge')).toBe(colors.healing)
+  expect(color('Glacial Shield')).toBe(colors.protection)
+  expect(color('Hydroportation')).toBe(colors.movement)
+  expect(color('Freezing Trap')).toBe(colors.control)
+  expect(color('Ice Soldiers')).toBe(colors.summon)
+  expect(color('Tidespeech')).toBe(colors.utility)
+})
+
 test('activations publish statuses, instantaneous targeting and concentration rules separately', () => {
   const entry = (name: string) => water.find(item => item.name === name)!
   expect(entry('Tidespeech').action).toMatchObject({ self: true, toggleCondition: true, condition: { name: 'Tidespeech' } })

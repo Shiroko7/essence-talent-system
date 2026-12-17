@@ -17,6 +17,30 @@ import { importCultivationData } from '../src/utils/cultivationData'
 import { waterArt } from './water-art'
 import { isTierUnlocked } from '../src/utils/cultivationUtils'
 
+/** Shared by the tabletop's sheet actions and illustrations for every path.
+ * The first damage type is the primary one. These colours have no rules effect. */
+export const iconPalette = {
+  acid: '#c6ec51', bludgeoning: '#f2ac70', cold: '#5ecbff', fire: '#ff7145',
+  force: '#fb72b4', lightning: '#929eff', necrotic: '#bb83e6', piercing: '#ff847c',
+  poison: '#82d254', psychic: '#f187ee', radiant: '#fff093', slashing: '#f35768', thunder: '#8295ea',
+  healing: '#4ee491', protection: '#ffd065', movement: '#36e1d1', control: '#b391ff',
+  summon: '#f398d2', utility: '#c2d3e3', damage: '#e59480',
+}
+
+function artColor(table: NonNullable<Ability['table']>) {
+  if (table.heal || table.turnStartHeal) return iconPalette.healing
+  if (table.tempHp || table.negateHit) return iconPalette.protection
+  if (table.damageType) {
+    const primary = table.damageType.toLowerCase().trim().split(/\s+and\s+|\s*[,/+&]\s*/)[0]
+    return Object.hasOwn(iconPalette, primary) ? iconPalette[primary as keyof typeof iconPalette] : iconPalette.damage
+  }
+  if (table.iconRole) return iconPalette[table.iconRole]
+  if (table.teleport || table.summon?.op === 'swap') return iconPalette.movement
+  if (table.summon?.op === 'create') return iconPalette.summon
+  if (table.damage) return iconPalette.damage
+  return table.use === 'save' ? iconPalette.control : iconPalette.utility
+}
+
 const BASE = '/reference/v2/'
 const TIER_IDS = TIERS.map(tier => tier.id)
 const SPELL_TIER: Record<SpellLevel, TierId> = {
@@ -138,9 +162,13 @@ export function buildCatalog(site: string) {
         if (ability.isActive || ability.isSpell) out.groupValue = getTierCost(ability.tier)
       }
       if (ability.table?.shell) out.shell = true
-      if (ability.table?.icon) {
-        out.icon = ability.table.icon
-        if (path.id === 'water') out.art = waterArt[ability.table.icon]
+      if (ability.table) {
+        const { icon } = ability.table
+        if (icon) out.icon = icon
+        const paths = icon && waterArt[icon]
+        const color = artColor(ability.table)
+        if (Array.isArray(paths)) out.art = { paths, color }
+        else out.iconColor = color
       }
       if (ability.table?.passive) out.passive = ability.table.passive
       const action = actionOf(ability)
@@ -155,6 +183,7 @@ export function buildCatalog(site: string) {
     homepage: `${site}${BASE}`,
     credit: 'Essence Dao by Shiroko7. Spells link to 5e.tools.',
     groups,
+    iconPalette,
     learning: {
       points: 'Essence points',
       /** The stat that gives a character's level, as the table's 5e stat list names it. */

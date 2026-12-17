@@ -81,7 +81,7 @@ const splitList = value => (value ? value.split(',').map(item => item.trim()).fi
  * fields beside the tags, written against the table's 5e stat list (`@spellDc`, `dexSave`). See data/cultivation/README.md.
  */
 const STRUCTURED_FIELDS = ['durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
-const TABLE_FIELDS = ['icon', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self',
+const TABLE_FIELDS = ['icon', 'iconRole', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self',
   'range', 'area', 'duration', 'condition', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'followsUser', 'toggleCondition', 'transientArea', 'essenceCost', 'alliesOnly', 'includeSelf',
   'shell', 'chooseTargets', 'teleport', 'negateHit', 'tempHpRounds', ...STRUCTURED_FIELDS];
 const TABLE_USES = ['attack', 'save', 'effect', 'roll'];
@@ -127,8 +127,10 @@ function validateTable(ability, where) {
   }
   if (!table) return;
   const fail = message => { throw new Error(`"${ability.name}" in ${where}: ${message}`); };
+  if (table.iconRole !== undefined && !['healing', 'protection', 'movement', 'control', 'summon', 'utility'].includes(table.iconRole))
+    fail('Unknown iconRole.');
   if (table.icon !== undefined && !/^[a-z0-9-]{1,64}$/.test(table.icon)) fail(`icon "${table.icon}" must be a game-icons.net name such as magnet.`);
-  const mechanics = Object.keys(table).some(key => !['icon', 'passive', 'shell'].includes(key));
+  const mechanics = Object.keys(table).some(key => !['icon', 'iconRole', 'passive', 'shell'].includes(key));
   if (table.shell !== undefined && (table.shell !== true || table.passive || mechanics)) fail('shell must be true and cannot carry mechanics.');
   if (mechanics && !TABLE_USES.includes(table.use)) fail(`use must be one of ${TABLE_USES.join(', ')} when it has table fields.`);
   if (table.use === 'attack' && !table.toHit) fail('an attack needs toHit, such as 1d20 + @spellAttack.');

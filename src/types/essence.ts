@@ -88,6 +88,8 @@ export interface Ability {
 export interface AbilityTable {
   /** A game-icons.net icon name, such as magnet. */
   icon?: string;
+  /** Visual role for a non-damaging effect that the table cannot infer. */
+  iconRole?: 'healing' | 'protection' | 'movement' | 'control' | 'summon' | 'utility';
   use?: 'attack' | 'save' | 'effect' | 'roll';
   /** attack: the roll to hit; roll: what is rolled. */
   toHit?: string;

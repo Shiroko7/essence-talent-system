@@ -26,7 +26,7 @@ export const waterAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["ice"],
-    table: {"icon":"ice-golem","use":"effect","self":true,"condition":{"name":"Ice Form","rounds":10,"modifiers":{"resistDamage":["cold","fire"],"speedDelta":-10}}},
+    table: {"icon":"ice-golem","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Ice Form","rounds":10,"modifiers":{"resistDamage":["cold","fire"],"speedDelta":-10}}},
   },
   {
     id: "water_adept_tides_reflection_art_i",
@@ -73,7 +73,7 @@ export const waterAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["water"],
-    table: {"icon":"swimfins","passive":{"swimAsWalk":true}},
+    table: {"icon":"swimfins","iconRole":"movement","passive":{"swimAsWalk":true}},
   },
   {
     id: "water_adept_tidal_surge",
@@ -166,7 +166,7 @@ export const waterAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["water"],
-    table: {"icon":"trident-shield","use":"effect","self":true,"condition":{"name":"Aura of the Deep Bulwark","rounds":10,"modifiers":{"aura":120,"resistDamage":["fire","force"],"saveAdvantage":["explosion","concussion"]}},"note":"Check untagged sources for an explosion or concussive blast."},
+    table: {"icon":"trident-shield","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Aura of the Deep Bulwark","rounds":10,"modifiers":{"aura":120,"resistDamage":["fire","force"],"saveAdvantage":["explosion","concussion"]}},"note":"Check untagged sources for an explosion or concussive blast."},
   },
   {
     id: "water_adept_tides_reflection_art_iii",
@@ -271,7 +271,7 @@ export const waterSpells = [
     activation: "action",
     ritual: true,
     facets: ["water"],
-    table: {"icon":"wave-surfer","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Water Walk","rounds":600},"note":"Choose willing creatures. Adjudicate footing on water, mud, snow and lava.","transientArea":true,"includeSelf":true,"chooseTargets":10},
+    table: {"icon":"wave-surfer","iconRole":"movement","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Water Walk","rounds":600},"note":"Choose willing creatures. Adjudicate footing on water, mud, snow and lava.","transientArea":true,"includeSelf":true,"chooseTargets":10},
   },
   {
     id: "water_4th_level_control_water",
@@ -285,7 +285,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
-    table: {"icon":"water-diviner-stick","use":"effect","range":300,"area":{"shape":"cube","size":100},"duration":100,"note":"Marks the maximum area. Resolve the water movement by hand."},
+    table: {"icon":"water-diviner-stick","iconRole":"control","use":"effect","range":300,"area":{"shape":"cube","size":100},"duration":100,"note":"Marks the maximum area. Resolve the water movement by hand."},
   },
   {
     id: "tempest_5th_cone_of_cold",
@@ -314,7 +314,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
-    table: {"icon":"waterfall","shell":true},
+    table: {"icon":"waterfall","iconRole":"protection","shell":true},
   },
   {
     id: "water_3rd_level_water_breathing",
@@ -342,7 +342,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
-    table: {"icon":"wave-crest","use":"effect","range":60,"area":{"shape":"cube","size":20},"note":"Marks the deep water. Carry affected creatures 30 feet when it ends."},
+    table: {"icon":"wave-crest","iconRole":"control","use":"effect","range":60,"area":{"shape":"cube","size":20},"note":"Marks the deep water. Carry affected creatures 30 feet when it ends."},
   },
   {
     id: "water_1st_level_bubble_lift",
@@ -357,7 +357,7 @@ export const waterSpells = [
     activation: "action",
     upcast: {"details":["Up to 500 lb","Up to 1000 lb","Up to 1500 lb","Up to 2000 lb","Up to 2500 lb","Up to 3000 lb","Up to 3500 lb","Up to 4000 lb","Up to 4500 lb"]},
     facets: ["water"],
-    table: {"icon":"bubble-field","shell":true},
+    table: {"icon":"bubble-field","iconRole":"movement","shell":true},
   },
   {
     id: "water_1st_level_frost_fingers",
@@ -418,7 +418,7 @@ export const waterSpells = [
     upcast: {"details":["Up to 3 weapons","Up to 5 weapons","Up to 7 weapons","Up to 9 weapons","Up to 11 weapons","Up to 13 weapons","Up to 15 weapons","Up to 17 weapons","Up to 19 weapons"]},
     concentration: true,
     facets: ["water"],
-    table: {"icon":"drop-weapon","use":"roll","toHit":"1d4","range":60,"note":"Choose weapons up to the selected level’s limit. Roll the reduction here and subtract it from weapon damage by hand."},
+    table: {"icon":"drop-weapon","iconRole":"control","use":"roll","toHit":"1d4","range":60,"note":"Choose weapons up to the selected level’s limit. Roll the reduction here and subtract it from weapon damage by hand."},
   },
   {
     id: "water_2nd_level_snillocs_snowball_swarm",
@@ -477,7 +477,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
-    table: {"icon":"fish-scales","use":"effect","self":true,"condition":{"name":"Crustacean Form","modifiers":{"ac":20,"swimSpeed":40}},"note":"Handle blindsight and the bonus-action claw attack by hand."},
+    table: {"icon":"fish-scales","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Crustacean Form","modifiers":{"ac":20,"swimSpeed":40}},"note":"Handle blindsight and the bonus-action claw attack by hand."},
   },
   {
     id: "water_6th_level_investiture_of_ice",
@@ -492,7 +492,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["ice"],
-    table: {"icon":"icicles-aura","use":"effect","self":true,"condition":{"name":"Investiture of Ice","rounds":100,"modifiers":{"immuneDamage":["cold"],"resistDamage":["fire"]}},"note":"Track frozen ground and the 15-foot cone of cold for 4d6 damage."},
+    table: {"icon":"icicles-aura","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Investiture of Ice","rounds":100,"modifiers":{"immuneDamage":["cold"],"resistDamage":["fire"]}},"note":"Track frozen ground and the 15-foot cone of cold for 4d6 damage."},
   },
   {
     id: "wind_6th_level_otilukes_freezing_sphere",
@@ -538,7 +538,7 @@ export const waterSpells = [
     activation: "action",
     upcast: {"details":["2 soldiers","3 soldiers","4 soldiers"]},
     facets: ["ice"],
-    table: {"icon":"snowman","shell":true},
+    table: {"icon":"snowman","iconRole":"summon","shell":true},
   },
   {
     id: "v2_water_triumph_of_ice",
@@ -553,7 +553,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["ice"],
-    table: {"icon":"ice-iris","shell":true},
+    table: {"icon":"ice-iris","iconRole":"control","shell":true},
   },
   {
     id: "v2_water_glacial_cascade",
@@ -582,7 +582,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
-    table: {"icon":"big-wave","shell":true},
+    table: {"icon":"big-wave","iconRole":"control","shell":true},
   },
   {
     id: "v2_water_grand_flood",
@@ -596,7 +596,7 @@ export const waterSpells = [
     author: "The Elements and Beyond",
     activation: "action",
     facets: ["water"],
-    table: {"icon":"flood","shell":true},
+    table: {"icon":"flood","iconRole":"control","shell":true},
   },
   {
     id: "v2_water_glacial_tide",
@@ -639,7 +639,7 @@ export const waterSpells = [
     author: "The Elemental Spellbook",
     activation: "action",
     facets: ["ice"],
-    table: {"icon":"snowflake-2","shell":true},
+    table: {"icon":"snowflake-2","iconRole":"control","shell":true},
   },
   {
     id: "v2_water_chains_of_ice",
