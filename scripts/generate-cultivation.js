@@ -36,7 +36,7 @@ function parseMarkdownFile(content, pathName) {
       const match = line.match(/^(\w+):\s*([\s\S]*)$/);
       if (!match) continue;
       const [, key, raw] = match;
-      if (STRUCTURED_FIELDS.includes(key)) {
+      if (key === 'upcast' || STRUCTURED_FIELDS.includes(key)) {
         try { metadata[key] = YAML.parse(line)[key]; }
         catch { throw new Error(`Invalid ${key} YAML for "${extractName(section)}" in ${pathName}.`); }
       } else metadata[key] = raw === 'true' ? true : raw === 'false' ? false : raw;
@@ -57,6 +57,7 @@ function parseMarkdownFile(content, pathName) {
       location: metadata.location || undefined,
       activation: metadata.activation || undefined,
       concentration: metadata.concentration || undefined,
+      upcast: metadata.upcast,
       oncePerTurn: metadata.oncePerTurn || undefined,
       ritual: metadata.ritual || undefined,
       domain: metadata.domain || undefined,
@@ -114,6 +115,16 @@ function tableOf(metadata) {
 /** The table fields must be ones a tabletop can resolve. */
 function validateTable(ability, where) {
   const table = ability.table;
+  if (ability.upcast !== undefined) {
+    const { dice, details } = ability.upcast ?? {};
+    const level = parseInt(ability.tier, 10);
+    if (!ability.isSpell || level < 1 || level >= 9 || !Number.isInteger(level) || table?.resource ||
+        (!dice && !details) || (dice && (!table?.damage || !/^[1-9]d(?:4|6|8|10|12|20)$/.test(dice))) ||
+        (details && (!Array.isArray(details) || details.length !== 10 - level ||
+          details.some(text => typeof text !== 'string' || !text.trim() || text.length > 90)))) {
+      throw new Error(`Invalid upcast progression for ${ability.name} in ${where}.`);
+    }
+  }
   if (!table) return;
   const fail = message => { throw new Error(`"${ability.name}" in ${where}: ${message}`); };
   if (table.icon !== undefined && !/^[a-z0-9-]{1,64}$/.test(table.icon)) fail(`icon "${table.icon}" must be a game-icons.net name such as magnet.`);
@@ -152,6 +163,7 @@ function formatAbility(ability) {
   if (ability.author) out += `\n    author: "${escapeString(ability.author)}",`;
   if (ability.location) out += `\n    location: "${escapeString(ability.location)}",`;
   if (ability.activation) out += `\n    activation: "${ability.activation}",`;
+  if (ability.upcast) out += `\n    upcast: ${JSON.stringify(ability.upcast)},`;
   if (ability.concentration) out += `\n    concentration: true,`;
   if (ability.oncePerTurn) out += `\n    oncePerTurn: true,`;
   if (ability.ritual) out += `\n    ritual: true,`;

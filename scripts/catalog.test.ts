@@ -120,6 +120,18 @@ test('each level offers a spell slot or its tier cost from the shared family', (
   expect(levels.size).toBe(9)
 })
 
+test('Water spells declare each casting level, including changes to secondary effects and distance bands', () => {
+  const levels = (id: string) => (find(id).payment as { levels?: unknown[] }).levels
+  expect(water.filter(item => (item.payment as { levels?: unknown[] } | undefined)?.levels)).toHaveLength(15)
+  expect(levels('water_2nd_level_rimes_binding_ice')?.[0]).toEqual({ detail: '3d8' })
+  expect(levels('water_2nd_level_rimes_binding_ice')?.[1]).toEqual({ detail: '4d8', bonusDice: '1d8' })
+  expect(levels('water_1st_level_water_bullet')?.[2]).toMatchObject({ detail: '7d6 / 6d6 / 5d6', bonusDice: '2d6' })
+  expect(levels('water_6th_level_wall_of_ice')?.[3]).toEqual({ detail: '16d6 wall, 8d6 air', bonusDice: '6d6' })
+  expect(levels('water_1st_level_ice_knife')?.[2]).toEqual({ detail: '4d6 cold explosion' })
+  expect(levels('v2_water_ice_soldiers')?.[2]).toEqual({ detail: '4 soldiers' })
+  expect(levels('water_3rd_level_water_walk')).toBeUndefined()
+})
+
 test('invalid nested fields fail generation', () => {
   const fail = (message: string) => { throw new Error(message) }
   for (const invalid of [

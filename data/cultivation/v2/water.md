@@ -480,6 +480,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#shape%
 
 ```yaml
 id: water_1st_level_create_or_destroy_water
+upcast: {"details":["10 gallons or 30 ft cube","20 gallons or 35 ft cube","30 gallons or 40 ft cube","40 gallons or 45 ft cube","50 gallons or 50 ft cube","60 gallons or 55 ft cube","70 gallons or 60 ft cube","80 gallons or 65 ft cube","90 gallons or 70 ft cube"]}
 icon: water-gallon
 tier: 1st
 facets: water
@@ -501,6 +502,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#c
 
 ```yaml
 id: water_2nd_level_rimes_binding_ice
+upcast: {"dice":"1d8"}
 icon: ice-cubes
 tier: 2nd
 facets: ice
@@ -586,6 +588,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#c
 
 ```yaml
 id: tempest_5th_cone_of_cold
+upcast: {"dice":"1d8"}
 icon: ice-spell-cast
 tier: 5th
 facets: ice
@@ -694,6 +697,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_1st_level_bubble_lift
+upcast: {"details":["Up to 500 lb","Up to 1000 lb","Up to 1500 lb","Up to 2000 lb","Up to 2500 lb","Up to 3000 lb","Up to 3500 lb","Up to 4000 lb","Up to 4500 lb"]}
 icon: bubble-field
 tier: 1st
 facets: water
@@ -716,6 +720,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_1st_level_frost_fingers
+upcast: {"dice":"1d8"}
 icon: frostfire
 tier: 1st
 facets: ice
@@ -745,6 +750,7 @@ Source reference: [D&D 5e (IDRotF) on 5e.tools](https://5e.tools/spells.html#fro
 
 ```yaml
 id: water_1st_level_ice_knife
+upcast: {"details":["2d6 cold explosion","3d6 cold explosion","4d6 cold explosion","5d6 cold explosion","6d6 cold explosion","7d6 cold explosion","8d6 cold explosion","9d6 cold explosion","10d6 cold explosion"]}
 icon: ice-spear
 tier: 1st
 facets: ice
@@ -759,7 +765,7 @@ toHit: 1d20 + @spellAttack
 range: 60
 damage: 1d10
 damageType: piercing
-note: Hit or miss, resolve a separate 5-foot explosion. Roll 2d6 cold damage and apply on failed Dexterity saves.
+note: Hit or miss, resolve a separate 5-foot explosion. Roll the selected level’s cold damage and apply on failed Dexterity saves.
 ```
 
 A ranged spell attack within 60 feet deals 1d10 piercing damage. Hit or miss, the shard explodes for 2d6 cold damage within 5 feet on a failed Dexterity save.
@@ -772,6 +778,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#ice%20
 
 ```yaml
 id: water_1st_level_water_bullet
+upcast: {"dice":"1d6"}
 icon: water-bolt
 tier: 1st
 facets: water
@@ -803,6 +810,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_1st_level_whelm_weapon
+upcast: {"details":["Up to 3 weapons","Up to 5 weapons","Up to 7 weapons","Up to 9 weapons","Up to 11 weapons","Up to 13 weapons","Up to 15 weapons","Up to 17 weapons","Up to 19 weapons"]}
 icon: drop-weapon
 tier: 1st
 facets: water
@@ -816,7 +824,7 @@ concentration: true
 use: roll
 toHit: 1d4
 range: 60
-note: Choose up to three weapons. Roll the reduction here and subtract it from weapon damage by hand.
+note: Choose weapons up to the selected level’s limit. Roll the reduction here and subtract it from weapon damage by hand.
 ```
 
 Up to three weapons within 60 feet are wrapped in water. Their damage is reduced by 1d4.
@@ -829,6 +837,7 @@ Source reference: [Obojima: Tales from the Tall Grass on 5e.tools](https://5e.to
 
 ```yaml
 id: water_2nd_level_snillocs_snowball_swarm
+upcast: {"dice":"1d6"}
 icon: snowing
 tier: 2nd
 facets: ice
@@ -974,6 +983,7 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#invest
 
 ```yaml
 id: wind_6th_level_otilukes_freezing_sphere
+upcast: {"dice":"1d6"}
 icon: snow-bottle
 tier: 6th
 facets: ice
@@ -1004,6 +1014,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#o
 
 ```yaml
 id: water_6th_level_wall_of_ice
+upcast: {"dice":"2d6","details":["10d6 wall, 5d6 air","12d6 wall, 6d6 air","14d6 wall, 7d6 air","16d6 wall, 8d6 air"]}
 icon: ice-cube
 tier: 6th
 facets: ice
@@ -1035,6 +1046,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#w
 
 ```yaml
 id: v2_water_ice_soldiers
+upcast: {"details":["2 soldiers","3 soldiers","4 soldiers"]}
 icon: snowman
 tier: 7th
 facets: ice
@@ -1235,6 +1247,7 @@ Source reference: [The Elemental Spellbook on 5e.tools](https://5e.tools/spells.
 
 ```yaml
 id: v2_water_chains_of_ice
+upcast: {"dice":"1d10"}
 icon: tension-snowflake
 tier: 1st
 facets: ice
@@ -1293,6 +1306,7 @@ Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spel
 
 ```yaml
 id: v2_water_frost_nova
+upcast: {"dice":"1d6"}
 icon: snowflake-1
 tier: 1st
 facets: ice
@@ -1324,6 +1338,7 @@ Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spel
 
 ```yaml
 id: v2_water_remorseless_winter
+upcast: {"dice":"1d6"}
 icon: grouped-drops
 tier: 3rd
 facets: ice

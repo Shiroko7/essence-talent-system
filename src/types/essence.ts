@@ -50,6 +50,8 @@ export interface Ability {
   activation?: 'action' | 'bonus action' | 'reaction' | 'free' | 'attack' | 'on hit';
   /** The technique's effect needs concentration, shown as a tag. */
   concentration?: boolean;
+  /** Extra primary damage dice per level, or explicit per-level notes for manual effects. */
+  upcast?: { dice?: string; details?: string[] };
   /** The technique can be used only once per turn, shown as a tag. */
   oncePerTurn?: boolean;
   /** It can be performed as a ritual, shown as a tag. */

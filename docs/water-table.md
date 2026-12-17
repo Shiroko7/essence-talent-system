@@ -12,7 +12,7 @@ Use the filter row to combine activation, spell level, progression tier, family,
 
 A purple ◆ CONC mark identifies the caster. Check the token panel to end concentration. Casting another concentration ability replaces it. Resolve a Constitution save after damage in the DM's Resolve tab. The catalog assumes half damage rounded down with DC 10–30. Where no duration is given the mark stays until dismissed, replaced or lost. For Freezing Trap the table places the trap by hand and starts the 10-round timer on trigger.
 
-Open Resources beneath the acting creature to set current counts, edit slot maxima, refill a family or restore all. Verify that an active use spends its tier cost from the shared Primordial pool. A leveled spell spends either the listed tier cost in Essence or one suitable slot, including when used through a clone. Ritual casting waives both. Manual cards use the same choices. Glacial Shield reserves two Essence as a passive and spends just a slot. Misty Escape reserves Essence and spends just a slot. Tide III reserves three Essence and swaps for free. Turn off automatic tracking to bypass payment prompts and deductions, including for depleted resources. For Glacial Shield, choose a spell level on every use to set the shield strength, even if tracking is off. Track willingness, timing, ritual requirements and action economy at the table. One minute is ten scene rounds. Durations follow the initiative clock. Apply environmental or narrative changes by hand. Condition names mark their targets. Only explicit modifiers change their numbers.
+Open Resources beneath the acting creature to set current counts, edit slot maxima, refill a family or restore all. Verify that an active use spends its tier cost from the shared Primordial pool. Essence pays for a spell at its base level only. An upcast uses a slot of the chosen level. Both rules apply through clones. Ritual casting waives both. Manual cards use the same choices. Glacial Shield reserves two Essence as a passive and spends just a slot. Misty Escape reserves Essence and spends just a slot. Tide III reserves three Essence and swaps for free. Turn off automatic tracking to bypass payment prompts and deductions, including for depleted resources. For Glacial Shield, choose a spell level on every use to set the shield strength, even if tracking is off. Track willingness, timing, ritual requirements and action economy at the table. One minute is ten scene rounds. Durations follow the initiative clock. Apply environmental or narrative changes by hand. Condition names mark their targets. Only explicit modifiers change their numbers.
 
 ## Techniques
 
@@ -35,7 +35,9 @@ A **Question** marks a rule that needs interpretation. The test describes the cu
 
 ## Cantrips and spells
 
-Use the printed values at their listed level. Higher-level scaling and rules absent from the Water summaries need a separate ruling. Try clicks just outside each range and verify the pick stays active without charging the caster. A higher slot pays for a spell at its listed effect.
+The values below are for the base level. Try a click just beyond range and verify targeting stays active without charging the caster. For each of the 15 spells with an upcast progression, pick a level before targeting or rolling. With tracking on, try Essence at base level, then a higher slot. When that slot is empty, only other available choices should appear. With tracking off, every eligible level should appear without a payment prompt or deduction.
+
+Ten spells scale the main roll automatically. For Create or Destroy Water, Bubble Lift, Ice Knife, Whelm Weapon and Ice Soldiers, read the selected value in the picker and combat log, then resolve that part by hand. For Wall of Ice resolve the air damage separately. Check the [Basic Rules](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), [Obojima spell reference](https://www.worldanvil.com/w/faerun-tokranepo/a/spells-of-obojima3A-tales-from-the-tall-grass-document) and [Ice Soldiers](https://5e.tools/spells.html#ice%20soldiers_kpdm) for the corresponding progressions.
 
 | Entry | What to test or handle at the table |
 | --- | --- |
@@ -52,17 +54,17 @@ Use the printed values at their listed level. Higher-level scaling and rules abs
 | Conjure Ocean | Place a 20-foot cube within 60 feet. The mark shows the initial footprint. **Question** The summary omits duration and crash direction. Track the water and 30-foot displacement manually. |
 | Bubble Lift | **Manual card.** Check weight and raise the object 4 feet. **Question** The summary gives no duration. |
 | Frost Fingers | A 15-foot cone deals 2d8 cold, half on a Constitution success. Freeze liquids by hand. |
-| Ice Knife | Check the 1d10 piercing attack. Hit or miss, roll the separate 2d6 cold explosion and resolve Dexterity saves within 5 feet by hand. |
-| Water Bullet | Compare the damage dice at 10, 60 and 90 feet. Expect 5d6, 4d6 and 3d6 bludgeoning. |
-| Whelm Weapon | Roll 1d4. Choose up to three weapons, subtract damage manually. **Question** The summary does not specify reroll timing. |
+| Ice Knife | Check the 1d10 piercing attack. Hit or miss, roll the separate cold explosion (2d6 plus 1d6 per level above first) and resolve Dexterity saves within 5 feet by hand. |
+| Water Bullet | Compare the damage dice at 10, 60 and 90 feet. Expect 5d6, 4d6 and 3d6 bludgeoning. At third level expect 7d6, 6d6 and 5d6. |
+| Whelm Weapon | Roll 1d4. Choose up to three weapons plus two per level above first. Subtract damage manually. **Question** The summary does not specify reroll timing. |
 | Snilloc's Snowball Swarm | Place a 5-foot burst within 90 feet. Apply 3d6 cold, half on Dexterity success. |
 | Freedom of the Waves | A failed Strength save in the 15-foot radius takes 2d8 bludgeoning and gains Prone. **Question** No success effect is given, so success avoids both. |
 | Watery Sphere | Resolve the first Strength save in the sphere and mark failures Restrained. Handle its later movement, captures and release manually. **Question** The summary omits duration and escape rules. |
 | Crustacean Form | Check AC 20 and swim speed 40. Check removal on concentration loss. **Question** Blindsight range, claw statistics and duration are unspecified. |
 | Investiture of Ice | Check cold immunity and fire resistance for 100 rounds. Handle icy terrain and the secondary 4d6 cone manually. **Question** The summary lacks the cone's saving throw terms. |
 | Otiluke's Freezing Sphere | A 60-foot burst deals 10d6 cold, half on Constitution success. Check interaction with explosion advantage. |
-| Wall of Ice | Choose only creatures touched by the wall or dome within the 120-foot reach circle. Roll 10d6 cold, half on Dexterity success. Draw the actual geometry and track freezing air. **Question** The summary lacks wall dimensions and air damage. |
-| Ice Soldiers | **Manual card.** Place two creatures. **Question** Their statistics are missing. |
+| Wall of Ice | Choose only creatures touched by the wall or dome within the 120-foot reach circle. Roll 10d6 cold, half on Dexterity success. At ninth level check 16d6 wall damage. Draw the geometry and track freezing air manually (5d6 plus 1d6 per level above sixth). |
+| Ice Soldiers | **Manual card.** Place two creatures at seventh level, three at eighth or four at ninth. **Question** Their statistics are missing. |
 | Triumph of Ice | **Manual card.** Judge affected magic and creatures. **Question** Element boundaries and damage are unspecified. |
 | Glacial Cascade | A 30-foot sphere around the user deals 10d8 cold, half on Constitution success. **Question** The caster is excluded. |
 | Great Wave | **Manual card.** Draw the wave and resolve impacts. **Question** The summary lacks cast-time scaling, saves and impact amounts. |

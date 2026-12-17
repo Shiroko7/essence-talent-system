@@ -57,6 +57,27 @@ function actionOf(ability: Ability) {
   return out
 }
 
+/** Expand the source's progression once. The tabletop needs no spell names or tier rules. */
+function castLevels(ability: Ability) {
+  const { upcast, table } = ability
+  if (!upcast) return undefined
+  const minimum = parseInt(ability.tier, 10)
+  const [step, sides] = upcast.dice?.split('d').map(Number) ?? []
+  const levels = Object.keys(SPELL_TIER).filter(key => parseInt(key, 10) >= minimum) as SpellLevel[]
+  return levels.map((_, i) => {
+    const count = step ? i * step : 0
+    const bonusDice = count ? count + 'd' + sides : undefined
+    const amount = (base: string) => {
+      if (!bonusDice) return base
+      const match = base.match(/^(\d+)d(\d+)$/)
+      return match && Number(match[2]) === sides ? (Number(match[1]) + count) + 'd' + sides : base + ' + ' + bonusDice
+    }
+    const amounts = [...(table?.distanceAmounts ?? []).map(band => band.amount), ...(table?.damage ? [table.damage] : [])]
+    const detail = upcast.details?.[i] ?? amounts.map(amount).join(' / ')
+    return { detail, ...(bonusDice && { bonusDice }) }
+  })
+}
+
 export function buildCatalog(site: string) {
   const data = importCultivationData('v2')
   const groups = [
@@ -100,7 +121,7 @@ export function buildCatalog(site: string) {
       }
       if (ability.isSpell && !ability.isCantrip && !ability.table?.resource) {
         out.payment = { poolAlternative: !!(ability.table?.essenceCost ?? contribution), label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)),
-          minimum: parseInt(ability.tier, 10), ...(ability.ritual && { waiver: 'Ritual' }) }
+          minimum: parseInt(ability.tier, 10), ...(ability.upcast && { levels: castLevels(ability) }), ...(ability.ritual && { waiver: 'Ritual' }) }
       }
       if (ability.series) out.series = ability.series
       if (ability.concentration) {
