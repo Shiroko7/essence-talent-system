@@ -17,7 +17,10 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
-shell: true
+use: effect
+self: true
+condition: Tidespeech
+toggleCondition: true
 ```
 
 You can communicate with aquatic creatures or spirits of water, allowing you to understand their language and gain information about underwater locations or hidden treasures.
@@ -203,6 +206,7 @@ activation: action
 use: effect
 damage: 3d8 + @castMod
 heal: true
+transientArea: true
 area: sphere 30
 alliesOnly: true
 ```
@@ -310,6 +314,7 @@ save: dexSave
 damage: floor(@maxHp / 4)
 damageType: cold
 onSave: half
+transientArea: true
 area: sphere 10
 traits: [explosion]
 summon:
@@ -509,6 +514,7 @@ save: conSave
 damage: 3d8
 damageType: cold
 onSave: half
+transientArea: true
 area: cone 30
 condition: Frozen
 modifiers:
@@ -536,6 +542,7 @@ isCantrip: false
 activation: action
 ritual: true
 use: effect
+transientArea: true
 area: sphere 30
 chooseTargets: 10
 includeSelf: true
@@ -566,7 +573,7 @@ use: effect
 range: 300
 area: cube 100
 duration: 100
-note: Marks the maximum area. Resolve the water movement by hand and remove the zone if concentration ends early.
+note: Marks the maximum area. Resolve the water movement by hand.
 ```
 
 You control water in a cube up to 100 feet on a side within 300 feet for up to 10 minutes: flood, part, redirect or whirlpool.
@@ -593,6 +600,7 @@ save: conSave
 damage: 8d8
 damageType: cold
 onSave: half
+transientArea: true
 area: cone 60
 note: A creature killed becomes a frozen statue.
 ```
@@ -639,6 +647,7 @@ isCantrip: false
 activation: action
 ritual: true
 use: effect
+transientArea: true
 area: sphere 30
 chooseTargets: 10
 includeSelf: true
@@ -668,7 +677,7 @@ concentration: true
 use: effect
 range: 60
 area: cube 20
-note: Marks the deep water. Track concentration, then carry affected creatures 30 feet when it ends.
+note: Marks the deep water. Carry affected creatures 30 feet when it ends.
 ```
 
 A 20-foot cube of deep-ocean water appears within 60 feet and holds its shape. When the spell ends it crashes down and carries creatures 30 feet.
@@ -721,6 +730,7 @@ save: conSave
 damage: 2d8
 damageType: cold
 onSave: half
+transientArea: true
 area: cone 15
 note: Freeze liquids in the area by hand.
 ```
@@ -806,7 +816,7 @@ concentration: true
 use: roll
 toHit: 1d4
 range: 60
-note: Choose up to three weapons and track concentration. Roll the reduction here and subtract it from weapon damage by hand.
+note: Choose up to three weapons. Roll the reduction here and subtract it from weapon damage by hand.
 ```
 
 Up to three weapons within 60 feet are wrapped in water. Their damage is reduced by 1d4.
@@ -834,6 +844,7 @@ damage: 3d6
 damageType: cold
 onSave: half
 range: 90
+transientArea: true
 area: sphere 5
 ```
 
@@ -862,6 +873,7 @@ damage: 2d8
 damageType: bludgeoning
 onSave: none
 range: 120
+transientArea: true
 area: sphere 15
 condition: Prone
 ```
@@ -891,7 +903,7 @@ save: strSave
 range: 90
 area: sphere 5
 condition: Restrained
-note: Track concentration. Move the sphere up to 30 feet per turn and adjudicate later captures and releases.
+note: Move the sphere up to 30 feet per turn and adjudicate later captures and releases.
 ```
 
 A 5-foot-radius sphere of water within 90 feet restrains creatures that fail a Strength save, and you can roll it 30 feet each turn.
@@ -920,7 +932,7 @@ condition: Crustacean Form
 modifiers:
   ac: 20
   swimSpeed: 40
-note: Handle blindsight and the bonus-action claw attack by hand. Remove when concentration ends.
+note: Handle blindsight and the bonus-action claw attack by hand.
 ```
 
 An ethereal crustacean shell gives you AC 20, a 40-foot swim speed, blindsight and a claw attack as a bonus action.
@@ -949,7 +961,7 @@ condition: Investiture of Ice 100
 modifiers:
   immuneDamage: [cold]
   resistDamage: [fire]
-note: Track concentration, frozen ground and the 15-foot cone of cold for 4d6 damage.
+note: Track frozen ground and the 15-foot cone of cold for 4d6 damage.
 ```
 
 For up to 10 minutes you're immune to cold and resist fire, the ground around you freezes, and you can blast a 15-foot cone of cold for 4d6 damage.
@@ -977,6 +989,7 @@ damage: 10d6
 damageType: cold
 onSave: half
 range: 300
+transientArea: true
 area: sphere 60
 traits: [explosion]
 ```
@@ -1006,9 +1019,10 @@ save: dexSave
 damage: 10d6
 damageType: cold
 onSave: half
+transientArea: true
 area: sphere 120
 chooseTargets: 100
-note: The circle is your reach. Choose only creatures where the wall appears. Draw the wall or dome and track concentration and freezing air.
+note: The circle is your reach. Choose only creatures where the wall appears. Draw the wall or dome and track freezing air.
 ```
 
 A wall or dome of ice rises within 120 feet. Creatures it appears on take 10d6 cold damage on a failed Dexterity save, and breaking through leaves freezing air.
@@ -1080,6 +1094,7 @@ save: conSave
 damage: 10d8
 damageType: cold
 onSave: half
+transientArea: true
 area: sphere 30
 ```
 
@@ -1152,6 +1167,7 @@ save: conSave
 damage: 11d10
 damageType: cold
 onSave: half
+transientArea: true
 area: line 500
 condition: Prone
 note: Also roll 11d10 force damage, halved on success. Push failures 50 feet. Check the line width before rolling.
@@ -1184,7 +1200,7 @@ damageType: cold
 onSave: half
 range: 60
 condition: Paralyzed
-note: Track concentration and repeat the saving throw each turn.
+note: Repeat the saving throw each turn.
 ```
 
 A creature within 60 feet is paralyzed and takes 7d10 + 30 cold damage on a failed Constitution save, or half on a success, repeating the save each turn.
@@ -1291,6 +1307,7 @@ save: conSave
 damage: 2d6
 damageType: cold
 onSave: half
+transientArea: true
 area: sphere 15
 chooseTargets: 100
 condition: Restrained 1
@@ -1321,6 +1338,7 @@ save: conSave
 damage: 6d6
 damageType: cold
 onSave: half
+transientArea: true
 area: sphere 30
 chooseTargets: 100
 condition: Clinging frost 1

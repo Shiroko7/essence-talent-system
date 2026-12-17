@@ -123,6 +123,8 @@ export interface AbilityTable {
   durationFormula?: string;
   turnStartHeal?: number;
   followsUser?: true;
+  toggleCondition?: true;
+  transientArea?: true;
   essenceCost?: number;
   alliesOnly?: true;
   includeSelf?: true;

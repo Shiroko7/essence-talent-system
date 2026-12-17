@@ -47,7 +47,7 @@ function actionOf(ability: Ability) {
   if (table.range) out.range = table.range
   if (table.area) out.area = table.area
   if (table.duration) out.duration = table.duration
-  for (const key of ['traits', 'durationFormula', 'turnStartHeal', 'followsUser', 'alliesOnly', 'includeSelf', 'chooseTargets',
+  for (const key of ['traits', 'durationFormula', 'turnStartHeal', 'followsUser', 'toggleCondition', 'transientArea', 'alliesOnly', 'includeSelf', 'chooseTargets',
     'teleport', 'resource', 'negateHit', 'tempHpRounds', 'distanceAmounts', 'summon'] as const) {
     if (table[key] !== undefined) out[key] = table[key]
   }
@@ -87,6 +87,7 @@ export function buildCatalog(site: string) {
         .filter((tag): tag is string => Boolean(tag))
       const out: Record<string, unknown> = {
         id: ability.id, name: ability.name, group: path.id, kind: kindOf(ability),
+        progressionTier: TIERS.find(tier => tier.id === tierOf(ability))?.name,
         tier: TIERS.find(tier => tier.id === ability.tier)?.name ?? ability.tier,
         text: ability.description, link: `${site}${BASE}paths/${path.id}/#${ability.id}`,
         cost: getTierCost(ability.tier), minLevel,
@@ -102,6 +103,10 @@ export function buildCatalog(site: string) {
           minimum: parseInt(ability.tier, 10), ...(ability.ritual && { waiver: 'Ritual' }) }
       }
       if (ability.series) out.series = ability.series
+      if (ability.concentration) {
+        const rounds = ability.table?.duration ?? ability.table?.condition?.rounds
+        out.concentration = { check: { save: 'conSave', minimum: 10, divisor: 2, maximum: 30 }, ...(rounds && { rounds }) }
+      }
       if (ability.activation) out.activation = ACTIVATION_TAGS[ability.activation]
       if (tags.length) out.tags = tags
       if (ability.author || ability.location) out.source = [ability.author, ability.location].filter(Boolean).join(', ')

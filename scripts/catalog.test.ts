@@ -16,15 +16,24 @@ test('every Water entry has a stable catalog ID and one of the expected table ro
   const source = importCultivationData('v2')
   const ids = [...source.abilities.water, ...source.cantrips.water, ...source.spells.water].map(item => item.id)
   expect(water.map(item => item.id)).toEqual(ids)
-  expect(water.filter(item => item.action)).toHaveLength(36)
+  expect(water.filter(item => item.action)).toHaveLength(37)
   expect(water.filter(item => item.passive)).toEqual([expect.objectContaining({
     id: 'water_adept_aqua_agility', passive: { swimAsWalk: true },
   })])
   expect(water.filter(item => !item.action && !item.passive)).toEqual(water.filter(item => item.shell))
   expect(water.filter(item => item.shell).map(item => item.name)).toEqual([
-    'Tidespeech', 'Shape Water', 'Create or Destroy Water', 'Wall of Water', 'Bubble Lift',
+    'Shape Water', 'Create or Destroy Water', 'Wall of Water', 'Bubble Lift',
     'Ice Soldiers', 'Triumph of Ice', 'Great Wave', 'Grand Flood', 'Ice Mountain',
   ])
+})
+
+test('activations publish statuses, instantaneous targeting and concentration rules separately', () => {
+  const entry = (name: string) => water.find(item => item.name === name)!
+  expect(entry('Tidespeech').action).toMatchObject({ self: true, toggleCondition: true, condition: { name: 'Tidespeech' } })
+  expect(entry('Tidal Surge').action).toMatchObject({ transientArea: true })
+  expect(entry('Control Water').concentration).toEqual({ rounds: 100, check: { save: 'conSave', minimum: 10, divisor: 2, maximum: 30 } })
+  expect(entry('Wall of Water').concentration).toBeDefined()
+  expect(entry('Watery Sphere').action).not.toHaveProperty('transientArea')
 })
 
 test('every higher clone stage remains a distinct action and upgrades creation by stable ID', () => {
