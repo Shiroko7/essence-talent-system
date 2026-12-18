@@ -139,6 +139,10 @@ export interface AbilityTable {
   durationFormula?: string;
   turnStartHeal?: number;
   turnStartDamage?: string;
+  menu?: string;
+  halfOnMiss?: true;
+  growthDie?: string;
+  zeroBurst?: { save: string; dc: string; blastSave: string; stats: string[]; die: string; damageType: string; radii: number[]; step: number };
   zoneTrigger?: 'later' | 'again' | 'detonate';
   focusRounds?: number;
   afterHit?: { trait: string; adjacent?: boolean };
@@ -173,7 +177,15 @@ export interface TableModifiers {
   statSet?: Record<string, number>;
   walkSpeed?: number;
   statDelta?: Record<string, number>;
-  strikeBonus?: { trait: string; hit?: number; damage?: string };
+  absent?: boolean;
+  appearance?: string;
+  sizeFactor?: number;
+  endDamage?: { dice: string; damageType: string; perRank?: boolean };
+  repeatSave?: 'start' | 'end';
+  repeatDisadvantage?: boolean;
+  advantageStats?: string[];
+  disadvantageStats?: string[];
+  strikeBonus?: { trait: string; penalty?: string; hit?: number; damage?: string };
   incomingAdvantage?: string;
   incomingDisadvantage?: string;
   resistDamage?: string[];

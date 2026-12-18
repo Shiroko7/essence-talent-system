@@ -16,7 +16,14 @@ function validateModifiers(data, fail) {
     incomingDisadvantage: value => text(value, 40),
     statDelta: statChanges, statSet: statChanges,
     walkSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
-    strikeBonus: data => text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
+    absent: value => value === true,
+    appearance: value => text(value, 64) && /^[a-z0-9-]+$/.test(value),
+    sizeFactor: value => Number.isFinite(value) && value >= 0.25 && value <= 4,
+    endDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) && (value.perRank === undefined || value.perRank === true),
+    repeatSave: value => ['start', 'end'].includes(value),
+    repeatDisadvantage: value => value === true,
+    advantageStats: words, disadvantageStats: words,
+    strikeBonus: data => (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
       && (data.damage === undefined || (typeof data.damage === 'string' && /^[1-9]\d?(?:d(?:4|6|8|10|12|20))?$/.test(data.damage))),
     attackAdvantage: value => text(value, 40),
     onDamage: value => text(value?.type, 40) && text(value.name, 40) && count(value.rounds, 14400)
@@ -108,6 +115,14 @@ export function validateExtensions(table, fail) {
     || (upgrade.bonusDice !== undefined && (!table.damage || !/^[1-9]d(4|6|8|10|12|20)$/.test(upgrade.bonusDice)))))) fail('check learned upgrades.');
   if (table.layouts !== undefined) validateLayouts(table, fail);
   const { condition, resource, distanceAmounts, durationFormula } = table;
+  if (table.menu !== undefined && !text(table.menu, 40)) fail('provide a menu label.');
+  if (table.halfOnMiss !== undefined && (table.halfOnMiss !== true || table.use !== 'attack' || !table.damage)) fail('halfOnMiss requires a damaging attack.');
+  const die = value => /^d(4|6|8|10|12|20)$/.test(value);
+  if (table.growthDie !== undefined && (!die(table.growthDie) || table.zoneTrigger !== 'detonate')) fail('growthDie requires a delayed blast.');
+  const burst = table.zeroBurst;
+  if (burst !== undefined && (table.use !== 'attack' || !key(burst?.save) || !key(burst.blastSave) || !text(burst.dc, 64) ||
+    !words(burst.stats) || !die(burst.die) || !text(burst.damageType, 40) || !list(burst.radii) ||
+    !burst.radii.every(n => count(n)) || !count(burst.step))) fail('invalid burst on reaching zero.');
   if (table.zoneTrigger && (!['later', 'again', 'detonate'].includes(table.zoneTrigger) || !table.area || !table.duration || table.use !== 'save')) fail('zoneTrigger requires a timed area save.');
   if (table.focusRounds !== undefined && !count(table.focusRounds, 14400)) fail('check concentration duration.');
   if (table.turnStartDamage !== undefined && (!text(table.turnStartDamage) || !table.area || !table.duration || table.turnStartHeal))

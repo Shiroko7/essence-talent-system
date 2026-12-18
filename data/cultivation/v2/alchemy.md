@@ -140,6 +140,7 @@ onSave: none
 area: sphere 10
 duration: 10
 condition: Blinded 1
+note: The cloud stays where you cast it. Use again to trigger saves for creatures starting their turns inside.
 zoneTrigger: later
 endsOn: targetEnd
 icon: poison-gas
@@ -167,6 +168,7 @@ domain: expansion
 domainText: If you're wielding two weapons, it coats both.
 use: effect
 self: true
+toggleCondition: true
 condition: Acidic Embrace 10
 note: Your weapon deals an extra 2d4 acid on a hit.
 modifiers: {"strikeBonus":{"trait":"weapon","damage":"2d4"}}
@@ -193,6 +195,8 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 use: effect
 self: true
+menu: Mutagen Formula
+toggleCondition: true
 condition: Mutagen (+2 Str, -2 Int) 100
 modifiers: {"statDelta":{"str":2,"int":-2}}
 icon: muscle-up
@@ -218,6 +222,8 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 use: effect
 self: true
+menu: Mutagen Formula
+toggleCondition: true
 condition: Mutagen (+2 Dex, -2 Wis) 100
 modifiers: {"statDelta":{"dex":2,"wis":-2}}
 icon: dodging
@@ -243,6 +249,8 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 use: effect
 self: true
+menu: Mutagen Formula
+toggleCondition: true
 condition: Mutagen (+2 Con, -2 Cha) 100
 modifiers: {"statDelta":{"con":2,"cha":-2}}
 icon: heart-plus
@@ -268,6 +276,8 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 use: effect
 self: true
+menu: Mutagen Formula
+toggleCondition: true
 condition: Mutagen (+2 Int, -2 Str) 100
 modifiers: {"statDelta":{"int":2,"str":-2}}
 icon: brain
@@ -293,6 +303,8 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 use: effect
 self: true
+menu: Mutagen Formula
+toggleCondition: true
 condition: Mutagen (+2 Wis, -2 Dex) 100
 modifiers: {"statDelta":{"wis":2,"dex":-2}}
 icon: third-eye
@@ -318,6 +330,8 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 use: effect
 self: true
+menu: Mutagen Formula
+toggleCondition: true
 condition: Mutagen (+2 Cha, -2 Con) 100
 modifiers: {"statDelta":{"cha":2,"con":-2}}
 icon: charm
@@ -436,6 +450,7 @@ save: wisSave
 range: 30
 onSave: none
 condition: True Polymorph 600
+modifiers: {"appearance":"goat"}
 icon: morph-ball
 traits: ["spell"]
 ```
@@ -596,7 +611,9 @@ toHit: 1d20 + @spellAttack
 damage: 4d4
 damageType: acid
 range: 90
+halfOnMiss: true
 condition: Acid Arrow 1
+modifiers: {"endDamage":{"dice":"2d4","damageType":"acid","perRank":true}}
 endsOn: targetEnd
 upcast: {"dice":"1d4"}
 icon: arrowed
@@ -864,6 +881,7 @@ toHit: 1d20 + @spellAttack
 damage: 8d10
 damageType: force
 range: 120
+zeroBurst: {"save":"conSave","dc":"@spellDc","blastSave":"dexSave","stats":["cr","level"],"die":"d10","damageType":"force","radii":[10,30,60,90,120],"step":4}
 note: At 0 hit points it makes a Constitution save; on a failure it bursts (X d10 + X force around it, Dexterity save for half).
 icon: time-bomb
 ```
@@ -927,9 +945,12 @@ domain: bound
 activation: bonus action
 use: save
 save: conSave
-area: sphere 60
+range: 30
+area: sphere 30
+includeSelf: true
 condition: Poisoned 10
-note: Only creatures of your choice in your Sanctum. It repeats the save with disadvantage each turn.
+modifiers: {"repeatSave":"start","repeatDisadvantage":true}
+note: Aim at your alchemy furnace or workshop. Choose creatures within 30 feet of it.
 chooseTargets: 100
 icon: poison-bottle
 areaColor: "#bae445"
@@ -966,6 +987,7 @@ damageType: acid
 onSave: half
 range: 60
 condition: Banished 10
+modifiers: {"absent":true,"endDamage":{"dice":"2d8","damageType":"acid"},"repeatSave":"end"}
 note: 2d8 acid at the end of each of its turns while banished.
 icon: dripping-goo
 ```
@@ -1402,6 +1424,8 @@ save: conSave
 range: 30
 onSave: none
 condition: Enlarged or reduced 10
+options: [{"name":"Enlarge","modifiers":{"sizeFactor":2,"advantageStats":["str","strMod","strSave"],"strikeBonus":{"trait":"weapon","damage":"1d4"}}},{"name":"Reduce","modifiers":{"sizeFactor":0.5,"disadvantageStats":["str","strMod","strSave"],"strikeBonus":{"trait":"weapon","penalty":"1d4"}}}]
+note: Choose a size change. For a willing target, mark the save failed to accept it.
 icon: growth
 traits: ["spell"]
 ```
@@ -1602,6 +1626,7 @@ save: wisSave
 range: 120
 onSave: none
 condition: Polymorphed 600
+modifiers: {"appearance":"goat"}
 chooseTargets: 10
 area: sphere 120
 icon: drink-me
@@ -1688,6 +1713,7 @@ save: wisSave
 range: 60
 onSave: none
 condition: Polymorphed 600
+modifiers: {"appearance":"goat"}
 icon: werewolf
 traits: ["spell"]
 ```
@@ -1825,6 +1851,8 @@ onSave: half
 area: sphere 20
 duration: 10
 zoneTrigger: detonate
+growthDie: d6
+note: Use again to detonate early, including on touch. Ending concentration or reaching the time limit also detonates the bead.
 icon: grenade
 traits: ["spell"]
 areaColor: "#bae445"
