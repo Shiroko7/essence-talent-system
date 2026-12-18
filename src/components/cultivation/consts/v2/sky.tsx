@@ -217,7 +217,7 @@ export const skyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "free",
     oncePerTurn: true,
-    table: {"icon":"sprint","use":"effect","self":true,"condition":{"name":"Wind Sprint","rounds":6,"modifiers":{"speedFactor":2}},"play":{"conditionRounds":"@prof"}},
+    table: {"icon":"sprint","use":"effect","self":true,"condition":{"name":"Wind Sprint","rounds":6,"modifiers":{"speedFactor":2}},"toggleCondition":true,"play":{"conditionRounds":"@prof"}},
   },
   {
     id: "wind_master_essence_just_passing_by",
@@ -343,7 +343,7 @@ export const skySpells = [
     isCantrip: false,
     author: "D&D 5e (PHB)",
     activation: "action",
-    table: {"icon":"lightning-tree","use":"save","save":"dexSave","damage":"10d8","damageType":"lightning","onSave":"half","range":150,"area":{"shape":"circle","size":30},"note":"Center the area on the first target and include it in the selection.","transientArea":true,"chooseTargets":4},
+    table: {"icon":"lightning-tree","use":"save","save":"dexSave","damage":"10d8","damageType":"lightning","onSave":"half","range":150,"note":"Pick the first target, then up to three other creatures within 30 feet of it.","play":{"bounces":{"range":30,"count":3}}},
   },
   {
     id: "tempest_5th_control_winds",

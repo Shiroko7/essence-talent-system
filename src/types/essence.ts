@@ -148,6 +148,8 @@ export interface AbilityTable {
     firstDisadvantage?: boolean; rollAdvantage?: boolean;
     strike?: { trait: string; advantage?: boolean; rush?: number; chain?: string[]; cone?: boolean };
     push?: { feet: number; choose?: boolean; pull?: boolean; maxSize?: number };
+    /** Each additional target must be in range of the first creature. */
+    bounces?: { range: number; count: number };
     chainRange?: number;
     conditionRounds?: string;
     waiveWith?: string;

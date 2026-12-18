@@ -360,11 +360,9 @@ save: dexSave
 damage: 10d8
 damageType: lightning
 range: 150
-area: sphere 30
 onSave: half
-chooseTargets: 4
-transientArea: true
-note: Center the area on the first target and include it in the selection.
+play: {"bounces":{"range":30,"count":3}}
+note: Pick the first target, then up to three other creatures within 30 feet of it.
 icon: lightning-tree
 ```
 
@@ -794,6 +792,7 @@ use: effect
 self: true
 modifiers: {"speedFactor":2}
 condition: Wind Sprint 6
+toggleCondition: true
 play: {"conditionRounds":"@prof"}
 icon: sprint
 ```

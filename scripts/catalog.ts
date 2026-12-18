@@ -78,6 +78,10 @@ function actionOf(ability: Ability) {
     'teleport', 'resource', 'negateHit', 'tempHpRounds', 'distanceAmounts', 'summon'] as const) {
     if (table[key] !== undefined) out[key] = table[key]
   }
+  // Dismissing a timed personal buff is free. Leave spells, concentration and instant payloads to their own rules.
+  if (kindOf(ability) === 'active' && table.use === 'effect' && table.self && table.condition?.rounds &&
+      !ability.concentration && !table.damage && !table.area && !table.save && !table.summon && !table.teleport)
+    out.toggleCondition = table.toggleCondition ?? true
   if (table.condition) out.condition = table.condition
   if (table.icon) out.icon = table.icon
   if (table.note) out.note = table.note

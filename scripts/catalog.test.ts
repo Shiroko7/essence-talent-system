@@ -336,7 +336,10 @@ test('Sky and Wood publish complete books and their movement and turn effects', 
   }
   const entry = (name:string) => catalog.abilities.find(item => ['sky','wood'].includes(item.group) && item.name === name)
   expect(entry('Arc Chain')?.play).toMatchObject({chainRange:30})
-  expect(entry('Wind Sprint')?.play).toMatchObject({conditionRounds:'@prof'})
+  expect(entry('Wind Sprint')).toMatchObject({play:{conditionRounds:'@prof'},action:{self:true,toggleCondition:true}})
+  expect(entry('Verdant Armor')?.action).toMatchObject({toggleCondition:true})
+  expect(entry('Chain Lightning')).toMatchObject({play:{bounces:{range:30,count:3}},action:{range:150,amount:'10d8'}})
+  expect(entry('Chain Lightning')?.action).not.toHaveProperty('area')
   expect(entry('Fly')?.action).toMatchObject({condition:{modifiers:{flySpeed:60}}})
   expect(entry('Thorn Whip')?.play).toMatchObject({push:{feet:10,pull:true,maxSize:2}})
   expect(entry('Verdant Armor')?.action).toMatchObject({condition:{modifiers:{startHeal:'1d6'}}})

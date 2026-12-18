@@ -148,6 +148,9 @@ export function validateExtensions(table, fail) {
     if (play.splitAmount && (!table.chooseTargets || !table.tempHp)) fail('split temporary HP among chosen targets.');
     if (play.push && (!count(play.push.feet) || (!table.save && table.use !== 'attack') || (play.push.maxSize && !count(play.push.maxSize,100)))) fail('a push needs a save or attack and distance.');
     if (play.waiveWith && !key(play.waiveWith)) fail('check the waiver prerequisite.');
+    if (play.bounces && (!count(play.bounces.range) || !count(play.bounces.count, 100) ||
+        table.use !== 'save' || !table.range || !table.damage || table.area || play.chainRange))
+      fail('bounces need a ranged single-target damaging save, a distance and a count.')
     if (play.chainRange && (!count(play.chainRange) || table.use !== 'save' || table.area || !table.damage)) fail('chains require a single target damaging save.');
     if (play.conditionRounds && (!condition || !text(play.conditionRounds))) fail('duration formula needs a condition.');
     if (play.travel && (!table.transientArea || table.area?.shape !== 'line' || table.use !== 'save' ||
