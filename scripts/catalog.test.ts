@@ -79,7 +79,8 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
 test('ranged layouts use real dimensions and apply the same cast to every affected creature', () => {
   const byName = (name: string) => catalog.abilities.find(entry => entry.name === name)!
   const layouts = catalog.abilities.filter(entry => entry.action?.layouts)
-  expect(layouts).toHaveLength(16)
+  expect(layouts).toHaveLength(17)
+  expect(byName('Tears of Selûne').action).toMatchObject({layouts:[{kind:'bursts',size:10,count:3}]})
   expect(byName('Bones of the Earth').action).toMatchObject({layouts:[{kind:'cubes',size:5,count:6}]})
   expect(byName('Wall of Stone').action).toMatchObject({layouts:[{kind:'wall',size:100,step:10}]})
   expect(byName('Wall of Sand').action).toMatchObject({layouts:[{kind:'wall',size:30,width:10}]})
@@ -298,4 +299,25 @@ test('only spells and cantrips offer a distinct, stable independent learning ID'
     expect(ids.has(item.independentId)).toBe(false)
     ids.add(item.independentId)
   }
+})
+
+test('the four divine paths publish complete books and preserve mechanical rules', () => {
+  for (const [group, count] of [['providence',40],['ruin',48],['tempest',31],['navigation',33]] as const) {
+    const entries = catalog.abilities.filter(item => item.group === group)
+    expect(entries).toHaveLength(count)
+    for (const item of entries) {
+      expect(item.icon).toBeTruthy()
+      expect(!!(item.action || item.passive)).toBe(!item.shell)
+      if (item.kind === 'spell') expect(item.payment).toBeTruthy()
+    }
+  }
+  const named = (name:string) => catalog.abilities.find(item => item.name === name)
+  expect(named('Death Ward')?.action).toMatchObject({ condition:{ rounds:4800,modifiers:{survive:true} } })
+  expect(named('Spirit Guardians')?.play).toMatchObject({mobileSave:true,enemiesOnly:true})
+  expect(named('Mark for Death')?.action).toMatchObject({condition:{modifiers:{mark:{sourceOnly:true},noHealing:true}}})
+  expect(named('Vampiric Touch')).toMatchObject({sustain:true,play:{drain:'heal'}})
+  expect(named('Lightning Lure')).toMatchObject({play:{push:{pull:true,feet:10}},scaling:{dice:'1d8'}})
+  expect(named('Ride the Lightning')).toMatchObject({action:{range:60},play:{travel:{fixedRange:true}}})
+  expect(named('Star Step')).toMatchObject({play:{blink:true},action:{range:150,area:{size:30}}})
+  expect(named('Longstrider')?.action).toMatchObject({condition:{modifiers:{speedDelta:10}}})
 })

@@ -21,7 +21,7 @@ import { isTierUnlocked } from '../src/utils/cultivationUtils'
 /** Shared by the tabletop's sheet actions and illustrations for every path.
  * The first damage type is the primary one. These colours have no rules effect. */
 export const iconPalette = {
-  acid: '#c6ec51', bludgeoning: '#f2ac70', cold: '#5ecbff', fire: '#ff7145',
+  elemental: '#e6adfa', acid: '#c6ec51', bludgeoning: '#f2ac70', cold: '#5ecbff', fire: '#ff7145',
   force: '#fb72b4', lightning: '#929eff', necrotic: '#bb83e6', piercing: '#ff847c',
   poison: '#82d254', psychic: '#f187ee', radiant: '#fff093', slashing: '#f35768', thunder: '#8295ea',
   healing: '#4ee491', protection: '#ffd065', movement: '#36e1d1', control: '#b391ff',

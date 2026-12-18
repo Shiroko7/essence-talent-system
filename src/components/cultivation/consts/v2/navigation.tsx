@@ -11,6 +11,7 @@ export const navigationAbilities = [
     author: "Selûne",
     location: "Leatrux",
     facets: ["wayfinding"],
+    table: {"icon":"compass","shell":true},
   },
   {
     id: "navigation_initiate_wanderers_road",
@@ -26,6 +27,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "Difficult terrain doesn't slow you in combat either.",
     facets: ["travel"],
+    table: {"icon":"stone-path","shell":true},
   },
   {
     id: "navigation_initiate_steady_hand",
@@ -39,6 +41,7 @@ export const navigationAbilities = [
     author: "Selûne",
     location: "Leatrux",
     facets: ["vehicles"],
+    table: {"icon":"ship-wheel","shell":true},
   },
   {
     id: "lightning_initiate_storm_navigator",
@@ -54,6 +57,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "The advantage applies in any weather.",
     facets: ["wayfinding"],
+    table: {"icon":"windsock","shell":true},
   },
   {
     id: "navigation_initiate_zenith_mark",
@@ -70,7 +74,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "It works within 1 mile.",
     facets: ["wayfinding"],
-    table: {"use":"save","save":"conSave","range":60,"condition":{"name":"Zenith Mark","rounds":600}},
+    table: {"icon":"star-pupil","use":"save","save":"conSave","range":60,"condition":{"name":"Zenith Mark","rounds":600},"note":"Track direction within 1,000 ft. Shining radii are 10 ft bright and 10 ft dim.","options":[{"name":"Shining","condition":"Zenith Mark (shining)"},{"name":"Hidden","condition":"Zenith Mark (hidden)"}]},
   },
   {
     id: "navigation_initiate_watch_star",
@@ -87,6 +91,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "You also know where aboard the creature is.",
     facets: ["vehicles"],
+    table: {"icon":"eye-target","use":"effect","self":true,"condition":{"name":"Watch Star","rounds":4800},"note":"Name the crew and watch for intruders aboard the vessel."},
   },
   {
     id: "navigation_adept_thread_the_passage",
@@ -101,6 +106,7 @@ export const navigationAbilities = [
     location: "Leatrux",
     activation: "reaction",
     facets: ["vehicles"],
+    table: {"icon":"crossroad","use":"roll","toHit":"1d20 + @dexMod + @prof","options":[{"name":"Dexterity","roll":"1d20 + @dexMod + @prof"},{"name":"Wisdom","roll":"1d20 + @wisMod + @prof"},{"name":"Intelligence","roll":"1d20 + @intMod + @prof"}]},
   },
   {
     id: "navigation_adept_meteor_trail",
@@ -118,7 +124,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "If the attack misses, the target still takes half damage.",
     facets: ["starlight"],
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"3d6 + @castMod","damageType":"radiant","range":120},
+    table: {"icon":"burning-meteor","use":"attack","toHit":"1d20 + @spellAttack","damage":"3d6 + @castMod","damageType":"radiant","range":120},
   },
   {
     id: "navigation_adept_hold_the_course",
@@ -132,6 +138,7 @@ export const navigationAbilities = [
     author: "Selûne",
     location: "Leatrux",
     facets: ["starlight"],
+    table: {"icon":"seven-pointed-star","passive":{"saveAdvantage":["movement","banishment","teleport"]}},
   },
   {
     id: "navigation_adept_clouded_stars",
@@ -145,6 +152,7 @@ export const navigationAbilities = [
     author: "Selûne",
     location: "Leatrux",
     facets: ["vehicles"],
+    table: {"icon":"sun-cloud","shell":true},
   },
   {
     id: "navigation_adept_safest_course",
@@ -159,7 +167,7 @@ export const navigationAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     facets: ["travel"],
-    table: {"use":"effect","self":true,"condition":{"name":"Safest Course","rounds":1}},
+    table: {"icon":"arrow-wings","use":"effect","range":30,"note":"Choose a safe destination within your speed. Check the route with the DM.","teleport":true,"play":{"walkRange":true}},
   },
   {
     id: "navigation_master_fixed_star",
@@ -174,6 +182,7 @@ export const navigationAbilities = [
     location: "Leatrux",
     ritual: true,
     facets: ["vehicles"],
+    table: {"icon":"star-key","use":"effect","self":true,"condition":{"name":"Fixed Star","rounds":4800}},
   },
   {
     id: "navigation_master_asterism",
@@ -191,7 +200,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "You choose which creatures the lines ignore.",
     facets: ["starlight"],
-    table: {"use":"save","save":"dexSave","damage":"5d8","damageType":"radiant","onSave":"half","area":{"shape":"line","size":30},"duration":10,"note":"Five lines; place one for each."},
+    table: {"icon":"star-formation","use":"save","save":"dexSave","damage":"5d8","damageType":"radiant","onSave":"half","area":{"shape":"line","size":30},"duration":10,"note":"Place a line and trigger its save when crossed. Trace the other four segments with the drawing tool.","zoneTrigger":"later"},
   },
   {
     id: "navigation_master_star_road",
@@ -206,7 +215,7 @@ export const navigationAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["travel"],
-    table: {"use":"effect","area":{"shape":"line","size":120,"width":10},"duration":100},
+    table: {"icon":"star-gate","use":"effect","area":{"shape":"line","size":120,"width":10},"duration":100},
   },
   {
     id: "navigation_grandmaster_tears_of_selune",
@@ -222,7 +231,7 @@ export const navigationAbilities = [
     activation: "bonus action",
     domain: "bound",
     facets: ["starlight"],
-    table: {"use":"save","save":"dexSave","damage":"5d8","damageType":"radiant","onSave":"half","range":300,"area":{"shape":"circle","size":10},"note":"Up to three tears each round; use it once for each."},
+    table: {"icon":"falling-star","use":"save","save":"dexSave","damage":"5d8","damageType":"radiant","onSave":"half","range":300,"area":{"shape":"circle","size":10},"note":"Choose three points. Overlap counts only once. Repeat at count 20.","transientArea":true,"includeSelf":true,"layouts":[{"label":"Three tears","kind":"bursts","size":10,"count":3}]},
   },
   {
     id: "navigation_grandmaster_voyage_among_the_stars",
@@ -237,6 +246,7 @@ export const navigationAbilities = [
     location: "Leatrux",
     ritual: true,
     facets: ["vehicles"],
+    table: {"icon":"shooner-sailboat","use":"effect","range":5,"condition":{"name":"Voyage Among the Stars","rounds":4800,"modifiers":{"speedFactor":2}}},
   },
   {
     id: "navigation_grandmaster_silver_ladys_ward",
@@ -253,6 +263,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "While the vehicle is on your Consecrated Ground, creatures of that type automatically fail the saving throw.",
     facets: ["vehicles"],
+    table: {"icon":"moon-claws","use":"effect","self":true,"condition":{"name":"Silver Lady's Ward","rounds":14400},"note":"Choose the creature type. Resolve Charisma saves when boarding."},
   },
   {
     id: "navigation_greatgrandmaster_road_beyond_the_stars",
@@ -267,6 +278,7 @@ export const navigationAbilities = [
     location: "Leatrux",
     ritual: true,
     facets: ["vehicles"],
+    table: {"icon":"star-swirl","use":"effect","self":true,"condition":{"name":"Road Beyond the Stars","rounds":14400}},
   }
 ];
 
@@ -283,7 +295,7 @@ export const navigationCantrips = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["starlight"],
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"radiant","range":60,"condition":{"name":"Glowing","rounds":1}},
+    table: {"icon":"beveled-star","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"radiant","range":60,"condition":{"name":"Glowing","rounds":1,"endsOn":"sourceEnd"},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"}},
   }
 ];
 
@@ -300,6 +312,7 @@ export const navigationSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["travel"],
+    table: {"icon":"fast-arrow","use":"effect","range":5,"condition":{"name":"Longstrider","rounds":600,"modifiers":{"speedDelta":10}}},
   },
   {
     id: "v2_navigation_guiding_bolt",
@@ -312,7 +325,9 @@ export const navigationSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"dice":"1d6"},
     facets: ["starlight"],
+    table: {"icon":"energy-arrow","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d6","damageType":"radiant","range":120,"condition":{"name":"Guided","rounds":1,"modifiers":{"mark":{"advantage":true,"once":true}},"endsOn":"sourceEnd"}},
   },
   {
     id: "v2_navigation_star_scry",
@@ -326,6 +341,7 @@ export const navigationSpells = [
     author: "Belzor's Magical Manifesto",
     activation: "action",
     facets: ["wayfinding"],
+    table: {"icon":"star-satellites","use":"roll","toHit":"1d20 + @wisMod + @prof"},
   },
   {
     id: "v2_navigation_sagittariuss_bow",
@@ -340,6 +356,7 @@ export const navigationSpells = [
     activation: "bonus action",
     concentration: true,
     facets: ["starlight"],
+    table: {"icon":"bow-arrow","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d8","damageType":"radiant","range":150,"note":"In dim light or darkness, resolve the additional Dexterity save for 1d4 radiant.","focusRounds":10,"sustain":true},
   },
   {
     id: "v2_navigation_compelling_fate",
@@ -353,6 +370,7 @@ export const navigationSpells = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     facets: ["starlight"],
+    table: {"icon":"tarot-10-wheel-of-fortune","use":"save","save":"chaSave","onSave":"none","range":50,"condition":{"name":"Compelling Fate","modifiers":{"mark":{"advantage":true,"sourceOnly":true}}}},
   },
   {
     id: "v2_navigation_lucky_stars",
@@ -367,6 +385,7 @@ export const navigationSpells = [
     activation: "action",
     concentration: true,
     facets: ["starlight"],
+    table: {"icon":"stars-stack","use":"effect","self":true,"condition":{"name":"Lucky Stars","rounds":10},"note":"Three rerolls. Track the remaining stars and choose which roll to use."},
   },
   {
     id: "wood_4th_level_locate_creature",
@@ -381,6 +400,7 @@ export const navigationSpells = [
     activation: "action",
     concentration: true,
     facets: ["wayfinding"],
+    table: {"icon":"target-shot","use":"effect","self":true,"condition":{"name":"Locate Creature","rounds":600}},
   },
   {
     id: "v2_navigation_ghostly_crew",
@@ -395,6 +415,7 @@ export const navigationSpells = [
     activation: "action",
     concentration: true,
     facets: ["vehicles"],
+    table: {"icon":"floating-ghost","use":"effect","range":5,"condition":{"name":"Ghostly Crew","rounds":4800}},
   },
   {
     id: "v2_navigation_celestial_pyre",
@@ -407,6 +428,7 @@ export const navigationSpells = [
     isCantrip: false,
     author: "Belzor's Magical Manifesto",
     facets: ["starlight"],
+    table: {"icon":"star-altar","use":"effect","range":5,"condition":{"name":"Celestial Pyre"}},
   },
   {
     id: "v2_navigation_find_the_path",
@@ -420,6 +442,7 @@ export const navigationSpells = [
     author: "D&D 5e (PHB 2024)",
     concentration: true,
     facets: ["wayfinding"],
+    table: {"icon":"star-flag","use":"effect","self":true,"condition":{"name":"Find the Path","rounds":14400}},
   },
   {
     id: "v2_navigation_star_step",
@@ -433,6 +456,7 @@ export const navigationSpells = [
     author: "The Elements and Beyond",
     activation: "action",
     facets: ["travel"],
+    table: {"icon":"star-shuriken","use":"save","save":"conSave","damage":"6d8","damageType":"force and radiant","onSave":"half","range":150,"area":{"shape":"circle","size":30},"condition":{"name":"Prone and blinded","modifiers":{"incomingAdvantage":"*","attackDisadvantage":"*"}},"note":"Choose your destination. Move a willing companion with you at the table.","transientArea":true,"play":{"blink":true}},
   },
   {
     id: "v2_navigation_cosmic_canvas",
@@ -446,6 +470,7 @@ export const navigationSpells = [
     author: "Orana's Expanded Spellbook",
     concentration: true,
     facets: ["starlight"],
+    table: {"icon":"star-cycle","use":"save","save":"wisSave","onSave":"none","range":10000,"area":{"shape":"circle","size":100},"duration":4800,"condition":{"name":"Incapacitated"},"note":"Use the area for incapacitation. Resolve sky changes or delayed events at the table."},
   },
   {
     id: "v2_navigation_awaken_ship_guardian",
@@ -459,6 +484,7 @@ export const navigationSpells = [
     author: "Kobold Press Northlands Worldbook",
     activation: "action",
     facets: ["vehicles"],
+    table: {"icon":"ship-bow","use":"effect","range":30,"condition":{"name":"Ship Guardian","rounds":14400,"modifiers":{"immuneDamage":["fire"]}}},
   },
   {
     id: "v2_navigation_night_sky",
@@ -472,6 +498,7 @@ export const navigationSpells = [
     author: "Belzor's Magical Manifesto",
     activation: "action",
     facets: ["starlight"],
+    table: {"icon":"evil-moon","use":"effect","self":true,"condition":{"name":"Night Sky","rounds":600},"note":"Choose and resolve the changing sky effect each turn."},
   }
 ];
 

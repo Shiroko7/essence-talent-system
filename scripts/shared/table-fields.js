@@ -9,7 +9,17 @@ const statChanges = data => data && list(Object.keys(data)) && Object.entries(da
   /^[a-zA-Z]\w{0,23}$/.test(name) && Number.isInteger(value) && Math.abs(value) <= 100);
 
 function validateModifiers(data, fail) {
+  const dice = d => /^[1-9]d(4|6|8|10|12|20)$/.test(d);
+  const bonus = v => text(v?.trait,40) && dice(v.damage);
+  const flag = v => v === true;
   const valid = {
+    mark: v => (v?.advantage === true || dice(v?.damage)) && (!v.damage || dice(v.damage)),
+    retaliate: v => dice(v?.dice) && text(v.damageType,24),
+    nextHit: bonus, bloodiedBonus: bonus, advantageAgainst: v => text(v,40),
+    damageWard: v => count(v?.range) && text(v.amount),
+    noHealing: flag, noTempHp: flag, maxHealing: flag, survive: flag, mirrorDamage: flag, firstAdvantage: flag,
+    hpBonus: v => count(v,1000), healingBonus: dice, mend: v => text(v), attackDisadvantage: v => text(v,40),
+    attackDie: dice, nextSavePenalty: dice, saveDie: v => dice(v?.die) && (!v.against || words(v.against)),
     resistDamage: words, immuneDamage: words, vulnerableDamage: words, saveAdvantage: words,
     acBonus: value => Number.isInteger(value) && Math.abs(value) <= 100,
     incomingAdvantage: value => text(value, 40),
@@ -126,7 +136,13 @@ export function validateExtensions(table, fail) {
     if (play.training && (!table.self || !table.options?.every(o => Object.keys(o.modifiers?.statDelta ?? {}).length === 1))) fail('training needs a self effect with skill choices.');
     if (play.strike && (!key(play.strike.trait) || (play.strike.cone ? table.use !== 'save' || table.area?.shape !== 'cone' : table.use !== 'attack') ||
         (play.strike.chain && !play.strike.chain.every(k => key(k))) || (play.strike.rush && !count(play.strike.rush)))) fail('check weapon and sequence.');
-    if (play.push && (!count(play.push.feet) || table.use !== 'save')) fail('a push needs a save and distance.');
+    if (play.drain && (!['heal','tempHp'].includes(play.drain) || !table.damage)) fail('check drain amount and type.');
+    if (play.atZero && (!play.sacrifice || !words(play.atZero))) fail('provide the effects of a lethal sacrifice.');
+    if (play.otherwiseSlow && (!count(play.hpLimit) || !text(play.otherwiseSlow,40))) fail('provide a threshold and condition.');
+    if (play.sacrifice && !table.heal) fail('a sacrifice requires healing.');
+    if (play.blink && (!table.range || table.area?.shape !== 'circle')) fail('blink needs a destination and radius.');
+    if (play.splitAmount && (!table.chooseTargets || !table.tempHp)) fail('split temporary HP among chosen targets.');
+    if (play.push && (!count(play.push.feet) || !table.save)) fail('a push needs a save and distance.');
     if (play.travel && (!table.transientArea || table.area?.shape !== 'line' || table.use !== 'save' ||
         (play.travel.follow && (!key(play.travel.follow.trait) || !text(play.travel.follow.name,40) || !damageDice(play.travel.follow.damage) ||
           (play.travel.follow.types && (!Array.isArray(play.travel.follow.types) || !play.travel.follow.types.length ||

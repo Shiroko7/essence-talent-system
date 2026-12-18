@@ -12,6 +12,7 @@ export const ruinAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["murder"],
+    table: {"icon":"broken-shield","use":"attack","toHit":"1d20 + @spellAttack","range":5,"condition":{"name":"Decaying"},"note":"For a worn item, attack the wearer. Resolve object aging and the magic item save at the table."},
   },
   {
     id: "ruin_initiate_blood_scent",
@@ -27,6 +28,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "Its extra damage die is a d6.",
     facets: ["murder"],
+    table: {"icon":"bleeding-wound","passive":{"bloodiedBonus":{"trait":"weapon","damage":"1d4"}}},
   },
   {
     id: "ruin_initiate_bhaal_s_tribute",
@@ -41,6 +43,7 @@ export const ruinAbilities = [
     location: "Leatrux",
     ritual: true,
     facets: ["murder"],
+    table: {"icon":"bloody-stash","use":"save","save":"wisSave","onSave":"none","range":5,"area":{"shape":"circle","size":30},"condition":{"name":"Hazy memory"},"transientArea":true},
   },
   {
     id: "ruin_adept_mark_for_death",
@@ -58,7 +61,7 @@ export const ruinAbilities = [
     domain: "restore",
     domainText: "It doesn't require concentration.",
     facets: ["murder"],
-    table: {"use":"save","save":"wisSave","range":60,"condition":{"name":"Marked for Death","rounds":10}},
+    table: {"icon":"targeted","use":"save","save":"wisSave","range":60,"condition":{"name":"Marked for Death","rounds":10,"modifiers":{"noHealing":true,"noTempHp":true,"mark":{"advantage":true,"damage":"1d8","sourceOnly":true}}}},
   },
   {
     id: "ruin_master_mass_inflict_wounds",
@@ -73,7 +76,7 @@ export const ruinAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["murder"],
-    table: {"use":"save","save":"conSave","damage":"5d10","damageType":"necrotic","onSave":"half","range":60,"area":{"shape":"circle","size":30}},
+    table: {"icon":"death-zone","use":"save","save":"conSave","damage":"5d10","damageType":"necrotic","onSave":"half","range":60,"area":{"shape":"circle","size":30},"transientArea":true},
   },
   {
     id: "ruin_grandmaster_mark_of_doom",
@@ -89,7 +92,7 @@ export const ruinAbilities = [
     activation: "bonus action",
     domain: "bound",
     facets: ["murder"],
-    table: {"use":"save","save":"wisSave","condition":{"name":"Marked for Doom"},"note":"It lasts 24 hours; take it off when they pass."},
+    table: {"icon":"cursed-star","use":"save","save":"wisSave","condition":{"name":"Marked for Doom","rounds":14400,"modifiers":{"mark":{"advantage":true,"sourceOnly":true}}},"note":"Death and locating saves automatically fail."},
   },
   {
     id: "torment_initiate_whips_kiss",
@@ -107,7 +110,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "It deals extra damage equal to your PB.",
     facets: ["pain"],
-    table: {"use":"effect","save":"wisSave","damage":"1d6","damageType":"piercing","condition":{"name":"Disadvantage on next attack","rounds":1},"note":"After your attack hits."},
+    table: {"icon":"whip","use":"effect","save":"wisSave","damage":"1d6","damageType":"piercing","condition":{"name":"Disadvantage on next attack","rounds":1,"modifiers":{"nextAttackDisadvantage":"*"}},"note":"After your attack hits.","afterHit":{"trait":"weapon"}},
   },
   {
     id: "fire_initiate_heart_crusher_grip",
@@ -124,7 +127,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "Its range is 60 feet.",
     facets: ["murder"],
-    table: {"use":"save","save":"conSave","damage":"6d6","damageType":"fire","onSave":"half","range":15,"note":"Only on a bloodied creature. At 0 hit points from it, it dies."},
+    table: {"icon":"broken-heart","use":"save","save":"conSave","damage":"6d6","damageType":"fire","onSave":"half","range":15,"note":"Only on a bloodied creature. At 0 hit points from it, it dies."},
   },
   {
     id: "fire_adept_frightful_pursuit",
@@ -138,6 +141,7 @@ export const ruinAbilities = [
     author: "Cyric",
     location: "Leatrux",
     facets: ["strife"],
+    table: {"icon":"beast-eye","passive":{"advantageAgainst":"Frightened"}},
   },
   {
     id: "torment_adept_blood_tithe",
@@ -153,6 +157,7 @@ export const ruinAbilities = [
     domain: "restore",
     domainText: "You gain temporary hit points equal to your character level instead.",
     facets: ["pain"],
+    table: {"icon":"blood","passive":{"damageWard":{"range":30,"amount":"@prof"}}},
   },
   {
     id: "torment_master_crown_of_agony",
@@ -167,7 +172,7 @@ export const ruinAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     facets: ["pain"],
-    table: {"use":"effect","self":true,"condition":{"name":"Crown of Agony","rounds":10}},
+    table: {"icon":"sharp-crown","use":"effect","self":true,"condition":{"name":"Crown of Agony","rounds":10,"modifiers":{"retaliate":{"dice":"3d8","damageType":"psychic","cap":true}}}},
   },
   {
     id: "ruin_adept_assassins_shroud",
@@ -184,7 +189,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "The extra damage is 3d6 instead of 2d6.",
     facets: ["murder"],
-    table: {"use":"effect","self":true,"condition":{"name":"Assassin's Shroud","rounds":10},"note":"Your first hit deals an extra 2d6 necrotic and ends it."},
+    table: {"icon":"hooded-assassin","use":"effect","self":true,"condition":{"name":"Assassin's Shroud","rounds":10,"modifiers":{"nextHit":{"damage":"2d6","trait":"*"}}},"note":"Your first hit deals an extra 2d6 necrotic and ends it."},
   },
   {
     id: "fire_initiate_searing_gaze",
@@ -201,7 +206,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "You have advantage on the Intimidation check.",
     facets: ["strife"],
-    table: {"use":"roll","toHit":"1d20 + @intimidation"},
+    table: {"icon":"sunken-eye","use":"roll","toHit":"1d20 + @intimidation"},
   },
   {
     id: "fire_adept_blazing_presence",
@@ -218,7 +223,7 @@ export const ruinAbilities = [
     domain: "expansion",
     domainText: "Its save DC is 2 higher.",
     facets: ["strife"],
-    table: {"use":"save","save":"wisSave","area":{"shape":"circle","size":10},"condition":{"name":"Frightened","rounds":1},"note":"You also have advantage on Intimidation checks."},
+    table: {"icon":"burning-skull","use":"save","save":"wisSave","area":{"shape":"circle","size":10},"condition":{"name":"Frightened","rounds":1},"note":"You also have advantage on Intimidation checks.","transientArea":true,"traits":["Frightened"]},
   }
 ];
 
@@ -235,7 +240,7 @@ export const ruinCantrips = [
     author: "Cleric / Necromancy",
     activation: "action",
     facets: ["murder"],
-    table: {"use":"save","save":"wisSave","damage":"1d8","damageType":"necrotic","onSave":"none","range":60,"note":"1d12 instead if it is missing any hit points."},
+    table: {"icon":"bell-shield","use":"save","save":"wisSave","damage":"1d8","damageType":"necrotic","onSave":"none","range":60,"note":"1d12 instead if it is missing any hit points.","play":{"woundedDie":12},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"}},
   },
   {
     id: "ruin_cantrip_chill_touch",
@@ -249,7 +254,7 @@ export const ruinCantrips = [
     author: "Cleric (Death Domain) / Necromancy",
     activation: "action",
     facets: ["murder"],
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"necrotic","range":5,"condition":{"name":"Can't regain hit points","rounds":1}},
+    table: {"icon":"skeletal-hand","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"necrotic","range":5,"condition":{"name":"Can't regain hit points","rounds":1,"modifiers":{"noHealing":true}},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d10"}},
   },
   {
     id: "torment_cantrip_mind_sliver",
@@ -263,7 +268,7 @@ export const ruinCantrips = [
     author: "Enchantment / Psionic",
     activation: "action",
     facets: ["strife"],
-    table: {"use":"save","save":"intSave","damage":"1d6","damageType":"psychic","onSave":"none","range":60,"condition":{"name":"-1d4 on next save","rounds":1}},
+    table: {"icon":"brain-leak","use":"save","save":"intSave","damage":"1d6","damageType":"psychic","onSave":"none","range":60,"condition":{"name":"-1d4 on next save","rounds":1,"modifiers":{"nextSavePenalty":"1d4"}},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"}},
   }
 ];
 
@@ -281,6 +286,7 @@ export const ruinSpells = [
     activation: "action",
     concentration: true,
     facets: ["murder"],
+    table: {"icon":"double-face-mask","use":"effect","damage":"2d6","damageType":"psychic","range":60,"condition":{"name":"Haunted by twin","rounds":1,"modifiers":{"nextAttackDisadvantage":"*"}},"focusRounds":10},
   },
   {
     id: "ruin_3rd_vampiric_touch",
@@ -293,8 +299,10 @@ export const ruinSpells = [
     isCantrip: false,
     author: "Cleric (Death Domain) / Necromancy",
     activation: "action",
+    upcast: {"dice":"1d6"},
     concentration: true,
     facets: ["murder"],
+    table: {"icon":"evil-hand","use":"attack","toHit":"1d20 + @spellAttack","damage":"3d6","damageType":"necrotic","range":5,"focusRounds":10,"sustain":true,"play":{"drain":"heal"}},
   },
   {
     id: "v2_ruin_assassins_promise",
@@ -308,6 +316,7 @@ export const ruinSpells = [
     author: "The Compendium of Forgotten Secrets: Awakening",
     activation: "action",
     facets: ["murder"],
+    table: {"icon":"death-note","use":"effect","range":30,"condition":{"name":"Assassin's Promise","rounds":14400},"note":"Track curse layers. Resolve healing on death or psychic damage at expiry."},
   },
   {
     id: "ruin_6th_circle_of_death",
@@ -320,7 +329,9 @@ export const ruinSpells = [
     isCantrip: false,
     author: "Cleric (Death Domain) / Necromancy",
     activation: "action",
+    upcast: {"dice":"2d8"},
     facets: ["murder"],
+    table: {"icon":"death-star","use":"save","save":"conSave","damage":"8d8","damageType":"necrotic","onSave":"half","range":150,"area":{"shape":"circle","size":60},"transientArea":true},
   },
   {
     id: "ruin_7th_finger_of_death",
@@ -334,6 +345,7 @@ export const ruinSpells = [
     author: "Cleric (Death Domain) / Necromancy",
     activation: "action",
     facets: ["murder"],
+    table: {"icon":"finger-print","use":"save","save":"conSave","damage":"7d8 + 30","damageType":"necrotic","onSave":"half","range":60,"note":"Raise a killed humanoid as a zombie at the table."},
   },
   {
     id: "ruin_1st_hunters_mark",
@@ -348,6 +360,7 @@ export const ruinSpells = [
     activation: "bonus action",
     concentration: true,
     facets: ["murder"],
+    table: {"icon":"archery-target","use":"effect","range":90,"condition":{"name":"Hunter's Mark","rounds":600,"modifiers":{"mark":{"damage":"1d6","sourceOnly":true}}}},
   },
   {
     id: "ruin_9th_power_word_kill",
@@ -361,6 +374,7 @@ export const ruinSpells = [
     author: "Enchantment / Death",
     activation: "action",
     facets: ["murder"],
+    table: {"icon":"death-skull","use":"effect","damage":"12d12","damageType":"psychic","range":60,"play":{"execute":100}},
   },
   {
     id: "torment_1st_inflict_wounds",
@@ -373,7 +387,9 @@ export const ruinSpells = [
     isCantrip: false,
     author: "Cleric / Necromancy",
     activation: "action",
+    upcast: {"dice":"1d10"},
     facets: ["murder"],
+    table: {"icon":"black-hand-shield","use":"save","save":"conSave","damage":"2d10","damageType":"necrotic","onSave":"half","range":5},
   },
   {
     id: "torment_6th_harm",
@@ -387,6 +403,7 @@ export const ruinSpells = [
     author: "Cleric / Necromancy",
     activation: "action",
     facets: ["murder"],
+    table: {"icon":"scar-wound","use":"save","save":"conSave","damage":"14d6","damageType":"necrotic","onSave":"half","range":60,"note":"On failure also reduce maximum HP by damage taken."},
   },
   {
     id: "v2_moon_mislead",
@@ -401,6 +418,7 @@ export const ruinSpells = [
     activation: "action",
     concentration: true,
     facets: ["strife"],
+    table: {"icon":"domino-mask","use":"effect","self":true,"condition":{"name":"Invisible","rounds":600,"modifiers":{"incomingDisadvantage":"*","attackAdvantage":"*"}}},
   },
   {
     id: "v2_moon_seeming",
@@ -414,6 +432,7 @@ export const ruinSpells = [
     author: "D&D 5e (PHB)",
     activation: "action",
     facets: ["strife"],
+    table: {"icon":"drama-masks","use":"save","save":"chaSave","onSave":"none","area":{"shape":"circle","size":30},"condition":{"name":"Disguised","rounds":4800},"note":"Willing targets can choose to fail.","transientArea":true,"includeSelf":true,"chooseTargets":100},
   },
   {
     id: "torment_7th_power_word_pain",
@@ -427,6 +446,7 @@ export const ruinSpells = [
     author: "Enchantment / Pure Agony",
     activation: "action",
     facets: ["pain"],
+    table: {"icon":"back-pain","use":"effect","range":60,"condition":{"name":"Pain","rounds":10,"modifiers":{"speedCap":10,"attackDisadvantage":"*","disadvantageStats":["strSave","dexSave","intSave","wisSave","chaSave"]}},"play":{"hpLimit":100}},
   },
   {
     id: "fire_1st_level_hellish_rebuke",
@@ -439,7 +459,9 @@ export const ruinSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "reaction",
+    upcast: {"dice":"1d10"},
     facets: ["pain"],
+    table: {"icon":"fire-wave","use":"save","save":"dexSave","damage":"2d10","damageType":"fire","onSave":"half","range":60},
   },
   {
     id: "wood_3rd_level_speak_with_dead",
@@ -453,6 +475,7 @@ export const ruinSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["murder"],
+    table: {"icon":"skull-staff","use":"effect","range":10,"condition":{"name":"Speak with Dead","rounds":100}},
   },
   {
     id: "wood_5th_level_antilife_shell",
@@ -467,6 +490,7 @@ export const ruinSpells = [
     activation: "action",
     concentration: true,
     facets: ["murder"],
+    table: {"icon":"shield-opposition","use":"effect","area":{"shape":"circle","size":10},"duration":600,"note":"Move the shell with its caster. Living creatures cannot cross."},
   },
   {
     id: "acid_5th_level_synaptic_static",
@@ -480,6 +504,7 @@ export const ruinSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["strife"],
+    table: {"icon":"brainstorm","use":"save","save":"intSave","damage":"8d6","damageType":"psychic","onSave":"half","range":120,"area":{"shape":"circle","size":20},"condition":{"name":"Muddled","rounds":10,"modifiers":{"strikeBonus":{"trait":"*","penalty":"1d6"},"repeatSave":"end"}},"transientArea":true},
   },
   {
     id: "v2_ruin_power_word_stun",
@@ -493,6 +518,7 @@ export const ruinSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["strife"],
+    table: {"icon":"thunder-skull","use":"effect","range":60,"condition":{"name":"Stunned","modifiers":{"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}},"play":{"hpLimit":150,"otherwiseSlow":"Immobilized","repeatCheck":"conSave","repeatDc":"@spellDc"}},
   },
   {
     id: "v2_ruin_glibness",
@@ -506,6 +532,7 @@ export const ruinSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["strife"],
+    table: {"icon":"lips","use":"effect","self":true,"condition":{"name":"Glibness","rounds":600},"note":"Treat a Charisma check roll below 15 as 15."},
   },
   {
     id: "v2_ruin_psychic_scream",
@@ -519,6 +546,7 @@ export const ruinSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     facets: ["strife"],
+    table: {"icon":"screaming","use":"save","save":"intSave","damage":"14d6","damageType":"psychic","onSave":"half","area":{"shape":"circle","size":90},"condition":{"name":"Stunned","modifiers":{"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}},"transientArea":true,"includeSelf":true,"chooseTargets":10},
   },
   {
     id: "v2_ruin_wail_of_the_banshee",
@@ -532,6 +560,7 @@ export const ruinSpells = [
     author: "D&D 5e (Arcana Unleashed)",
     activation: "action",
     facets: ["murder"],
+    table: {"icon":"dread-skull","use":"save","save":"conSave","damage":"12d10","damageType":"psychic","onSave":"half","area":{"shape":"circle","size":60},"condition":{"name":"Deafened"},"transientArea":true,"includeSelf":true,"chooseTargets":10,"play":{"execute":50}},
   },
   {
     id: "v2_ruin_power_word_maim",
@@ -545,6 +574,7 @@ export const ruinSpells = [
     author: "Grim Hollow Player's Guide",
     activation: "action",
     facets: ["pain"],
+    table: {"icon":"severed-hand","use":"effect","damage":"8d10","damageType":"necrotic","range":60,"condition":{"name":"Prone"},"play":{"hpLimit":125,"otherwiseSlow":"Immobilized"}},
   },
   {
     id: "v2_ruin_dread_curse_of_azathoth",
@@ -559,6 +589,7 @@ export const ruinSpells = [
     activation: "bonus action",
     concentration: true,
     facets: ["murder"],
+    table: {"icon":"tentacle-heart","use":"effect","range":120,"condition":{"name":"Dread Curse","rounds":3},"note":"At the end of its third turn, the target dies if the curse is unbroken."},
   },
   {
     id: "v2_ruin_doom_of_false_friends",
@@ -573,6 +604,7 @@ export const ruinSpells = [
     activation: "action",
     concentration: true,
     facets: ["strife"],
+    table: {"icon":"crossed-swords","use":"save","save":"chaSave","onSave":"none","area":{"shape":"circle","size":60},"condition":{"name":"Compelled","rounds":10},"transientArea":true,"includeSelf":true,"chooseTargets":2},
   },
   {
     id: "v2_ruin_wipe_face",
@@ -587,6 +619,7 @@ export const ruinSpells = [
     activation: "action",
     concentration: true,
     facets: ["murder"],
+    table: {"icon":"cracked-mask","use":"effect","range":60,"condition":{"name":"Blinded and incapacitated","modifiers":{"incomingAdvantage":"*","attackDisadvantage":"*","repeatSave":"end"}},"play":{"repeatCheck":"conSave","repeatDc":"@spellDc"}},
   },
   {
     id: "v2_ruin_wave_of_oblivion",
@@ -600,6 +633,7 @@ export const ruinSpells = [
     author: "Cthulhu by Torchlight",
     activation: "action",
     facets: ["murder"],
+    table: {"icon":"dust-cloud","use":"save","save":"conSave","onSave":"none","area":{"shape":"cone","size":30},"condition":{"name":"Disintegrated"},"transientArea":true,"play":{"executeBloodied":true}},
   },
   {
     id: "v2_ruin_consume_soul",
@@ -612,7 +646,9 @@ export const ruinSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    upcast: {"dice":"1d4"},
     facets: ["murder"],
+    table: {"icon":"ghost","use":"save","save":"conSave","damage":"4d4","damageType":"force","onSave":"half","range":60,"play":{"drain":"tempHp"}},
   },
   {
     id: "v2_ruin_death_grip",
@@ -626,6 +662,7 @@ export const ruinSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "bonus action",
     facets: ["murder"],
+    table: {"icon":"grab","use":"save","save":"strSave","onSave":"none","range":30,"play":{"push":{"feet":30,"pull":true}},"traits":["movement"]},
   },
   {
     id: "v2_ruin_shadow_word_pain",
@@ -639,6 +676,7 @@ export const ruinSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
     facets: ["pain"],
+    table: {"icon":"brain-tentacle","use":"save","save":"wisSave","damage":"1d10 + @castMod","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Pain","rounds":10,"modifiers":{"startDamage":{"dice":"1d10","damageType":"psychic"},"repeatSave":"end"}}},
   },
   {
     id: "v2_ruin_vampiric_blood",
@@ -653,6 +691,7 @@ export const ruinSpells = [
     activation: "action",
     concentration: true,
     facets: ["murder"],
+    table: {"icon":"heart-bottle","use":"effect","self":true,"condition":{"name":"Vampiric Blood","rounds":10,"modifiers":{"hpBonus":10,"healingBonus":"1d6"}}},
   },
   {
     id: "v2_ruin_leeching_strike",
@@ -666,6 +705,7 @@ export const ruinSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "bonus action",
     facets: ["murder"],
+    table: {"icon":"dripping-sword","use":"effect","damage":"3d8","damageType":"necrotic","play":{"selfHeal":"3d4"},"afterHit":{"trait":"melee"}},
   },
   {
     id: "v2_ruin_bonestorm",
@@ -679,6 +719,7 @@ export const ruinSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
     facets: ["murder"],
+    table: {"icon":"bone-knife","use":"save","save":"conSave","damage":"4d8","damageType":"necrotic","onSave":"half","area":{"shape":"circle","size":10},"transientArea":true,"play":{"selfHeal":"4d6"}},
   }
 ];
 
