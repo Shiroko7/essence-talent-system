@@ -65,6 +65,8 @@ export interface Ability {
   domain?: 'expansion' | 'restore' | 'bound';
   /** The one line a Domain Expansion or restore adds on the domain. */
   domainText?: string;
+  /** Structured tabletop changes for this technique on its own domain. */
+  domainBonus?: Record<string, unknown>;
   /** Facet ids from its path's Facets line (V2 only), used to filter the path's abilities. */
   facets?: string[];
   /**

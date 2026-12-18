@@ -413,6 +413,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: The rain's radius is 60 feet.
+domainBonus: {"size":60}
 use: effect
 area: sphere 30
 duration: 100
@@ -600,6 +601,7 @@ location: Leatrux
 activation: bonus action
 domain: expansion
 domainText: The lightning damage dice are d10s.
+domainBonus: {"amount":"4d10"}
 damage: 4d8
 damageType: lightning
 use: attack
@@ -660,6 +662,7 @@ location: Leatrux
 activation: action
 domain: expansion
 domainText: On a failed save, you can knock the target 30 feet in any direction you choose before it falls prone.
+domainBonus: {"push":30}
 use: save
 save: conSave
 damage: 8d10
@@ -688,6 +691,7 @@ location: Leatrux
 activation: action
 domain: expansion
 domainText: You can choose a point within 300 feet.
+domainBonus: {"range":300}
 use: attack
 toHit: 1d20 + @spellAttack
 damage: 2d8
@@ -746,6 +750,7 @@ location: Leatrux
 activation: action
 domain: expansion
 domainText: You can choose a point within 300 feet.
+domainBonus: {"range":300}
 use: save
 save: dexSave
 damage: 6d12

@@ -18,6 +18,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: Its damage dice are d12s.
+domainBonus: {"amount":"2d12"}
 activation: action
 use: save
 save: wisSave
@@ -68,6 +69,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: The target has disadvantage on the saving throw.
+domainBonus: {"disadvantage":true}
 activation: action
 use: save
 save: intSave
@@ -98,6 +100,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: You can target one more ally.
+domainBonus: {"radius":30,"choose":2,"allies":true}
 activation: bonus action
 icon: broken-heart
 use: effect
@@ -126,6 +129,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: You can read one more creature.
+domainBonus: {"radius":60,"choose":2}
 activation: bonus action
 use: effect
 range: 60
@@ -152,6 +156,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: It lasts up to 1 minute instead, and the target repeats the saving throw at the end of each of its turns, ending the effect on a success.
+domainBonus: {"rounds":10,"modifiers":{"repeatSave":"end"}}
 activation: bonus action
 use: save
 save: wisSave
@@ -207,6 +212,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: Its damage dice are d12s.
+domainBonus: {"amount":"4d12"}
 activation: action
 use: save
 save: wisSave
@@ -288,6 +294,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: The target has disadvantage on the saving throw.
+domainBonus: {"disadvantage":true}
 activation: action
 use: save
 save: chaSave

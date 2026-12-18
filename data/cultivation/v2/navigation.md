@@ -102,6 +102,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: It works within 1 mile.
+domainBonus: {"range":5280}
 activation: action
 use: save
 save: conSave
@@ -181,6 +182,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: If the attack misses, the target still takes half damage.
+domainBonus: {"halfOnMiss":true}
 activation: attack
 oncePerTurn: true
 use: attack

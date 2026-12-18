@@ -56,6 +56,7 @@ export const undertowAbilities = [
     location: "Sirius / Forbidden Sea",
     activation: "action",
     domain: "expansion",
+    domainBonus: {"amount":"3d12"},
     domainText: "Its damage dice are d12s.",
     table: {"icon":"tentacle-strike","use":"save","save":"strSave","damage":"3d8","damageType":"bludgeoning","onSave":"half","range":30,"condition":{"name":"Grappled","rounds":10,"modifiers":{"speedCap":0}},"note":"Release your previous grapple when creating a new tentacle.","options":[{"name":"Strength","save":"strSave"},{"name":"Dexterity","save":"dexSave"}]},
   },

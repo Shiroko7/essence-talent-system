@@ -84,6 +84,7 @@ author: Yhal'etsu
 location: Sirius / Forbidden Sea
 domain: expansion
 domainText: Its damage dice are d12s.
+domainBonus: {"amount":"3d12"}
 activation: action
 use: save
 save: strSave

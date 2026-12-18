@@ -49,6 +49,7 @@ author: Cult of the Lord of Murder
 location: Leatrux
 domain: expansion
 domainText: Its extra damage die is a d6.
+domainBonus: {"passive":{"bloodiedBonus":{"trait":"weapon","damage":"1d6"}}}
 passive: {"bloodiedBonus":{"trait":"weapon","damage":"1d4"}}
 icon: bleeding-wound
 ```
@@ -110,6 +111,7 @@ activation: bonus action
 concentration: true
 domain: restore
 domainText: It doesn't require concentration.
+domainBonus: {"noFocus":true}
 use: save
 save: wisSave
 range: 60
@@ -471,6 +473,7 @@ activation: on hit
 oncePerTurn: true
 domain: expansion
 domainText: It deals extra damage equal to your PB.
+domainBonus: {"amount":"1d6 + @prof"}
 use: effect
 save: wisSave
 damage: 1d6
@@ -559,6 +562,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: Its range is 60 feet.
+domainBonus: {"range":60}
 use: save
 save: conSave
 damage: 6d6
@@ -607,6 +611,7 @@ author: Maiden of Pain (Loviatar)
 location: Leatrux
 domain: restore
 domainText: You gain temporary hit points equal to your character level instead.
+domainBonus: {"passive":{"damageWard":{"range":30,"amount":"@level"}}}
 passive: {"damageWard":{"range":30,"amount":"@prof"}}
 icon: blood
 ```
@@ -770,6 +775,7 @@ location: Leatrux
 activation: bonus action
 domain: expansion
 domainText: The extra damage is 3d6 instead of 2d6.
+domainBonus: {"modifiers":{"nextHit":{"trait":"*","damage":"3d6"}},"note":"First hit adds 3d6 necrotic and ends the shroud."}
 use: effect
 self: true
 condition: Assassin's Shroud 10
@@ -797,6 +803,7 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: You have advantage on the Intimidation check.
+domainBonus: {"advantage":true}
 use: roll
 toHit: 1d20 + @intimidation
 icon: sunken-eye
@@ -821,6 +828,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: Its save DC is 2 higher.
+domainBonus: {"dc":"@spellDc + 2"}
 use: save
 save: wisSave
 area: sphere 10

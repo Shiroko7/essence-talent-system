@@ -156,6 +156,7 @@ author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Leatrux
 domain: restore
 domainText: You can use it as a bonus action instead.
+domainBonus: {"activation":"bonus action"}
 activation: action
 use: attack
 toHit: 1d20 + @spellAttack
@@ -679,6 +680,7 @@ location: Leatrux
 activation: action
 domain: expansion
 domainText: The cone is 60 feet.
+domainBonus: {"size":60}
 use: save
 save: dexSave
 damage: 3d6
@@ -742,6 +744,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: You choose which creatures in the area it affects.
+domainBonus: {"choose":100}
 activation: action
 use: save
 save: dexSave
@@ -1111,6 +1114,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: You're one size larger, and your reach is 10 feet longer.
+domainBonus: {"modifiers":{"sizeFactor":2,"speedDelta":15},"reach":10}
 activation: bonus action
 use: effect
 self: true
@@ -1162,6 +1166,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: The range is 5 miles.
+domainBonus: {"range":26400}
 activation: bonus action
 use: effect
 range: 60
@@ -1187,6 +1192,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: The range is 300 feet.
+domainBonus: {"size":300}
 activation: bonus action
 alliesOnly: true
 endsOn: source

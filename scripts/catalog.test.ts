@@ -381,3 +381,14 @@ test('the practice paths retain targeting, durations, choices and upgrade costs'
   expect(entry('love','Tide of Emotions')?.options).toHaveLength(3)
   expect(entry('love','Vicious Mockery')?.action).toMatchObject({condition:{modifiers:{nextAttackDisadvantage:'*'}}})
 })
+
+test('the domain catalog carries the rules, pairings and ability overrides', () => {
+  expect(catalog.domains.paths).toHaveLength(19)
+  expect(catalog.domains.paths.find(p => p.path === 'alchemy')).toMatchObject({endures:true, expansion:'Dao Domain'})
+  expect(catalog.domains.levels.at(-1)).toMatchObject({level:20, bonus:7, die:'d10', stronger:'d12'})
+  expect(catalog.domains.pairs).toContainEqual(expect.objectContaining({a:'sky',b:'fire',kind:'coexist'}))
+  const entries = catalog.abilities.filter(a => a.domain)
+  expect(entries).toHaveLength(62)
+  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(9)
+  expect(entries.find(a => a.name === 'Grasping Tentacle')?.domain).toMatchObject({kind:'expansion',bonus:expect.any(Object)})
+})

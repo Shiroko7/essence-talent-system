@@ -19,6 +19,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: You choose which creatures in the area it affects.
+domainBonus: {"choose":100}
 use: save
 save: dexSave
 damage: 4d6
@@ -132,6 +133,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: Its radius is 20 feet.
+domainBonus: {"size":20}
 use: save
 save: conSave
 damage: 6d6
@@ -676,6 +678,7 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: Your speed increases by 20 feet instead.
+domainBonus: {"condition":"Quickened (+20 ft)","modifiers":{"speedDelta":20}}
 use: effect
 self: true
 condition: Quickened (+10 ft) 100
@@ -980,6 +983,7 @@ location: Sirius
 activation: action
 domain: expansion
 domainText: It deals 8d8 acid damage instead of 6d8.
+domainBonus: {"amount":"8d8"}
 use: save
 save: conSave
 damage: 6d8
@@ -1091,6 +1095,7 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: The bonus is a d6 instead.
+domainBonus: {"condition":"Strength Booster (+1d6)","note":"Add 1d6 to the Strength checks described above."}
 use: effect
 self: true
 condition: Strength Booster (+1d4) 100
@@ -1116,6 +1121,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: One ally within 30 feet also gains the benefit.
+domainBonus: {"radius":30,"choose":2,"allies":true,"includeSelf":true}
 use: effect
 self: true
 condition: Enchanting Perfume (+1d4) 600
@@ -1253,6 +1259,7 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: Its damage dice are d10s.
+domainBonus: {"modifiers":{"grantAttack":{"id":"claw-graft","name":"Claw Graft","range":5,"roll":"1d20 + @strMod + @prof","amount":"1d10 + @strMod","damageType":"slashing"}},"note":"Climb at full speed."}
 use: effect
 self: true
 condition: Claw Graft 10
@@ -1279,6 +1286,7 @@ author: Nilo
 location: Phudara / Isle of Whispers
 domain: expansion
 domainText: It lasts 1 hour instead.
+domainBonus: {"rounds":600,"flyAsWalk":true}
 activation: bonus action
 use: effect
 self: true
@@ -1306,6 +1314,7 @@ author: Nilo
 location: Phudara / Isle of Whispers
 domain: expansion
 domainText: It restores 4d8 + your essence ability modifier instead.
+domainBonus: {"amount":"4d8 + @castMod"}
 activation: action
 use: effect
 damage: 2d8 + @castMod

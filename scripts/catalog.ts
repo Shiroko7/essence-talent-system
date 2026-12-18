@@ -12,6 +12,7 @@
  *
  * An ability with table fields (data/cultivation/README.md) also carries the action the table resolves.
  */
+import { ATTUNEMENTS, DOMAIN_CLASH, matchup } from '../src/data/attunementRules'
 import { TIERS, calculateEssencePoints, getTierCost, type Ability, type SpellLevel, type TierId } from '../src/types/essence'
 import { importCultivationData } from '../src/utils/cultivationData'
 import { waterArt } from './water-art'
@@ -113,6 +114,26 @@ function castLevels(ability: Ability) {
 
 export function buildCatalog(site: string) {
   const data = importCultivationData('v2')
+  const domains = {
+    ranks: ['cr', 'level'], duration: 600, minimum: DOMAIN_CLASH.levels[0].level,
+    levels: DOMAIN_CLASH.levels.map(({level, clash, overcome}) => ({
+      level, die: clash.split('+')[0].slice(1), stronger: overcome.split('+')[0].slice(1),
+      bonus: Number(clash.split('+')[1] ?? 0),
+    })),
+    paths: ATTUNEMENTS.flatMap(family => family.domains.map(domain => ({
+      ...domain, label: family.domainLabel, expansion: family.tiers[3].name,
+      pool: 'pool_' + family.family, tiers: family.tiers.map((t,i) => ({level:1+i*4, name:t.name, text:t.text})),
+      ...(family.id === 'immortal' && { endures: true, initiativeHp: '10 + @rank' }),
+      ...(family.id === 'divine' && { inspiration: 'inspiration' }),
+      ...(family.id === 'elemental' && { supremacy: true }),
+      ...(domain.path === 'water' && {movement:'swim'}),
+      ...(domain.path === 'sky' && {movement:'fly'}),
+    }))),
+    pairs: data.paths.flatMap(a => data.paths.flatMap(b => {
+      const {kind, why} = matchup(a.id,b.id)
+      return kind === 'clash' || kind === 'overcome-by' ? [] : [{a:a.id,b:b.id,kind,why}]
+    })),
+  }
   const groups = [
     ...data.groups.map(group => ({ id: group.id, name: group.label })),
     ...data.paths.map(path => ({ id: path.id, name: path.name, parent: path.tradition, accentColor: path.accentColor, description: `${path.concept}. ${path.description}` })),
@@ -189,6 +210,7 @@ export function buildCatalog(site: string) {
         if (Array.isArray(paths)) out.art = { paths, color }
         else out.iconColor = color
       }
+      if (ability.domain) out.domain = {kind:ability.domain, text:ability.domainText, bonus:ability.domainBonus}
       if (ability.table?.passive) out.passive = ability.table.passive
       const action = actionOf(ability)
       if (action) out.action = action
@@ -202,6 +224,7 @@ export function buildCatalog(site: string) {
     homepage: `${site}${BASE}`,
     credit: 'Essence Dao by Shiroko7. Spells link to 5e.tools.',
     groups,
+    domains,
     iconPalette,
     learning: {
       points: 'Essence points',
