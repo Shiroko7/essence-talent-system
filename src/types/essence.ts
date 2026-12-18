@@ -51,7 +51,7 @@ export interface Ability {
   /** The technique's effect needs concentration, shown as a tag. */
   concentration?: boolean;
   /** Extra primary damage dice per level, or explicit per-level notes for manual effects. */
-  upcast?: { dice?: string; details?: string[] };
+  upcast?: { dice?: string; details?: string[]; attacks?: number; speedStep?: number };
   /** The technique can be used only once per turn, shown as a tag. */
   oncePerTurn?: boolean;
   /** It can be performed as a ritual, shown as a tag. */
@@ -126,6 +126,14 @@ export interface AbilityTable {
   traits?: string[];
   durationFormula?: string;
   turnStartHeal?: number;
+  turnStartDamage?: string;
+  zoneTrigger?: 'later' | 'again' | 'detonate';
+  focusRounds?: number;
+  afterHit?: { trait: string; adjacent?: boolean };
+  options?: { name: string; modifiers: TableModifiers }[];
+  sustain?: true;
+  slotDice?: string;
+  scaling?: { stat: string; thresholds: number[]; dice: string };
   followsUser?: true;
   toggleCondition?: true;
   transientArea?: true;
@@ -156,6 +164,9 @@ export interface TableModifiers {
   aura?: number;
   saveAdvantage?: string[];
   nextAttackDisadvantage?: string;
+  acBonus?: number;
+  attackAdvantage?: string;
+  onDamage?: { type: string; name: string; rounds: number; endsOn?: 'targetEnd'; attackAdvantage: string };
 }
 
 export type TableSummon =

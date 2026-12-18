@@ -8,6 +8,10 @@ const words = (items, chars = 40) => list(items) && items.every(word => text(wor
 function validateModifiers(data, fail) {
   const valid = {
     resistDamage: words, immuneDamage: words, vulnerableDamage: words, saveAdvantage: words,
+    acBonus: value => Number.isInteger(value) && Math.abs(value) <= 100,
+    attackAdvantage: value => text(value, 40),
+    onDamage: value => text(value?.type, 40) && text(value.name, 40) && count(value.rounds, 14400)
+      && (!value.endsOn || value.endsOn === 'targetEnd') && text(value.attackAdvantage, 40),
     nextAttackDisadvantage: value => text(value, 40),
     aura: value => Number.isFinite(value) && value > 0 && value <= 10000,
     speedDelta: value => Number.isFinite(value) && Math.abs(value) <= 10000,
@@ -66,6 +70,22 @@ function validateSummon(table, fail) {
 
 export function validateExtensions(table, fail) {
   const { condition, resource, distanceAmounts, durationFormula } = table;
+  if (table.zoneTrigger && (!['later', 'again', 'detonate'].includes(table.zoneTrigger) || !table.area || !table.duration || table.use !== 'save')) fail('zoneTrigger requires a timed area save.');
+  if (table.focusRounds !== undefined && !count(table.focusRounds, 14400)) fail('check concentration duration.');
+  if (table.turnStartDamage !== undefined && (!text(table.turnStartDamage) || !table.area || !table.duration || table.turnStartHeal))
+    fail('turnStartDamage requires a timed area and a roll.');
+  if (table.afterHit && (!text(table.afterHit.trait, 40) || table.use !== 'effect' || table.self || table.area)) fail('afterHit requires a trait and targeted effect.');
+  if (table.options) {
+    if (!condition || !list(table.options) || table.options.length < 2) fail('options require a condition and at least two choices.');
+    for (const option of table.options) {
+      if (!text(option.name, 36)) fail('name each option.');
+      validateModifiers(option.modifiers, fail);
+    }
+  }
+  if (table.sustain && table.use !== 'attack') fail('sustain requires an attack.');
+  if (table.slotDice && (table.damage !== table.slotDice || !/^1d(?:4|6|8|10|12|20)$/.test(table.slotDice))) fail('slotDice needs one matching damage die.');
+  if (table.scaling && (!key(table.scaling.stat) || !list(table.scaling.thresholds, 10)
+      || !table.scaling.thresholds.every(n => count(n)) || !text(table.scaling.dice))) fail('check scaling stat, thresholds and dice.');
   if (table.passive !== undefined) validateModifiers(table.passive, fail);
   if (condition?.modifiers !== undefined) validateModifiers(condition.modifiers, fail);
   if (condition?.endsOn !== undefined && !(condition.rounds && ['source', 'targetEnd', 'sourceEnd'].includes(condition.endsOn))) {

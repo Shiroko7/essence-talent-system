@@ -14,6 +14,14 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: fire-ring
+use: effect
+self: true
+condition: Flame Ward
+toggleCondition: true
+iconRole: protection
+modifiers: {"saveAdvantage":["frightened","charmed"]}
+note: Toggle while within 10 feet of fire or heat. Advantage requires a matching save trait.
 ```
 
 You have advantage on saving throws against being frightened or charmed while within 10 feet of a source of fire or heat.
@@ -31,6 +39,12 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: spark-spirit
+use: effect
+self: true
+condition: Flame Kinship
+toggleCondition: true
+note: Toggle while communicating. Resolve the conversation at the table.
 ```
 
 You gain the ability to communicate with creatures of fire, such as Fire Elementals and Magmin, as if you shared a common language. This does not grant you the ability to control or command them but allows for basic communication and understanding.
@@ -48,6 +62,17 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: fire-punch
+use: effect
+activation: on hit
+afterHit: {"trait":"weapon"}
+damage: 1d12
+damageType: fire
+slotDice: 1d12
+save: wisSave
+condition: Frightened 1
+endsOn: targetEnd
+traits: ["frightened"]
 ```
 
 When you hit a creature with a weapon attack, you can expend a spell slot to deal an additional 1d12 fire damage per level of the spell slot expended. Additionally, the target must succeed on a Wisdom saving throw against your spell save DC or become frightened of you until the end of its next turn.
@@ -69,10 +94,12 @@ activation: action
 icon: whiplash
 use: attack
 toHit: 1d20 + @spellAttack
-damage: 4d6 + @castMod
 damageType: fire
+traits: ["spell"]
+damage: 4d6 + @castMod
 range: 15
-condition: Dazzled 1
+condition: Dazzled
+modifiers: {"nextAttackDisadvantage":"*"}
 ```
 
 You can use your action to create a whip-like tendril of fire that extends up to 15 feet. Make a melee spell attack against a creature within range. On a hit, the target takes fire damage equal to 4d6 + your spellcasting ability modifier. The intense heat also causes the target to become dazzled, giving them disadvantage on their next attack roll.
@@ -91,10 +118,13 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: free
+icon: afterburn
 use: effect
 damage: 2d6
 damageType: fire
 area: sphere 5
+transientArea: true
+note: Use when you Disengage. Check the trigger at the table.
 ```
 
 When you use the Disengage action, you create a burst of fire around you. Each creature within 5 feet of you takes 2d6 fire damage.
@@ -113,11 +143,12 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
+icon: burning-passion
 use: effect
+self: true
 damage: 2d6
 damageType: fire
-self: true
-note: Reroll the saving throw you failed.
+note: After a failed save, have the DM reroll the save manually. This applies the fire cost only.
 ```
 
 As a reaction when you fail a saving throw, you can reroll the saving throw die. If you do so, you take 2d6 fire damage.
@@ -136,10 +167,15 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: free
-use: effect
+icon: fire-tail
+use: save
+save: dexSave
+damageType: fire
 area: line 60x10
 duration: 10
-note: A creature entering or ending its turn in it makes a Dexterity save, taking your total fire essences in fire damage (half on a success).
+damage: @groupMax
+zoneTrigger: later
+note: After Dash, aim the trail along your movement. Select this again to apply an entry or end-of-turn save. The template is a straight 60-foot line. Adjust the actual route by hand.
 ```
 
 When you take the Dash action, you can leave a trail of fire in your wake. For the duration of your movement, any creature that enters or ends its turn within the 10-foot-wide line of fire you create takes fire damage equal to your total fire essences. The creature must make a Dexterity saving throw, taking half damage on a success. This trail lasts for 1 minute or until you choose to end it.
@@ -158,11 +194,14 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: action
+icon: fire-zone
 use: effect
 range: 120
 area: sphere 20
 duration: 10
-note: Difficult terrain. A creature starting its turn in it takes 4d6 + your spellcasting modifier fire damage.
+turnStartDamage: 4d6 + @castMod
+damageType: fire
+note: Apply difficult terrain manually.
 ```
 
 As an action, you can cause a 20-foot radius area on the ground to become superheated within 120 feet of you for 1 minute. Creatures that start their turn in this area take fire damage equal to 4d6 + your spellcasting ability modifier. The area is difficult terrain, and the fire persists even if you move away from it.
@@ -180,6 +219,9 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: burning-eye
+passive: {"onDamage":{"type":"fire","name":"Burning Fury","rounds":1,"endsOn":"targetEnd","attackAdvantage":"*"}}
+iconRole: utility
 ```
 
 Immediately after you take fire damage, you gain advantage on attack rolls made before the end of your next turn.
@@ -196,6 +238,9 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+icon: flame-spin
+shell: true
+iconRole: control
 ```
 
 You expand, extinguish, brighten or shape nonmagical flame in a 5-foot cube within 60 feet.
@@ -215,14 +260,19 @@ isSpell: false
 isCantrip: true
 activation: action
 concentration: true
+icon: campfire
 use: save
 save: dexSave
-damage: 1d8
 damageType: fire
+traits: ["spell"]
+damage: 1d8
 onSave: none
 range: 60
 area: cube 5
 duration: 10
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
+zoneTrigger: again
+note: Use again for entry and end-of-turn saves. Handle ignition by hand.
 ```
 
 A bonfire fills a 5-foot cube within 60 feet and deals 1d8 fire damage to creatures in or entering it on a failed Dexterity save.
@@ -241,11 +291,15 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+icon: ember-shot
 use: attack
 toHit: 1d20 + @spellAttack
-damage: 1d10
 damageType: fire
+traits: ["spell"]
+damage: 1d10
 range: 120
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d10"}
+note: Ignite unattended flammable objects by hand.
 ```
 
 A ranged spell attack within 120 feet deals 1d10 fire damage and ignites flammable objects.
@@ -264,11 +318,14 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+icon: sparkling-sabre
 use: effect
-damage: @castMod
 damageType: fire
+damage: @castMod
 range: 5
-note: After your weapon attack hits, used on a second creature within 5 feet of the target.
+afterHit: {"trait":"weapon","adjacent":true}
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
+note: Use after a melee weapon hit. Resolve the initial hit’s extra fire dice by hand from level 5.
 ```
 
 You make a melee weapon attack. On a hit, green fire leaps to a second creature within 5 feet for fire damage equal to your spellcasting modifier.
@@ -287,6 +344,16 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: fragmented-meteor
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell","explosion"]
+damage: 20d6
+range: 5280
+area: sphere 40
+transientArea: true
+note: One impact here. Resolve the other three spheres and 20d6 bludgeoning manually. Count overlapping creatures once.
 ```
 
 Four meteors strike points within 1 mile. Each hits a 40-foot-radius sphere for 20d6 fire and 20d6 bludgeoning damage on a failed Dexterity save, or half on a success.
@@ -305,6 +372,15 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: fire-spell-cast
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+damage: 3d6
+area: cone 15
+transientArea: true
+upcast: {"dice":"1d6"}
 ```
 
 A 15-foot cone of flame deals 3d6 fire damage on a failed Dexterity save, or half on a success.
@@ -323,6 +399,15 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: fire-ray
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+damage: 3d8
+area: line 30x5
+transientArea: true
+upcast: {"dice":"1d8"}
 ```
 
 A 30-foot line of flame deals 3d8 fire damage on a failed Dexterity save, or half on a success.
@@ -342,9 +427,20 @@ isSpell: true
 isCantrip: false
 activation: bonus action
 concentration: true
+icon: saber-slash
+use: attack
+toHit: 1d20 + @spellAttack
+damageType: fire
+traits: ["spell"]
+damage: 3d6 + @castMod
+range: 5
+sustain: true
+focusRounds: 100
+upcast: {"dice":"1d6"}
+note: Activate once. While concentrating, use this button again for a melee spell attack without paying again. Handle the light and releasing the blade by hand.
 ```
 
-A fiery scimitar forms in your hand for up to 10 minutes. You make melee spell attacks with it for 3d6 fire damage.
+Concentrate for up to 10 minutes to hold a blazing scimitar. As a Magic action, make a melee spell attack. A hit deals 3d6 fire damage plus your spellcasting ability modifier. Add 1d6 for each slot level above 2nd. If you release the blade, you can summon it again as a bonus action while the spell lasts. It casts bright light for 10 feet and dim light for another 10 feet.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#flame%20blade_xphb).
 
@@ -360,6 +456,16 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: fireball
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell","explosion"]
+damage: 8d6
+area: sphere 20
+range: 150
+transientArea: true
+upcast: {"dice":"1d6"}
 ```
 
 A 20-foot-radius explosion within 150 feet deals 8d6 fire damage on a failed Dexterity save, or half on a success.
@@ -379,9 +485,22 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+icon: firewall
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+damage: 5d8
+area: sphere 120
+chooseTargets: 100
+includeSelf: true
+transientArea: true
+focusRounds: 10
+upcast: {"dice":"1d8"}
+note: Choose only creatures touched by the wall in the reach circle. Draw the wall or ring and handle later crossings and the hot side manually.
 ```
 
-A wall of fire up to 60 feet long rises within 120 feet. It deals 5d8 fire damage to creatures on one side or inside it.
+A wall of fire up to 60 feet long rises within 120 feet. When it appears, creatures in the wall make a Dexterity save against 5d8 fire damage, halved on success. Choose the hot side. Entering the wall for the first time on a turn or ending a turn inside it or within 10 feet on that side deals the damage without a save. Add 1d8 per slot level above 4th.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#wall%20of%20fire_xphb).
 
@@ -398,9 +517,18 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+icon: fire-silhouette
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+damage: 8d6
+range: 90
+condition: Immolated 10
+note: At each turn end repeat the save manually. On failure take 4d6 fire, on success end concentration.
 ```
 
-Flames engulf a creature within 90 feet for 8d6 fire damage on a failed Dexterity save, then 4d6 each turn until it succeeds.
+Flames engulf a creature within 90 feet for 8d6 fire damage on a failed Dexterity save, or half on success. After a failure, repeat the save at each turn’s end for up to 1 minute. Failure deals 4d6 fire damage and success ends the spell.
 
 Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#immolation_xge).
 
@@ -416,6 +544,17 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: wildfires
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+damage: 7d10
+area: sphere 150
+includeSelf: true
+chooseTargets: 100
+transientArea: true
+note: Lay out up to ten connected 10-foot cubes manually. Choose affected creatures once within the reach circle.
 ```
 
 Up to ten 10-foot cubes of fire within 150 feet deal 7d10 fire damage on a failed Dexterity save, or half on a success.
@@ -434,6 +573,17 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: orbital-rays
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+damage: 5d6
+area: sphere 10
+range: 60
+transientArea: true
+upcast: {"dice":"1d6","details":["5d6 fire + 5d6 radiant","6d6 fire + 6d6 radiant","7d6 fire + 7d6 radiant","8d6 fire + 8d6 radiant","9d6 fire + 9d6 radiant"]}
+note: Roll the radiant component separately and apply the same save. Check column height by hand.
 ```
 
 A 10-foot-radius column of fire within 60 feet deals 5d6 fire and 5d6 radiant damage on a failed Dexterity save, or half on a success.
@@ -457,11 +607,15 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB 2024)
 activation: bonus action
+icon: small-fire
 use: attack
 toHit: 1d20 + @spellAttack
-damage: 1d8
 damageType: fire
+traits: ["spell"]
 range: 60
+damage: 1d8
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
+note: This is the attack. Track the light in hand manually.
 ```
 
 A flame in your hand sheds light, and you can hurl it as a ranged spell attack within 60 feet for 1d8 fire damage.
@@ -481,9 +635,18 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (Heroes of Faerûn)
 activation: action
+icon: cross-flare
+use: attack
+toHit: 1d20 + @spellAttack
+damageType: radiant
+traits: ["spell"]
+damage: 2d10
+range: 60
+upcast: {"attacks":1}
+note: Ignore half and three-quarters cover.
 ```
 
-A ranged spell attack within 60 feet that ignores cover deals 2d10 radiant damage.
+Make a separate ranged spell attack for each blast within 60 feet, ignoring half and three-quarters cover. Each hit deals 2d10 radiant damage. Start with one blast and add one per slot level above 1st. You can split them among targets.
 
 Source reference: [D&D 5e (Heroes of Faerûn) on 5e.tools](https://5e.tools/spells.html#spellfire%20flare_frhof).
 
@@ -500,6 +663,8 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+icon: candle-flame
+shell: true
 ```
 
 A flame that gives no heat burns on an object you touch, shedding bright light, until dispelled.
@@ -520,9 +685,21 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+icon: burning-round-shot
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+range: 60
+area: sphere 5
+duration: 10
+damage: 2d6
+upcast: {"dice":"1d6"}
+zoneTrigger: later
+note: Place the marker, then use again for the end-of-turn save or a ram. Move the sphere manually.
 ```
 
-A 5-foot sphere of fire within 60 feet deals 2d6 fire damage to nearby creatures on a failed Dexterity save, and you can ram it into them.
+Place a 5-foot-diameter sphere in an empty space within 60 feet. A creature ending its turn within 5 feet makes a Dexterity save against 2d6 fire damage, halved on success. Move the sphere up to 30 feet as a bonus action and stop on contact to force the same save. Add 1d6 per slot level above 2nd.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#flaming%20sphere_xphb).
 
@@ -539,6 +716,14 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+icon: laser-sparks
+use: attack
+toHit: 1d20 + @spellAttack
+damageType: fire
+traits: ["spell"]
+range: 120
+damage: 2d6
+upcast: {"attacks":3}
 ```
 
 Three rays of fire, each a ranged spell attack within 120 feet, deal 2d6 fire damage on a hit.
@@ -559,6 +744,14 @@ isCantrip: false
 author: D&D 5e (FTD)
 activation: bonus action
 concentration: true
+icon: fire-dash
+use: effect
+self: true
+condition: Blazing stride 10
+iconRole: movement
+modifiers: {"speedDelta":20}
+upcast: {"speedStep":5,"details":["+20 ft, 1d6 fire","+25 ft, 2d6 fire","+30 ft, 3d6 fire","+35 ft, 4d6 fire","+40 ft, 5d6 fire","+45 ft, 6d6 fire","+50 ft, 7d6 fire"]}
+note: Handle passing damage once per turn per creature and opportunity attacks manually.
 ```
 
 For up to 1 minute your speed increases by 20 feet, you don't provoke opportunity attacks, and you deal 1d6 fire damage to creatures you pass.
@@ -579,6 +772,12 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+icon: flaming-arrow
+use: effect
+self: true
+condition: Flaming ammunition 600
+upcast: {"details":["12 arrows or bolts","14 arrows or bolts","16 arrows or bolts","18 arrows or bolts","20 arrows or bolts","22 arrows or bolts","24 arrows or bolts"]}
+note: Track ammunition spent on hits and misses, extra 1d6 fire per hit, and the quiver’s holder manually.
 ```
 
 Up to twelve arrows or bolts from a quiver you touch deal an extra 1d6 fire damage on a hit.
@@ -598,6 +797,13 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+icon: fire-shield
+use: effect
+self: true
+condition: Fire Shield 100
+iconRole: protection
+options: [{"name":"Warm · resist cold","modifiers":{"resistDamage":["cold"]}},{"name":"Chill · resist fire","modifiers":{"resistDamage":["fire"]}}]
+note: For a melee hit within 5 feet, return 2d8 fire (warm) or cold (chill) manually.
 ```
 
 Flames wreathe you for 10 minutes, granting resistance to cold or fire, and deal 2d8 damage to creatures that hit you in melee.
@@ -618,6 +824,18 @@ isCantrip: false
 author: D&D 5e (Heroes of Faerûn)
 activation: action
 concentration: true
+icon: circle-sparks
+use: save
+save: conSave
+damageType: radiant
+traits: ["spell"]
+range: 60
+damage: 4d10
+area: sphere 20
+duration: 10
+upcast: {"dice":"1d10"}
+zoneTrigger: again
+note: Use again for entry or end-of-turn saves. Adjudicate height, light and secondary casters manually.
 ```
 
 A 20-foot-radius pillar of spellfire within 60 feet deals 4d10 radiant damage to creatures inside or entering it on a failed Constitution save.
@@ -638,6 +856,13 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+icon: pyromaniac
+use: effect
+self: true
+condition: Investiture of Flame 100
+iconRole: protection
+modifiers: {"immuneDamage":["fire"],"resistDamage":["cold"]}
+note: Handle the burning aura, light and optional line attack at the table.
 ```
 
 Flames cover you for up to 10 minutes: immunity to fire, resistance to cold, a burning aura, and a 15-foot line of fire as an action.
@@ -658,6 +883,18 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+icon: fire-bomb
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+range: 150
+area: sphere 20
+damage: 12d6
+duration: 10
+upcast: {"dice":"1d6"}
+zoneTrigger: detonate
+note: Mark the blast radius. Trigger to detonate and end concentration. Roll additional dice for elapsed turns separately.
 ```
 
 A bead of fire within 150 feet grows by 1d6 each turn, then explodes in a 20-foot radius for 12d6 fire damage or more.
@@ -678,6 +915,17 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+icon: heat-haze
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+range: 150
+area: sphere 20
+damage: 10d8
+duration: 10
+zoneTrigger: again
+note: Move the cloud manually. Use again for entry and end-of-turn saves, once per turn.
 ```
 
 A 20-foot-radius cloud of embers within 150 feet drifts each turn and deals 10d8 fire damage on a failed Dexterity save, or half on a success.
@@ -697,6 +945,18 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+icon: meteor-impact
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+area: sphere 10
+transientArea: true
+condition: Distracted 1
+endsOn: source
+damage: 2d6
+upcast: {"dice":"1d6"}
+note: Move the caster up to 30 feet first. Apply disadvantage against others by hand.
 ```
 
 You leap up to 30 feet without provoking opportunity attacks and land in a 10-foot fiery blast. Creatures there take 2d6 fire damage and have disadvantage on attacks against anyone but you until your next turn on a failed Dexterity save, or half damage on a success.
@@ -716,6 +976,18 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+icon: fire-gem
+use: save
+save: conSave
+damageType: fire
+traits: ["spell"]
+range: 90
+damage: 2d8
+condition: Radiating heat 1
+endsOn: targetEnd
+evenOnSave: true
+upcast: {"dice":"1d8","details":["2d8 hit, 1d8 aura","3d8 hit, 2d8 aura","4d8 hit, 3d8 aura","5d8 hit, 4d8 aura","6d8 hit, 5d8 aura","7d8 hit, 6d8 aura","8d8 hit, 7d8 aura","9d8 hit, 8d8 aura"]}
+note: Resolve the second Constitution save and heat damage within 10 feet at the start of the target’s next turn by hand.
 ```
 
 A fiery sigil burns a creature within 90 feet for 2d8 fire damage on a failed Constitution save, or half on a success. Pass or fail, it radiates a 10-foot heat aura that deals 1d8 fire damage to itself and nearby creatures on a failed Constitution save at the start of its next turn.
@@ -736,6 +1008,14 @@ isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: bonus action
 concentration: true
+icon: shoulder-scales
+use: effect
+range: 30
+condition: Blistering Scales 10
+iconRole: protection
+modifiers: {"acBonus":1}
+upcast: {"details":["5 scales","6 scales","7 scales","8 scales","9 scales","10 scales","11 scales"]}
+note: On a melee hit spend a scale and return 1d8 fire manually. End concentration at zero scales.
 ```
 
 Five explosive scales cover a willing creature within 30 feet for up to 1 minute, giving it +1 AC. Each melee hit against it pops a scale for 1d8 fire damage to the attacker, and the spell ends when no scales remain.
@@ -756,6 +1036,18 @@ isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
 concentration: true
+icon: three-burning-balls
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+range: 120
+area: sphere 20
+duration: 10
+damage: 3d8
+upcast: {"dice":"1d8"}
+zoneTrigger: again
+note: Move the area manually. Trigger subsequent saves with this button. Handle the attack bonus and extra necrotic damage manually.
 ```
 
 Hellfire rains in a 20-foot-radius cylinder within 120 feet for up to 1 minute, dealing 3d8 fire damage on a failed Dexterity save (or half on a success), and you can move it 60 feet as an action. Your spell attacks against creatures inside have advantage and deal an extra 1d6 necrotic damage.
@@ -775,6 +1067,19 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+icon: burning-embers
+use: save
+save: conSave
+damageType: fire
+traits: ["spell"]
+range: 60
+area: sphere 20
+damage: 6d8
+transientArea: true
+upcast: {"dice":"1d8"}
+condition: Burning
+evenOnSave: true
+note: Handle 1d8 fire at turn start, extinguishing and unattended objects by hand.
 ```
 
 White-hot embers fill a 20-foot-radius sphere within 60 feet for 6d8 fire damage on a failed Constitution save, or half on a success, and set creatures and unattended flammable objects there burning for 1d8 fire damage each turn.
@@ -794,6 +1099,13 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+icon: eruption
+use: effect
+self: true
+condition: Combustion 10
+modifiers: {"immuneDamage":["fire"],"attackAdvantage":"spell"}
+iconRole: protection
+note: Handle light and the chosen targets within 5 feet taking 3d8 fire at each turn end manually.
 ```
 
 Flames engulf you for 1 minute, granting immunity to fire damage and advantage on spell attack rolls. At the end of each of your turns, creatures of your choice within 5 feet take 3d8 fire damage.
@@ -813,6 +1125,15 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+icon: laserburn
+use: save
+save: dexSave
+damageType: fire
+traits: ["spell"]
+damage: 12d6
+area: line 120x10
+transientArea: true
+note: After resolving the line, place yourself within 5 feet of its end manually.
 ```
 
 Molten cinders roar down a 120-foot-long, 10-foot-wide line for 12d6 fire damage on a failed Dexterity save, or half on a success, and you teleport to a space within 5 feet of the end of the line.

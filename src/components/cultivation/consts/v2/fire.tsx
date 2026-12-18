@@ -10,6 +10,7 @@ export const fireAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"fire-ring","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Flame Ward","modifiers":{"saveAdvantage":["frightened","charmed"]}},"note":"Toggle while within 10 feet of fire or heat. Advantage requires a matching save trait.","toggleCondition":true},
   },
   {
     id: "fire_initiate_flame_kinship",
@@ -22,6 +23,7 @@ export const fireAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"spark-spirit","use":"effect","self":true,"condition":{"name":"Flame Kinship"},"note":"Toggle while communicating. Resolve the conversation at the table.","toggleCondition":true},
   },
   {
     id: "fire_initiate_ember_strike",
@@ -34,6 +36,8 @@ export const fireAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    activation: "on hit",
+    table: {"icon":"fire-punch","use":"effect","save":"wisSave","damage":"1d12","damageType":"fire","condition":{"name":"Frightened","rounds":1,"endsOn":"targetEnd"},"slotDice":"1d12","afterHit":{"trait":"weapon"},"traits":["frightened"]},
   },
   {
     id: "fire_initiate_flame_lash",
@@ -47,7 +51,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"whiplash","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d6 + @castMod","damageType":"fire","range":15,"condition":{"name":"Dazzled","rounds":1}},
+    table: {"icon":"whiplash","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d6 + @castMod","damageType":"fire","range":15,"condition":{"name":"Dazzled","modifiers":{"nextAttackDisadvantage":"*"}},"traits":["spell"]},
   },
   {
     id: "fire_initiate_inferno_disengage",
@@ -61,7 +65,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "free",
-    table: {"use":"effect","damage":"2d6","damageType":"fire","area":{"shape":"circle","size":5}},
+    table: {"icon":"afterburn","use":"effect","damage":"2d6","damageType":"fire","area":{"shape":"circle","size":5},"note":"Use when you Disengage. Check the trigger at the table.","transientArea":true},
   },
   {
     id: "fire_adept_embers_resilience",
@@ -75,7 +79,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
-    table: {"use":"effect","damage":"2d6","damageType":"fire","self":true,"note":"Reroll the saving throw you failed."},
+    table: {"icon":"burning-passion","use":"effect","damage":"2d6","damageType":"fire","self":true,"note":"After a failed save, have the DM reroll the save manually. This applies the fire cost only."},
   },
   {
     id: "fire_adept_blazing_trail",
@@ -89,7 +93,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "free",
-    table: {"use":"effect","area":{"shape":"line","size":60,"width":10},"duration":10,"note":"A creature entering or ending its turn in it makes a Dexterity save, taking your total fire essences in fire damage (half on a success)."},
+    table: {"icon":"fire-tail","use":"save","save":"dexSave","damage":"@groupMax","damageType":"fire","area":{"shape":"line","size":60,"width":10},"duration":10,"note":"After Dash, aim the trail along your movement. Select this again to apply an entry or end-of-turn save. The template is a straight 60-foot line. Adjust the actual route by hand.","zoneTrigger":"later"},
   },
   {
     id: "fire_adept_scorched_ground",
@@ -103,7 +107,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"use":"effect","range":120,"area":{"shape":"circle","size":20},"duration":10,"note":"Difficult terrain. A creature starting its turn in it takes 4d6 + your spellcasting modifier fire damage."},
+    table: {"icon":"fire-zone","use":"effect","damageType":"fire","range":120,"area":{"shape":"circle","size":20},"duration":10,"note":"Apply difficult terrain manually.","turnStartDamage":"4d6 + @castMod"},
   },
   {
     id: "fire_adept_burning_fury",
@@ -116,6 +120,7 @@ export const fireAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"burning-eye","iconRole":"utility","passive":{"onDamage":{"type":"fire","name":"Burning Fury","rounds":1,"endsOn":"targetEnd","attackAdvantage":"*"}}},
   }
 ];
 
@@ -130,6 +135,7 @@ export const fireCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
+    table: {"icon":"flame-spin","iconRole":"control","shell":true},
   },
   {
     id: "fire_cantrip_create_bonfire",
@@ -142,7 +148,7 @@ export const fireCantrips = [
     isCantrip: true,
     activation: "action",
     concentration: true,
-    table: {"use":"save","save":"dexSave","damage":"1d8","damageType":"fire","onSave":"none","range":60,"area":{"shape":"cube","size":5},"duration":10},
+    table: {"icon":"campfire","use":"save","save":"dexSave","damage":"1d8","damageType":"fire","onSave":"none","range":60,"area":{"shape":"cube","size":5},"duration":10,"note":"Use again for entry and end-of-turn saves. Handle ignition by hand.","zoneTrigger":"again","scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"},"traits":["spell"]},
   },
   {
     id: "fire_cantrip_fire_bolt",
@@ -154,7 +160,7 @@ export const fireCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"fire","range":120},
+    table: {"icon":"ember-shot","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"fire","range":120,"note":"Ignite unattended flammable objects by hand.","scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d10"},"traits":["spell"]},
   },
   {
     id: "fire_cantrip_green_flame_blade",
@@ -166,7 +172,7 @@ export const fireCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
-    table: {"use":"effect","damage":"@castMod","damageType":"fire","range":5,"note":"After your weapon attack hits, used on a second creature within 5 feet of the target."},
+    table: {"icon":"sparkling-sabre","use":"effect","damage":"@castMod","damageType":"fire","range":5,"note":"Use after a melee weapon hit. Resolve the initial hit’s extra fire dice by hand from level 5.","afterHit":{"trait":"weapon","adjacent":true},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"}},
   },
   {
     id: "fire_cantrip_produce_flame",
@@ -179,7 +185,7 @@ export const fireCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB 2024)",
     activation: "bonus action",
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"fire","range":60},
+    table: {"icon":"small-fire","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"fire","range":60,"note":"This is the attack. Track the light in hand manually.","scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"},"traits":["spell"]},
   }
 ];
 
@@ -194,6 +200,7 @@ export const fireSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    table: {"icon":"fragmented-meteor","use":"save","save":"dexSave","damage":"20d6","damageType":"fire","range":5280,"area":{"shape":"circle","size":40},"note":"One impact here. Resolve the other three spheres and 20d6 bludgeoning manually. Count overlapping creatures once.","transientArea":true,"traits":["spell","explosion"]},
   },
   {
     id: "fire_1st_level_burning_hands",
@@ -205,6 +212,8 @@ export const fireSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"dice":"1d6"},
+    table: {"icon":"fire-spell-cast","use":"save","save":"dexSave","damage":"3d6","damageType":"fire","area":{"shape":"cone","size":15},"transientArea":true,"traits":["spell"]},
   },
   {
     id: "fire_2nd_level_aganazzars_scorcher",
@@ -216,18 +225,22 @@ export const fireSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"dice":"1d8"},
+    table: {"icon":"fire-ray","use":"save","save":"dexSave","damage":"3d8","damageType":"fire","area":{"shape":"line","size":30,"width":5},"transientArea":true,"traits":["spell"]},
   },
   {
     id: "fire_2nd_level_flame_blade",
     name: "Flame Blade",
-    description: "A fiery scimitar forms in your hand for up to 10 minutes. You make melee spell attacks with it for 3d6 fire damage.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#flame%20blade_xphb).",
+    description: "Concentrate for up to 10 minutes to hold a blazing scimitar. As a Magic action, make a melee spell attack. A hit deals 3d6 fire damage plus your spellcasting ability modifier. Add 1d6 for each slot level above 2nd. If you release the blade, you can summon it again as a bonus action while the spell lasts. It casts bright light for 10 feet and dim light for another 10 feet.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#flame%20blade_xphb).",
     tier: "2nd",
     isActive: false,
     isPassive: false,
     isSpell: true,
     isCantrip: false,
     activation: "bonus action",
+    upcast: {"dice":"1d6"},
     concentration: true,
+    table: {"icon":"saber-slash","use":"attack","toHit":"1d20 + @spellAttack","damage":"3d6 + @castMod","damageType":"fire","range":5,"note":"Activate once. While concentrating, use this button again for a melee spell attack without paying again. Handle the light and releasing the blade by hand.","focusRounds":100,"sustain":true,"traits":["spell"]},
   },
   {
     id: "fire_3rd_level_fireball",
@@ -239,23 +252,27 @@ export const fireSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"dice":"1d6"},
+    table: {"icon":"fireball","use":"save","save":"dexSave","damage":"8d6","damageType":"fire","range":150,"area":{"shape":"circle","size":20},"transientArea":true,"traits":["spell","explosion"]},
   },
   {
     id: "fire_4th_level_wall_of_fire",
     name: "Wall of Fire",
-    description: "A wall of fire up to 60 feet long rises within 120 feet. It deals 5d8 fire damage to creatures on one side or inside it.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#wall%20of%20fire_xphb).",
+    description: "A wall of fire up to 60 feet long rises within 120 feet. When it appears, creatures in the wall make a Dexterity save against 5d8 fire damage, halved on success. Choose the hot side. Entering the wall for the first time on a turn or ending a turn inside it or within 10 feet on that side deals the damage without a save. Add 1d8 per slot level above 4th.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#wall%20of%20fire_xphb).",
     tier: "4th",
     isActive: false,
     isPassive: false,
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"dice":"1d8"},
     concentration: true,
+    table: {"icon":"firewall","use":"save","save":"dexSave","damage":"5d8","damageType":"fire","area":{"shape":"circle","size":120},"note":"Choose only creatures touched by the wall in the reach circle. Draw the wall or ring and handle later crossings and the hot side manually.","focusRounds":10,"transientArea":true,"includeSelf":true,"chooseTargets":100,"traits":["spell"]},
   },
   {
     id: "fire_5th_level_immolation",
     name: "Immolation",
-    description: "Flames engulf a creature within 90 feet for 8d6 fire damage on a failed Dexterity save, then 4d6 each turn until it succeeds.\n\nSource reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#immolation_xge).",
+    description: "Flames engulf a creature within 90 feet for 8d6 fire damage on a failed Dexterity save, or half on success. After a failure, repeat the save at each turn’s end for up to 1 minute. Failure deals 4d6 fire damage and success ends the spell.\n\nSource reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#immolation_xge).",
     tier: "5th",
     isActive: false,
     isPassive: false,
@@ -263,6 +280,7 @@ export const fireSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
+    table: {"icon":"fire-silhouette","use":"save","save":"dexSave","damage":"8d6","damageType":"fire","range":90,"condition":{"name":"Immolated","rounds":10},"note":"At each turn end repeat the save manually. On failure take 4d6 fire, on success end concentration.","traits":["spell"]},
   },
   {
     id: "fire_7th_level_fire_storm",
@@ -274,6 +292,7 @@ export const fireSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    table: {"icon":"wildfires","use":"save","save":"dexSave","damage":"7d10","damageType":"fire","area":{"shape":"circle","size":150},"note":"Lay out up to ten connected 10-foot cubes manually. Choose affected creatures once within the reach circle.","transientArea":true,"includeSelf":true,"chooseTargets":100,"traits":["spell"]},
   },
   {
     id: "fire_5th_level_flame_strike",
@@ -285,11 +304,13 @@ export const fireSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"dice":"1d6","details":["5d6 fire + 5d6 radiant","6d6 fire + 6d6 radiant","7d6 fire + 7d6 radiant","8d6 fire + 8d6 radiant","9d6 fire + 9d6 radiant"]},
+    table: {"icon":"orbital-rays","use":"save","save":"dexSave","damage":"5d6","damageType":"fire","range":60,"area":{"shape":"circle","size":10},"note":"Roll the radiant component separately and apply the same save. Check column height by hand.","transientArea":true,"traits":["spell"]},
   },
   {
     id: "fire_1st_level_spellfire_flare",
     name: "Spellfire Flare",
-    description: "A ranged spell attack within 60 feet that ignores cover deals 2d10 radiant damage.\n\nSource reference: [D&D 5e (Heroes of Faerûn) on 5e.tools](https://5e.tools/spells.html#spellfire%20flare_frhof).",
+    description: "Make a separate ranged spell attack for each blast within 60 feet, ignoring half and three-quarters cover. Each hit deals 2d10 radiant damage. Start with one blast and add one per slot level above 1st. You can split them among targets.\n\nSource reference: [D&D 5e (Heroes of Faerûn) on 5e.tools](https://5e.tools/spells.html#spellfire%20flare_frhof).",
     tier: "1st",
     isActive: false,
     isPassive: false,
@@ -297,6 +318,8 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (Heroes of Faerûn)",
     activation: "action",
+    upcast: {"attacks":1},
+    table: {"icon":"cross-flare","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d10","damageType":"radiant","range":60,"note":"Ignore half and three-quarters cover.","traits":["spell"]},
   },
   {
     id: "fire_2nd_level_continual_flame",
@@ -309,11 +332,12 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"candle-flame","shell":true},
   },
   {
     id: "fire_2nd_level_flaming_sphere",
     name: "Flaming Sphere",
-    description: "A 5-foot sphere of fire within 60 feet deals 2d6 fire damage to nearby creatures on a failed Dexterity save, and you can ram it into them.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#flaming%20sphere_xphb).",
+    description: "Place a 5-foot-diameter sphere in an empty space within 60 feet. A creature ending its turn within 5 feet makes a Dexterity save against 2d6 fire damage, halved on success. Move the sphere up to 30 feet as a bonus action and stop on contact to force the same save. Add 1d6 per slot level above 2nd.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#flaming%20sphere_xphb).",
     tier: "2nd",
     isActive: false,
     isPassive: false,
@@ -321,7 +345,9 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"dice":"1d6"},
     concentration: true,
+    table: {"icon":"burning-round-shot","use":"save","save":"dexSave","damage":"2d6","damageType":"fire","range":60,"area":{"shape":"circle","size":5},"duration":10,"note":"Place the marker, then use again for the end-of-turn save or a ram. Move the sphere manually.","zoneTrigger":"later","traits":["spell"]},
   },
   {
     id: "fire_2nd_level_scorching_ray",
@@ -334,6 +360,8 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"attacks":3},
+    table: {"icon":"laser-sparks","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d6","damageType":"fire","range":120,"traits":["spell"]},
   },
   {
     id: "fire_3rd_level_ashardalons_stride",
@@ -346,7 +374,9 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (FTD)",
     activation: "bonus action",
+    upcast: {"speedStep":5,"details":["+20 ft, 1d6 fire","+25 ft, 2d6 fire","+30 ft, 3d6 fire","+35 ft, 4d6 fire","+40 ft, 5d6 fire","+45 ft, 6d6 fire","+50 ft, 7d6 fire"]},
     concentration: true,
+    table: {"icon":"fire-dash","iconRole":"movement","use":"effect","self":true,"condition":{"name":"Blazing stride","rounds":10,"modifiers":{"speedDelta":20}},"note":"Handle passing damage once per turn per creature and opportunity attacks manually."},
   },
   {
     id: "fire_3rd_level_flame_arrows",
@@ -359,7 +389,9 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     activation: "action",
+    upcast: {"details":["12 arrows or bolts","14 arrows or bolts","16 arrows or bolts","18 arrows or bolts","20 arrows or bolts","22 arrows or bolts","24 arrows or bolts"]},
     concentration: true,
+    table: {"icon":"flaming-arrow","use":"effect","self":true,"condition":{"name":"Flaming ammunition","rounds":600},"note":"Track ammunition spent on hits and misses, extra 1d6 fire per hit, and the quiver’s holder manually."},
   },
   {
     id: "fire_4th_level_fire_shield",
@@ -372,6 +404,7 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"fire-shield","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Fire Shield","rounds":100},"note":"For a melee hit within 5 feet, return 2d8 fire (warm) or cold (chill) manually.","options":[{"name":"Warm · resist cold","modifiers":{"resistDamage":["cold"]}},{"name":"Chill · resist fire","modifiers":{"resistDamage":["fire"]}}]},
   },
   {
     id: "fire_4th_level_spellfire_storm",
@@ -384,7 +417,9 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (Heroes of Faerûn)",
     activation: "action",
+    upcast: {"dice":"1d10"},
     concentration: true,
+    table: {"icon":"circle-sparks","use":"save","save":"conSave","damage":"4d10","damageType":"radiant","range":60,"area":{"shape":"circle","size":20},"duration":10,"note":"Use again for entry or end-of-turn saves. Adjudicate height, light and secondary casters manually.","zoneTrigger":"again","traits":["spell"]},
   },
   {
     id: "fire_6th_level_investiture_of_flame",
@@ -398,6 +433,7 @@ export const fireSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
+    table: {"icon":"pyromaniac","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Investiture of Flame","rounds":100,"modifiers":{"immuneDamage":["fire"],"resistDamage":["cold"]}},"note":"Handle the burning aura, light and optional line attack at the table."},
   },
   {
     id: "fire_7th_level_delayed_blast_fireball",
@@ -410,7 +446,9 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"dice":"1d6"},
     concentration: true,
+    table: {"icon":"fire-bomb","use":"save","save":"dexSave","damage":"12d6","damageType":"fire","range":150,"area":{"shape":"circle","size":20},"duration":10,"note":"Mark the blast radius. Trigger to detonate and end concentration. Roll additional dice for elapsed turns separately.","zoneTrigger":"detonate","traits":["spell"]},
   },
   {
     id: "fire_8th_level_incendiary_cloud",
@@ -424,6 +462,7 @@ export const fireSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"heat-haze","use":"save","save":"dexSave","damage":"10d8","damageType":"fire","range":150,"area":{"shape":"circle","size":20},"duration":10,"note":"Move the cloud manually. Use again for entry and end-of-turn saves, once per turn.","zoneTrigger":"again","traits":["spell"]},
   },
   {
     id: "v2_fire_infernal_strike",
@@ -436,6 +475,8 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    upcast: {"dice":"1d6"},
+    table: {"icon":"meteor-impact","use":"save","save":"dexSave","damage":"2d6","damageType":"fire","area":{"shape":"circle","size":10},"condition":{"name":"Distracted","rounds":1,"endsOn":"source"},"note":"Move the caster up to 30 feet first. Apply disadvantage against others by hand.","transientArea":true,"traits":["spell"]},
   },
   {
     id: "v2_fire_sigil_of_flame",
@@ -448,6 +489,8 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    upcast: {"dice":"1d8","details":["2d8 hit, 1d8 aura","3d8 hit, 2d8 aura","4d8 hit, 3d8 aura","5d8 hit, 4d8 aura","6d8 hit, 5d8 aura","7d8 hit, 6d8 aura","8d8 hit, 7d8 aura","9d8 hit, 8d8 aura"]},
+    table: {"icon":"fire-gem","use":"save","save":"conSave","damage":"2d8","damageType":"fire","range":90,"condition":{"name":"Radiating heat","rounds":1,"endsOn":"targetEnd","evenOnSave":true},"note":"Resolve the second Constitution save and heat damage within 10 feet at the start of the target’s next turn by hand.","traits":["spell"]},
   },
   {
     id: "v2_fire_blistering_scales",
@@ -460,7 +503,9 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "bonus action",
+    upcast: {"details":["5 scales","6 scales","7 scales","8 scales","9 scales","10 scales","11 scales"]},
     concentration: true,
+    table: {"icon":"shoulder-scales","iconRole":"protection","use":"effect","range":30,"condition":{"name":"Blistering Scales","rounds":10,"modifiers":{"acBonus":1}},"note":"On a melee hit spend a scale and return 1d8 fire manually. End concentration at zero scales."},
   },
   {
     id: "v2_fire_rain_of_fire",
@@ -473,7 +518,9 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    upcast: {"dice":"1d8"},
     concentration: true,
+    table: {"icon":"three-burning-balls","use":"save","save":"dexSave","damage":"3d8","damageType":"fire","range":120,"area":{"shape":"circle","size":20},"duration":10,"note":"Move the area manually. Trigger subsequent saves with this button. Handle the attack bonus and extra necrotic damage manually.","zoneTrigger":"again","traits":["spell"]},
   },
   {
     id: "v2_fire_emberstorm",
@@ -486,6 +533,8 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    upcast: {"dice":"1d8"},
+    table: {"icon":"burning-embers","use":"save","save":"conSave","damage":"6d8","damageType":"fire","range":60,"area":{"shape":"circle","size":20},"condition":{"name":"Burning","evenOnSave":true},"note":"Handle 1d8 fire at turn start, extinguishing and unattended objects by hand.","transientArea":true,"traits":["spell"]},
   },
   {
     id: "v2_fire_combustion",
@@ -498,6 +547,7 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    table: {"icon":"eruption","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Combustion","rounds":10,"modifiers":{"immuneDamage":["fire"],"attackAdvantage":"spell"}},"note":"Handle light and the chosen targets within 5 feet taking 3d8 fire at each turn end manually."},
   },
   {
     id: "v2_fire_lay_waste",
@@ -510,6 +560,7 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    table: {"icon":"laserburn","use":"save","save":"dexSave","damage":"12d6","damageType":"fire","area":{"shape":"line","size":120,"width":10},"note":"After resolving the line, place yourself within 5 feet of its end manually.","transientArea":true,"traits":["spell"]},
   }
 ];
 
