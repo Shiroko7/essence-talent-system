@@ -345,3 +345,33 @@ test('Sky and Wood publish complete books and their movement and turn effects', 
   expect(entry('Verdant Armor')?.action).toMatchObject({condition:{modifiers:{startHeal:'1d6'}}})
   expect(entry('Tree Form')?.options).toHaveLength(2)
 })
+
+test('the remaining five paths export complete books with explicit manual entries', () => {
+  for (const [group, count] of Object.entries({undertow:32, mysteries:32, shadow:48, pestilence:42, love:24})) {
+    const entries = catalog.abilities.filter(item => item.group === group)
+    expect(entries).toHaveLength(count)
+    for (const item of entries) {
+      expect(item.icon).toBeTruthy()
+      expect(!!(item.action || item.passive)).toBe(!item.shell)
+      if (item.kind === 'spell') expect(item.payment).toBeTruthy()
+    }
+  }
+})
+
+test('the practice paths retain targeting, durations, choices and upgrade costs', () => {
+  const entry = (group:string, name:string) => catalog.abilities.find(item => item.group === group && item.name === name)
+  expect(entry('undertow', "Kraken's Grasp")).toMatchObject({play:{push:{pull:true,feet:15}},action:{range:120,amount:'6d10'}})
+  expect(entry('undertow', "Leviathan's Maw")?.action).toMatchObject({condition:{modifiers:{absent:true}}})
+  expect(entry('mysteries', 'Haste')?.action).toMatchObject({condition:{rounds:10,modifiers:{speedFactor:2,acBonus:2}}})
+  expect(entry('mysteries', 'Fishing the Moon from the Well')?.options).toHaveLength(3)
+  expect(entry('shadow', 'Armor of Darkness')?.action).toMatchObject({toggleCondition:true,condition:{modifiers:{acBonus:2,resistDamage:['necrotic','radiant']}}})
+  const fists = catalog.abilities.filter(item => item.series === 'netherdark_fist')
+  expect(fists.map(item => item.pool?.cost)).toEqual([1,2,3,4,5])
+  for (let cost = 1; cost <= 5; cost++) {
+    expect(fists.find(item => item.pool?.cost === cost)?.action).toMatchObject({amount:2 * cost + 'd10',save:'chaSave'})
+  }
+  expect(entry('pestilence','Venomous Touch')?.action).toMatchObject({condition:{modifiers:{startDamage:{dice:'1d6'},repeatSave:'end'}}})
+  expect(entry('pestilence','Lifesink')?.action).toMatchObject({area:{size:15},turnStartDamage:'4d6',followsUser:true})
+  expect(entry('love','Tide of Emotions')?.options).toHaveLength(3)
+  expect(entry('love','Vicious Mockery')?.action).toMatchObject({condition:{modifiers:{nextAttackDisadvantage:'*'}}})
+})

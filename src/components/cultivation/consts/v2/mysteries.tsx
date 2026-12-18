@@ -11,7 +11,7 @@ export const mysteriesAbilities = [
     author: "Shadow Sect",
     location: "Sirius",
     activation: "bonus action",
-    table: {"use":"save","save":"dexSave","range":30,"condition":{"name":"Speed 0","rounds":1},"note":"On a success its speed is halved instead."},
+    table: {"icon":"well","use":"save","save":"dexSave","range":30,"condition":{"name":"Speed 0","rounds":1,"modifiers":{"speedCap":0},"endsOn":"targetEnd"},"note":"Halve speed manually on a success. On failure give disadvantage on the next Mysteries save before your next turn ends."},
   },
   {
     id: "mysteries_adept_illusory_and_real",
@@ -25,6 +25,7 @@ export const mysteriesAbilities = [
     author: "Shadow Sect",
     location: "Sirius",
     activation: "reaction",
+    table: {"icon":"mirror-mirror","use":"effect","self":true,"note":"After the miss, move up to 15 feet to a visible empty space.","negateHit":true},
   },
   {
     id: "mysteries_master_unshaken_conviction",
@@ -37,6 +38,7 @@ export const mysteriesAbilities = [
     isCantrip: false,
     author: "Shadow Sect",
     location: "Sirius",
+    table: {"icon":"third-eye","passive":{"saveAdvantage":["charmed","frightened","illusion"]}},
   },
   {
     id: "mysteries_grandmaster_fishing_the_moon_from_the_well",
@@ -50,7 +52,7 @@ export const mysteriesAbilities = [
     author: "Netherdark Emperor \"Yuji\" (Shadow Sect)",
     location: "Sirius",
     activation: "action",
-    table: {"use":"save","save":"chaSave","damage":"8d10","damageType":"psychic","onSave":"half","range":120,"note":"Pluck. Or Hold (paralyzed) or Drown on a failure. A success takes 4d10."},
+    table: {"icon":"moon","use":"save","save":"chaSave","damage":"8d10","damageType":"psychic","onSave":"half","range":120,"condition":{"name":"Soul plucked","rounds":10},"note":"Choose a mode before rolling. On a success for Hold or Drown, deal 4d10 psychic manually. Track concentration for both. Apply only to creatures with souls.","options":[{"name":"Pluck","condition":"Soul plucked"},{"name":"Hold","amount":"0","condition":"Paralyzed","modifiers":{"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}},{"name":"Drown","amount":"0","condition":"Trapped in reflection","modifiers":{"absent":true,"repeatSave":"end"}}]},
   }
 ];
 
@@ -66,6 +68,7 @@ export const mysteriesCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"magic-palm","shell":true},
   },
   {
     id: "v2_mystery_mage_hand",
@@ -78,6 +81,7 @@ export const mysteriesCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB)",
     activation: "action",
+    table: {"icon":"magic-palm","use":"effect","self":true,"condition":{"name":"Mage Hand","rounds":10},"note":"Manipulate objects up to 10 pounds within 30 feet."},
   }
 ];
 
@@ -92,6 +96,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (EGW)",
+    table: {"icon":"stopwatch","use":"effect","range":5,"condition":{"name":"Gift of Alacrity","rounds":4800},"note":"Add 1d8 when rolling initiative."},
   },
   {
     id: "v2_mysteries_rope_trick",
@@ -104,6 +109,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"rope-coil","use":"effect","area":{"shape":"circle","size":5},"condition":{"name":"Rope Trick","rounds":600,"modifiers":{"absent":true}},"note":"Select the creatures climbing inside. Remove the condition when they leave.","transientArea":true,"includeSelf":true,"chooseTargets":8},
   },
   {
     id: "v2_mysteries_fortunes_favor",
@@ -115,6 +121,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (EGW)",
+    table: {"icon":"perspective-dice-six-faces-random","use":"effect","range":60,"condition":{"name":"Fortune favor","rounds":600},"note":"Roll an extra d20 once and remove this effect."},
   },
   {
     id: "v2_mysteries_wristpocket",
@@ -129,6 +136,7 @@ export const mysteriesSpells = [
     activation: "action",
     concentration: true,
     ritual: true,
+    table: {"icon":"magic-swirl","use":"effect","self":true,"condition":{"name":"Wristpocket","rounds":600},"note":"Track the stored object by hand."},
   },
   {
     id: "v2_mysteries_blink",
@@ -141,6 +149,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"invisible","use":"roll","toHit":"1d20","note":"On 11 or higher disappear until your next turn. Repeat the roll at turn end for one minute."},
   },
   {
     id: "wind_3rd_level_haste",
@@ -154,6 +163,7 @@ export const mysteriesSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"sprint","use":"effect","range":30,"condition":{"name":"Haste","rounds":10,"modifiers":{"speedFactor":2,"acBonus":2,"advantageStats":["dexSave"]}},"note":"Grant one extra action each turn and stun for one turn when this ends."},
   },
   {
     id: "v2_mysteries_slow",
@@ -167,6 +177,7 @@ export const mysteriesSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"snail","use":"save","save":"wisSave","range":120,"area":{"shape":"cube","size":40},"condition":{"name":"Slowed","rounds":10,"modifiers":{"speedFactor":0.5,"acBonus":-2,"statDelta":{"dexSave":-2},"repeatSave":"end"}},"note":"Allow an action or bonus action each turn.","transientArea":true,"chooseTargets":6},
   },
   {
     id: "v2_mysteries_dimension_door",
@@ -179,6 +190,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"doorway","use":"effect","range":500,"note":"Move one willing passenger to the destination by hand.","teleport":true},
   },
   {
     id: "v2_mysteries_far_step",
@@ -192,6 +204,7 @@ export const mysteriesSpells = [
     author: "D&D 5e (XGE)",
     activation: "bonus action",
     concentration: true,
+    table: {"icon":"teleport","use":"effect","range":60,"note":"Move again by hand as a bonus action each turn for up to one minute.","teleport":true},
   },
   {
     id: "v2_mysteries_temporal_shunt",
@@ -204,6 +217,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (EGW)",
     activation: "reaction",
+    table: {"icon":"time-trap","use":"save","save":"wisSave","condition":{"name":"Shunted","rounds":1,"modifiers":{"absent":true},"endsOn":"source"},"note":"Cancel the triggering attack or spell on failure."},
   },
   {
     id: "v2_mysteries_teleportation_circle",
@@ -215,6 +229,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    table: {"icon":"circle","shell":true},
   },
   {
     id: "v2_mysteries_arcane_gate",
@@ -228,6 +243,7 @@ export const mysteriesSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"portal","use":"effect","range":500,"area":{"shape":"circle","size":5},"duration":100,"note":"Place the far portal here. Mark its partner within 10 feet of you and move travelers by hand."},
   },
   {
     id: "v2_mysteries_scatter",
@@ -240,6 +256,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     activation: "action",
+    table: {"icon":"teleport","use":"save","save":"wisSave","area":{"shape":"circle","size":30},"condition":{"name":"Scattered","rounds":1},"note":"Fail willing targets by hand and move affected pieces to destinations within 120 feet.","transientArea":true,"chooseTargets":5},
   },
   {
     id: "lightning_7th_level_teleport",
@@ -252,6 +269,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"magic-gate","use":"roll","toHit":"1d100","note":"Use destination familiarity to interpret the roll and move the party."},
   },
   {
     id: "wind_7th_level_reverse_gravity",
@@ -265,6 +283,7 @@ export const mysteriesSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"falling","use":"effect","range":100,"area":{"shape":"circle","size":50},"duration":10,"condition":{"name":"Reversed gravity","rounds":10},"note":"Choose unanchored creatures and raise them by hand.","chooseTargets":100},
   },
   {
     id: "v2_mysteries_plane_shift",
@@ -277,6 +296,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"magic-portal","use":"attack","toHit":"1d20 + @spellAttack","save":"chaSave","damage":"0","damageType":"force","range":5,"condition":{"name":"Banished","modifiers":{"absent":true}},"note":"For hostile targets. Handle willing travel separately.","traits":["melee","spell"]},
   },
   {
     id: "v2_mysteries_mordenkainens_magnificent_mansion",
@@ -288,6 +308,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    table: {"icon":"castle","shell":true},
   },
   {
     id: "v2_mysteries_demiplane",
@@ -300,6 +321,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"doorway","use":"effect","range":60,"area":{"shape":"circle","size":5},"duration":600,"note":"Entrance to a separate 30-foot room."},
   },
   {
     id: "v2_mysteries_reality_break",
@@ -313,6 +335,7 @@ export const mysteriesSpells = [
     author: "D&D 5e (EGW)",
     activation: "action",
     concentration: true,
+    table: {"icon":"broken-skull","use":"save","save":"wisSave","range":60,"condition":{"name":"Reality Break","rounds":10,"modifiers":{"repeatSave":"end"}},"note":"No reactions. Resolve a random effect each turn."},
   },
   {
     id: "v2_mysteries_gate",
@@ -326,6 +349,7 @@ export const mysteriesSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"magic-gate","shell":true},
   },
   {
     id: "water_9th_level_time_stop",
@@ -338,6 +362,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"stopwatch","use":"roll","toHit":"1d4 + 1","note":"Take this many consecutive turns, ending early if you affect another creature."},
   },
   {
     id: "v2_lunar_paradox",
@@ -350,6 +375,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "Valda's Spire of Secrets: Player Pack 1",
     activation: "action",
+    table: {"icon":"backward-time","use":"effect","damage":"10d8","damageType":"force","range":60,"note":"Undo the triggering action from the last round before dealing damage."},
   },
   {
     id: "v2_pestilence_time_ravage",
@@ -362,6 +388,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (EGW)",
     activation: "action",
+    table: {"icon":"hourglass","use":"save","save":"conSave","damage":"10d12","damageType":"necrotic","onSave":"half","range":90,"condition":{"name":"Aged to 30 days from death"}},
   },
   {
     id: "v2_mysteries_soul_reap",
@@ -374,6 +401,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    table: {"icon":"magic-swirl","use":"attack","toHit":"1d20 + @spellAttack","damage":"6d6","damageType":"force","range":60,"note":"Add a d6 for each 6 up to your casting modifier. Ignore partial cover.","traits":["ranged","spell"]},
   },
   {
     id: "v2_mysteries_time_dilation",
@@ -386,6 +414,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "reaction",
+    table: {"icon":"sands-of-time","use":"roll","toHit":"4d8","note":"Reduce damage within 60 feet by the roll. Pay that much back in 1d8 installments at turn end."},
   },
   {
     id: "v2_mysteries_rescue",
@@ -398,6 +427,7 @@ export const mysteriesSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "bonus action",
+    table: {"icon":"teleport","use":"effect","range":120,"note":"Move a willing creature within 60 feet of the origin to within 5 feet of your landing point.","teleport":true},
   }
 ];
 

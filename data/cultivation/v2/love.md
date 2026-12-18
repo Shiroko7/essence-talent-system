@@ -23,6 +23,9 @@ use: save
 save: chaSave
 range: 5
 condition: Attraction or Disdain 600
+options: [{"name":"Attraction","condition":"Attraction"},{"name":"Disdain","condition":"Disdain"}]
+note: Adjust social interactions with the affected creature as described.
+icon: charm
 ```
 
 As an action, choose attraction or disdain. The effect lasts 1 hour.
@@ -53,6 +56,7 @@ use: save
 save: wisSave
 range: 10
 condition: Charmed 10
+icon: heart-inside
 ```
 
 A creature within 10 feet is charmed for 1 minute on a failed Wisdom save. It knows it was charmed when the spell ends.
@@ -75,6 +79,15 @@ isCantrip: false
 author: Cleric / Peace Domain
 activation: action
 concentration: true
+use: save
+save: chaSave
+range: 60
+area: sphere 20
+condition: Calmed 10
+options: [{"name":"Resist charm and fear","condition":"Resist charm and fear","modifiers":{"blockConditions":["Charmed","Frightened"]}},{"name":"Indifferent","condition":"Indifferent"}]
+transientArea: true
+note: Only resolve saves for humanoids.
+icon: heart-shield
 ```
 
 Humanoids in a 20-foot-radius sphere within 60 feet that fail a Charisma save become immune to charm and fear, or lose hostility toward chosen creatures.
@@ -94,6 +107,12 @@ isSpell: true
 isCantrip: false
 author: Enchantment / Love and emotional influence
 activation: action
+use: save
+save: wisSave
+range: 30
+condition: Charmed 600
+note: Humanoid only. Give advantage if fighting.
+icon: charm
 ```
 
 A Humanoid within 30 feet is charmed by you for 1 hour on a failed Wisdom save, made with advantage if you're fighting it.
@@ -114,6 +133,14 @@ isCantrip: false
 author: Enchantment / Love and emotional influence
 activation: action
 concentration: true
+use: save
+save: wisSave
+area: sphere 60
+condition: Enthralled 10
+chooseTargets: 100
+transientArea: true
+note: Apply disadvantage on Perception checks to notice anyone else.
+icon: eye-target
 ```
 
 Creatures of your choice within 60 feet that fail a Wisdom save have disadvantage on Perception checks to notice anyone but you for 1 minute.
@@ -134,6 +161,11 @@ isCantrip: false
 author: Enchantment / Love and emotional influence
 activation: action
 concentration: true
+use: save
+save: wisSave
+range: 30
+condition: Suggestion 4800
+icon: conversation
 ```
 
 A creature within 30 feet that fails a Wisdom save follows a reasonable suggestion of 25 words or fewer for up to 8 hours.
@@ -154,6 +186,12 @@ isCantrip: false
 author: D&D 5e (Acquisitions Incorporated)
 activation: action
 concentration: true
+use: save
+save: wisSave
+range: 30
+condition: Charmed 600
+note: Humanoid only.
+icon: shaking-hands
 ```
 
 A humanoid within 30 feet that fails a Wisdom save is charmed for up to 1 hour and gladly performs any services you ask of it.
@@ -173,6 +211,12 @@ isSpell: true
 isCantrip: false
 author: Enchantment / Love and emotional influence
 activation: action
+use: save
+save: wisSave
+range: 30
+condition: Charmed 600
+note: Give advantage if fighting.
+icon: charm
 ```
 
 A creature within 30 feet is charmed by you for 1 hour on a failed Wisdom save, made with advantage if you're fighting it.
@@ -191,6 +235,12 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: Enchantment / Love and emotional influence
+use: save
+save: wisSave
+condition: Frightened
+options: [{"name":"Frightened","condition":"Frightened","modifiers":{"attackDisadvantage":"*"}},{"name":"Drawn","condition":"Drawn"}]
+note: Resolve for affected creatures of the chosen kind. Track the ten days manually.
+icon: magnet
 ```
 
 A creature or object repels or attracts a kind of creature you name for 10 days. Those creatures make a Wisdom save or are frightened of it or drawn to it.
@@ -211,6 +261,15 @@ isCantrip: false
 author: D&D 5e (PHB)
 activation: action
 concentration: true
+use: save
+save: wisSave
+area: sphere 30
+condition: Compelled 10
+modifiers: {"repeatSave":"end"}
+chooseTargets: 100
+transientArea: true
+note: Move affected creatures in your chosen direction on their turns.
+icon: footsteps
 ```
 
 Creatures of your choice within 30 feet that fail a Wisdom save must move in a direction you choose on each of their turns for up to 1 minute.
@@ -231,6 +290,12 @@ isCantrip: false
 author: D&D 5e (PHB)
 activation: action
 concentration: true
+use: save
+save: wisSave
+range: 60
+condition: Charmed 10
+note: Direct the target by hand. Repeat the save when damaged.
+icon: puppet
 ```
 
 A Humanoid within 60 feet that fails a Wisdom save is charmed and follows your telepathic commands for up to 1 minute. It repeats the save when it takes damage.
@@ -249,6 +314,12 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB)
+use: save
+save: wisSave
+range: 60
+condition: Geas
+note: Apply 5d10 psychic damage for disobedience. Remove after 30 days.
+icon: brain
 ```
 
 A creature within 60 feet that fails a Wisdom save must obey a command for 30 days, taking 5d10 psychic damage when it acts against it.
@@ -268,6 +339,13 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB)
 activation: action
+use: save
+save: wisSave
+area: sphere 60
+condition: Suggestion 14400
+chooseTargets: 12
+transientArea: true
+icon: conversation
 ```
 
 Up to twelve creatures within 60 feet that fail a Wisdom save follow a reasonable suggestion for 24 hours.
@@ -294,6 +372,10 @@ damageType: psychic
 onSave: none
 range: 60
 condition: Disadvantage on next attack 1
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d6"}
+modifiers: {"nextAttackDisadvantage":"*"}
+endsOn: targetEnd
+icon: screaming
 ```
 
 A creature within 60 feet takes 1d6 psychic damage on a failed Wisdom save and has disadvantage on its next attack roll.
@@ -318,6 +400,9 @@ use: save
 save: wisSave
 area: sphere 30
 condition: Overwhelmed 600
+options: [{"name":"Calm","condition":"Calm"},{"name":"Fear","condition":"Fear"},{"name":"Joy","condition":"Joy"}]
+transientArea: true
+icon: heart-wings
 ```
 
 By channelling the ebb and flow of water, you can influence the emotions of others within a 30-foot radius. Choose one emotion (calm, fear, or joy); affected creatures must succeed on a Wisdom saving throw or be overwhelmed by that emotion for 1 hour.
@@ -339,6 +424,12 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: save
+save: wisSave
+range: 30
+condition: Charmed 14400
+note: Beast only.
+icon: paw-heart
 ```
 
 A Beast within 30 feet is charmed by you for 24 hours on a failed Wisdom save.
@@ -359,6 +450,10 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 ritual: true
+use: effect
+condition: Speak with Animals 100
+self: true
+icon: cat
 ```
 
 For 10 minutes you can talk with Beasts and use Influence skills with them.
@@ -379,6 +474,12 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: save
+save: wisSave
+range: 60
+condition: Charmed 10
+note: Direct the target by hand. Repeat the save when damaged.
+icon: paw
 ```
 
 A Beast within 60 feet that fails a Wisdom save is charmed and obeys your commands for up to 1 minute. It repeats the save when it takes damage.
@@ -399,6 +500,12 @@ isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: action
 concentration: true
+use: save
+save: chaSave
+range: 60
+condition: Charmed and incapacitated 10
+note: Walk the target toward you each turn.
+icon: eye-target
 ```
 
 A creature within 60 feet that fails a Charisma save is charmed and incapacitated for up to 1 minute, walking toward you each turn.
@@ -419,6 +526,15 @@ isCantrip: false
 author: D&D 5e (EGW)
 activation: action
 concentration: true
+use: save
+save: conSave
+area: sphere 60
+includeSelf: true
+condition: Tether Essence 600
+chooseTargets: 2
+transientArea: true
+note: Choose two. If either saves, clear the tether. If both fail, mirror healing and damage manually.
+icon: linked-rings
 ```
 
 Two creatures within 60 feet that both fail a Constitution save share all damage and healing for up to 1 hour.
@@ -439,6 +555,12 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: save
+save: wisSave
+range: 60
+condition: Charmed 600
+note: Direct the target by hand. Repeat the save when damaged.
+icon: puppet
 ```
 
 A creature within 60 feet that fails a Wisdom save is charmed and obeys your telepathic commands for up to 1 hour. It repeats the save when it takes damage.
@@ -458,6 +580,10 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: effect
+condition: Telepathy 14400
+note: Choose a willing creature on the same plane.
+icon: telepathy
 ```
 
 You and a willing creature you know can speak mind to mind anywhere on the same plane for 24 hours.
@@ -476,6 +602,11 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: Abi-Dalzim's Abhorrent Adventurers
+use: save
+save: chaSave
+condition: Obsessed
+note: Repeat the save every seven days.
+icon: heart-inside
 ```
 
 A creature whose true name you know fails a Charisma save and becomes obsessed with a person you choose. The obsession deepens every 7 days it fails again.
@@ -495,6 +626,14 @@ isSpell: true
 isCantrip: false
 author: Blackstaff's Book of 1000 Spells
 activation: action
+use: save
+save: wisSave
+area: sphere 120
+condition: Charmed
+chooseTargets: 5
+transientArea: true
+note: Resolve further spread through conversation by hand.
+icon: charm
 ```
 
 Up to five creatures within 120 feet that fail a Wisdom save are charmed by you and spread the charm to others they talk to.

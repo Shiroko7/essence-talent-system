@@ -245,7 +245,10 @@ export function validateExtensions(table, fail) {
   if (table.essenceCost !== undefined && !(table.essenceCost === 0 || count(table.essenceCost, 1000))) fail('essenceCost must be 0 to 1000.');
   if (table.toggleCondition && (!table.self || !table.condition)) fail('toggleCondition needs a condition on the user.')
   if (table.transientArea && (!table.area || table.duration || durationFormula)) fail('transientArea needs an instantaneous area.')
-  if (table.followsUser && (table.area?.shape !== 'circle' || table.range || !table.turnStartHeal || !(durationFormula || table.duration))) fail('followsUser needs a timed healing circle on its user.');
+  if (table.followsUser && (table.use !== 'effect' || table.area?.shape !== 'circle' || table.range ||
+      table.damage || condition || table.chooseTargets || table.summon || table.teleport ||
+      !(table.turnStartHeal || table.turnStartDamage) || !(durationFormula || table.duration)))
+    fail('followsUser needs a timed healing or damaging circle on its user.');
   if (table.turnStartHeal !== undefined && (!table.area || table.use !== 'effect' || !count(table.turnStartHeal, 9999))) fail('turnStartHeal needs an area effect that restores 1 to 9999 HP.');
   if (distanceAmounts !== undefined) {
     if (table.use !== 'attack' || !table.damage || !list(distanceAmounts, 20)) fail('distanceAmounts needs attack damage and up to 20 bands.');
