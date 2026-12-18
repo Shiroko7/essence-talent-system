@@ -106,6 +106,20 @@ export function validateExtensions(table, fail) {
       validateModifiers(option.modifiers, fail);
     }
   }
+  if (table.areaColor !== undefined && (!table.area || !/^#[0-9a-f]{6}$/i.test(table.areaColor))) fail('areaColor needs an area and a hex colour.');
+  if (table.movementTrail !== undefined && (table.movementTrail !== true || table.area?.shape !== 'circle' ||
+    table.range || table.zoneTrigger !== 'later')) fail('movementTrail needs a delayed zone with a radius on its user.');
+  if (table.weaponCast) {
+    const { trait, reach, reachTrait, excludeTrait } = table.weaponCast;
+    if (table.use !== 'effect' || table.afterHit || !table.range || table.area || !text(trait, 40) || !count(reach, 1000)
+      || [reachTrait, excludeTrait].some(t => t !== undefined && !text(t,40))) fail('check weaponCast attack and reach.');
+  }
+  if (table.sustainStatus) {
+    const { rounds, activation, light } = table.sustainStatus;
+    if (!table.sustain || !count(rounds,14400) || !text(activation,40) ||
+      (light && (!Array.isArray(light) || light.length !== 2 || !light.every(n => count(n,1000)) || light[0] > light[1])))
+      fail('check sustainStatus timing, duration and light radii.');
+  }
   if (table.sustain && table.use !== 'attack') fail('sustain requires an attack.');
   if (table.slotDice && (table.damage !== table.slotDice || !/^1d(?:4|6|8|10|12|20)$/.test(table.slotDice))) fail('slotDice needs one matching damage die.');
   if (table.scaling && (!key(table.scaling.stat) || !list(table.scaling.thresholds, 10)

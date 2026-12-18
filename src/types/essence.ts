@@ -144,6 +144,10 @@ export interface AbilityTable {
   afterHit?: { trait: string; adjacent?: boolean };
   options?: { name: string; modifiers: TableModifiers }[];
   sustain?: true;
+  sustainStatus?: { rounds: number; activation: string; light?: [number, number] };
+  weaponCast?: { trait: string; reach: number; reachTrait?: string; excludeTrait?: string };
+  movementTrail?: true;
+  areaColor?: string;
   slotDice?: string;
   scaling?: { stat: string; thresholds: number[]; dice: string };
   followsUser?: true;

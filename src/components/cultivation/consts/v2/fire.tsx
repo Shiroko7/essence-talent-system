@@ -93,7 +93,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "free",
-    table: {"icon":"fire-tail","use":"save","save":"dexSave","damage":"@groupMax","damageType":"fire","area":{"shape":"line","size":60,"width":10},"duration":10,"note":"After Dash, aim the trail along your movement. Select this again to apply an entry or end-of-turn save. The template is a straight 60-foot line. Adjust the actual route by hand.","zoneTrigger":"later"},
+    table: {"icon":"fire-tail","use":"save","save":"dexSave","damage":"@groupMax","damageType":"fire","area":{"shape":"circle","size":5},"duration":10,"note":"Activate when you Dash. Move to leave fire until your turn ends. Select this again to resolve saves on entry or at turn end. Delete the trail to end it early.","zoneTrigger":"later","movementTrail":true},
   },
   {
     id: "fire_adept_scorched_ground",
@@ -165,19 +165,19 @@ export const fireCantrips = [
   {
     id: "fire_cantrip_green_flame_blade",
     name: "Green-Flame Blade",
-    description: "You make a melee weapon attack. On a hit, green fire leaps to a second creature within 5 feet for fire damage equal to your spellcasting modifier.\n\nSource reference: [D&D 5e (TCE) on 5e.tools](https://5e.tools/spells.html#green-flame%20blade_tce).",
+    description: "Attack a creature within 5 feet using the melee weapon you cast with (worth at least 1 sp). On a hit it suffers the weapon’s normal effects. You may also send green fire to a different creature you can see within 5 feet of the first for fire damage equal to your spellcasting ability modifier.\n\nAt level 5 the hit also deals 1d8 fire damage, and the leap deals 1d8 plus the modifier. Both fire amounts gain another 1d8 at levels 11 and 17.\n\nSource reference: [D&D 5e (TCE) on 5e.tools](https://5e.tools/spells.html#green-flame%20blade_tce).",
     tier: "cantrip",
     isActive: false,
     isPassive: false,
     isSpell: false,
     isCantrip: true,
     activation: "action",
-    table: {"icon":"sparkling-sabre","use":"effect","damage":"@castMod","damageType":"fire","range":5,"note":"Use after a melee weapon hit. Resolve the initial hit’s extra fire dice by hand from level 5.","afterHit":{"trait":"weapon","adjacent":true},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"}},
+    table: {"icon":"sparkling-sabre","use":"effect","damage":"@castMod","damageType":"fire","range":5,"note":"Choose a melee weapon and attack. On a hit, optionally target a different creature within 5 feet of the first.","weaponCast":{"trait":"weapon","reach":5,"reachTrait":"melee","excludeTrait":"ranged"},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"}},
   },
   {
     id: "fire_cantrip_produce_flame",
     name: "Produce Flame",
-    description: "A flame in your hand sheds light, and you can hurl it as a ranged spell attack within 60 feet for 1d8 fire damage.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#produce%20flame_xphb).",
+    description: "As a bonus action, create a harmless flame in your hand for 10 minutes. It sheds bright light for 20 feet and dim light for another 20. Casting again ends the earlier flame.\n\nWhile the flame lasts, use a Magic action to hurl fire at a creature or object within 60 feet. A ranged spell attack deals 1d8 fire damage on a hit. The damage increases to 2d8 at level 5, 3d8 at level 11 and 4d8 at level 17.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#produce%20flame_xphb).",
     tier: "cantrip",
     isActive: false,
     isPassive: false,
@@ -185,7 +185,7 @@ export const fireCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB 2024)",
     activation: "bonus action",
-    table: {"icon":"small-fire","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"fire","range":60,"note":"This is the attack. Track the light in hand manually.","scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"},"traits":["spell"]},
+    table: {"icon":"small-fire","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"fire","range":60,"note":"Use a bonus action to create the flame. While it lasts, click again to hurl it as a Magic action. Remove the status to dismiss it.","sustain":true,"sustainStatus":{"rounds":100,"activation":"action","light":[20,40]},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"},"traits":["spell"]},
   }
 ];
 
@@ -324,7 +324,7 @@ export const fireSpells = [
   {
     id: "fire_2nd_level_continual_flame",
     name: "Continual Flame",
-    description: "A flame that gives no heat burns on an object you touch, shedding bright light, until dispelled.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#continual%20flame_xphb).",
+    description: "This 2nd-level spell consumes 50 gp of ruby dust to create a heatless flame on an object you touch. It sheds bright light for 20 feet and dim light for another 20 feet until dispelled. A higher slot does not change its brightness or duration.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#continual%20flame_xphb).",
     tier: "2nd",
     isActive: false,
     isPassive: false,
@@ -352,7 +352,7 @@ export const fireSpells = [
   {
     id: "fire_2nd_level_scorching_ray",
     name: "Scorching Ray",
-    description: "Three rays of fire, each a ranged spell attack within 120 feet, deal 2d6 fire damage on a hit.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#scorching%20ray_xphb).",
+    description: "Direct three rays at one or more targets within 120 feet. Make a separate ranged spell attack for each ray. Each hit deals 2d6 fire damage. Add one ray for each slot level above 2nd.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#scorching%20ray_xphb).",
     tier: "2nd",
     isActive: false,
     isPassive: false,
@@ -419,7 +419,7 @@ export const fireSpells = [
     activation: "action",
     upcast: {"dice":"1d10"},
     concentration: true,
-    table: {"icon":"circle-sparks","use":"save","save":"conSave","damage":"4d10","damageType":"radiant","range":60,"area":{"shape":"circle","size":20},"duration":10,"note":"Use again for entry or end-of-turn saves. Adjudicate height, light and secondary casters manually.","zoneTrigger":"again","traits":["spell"]},
+    table: {"icon":"circle-sparks","use":"save","save":"conSave","damage":"4d10","damageType":"radiant","range":60,"area":{"shape":"circle","size":20},"duration":10,"note":"Use again for entry or end-of-turn saves. Adjudicate height, light and secondary casters manually.","zoneTrigger":"again","areaColor":"#ff7145","traits":["spell"]},
   },
   {
     id: "fire_6th_level_investiture_of_flame",
