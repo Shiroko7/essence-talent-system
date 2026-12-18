@@ -10,6 +10,7 @@ export const metalAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"anvil-impact","shell":true},
   },
   {
     id: "metal_initiate_magnetic_attraction",
@@ -37,6 +38,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
+    table: {"icon":"radar-sweep","use":"effect","area":{"shape":"circle","size":30},"duration":1,"areaColor":"#8bb7ce"},
   },
   {
     id: "metal_initiate_keen_edge",
@@ -50,7 +52,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
-    table: {"use":"effect","self":true,"condition":{"name":"Keen Edge (+1)","rounds":600}},
+    table: {"icon":"sword-brandish","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Keen Edge (+1)","rounds":600,"modifiers":{"strikeBonus":{"trait":"weapon","hit":1,"damage":"1"}}}},
   },
   {
     id: "metal_initiate_magnetic_focus",
@@ -64,6 +66,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
+    table: {"icon":"magnet-blast","shell":true},
   },
   {
     id: "metal_initiate_metallic_echo",
@@ -77,7 +80,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "on hit",
-    table: {"icon":"ringing-bell","use":"save","save":"conSave","range":5,"area":{"shape":"circle","size":10},"condition":{"name":"Deafened","rounds":1}},
+    table: {"icon":"ringing-bell","use":"save","save":"conSave","range":5,"area":{"shape":"circle","size":10},"condition":{"name":"Deafened","rounds":1,"endsOn":"targetEnd"},"transientArea":true,"includeSelf":true,"areaColor":"#8bb7ce"},
   },
   {
     id: "metal_initiate_loom_of_the_bronze_conduit_i",
@@ -93,7 +96,7 @@ export const metalAbilities = [
     series: "loom_of_the_bronze_conduit",
     stage: 1,
     stages: "add",
-    table: {"use":"effect","self":true,"condition":{"name":"Loom of the Bronze Conduit","rounds":100},"note":"Linked creatures speak telepathically."},
+    table: {"icon":"linked-rings","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Bronze Thread","rounds":100},"note":"Choose willing creatures whose names you know. Each can remove its own thread.","transientArea":true,"chooseTargets":20,"play":{"link":{"limit":"@prof","reach":60,"upgrades":[{"learned":"metal_adept_loom_of_the_bronze_conduit_ii","reach":120,"rounds":600,"grant":"senses"},{"learned":"metal_master_loom_of_the_bronze_conduit_iii","reach":300,"rounds":4800,"grant":"share"}]}}},
   },
   {
     id: "metal_adept_enhanced_armor",
@@ -107,7 +110,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"use":"effect","self":true,"condition":{"name":"Enhanced Armor","rounds":600},"note":"Resistance to the damage type you chose while you wear armor."},
+    table: {"icon":"shield-reflect","use":"effect","self":true,"condition":{"name":"Enhanced Armor","rounds":600},"note":"Resistance to the damage type you chose while you wear armor.","options":[{"name":"Acid","modifiers":{"resistDamage":["acid"]}},{"name":"Bludgeoning","modifiers":{"resistDamage":["bludgeoning"]}},{"name":"Cold","modifiers":{"resistDamage":["cold"]}},{"name":"Fire","modifiers":{"resistDamage":["fire"]}},{"name":"Force","modifiers":{"resistDamage":["force"]}},{"name":"Lightning","modifiers":{"resistDamage":["lightning"]}},{"name":"Necrotic","modifiers":{"resistDamage":["necrotic"]}},{"name":"Piercing","modifiers":{"resistDamage":["piercing"]}},{"name":"Poison","modifiers":{"resistDamage":["poison"]}},{"name":"Psychic","modifiers":{"resistDamage":["psychic"]}},{"name":"Radiant","modifiers":{"resistDamage":["radiant"]}},{"name":"Slashing","modifiers":{"resistDamage":["slashing"]}},{"name":"Thunder","modifiers":{"resistDamage":["thunder"]}}]},
   },
   {
     id: "metal_adept_magnetic_shield",
@@ -121,7 +124,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
-    table: {"use":"roll","toHit":"1d10 + @conMod"},
+    table: {"icon":"shield-bash","use":"roll","toHit":"1d10 + @conMod"},
   },
   {
     id: "metal_adept_steel_tornado",
@@ -135,7 +138,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"use":"save","save":"dexSave","damage":"7d6","damageType":"slashing","onSave":"half","area":{"shape":"circle","size":30}},
+    table: {"icon":"whirlwind","use":"save","save":"dexSave","damage":"7d6","damageType":"slashing","onSave":"half","area":{"shape":"circle","size":30},"transientArea":true,"areaColor":"#8bb7ce"},
   },
   {
     id: "metal_adept_gem_cocoon",
@@ -149,7 +152,7 @@ export const metalAbilities = [
     author: "Min Gyu",
     location: "Sirius",
     activation: "action",
-    table: {"use":"effect","damage":"10 * @prof + 10","tempHp":true,"self":true,"condition":{"name":"Gem Cocoon"},"note":"Speed 0, no actions or reactions while the temporary hit points last."},
+    table: {"icon":"crystal-growth","iconRole":"utility","use":"effect","damage":"10 * @prof + 10","tempHp":true,"self":true,"condition":{"name":"Gem Cocoon","modifiers":{"speedCap":0}},"note":"Speed 0, no actions or reactions while the temporary hit points last."},
   },
   {
     id: "metal_adept_loom_of_the_bronze_conduit_ii",
@@ -164,7 +167,7 @@ export const metalAbilities = [
     series: "loom_of_the_bronze_conduit",
     stage: 2,
     stages: "add",
-    table: {"use":"effect","self":true,"condition":{"name":"Shared Senses","rounds":1}},
+    table: {"icon":"sound-waves","use":"effect","condition":{"name":"Shared Senses","rounds":1},"play":{"linkedAction":"senses"}},
   },
   {
     id: "metal_master_weight_of_lives",
@@ -178,7 +181,7 @@ export const metalAbilities = [
     author: "Shadow Sect",
     location: "Sirius",
     activation: "action",
-    table: {"use":"save","save":"chaSave","damage":"2d8","damageType":"force","onSave":"half","range":60,"condition":{"name":"Restrained"},"note":"2d8 for each karmic debt you discern (up to 18d8); roll the rest by hand. You gain the damage dealt as temporary hit points."},
+    table: {"icon":"scales","iconRole":"control","use":"save","save":"chaSave","damage":"2d8","damageType":"force","onSave":"half","range":60,"condition":{"name":"Restrained","modifiers":{"speedCap":0}},"note":"2d8 for each karmic debt you discern (up to 18d8); roll the rest by hand. You gain the damage dealt as temporary hit points."},
   },
   {
     id: "metal_master_black_tortoise_iron_bulwark",
@@ -192,7 +195,7 @@ export const metalAbilities = [
     author: "Min Gyu",
     location: "Sirius",
     activation: "action",
-    table: {"use":"effect","damage":"10 * @prof + 10","tempHp":true,"range":5,"note":"Resistance to all damage while it has them."},
+    table: {"icon":"turtle-shell","use":"effect","damage":"10 * @prof + 10","tempHp":true,"range":5,"note":"Resistance to all damage while it has them."},
   },
   {
     id: "metal_master_loom_of_the_bronze_conduit_iii",
@@ -207,6 +210,7 @@ export const metalAbilities = [
     series: "loom_of_the_bronze_conduit",
     stage: 3,
     stages: "add",
+    table: {"icon":"breaking-chain","use":"effect","condition":{"name":"Shared Burden","rounds":1},"play":{"linkedAction":"share"}},
   }
 ];
 
@@ -222,7 +226,7 @@ export const metalCantrips = [
     isCantrip: true,
     activation: "action",
     concentration: true,
-    table: {"use":"effect","self":true,"condition":{"name":"Blade Ward","rounds":10}},
+    table: {"icon":"shield","use":"effect","self":true,"condition":{"name":"Blade Ward","rounds":10},"traits":["spell"]},
   },
   {
     id: "metal_cantrip_sword_burst",
@@ -234,7 +238,7 @@ export const metalCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
-    table: {"use":"save","save":"dexSave","damage":"1d6","damageType":"force","onSave":"none","area":{"shape":"circle","size":5}},
+    table: {"icon":"sword-slice","use":"save","save":"dexSave","damage":"1d6","damageType":"force","onSave":"none","area":{"shape":"circle","size":5},"transientArea":true,"areaColor":"#8bb7ce","scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"},"traits":["spell"]},
   }
 ];
 
@@ -250,6 +254,7 @@ export const metalSpells = [
     isCantrip: false,
     author: "Deep Magic (01-20)",
     activation: "action",
+    table: {"icon":"ring","use":"effect","save":"strSave","damage":"1d10","damageType":"bludgeoning","range":60,"condition":{"name":"Push 5 ft","rounds":1},"traits":["spell"]},
   },
   {
     id: "metal_2nd_level_cloud_of_daggers",
@@ -262,6 +267,7 @@ export const metalSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
+    table: {"icon":"dagger-rose","use":"effect","damage":"4d4","damageType":"slashing","range":60,"area":{"shape":"cube","size":5},"duration":10,"turnStartDamage":"4d4","includeSelf":true,"areaColor":"#8bb7ce","traits":["spell"]},
   },
   {
     id: "metal_2nd_level_heat_metal",
@@ -273,7 +279,9 @@ export const metalSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"dice":"1d8"},
     concentration: true,
+    table: {"icon":"sword-smithing","use":"effect","damage":"2d8","damageType":"fire","range":60,"focusRounds":10,"traits":["spell"]},
   },
   {
     id: "v2_metal_iron_garden",
@@ -286,6 +294,7 @@ export const metalSpells = [
     isCantrip: false,
     author: "Belzor's Magical Manifesto",
     activation: "action",
+    table: {"icon":"spikes","iconRole":"control","use":"save","save":"dexSave","damage":"6d8","damageType":"piercing","onSave":"half","area":{"shape":"circle","size":20},"condition":{"name":"Impaled","rounds":1,"modifiers":{"speedCap":0}},"transientArea":true,"areaColor":"#8bb7ce","traits":["spell"]},
   },
   {
     id: "metal_5th_level_animate_objects",
@@ -298,6 +307,7 @@ export const metalSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
+    table: {"icon":"robot-golem","use":"effect","range":120,"note":"Choose a count and a free space. Animated objects appear together and act under your control.","focusRounds":10,"play":{"summonGroup":true},"traits":["spell"],"summon":{"op":"create","key":"animated-object","name":"Animated Object","rounds":10,"max":10,"ac":"15","maxHp":"10","speed":"30","attacks":[{"id":"slam","name":"Slam","range":5,"roll":"1d20 + @spellAttack","amount":"1d4 + 3","damageType":"force"}]}},
   },
   {
     id: "metal_6th_level_blade_barrier",
@@ -310,6 +320,7 @@ export const metalSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
+    table: {"icon":"blade-drag","use":"save","save":"dexSave","damage":"6d10","damageType":"slashing","onSave":"half","range":90,"area":{"shape":"circle","size":10},"duration":100,"zoneTrigger":"later","includeSelf":true,"layouts":[{"label":"Wall","kind":"wall","size":100,"height":20,"width":5},{"label":"Ring","kind":"ring","size":30,"width":5,"height":20}],"areaColor":"#8bb7ce","traits":["spell"]},
   },
   {
     id: "metal_7th_level_mordenkainens_sword",
@@ -322,6 +333,7 @@ export const metalSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
+    table: {"icon":"broadsword","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d12 + @castMod","damageType":"force","range":90,"focusRounds":10,"sustain":true,"traits":["spell"]},
   },
   {
     id: "v2_metal_magic_weapon",
@@ -335,6 +347,7 @@ export const metalSpells = [
     author: "D&D 5e (PHB)",
     activation: "bonus action",
     concentration: true,
+    table: {"icon":"rune-sword","iconRole":"utility","use":"effect","range":5,"condition":{"name":"Magic Weapon","rounds":600,"modifiers":{"strikeBonus":{"trait":"weapon","hit":1,"damage":"1"}}},"traits":["spell"]},
   },
   {
     id: "acid_3rd_level_elemental_weapon",
@@ -348,6 +361,7 @@ export const metalSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"lightning-bow","iconRole":"utility","use":"effect","range":5,"condition":{"name":"Elemental Weapon","rounds":600,"modifiers":{"strikeBonus":{"trait":"weapon","hit":1,"damage":"1d4"}}},"traits":["spell"]},
   },
   {
     id: "metal_3rd_level_enspelled_armament",
@@ -360,6 +374,7 @@ export const metalSpells = [
     isCantrip: false,
     author: "Grim Hollow Player's Guide",
     activation: "bonus action",
+    table: {"icon":"energy-sword","use":"effect","self":true,"condition":{"name":"Enspelled Armament"},"traits":["spell"]},
   },
   {
     id: "metal_5th_level_pillar_of_force",
@@ -372,6 +387,7 @@ export const metalSpells = [
     isCantrip: false,
     author: "Obojima: Tales from the Tall Grass",
     activation: "action",
+    table: {"icon":"stone-pile","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d12","damageType":"bludgeoning","range":30,"traits":["spell"]},
   },
   {
     id: "acid_5th_level_wall_of_force",
@@ -385,6 +401,7 @@ export const metalSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"defensive-wall","use":"effect","range":120,"area":{"shape":"circle","size":10},"duration":100,"includeSelf":true,"layouts":[{"label":"Wall","kind":"wall","size":100,"height":10,"width":1,"step":10},{"label":"Dome","kind":"dome","size":10,"width":1},{"label":"Sphere","kind":"sphere","size":10,"width":1}],"areaColor":"#8bb7ce","traits":["spell"]},
   },
   {
     id: "acid_9th_level_blade_of_disaster",
@@ -398,6 +415,7 @@ export const metalSpells = [
     author: "D&D 5e (TCE)",
     activation: "bonus action",
     concentration: true,
+    table: {"icon":"sword-break","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d12","damageType":"force","attacks":2,"range":60,"focusRounds":10,"sustain":true,"traits":["spell"]},
   },
   {
     id: "earth_9th_level_imprisonment",
@@ -409,6 +427,7 @@ export const metalSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    table: {"icon":"padlock","iconRole":"control","use":"save","save":"wisSave","onSave":"none","range":30,"condition":{"name":"Imprisoned","modifiers":{"speedCap":0}},"traits":["spell"]},
   },
   {
     id: "metal_9th_level_pogmos_pot",
@@ -421,6 +440,7 @@ export const metalSpells = [
     isCantrip: false,
     author: "Obojima: Tales from the Tall Grass",
     activation: "action",
+    table: {"icon":"empty-metal-bucket","use":"effect","range":60,"area":{"shape":"circle","size":20},"duration":1,"includeSelf":true,"areaColor":"#8bb7ce","traits":["spell"]},
   },
   {
     id: "v2_metal_forcecage",
@@ -434,6 +454,7 @@ export const metalSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"cage","use":"effect","range":100,"area":{"shape":"cube","size":20},"duration":600,"includeSelf":true,"layouts":[{"label":"Cage","kind":"cube","size":20},{"label":"Box","kind":"cube","size":10}],"areaColor":"#8bb7ce","traits":["spell"]},
   },
   {
     id: "v2_metal_iron_body",
@@ -447,6 +468,7 @@ export const metalSpells = [
     author: "D&D 5e (Arcana Unleashed)",
     activation: "action",
     concentration: true,
+    table: {"icon":"metal-scales","iconRole":"protection","use":"effect","range":5,"condition":{"name":"Iron Body","rounds":10,"modifiers":{"resistDamage":["bludgeoning","fire","piercing","slashing"],"immuneDamage":["poison"]}},"traits":["spell"]},
   },
   {
     id: "v2_metal_sigil_of_chains",
@@ -459,6 +481,7 @@ export const metalSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    table: {"icon":"crossed-chains","iconRole":"control","use":"save","save":"dexSave","damage":"5d6","damageType":"force","onSave":"half","range":90,"area":{"shape":"circle","size":20},"condition":{"name":"Restrained","rounds":1,"modifiers":{"speedCap":0},"endsOn":"sourceEnd"},"transientArea":true,"includeSelf":true,"areaColor":"#8bb7ce","traits":["spell"]},
   }
 ];
 

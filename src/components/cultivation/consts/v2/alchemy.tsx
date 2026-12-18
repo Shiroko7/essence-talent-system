@@ -14,7 +14,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "You choose which creatures in the area it affects.",
     facets: ["explosives","acid"],
-    table: {"use":"save","save":"dexSave","damage":"4d6","damageType":"acid","onSave":"half","range":30,"area":{"shape":"circle","size":10}},
+    table: {"icon":"acid","use":"save","save":"dexSave","damage":"4d6","damageType":"acid","onSave":"half","range":30,"area":{"shape":"circle","size":10},"transientArea":true,"includeSelf":true,"upgrades":[{"learned":"acid_adept_expanded_explosion","radius":10},{"learned":"acid_adept_extended_reach","rangeFactor":2},{"learned":"acid_adept_explosive_savant","bonusDice":"1d6"}],"areaColor":"#bae445"},
   },
   {
     id: "acid_initiate_acidic_insight",
@@ -28,6 +28,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid"],
+    table: {"icon":"bubbling-flask","shell":true},
   },
   {
     id: "acid_initiate_alchemy_proficiency",
@@ -41,6 +42,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid","medicine"],
+    table: {"icon":"test-tubes","shell":true},
   },
   {
     id: "acid_adept_explosive_savant",
@@ -54,6 +56,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["explosives"],
+    table: {"icon":"materials-science","shell":true},
   },
   {
     id: "acid_adept_expanded_explosion",
@@ -67,11 +70,12 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["explosives"],
+    table: {"icon":"expanded-rays","shell":true},
   },
   {
     id: "acid_adept_miasmic_cloud",
     name: "Miasmic Cloud",
-    description: "You can create a cloud of acidic mist in a 10-foot radius around you. Any creature that starts its turn within the cloud must make a Constitution saving throw or take 6d6 acid damage and be blinded until the end of its next turn.",
+    description: "You can create a cloud of acidic mist in a 10-foot radius around you. The cloud moves with you, remaining centered on you. Any creature that starts its turn within the cloud must make a Constitution saving throw or take 6d6 acid damage and be blinded until the end of its next turn.",
     tier: "adept",
     isActive: true,
     isPassive: false,
@@ -83,7 +87,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "Its radius is 20 feet.",
     facets: ["acid"],
-    table: {"use":"save","save":"conSave","damage":"6d6","damageType":"acid","onSave":"none","area":{"shape":"circle","size":10},"duration":10,"condition":{"name":"Blinded","rounds":1}},
+    table: {"icon":"poison-gas","use":"save","save":"conSave","damage":"6d6","damageType":"acid","onSave":"none","area":{"shape":"circle","size":10},"duration":10,"condition":{"name":"Blinded","rounds":1,"endsOn":"targetEnd"},"note":"The cloud follows you. Creatures starting their turns inside owe a Constitution save.","play":{"mobileSave":true},"areaColor":"#bae445"},
   },
   {
     id: "acid_adept_acidic_embrace",
@@ -100,7 +104,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "If you're wielding two weapons, it coats both.",
     facets: ["acid"],
-    table: {"use":"effect","self":true,"condition":{"name":"Acidic Embrace","rounds":10},"note":"Your weapon deals an extra 2d4 acid on a hit."},
+    table: {"icon":"dripping-blade","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Acidic Embrace","rounds":10,"modifiers":{"strikeBonus":{"trait":"weapon","damage":"2d4"}}},"note":"Your weapon deals an extra 2d4 acid on a hit.","toggleCondition":true},
   },
   {
     id: "poison_adept_enhanced_mutagen",
@@ -115,7 +119,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
-    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Str, -2 Int)","rounds":100}},
+    table: {"icon":"muscle-up","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Mutagen (+2 Str, -2 Int)","rounds":100,"modifiers":{"statDelta":{"str":2,"int":-2}}},"toggleCondition":true,"menu":"Mutagen Formula"},
   },
   {
     id: "poison_adept_enhanced_mutagen_dexterity",
@@ -130,7 +134,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
-    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Dex, -2 Wis)","rounds":100}},
+    table: {"icon":"dodging","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Mutagen (+2 Dex, -2 Wis)","rounds":100,"modifiers":{"statDelta":{"dex":2,"wis":-2}}},"toggleCondition":true,"menu":"Mutagen Formula"},
   },
   {
     id: "poison_adept_enhanced_mutagen_constitution",
@@ -145,7 +149,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
-    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Con, -2 Cha)","rounds":100}},
+    table: {"icon":"heart-plus","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Mutagen (+2 Con, -2 Cha)","rounds":100,"modifiers":{"statDelta":{"con":2,"cha":-2}}},"toggleCondition":true,"menu":"Mutagen Formula"},
   },
   {
     id: "poison_adept_enhanced_mutagen_intelligence",
@@ -160,7 +164,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
-    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Int, -2 Str)","rounds":100}},
+    table: {"icon":"brain","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Mutagen (+2 Int, -2 Str)","rounds":100,"modifiers":{"statDelta":{"int":2,"str":-2}}},"toggleCondition":true,"menu":"Mutagen Formula"},
   },
   {
     id: "poison_adept_enhanced_mutagen_wisdom",
@@ -175,7 +179,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
-    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Wis, -2 Dex)","rounds":100}},
+    table: {"icon":"third-eye","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Mutagen (+2 Wis, -2 Dex)","rounds":100,"modifiers":{"statDelta":{"wis":2,"dex":-2}}},"toggleCondition":true,"menu":"Mutagen Formula"},
   },
   {
     id: "poison_adept_enhanced_mutagen_charisma",
@@ -190,7 +194,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["transmutation"],
-    table: {"use":"effect","self":true,"condition":{"name":"Mutagen (+2 Cha, -2 Con)","rounds":100}},
+    table: {"icon":"charm","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Mutagen (+2 Cha, -2 Con)","rounds":100,"modifiers":{"statDelta":{"cha":2,"con":-2}}},"toggleCondition":true,"menu":"Mutagen Formula"},
   },
   {
     id: "acid_adept_chemical_expertise",
@@ -204,6 +208,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid","explosives"],
+    table: {"icon":"chemical-drop","use":"roll","toHit":"1d4"},
   },
   {
     id: "poison_initiate_quickening_draught",
@@ -220,7 +225,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "Your speed increases by 20 feet instead.",
     facets: ["medicine"],
-    table: {"use":"effect","self":true,"condition":{"name":"Quickened (+10 ft)","rounds":100}},
+    table: {"icon":"sprint","iconRole":"movement","use":"effect","self":true,"condition":{"name":"Quickened (+10 ft)","rounds":100,"modifiers":{"speedDelta":10}}},
   },
   {
     id: "poison_initiate_vital_essence_sublimation_i",
@@ -237,6 +242,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 1,
     stages: "add",
+    table: {"icon":"vial","shell":true},
   },
   {
     id: "poison_initiate_herbalists_knowledge",
@@ -250,6 +256,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["medicine","poison"],
+    table: {"icon":"curled-leaf","shell":true},
   },
   {
     id: "poison_adept_vital_essence_sublimation_ii",
@@ -266,6 +273,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 2,
     stages: "add",
+    table: {"icon":"drop","shell":true},
   },
   {
     id: "poison_master_vital_essence_sublimation_iii",
@@ -282,6 +290,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 3,
     stages: "add",
+    table: {"icon":"blood","shell":true},
   },
   {
     id: "poison_grandmaster_vital_essence_sublimation_iv",
@@ -298,6 +307,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 4,
     stages: "add",
+    table: {"icon":"round-potion","shell":true},
   },
   {
     id: "alchemy_grandmaster_suicide_fuse",
@@ -312,7 +322,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["explosives"],
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"8d10","damageType":"force","range":120,"note":"At 0 hit points it makes a Constitution save; on a failure it bursts (X d10 + X force around it, Dexterity save for half)."},
+    table: {"icon":"time-bomb","use":"attack","toHit":"1d20 + @spellAttack","damage":"8d10","damageType":"force","range":120,"note":"At 0 hit points it makes a Constitution save; on a failure it bursts (X d10 + X force around it, Dexterity save for half).","zeroBurst":{"save":"conSave","dc":"@spellDc","blastSave":"dexSave","stats":["cr","level"],"die":"d10","damageType":"force","radii":[10,30,60,90,120],"step":4}},
   },
   {
     id: "alchemy_grandmaster_eight_trigrams_furnace",
@@ -328,7 +338,7 @@ export const alchemyAbilities = [
     activation: "action",
     domain: "bound",
     facets: ["transmutation"],
-    table: {"use":"save","save":"strSave","range":60,"condition":{"name":"Sealed in the furnace","rounds":10},"note":"6d10 fire at the start of each of its turns, then it repeats the save."},
+    table: {"icon":"furnace","use":"save","save":"strSave","range":60,"condition":{"name":"Sealed in the furnace","rounds":10},"note":"6d10 fire at the start of each of its turns, then it repeats the save."},
   },
   {
     id: "alchemy_grandmaster_myriad_poison_sanctum",
@@ -344,7 +354,7 @@ export const alchemyAbilities = [
     activation: "bonus action",
     domain: "bound",
     facets: ["poison"],
-    table: {"use":"save","save":"conSave","area":{"shape":"circle","size":60},"condition":{"name":"Poisoned","rounds":10},"note":"Only creatures of your choice in your Sanctum. It repeats the save with disadvantage each turn."},
+    table: {"icon":"poison-bottle","use":"save","save":"conSave","range":30,"area":{"shape":"circle","size":30},"condition":{"name":"Poisoned","rounds":10,"modifiers":{"repeatSave":"start","repeatDisadvantage":true}},"note":"Aim at your alchemy furnace or workshop. Choose creatures within 30 feet of it.","transientArea":true,"includeSelf":true,"chooseTargets":100,"areaColor":"#bae445"},
   },
   {
     id: "acid_master_erosion_of_being",
@@ -361,7 +371,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "It deals 8d8 acid damage instead of 6d8.",
     facets: ["acid"],
-    table: {"use":"save","save":"conSave","damage":"6d8","damageType":"acid","onSave":"half","range":60,"condition":{"name":"Banished","rounds":10},"note":"2d8 acid at the end of each of its turns while banished."},
+    table: {"icon":"dripping-goo","use":"save","save":"conSave","damage":"6d8","damageType":"acid","onSave":"half","range":60,"condition":{"name":"Banished","rounds":10,"modifiers":{"absent":true,"endDamage":{"dice":"2d8","damageType":"acid"},"repeatSave":"end"}},"note":"2d8 acid at the end of each of its turns while banished."},
   },
   {
     id: "acid_initiate_acidic_precision",
@@ -375,6 +385,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid"],
+    table: {"icon":"targeting","shell":true},
   },
   {
     id: "acid_adept_extended_reach",
@@ -388,6 +399,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["explosives"],
+    table: {"icon":"target-shot","shell":true},
   },
   {
     id: "acid_seven_color_elixir",
@@ -402,7 +414,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["medicine"],
-    table: {"use":"roll","toHit":"1d8"},
+    table: {"icon":"potion-ball","use":"roll","toHit":"1d8"},
   },
   {
     id: "poison_initiate_strength_booster",
@@ -419,7 +431,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "The bonus is a d6 instead.",
     facets: ["transmutation"],
-    table: {"use":"effect","self":true,"condition":{"name":"Strength Booster (+1d4)","rounds":100}},
+    table: {"icon":"biceps","use":"effect","self":true,"condition":{"name":"Strength Booster (+1d4)","rounds":100}},
   },
   {
     id: "poison_initiate_enchanting_perfume",
@@ -436,7 +448,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "One ally within 30 feet also gains the benefit.",
     facets: ["medicine"],
-    table: {"use":"effect","self":true,"condition":{"name":"Enchanting Perfume (+1d4)","rounds":600}},
+    table: {"icon":"perfume-bottle","use":"effect","self":true,"condition":{"name":"Enchanting Perfume (+1d4)","rounds":600}},
   },
   {
     id: "poison_adept_pill_of_focus",
@@ -451,7 +463,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["medicine"],
-    table: {"use":"effect","self":true,"condition":{"name":"Pill of Focus","rounds":600}},
+    table: {"icon":"meditation","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Pill of Focus","rounds":600,"modifiers":{"saveAdvantage":["concentration"]}}},
   },
   {
     id: "alchemy_adept_lethargy_draught",
@@ -468,7 +480,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "It falls unconscious for 10 minutes instead.",
     facets: ["poison"],
-    table: {"use":"save","save":"conSave","range":30,"condition":{"name":"Lethargic","rounds":1},"note":"A second failure leaves it unconscious for 1 minute."},
+    table: {"icon":"sleepy","iconRole":"control","use":"save","save":"conSave","range":30,"condition":{"name":"Lethargic","rounds":1,"modifiers":{"speedFactor":0.5},"endsOn":"targetEnd"},"note":"A second failure leaves it unconscious for 1 minute."},
   },
   {
     id: "alchemy_master_mindfog",
@@ -483,7 +495,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["poison"],
-    table: {"use":"save","save":"conSave","range":60,"area":{"shape":"circle","size":15},"condition":{"name":"Can't concentrate","rounds":1}},
+    table: {"icon":"brain-freeze","use":"save","save":"conSave","range":60,"area":{"shape":"circle","size":15},"condition":{"name":"Can't concentrate","rounds":1,"endsOn":"targetEnd"},"transientArea":true,"includeSelf":true,"areaColor":"#bae445"},
   },
   {
     id: "alchemy_master_purple_worm_extract",
@@ -498,7 +510,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["poison"],
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"3d6","damageType":"piercing","range":5,"condition":{"name":"Poisoned","rounds":10},"note":"A failed save also takes 6d6 poison, a success half."},
+    table: {"icon":"dripping-knife","use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"3d6","damageType":"piercing","range":5,"condition":{"name":"Poisoned","rounds":10},"note":"A failed save also takes 6d6 poison, a success half."},
   },
   {
     id: "alchemy_initiate_claw_graft",
@@ -515,7 +527,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "Its damage dice are d10s.",
     facets: ["transmutation"],
-    table: {"use":"effect","self":true,"condition":{"name":"Claw Graft","rounds":10},"note":"Unarmed strikes deal 1d8 slashing; climb at full speed."},
+    table: {"icon":"claws","iconRole":"movement","use":"effect","self":true,"condition":{"name":"Claw Graft","rounds":10},"note":"Unarmed strikes deal 1d8 slashing; climb at full speed."},
   },
   {
     id: "alchemy_master_wing_graft",
@@ -532,7 +544,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "It lasts 1 hour instead.",
     facets: ["transmutation"],
-    table: {"use":"effect","self":true,"condition":{"name":"Wing Graft","rounds":10},"note":"A flying speed equal to your walking speed."},
+    table: {"icon":"feathered-wing","iconRole":"movement","use":"effect","self":true,"condition":{"name":"Wing Graft","rounds":10},"note":"A flying speed equal to your walking speed."},
   },
   {
     id: "alchemy_adept_healing_bomb",
@@ -549,7 +561,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "It restores 4d8 + your essence ability modifier instead.",
     facets: ["medicine"],
-    table: {"use":"effect","damage":"2d8 + @castMod","heal":true,"range":60,"area":{"shape":"circle","size":10}},
+    table: {"icon":"health-potion","use":"effect","damage":"2d8 + @castMod","heal":true,"range":60,"area":{"shape":"circle","size":10},"transientArea":true,"includeSelf":true,"chooseTargets":100,"upgrades":[{"learned":"acid_adept_expanded_explosion","radius":10},{"learned":"acid_adept_extended_reach","rangeFactor":2}],"areaColor":"#bae445"},
   },
   {
     id: "poison_master_essence_snake_horror",
@@ -564,6 +576,7 @@ export const alchemyAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["poison"],
+    table: {"icon":"snake","shell":true},
   }
 ];
 
@@ -579,7 +592,7 @@ export const alchemyCantrips = [
     isCantrip: true,
     activation: "action",
     facets: ["acid"],
-    table: {"use":"save","save":"dexSave","damage":"1d6","damageType":"acid","onSave":"none","range":60,"area":{"shape":"circle","size":5}},
+    table: {"icon":"acid-blob","use":"save","save":"dexSave","damage":"1d6","damageType":"acid","onSave":"none","range":60,"area":{"shape":"circle","size":5},"transientArea":true,"includeSelf":true,"areaColor":"#bae445","scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"},"traits":["spell"]},
   },
   {
     id: "acid_cantrip_primal_savagery",
@@ -592,7 +605,7 @@ export const alchemyCantrips = [
     isCantrip: true,
     activation: "action",
     facets: ["transmutation","acid"],
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"acid","range":5},
+    table: {"icon":"claw-slashes","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d10","damageType":"acid","range":5,"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d10"},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_mending",
@@ -605,6 +618,7 @@ export const alchemyCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB)",
     facets: ["transmutation"],
+    table: {"icon":"sewing-needle","shell":true},
   }
 ];
 
@@ -622,6 +636,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["acid"],
+    table: {"icon":"cloud-ring","use":"save","save":"dexSave","damage":"5d6","damageType":"acid","onSave":"half","range":90,"area":{"shape":"circle","size":15},"duration":10,"includeSelf":true,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "pestilence_9th_true_polymorph",
@@ -636,6 +651,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
+    table: {"icon":"morph-ball","use":"save","save":"wisSave","onSave":"none","range":30,"condition":{"name":"True Polymorph","rounds":600,"modifiers":{"appearance":"goat"}},"traits":["spell"]},
   },
   {
     id: "metal_4th_level_fabricate",
@@ -647,6 +663,7 @@ export const alchemySpells = [
     isSpell: true,
     isCantrip: false,
     facets: ["transmutation"],
+    table: {"icon":"hammer-nails","shell":true},
   },
   {
     id: "water_1st_level_grease",
@@ -659,6 +676,7 @@ export const alchemySpells = [
     isCantrip: false,
     activation: "action",
     facets: ["acid"],
+    table: {"icon":"dripping-stone","use":"save","save":"dexSave","onSave":"none","range":60,"area":{"shape":"cube","size":10},"duration":10,"condition":{"name":"Prone"},"zoneTrigger":"again","includeSelf":true,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_tasha_s_caustic_brew",
@@ -673,6 +691,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["acid"],
+    table: {"icon":"chemical-bolt","use":"save","save":"dexSave","onSave":"none","area":{"shape":"line","size":30,"width":5},"condition":{"name":"Coated in acid","rounds":10},"note":"On each turn roll 2d4 acid per slot level until scraped off.","focusRounds":10,"transientArea":true,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_acid_arrow",
@@ -685,7 +704,9 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (PHB)",
     activation: "action",
+    upcast: {"dice":"1d4"},
     facets: ["acid"],
+    table: {"icon":"arrowed","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d4","damageType":"acid","range":90,"condition":{"name":"Acid Arrow","rounds":1,"modifiers":{"endDamage":{"dice":"2d4","damageType":"acid","perRank":true}},"endsOn":"targetEnd"},"halfOnMiss":true,"traits":["spell"]},
   },
   {
     id: "v2_alchemy_vitriolic_sphere",
@@ -698,7 +719,9 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     activation: "action",
+    upcast: {"dice":"2d4"},
     facets: ["acid"],
+    table: {"icon":"acid-tube","use":"save","save":"dexSave","damage":"10d4","damageType":"acid","onSave":"half","range":150,"area":{"shape":"circle","size":20},"condition":{"name":"Corroding","rounds":1,"endsOn":"targetEnd"},"transientArea":true,"includeSelf":true,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "acid_1st_level_chaos_bolt",
@@ -711,7 +734,9 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     activation: "action",
+    upcast: {"dice":"1d6"},
     facets: ["explosives"],
+    table: {"icon":"rolling-dices","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d8 + 1d6","range":120,"traits":["spell"]},
   },
   {
     id: "acid_1st_level_chromatic_orb",
@@ -724,7 +749,9 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"dice":"1d8"},
     facets: ["acid","poison"],
+    table: {"icon":"crystal-ball","use":"attack","toHit":"1d20 + @spellAttack","damage":"3d8","range":90,"traits":["spell"]},
   },
   {
     id: "poison_2nd_level_enlarge_reduce",
@@ -739,6 +766,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
+    table: {"icon":"growth","use":"save","save":"conSave","onSave":"none","range":30,"condition":{"name":"Enlarged or reduced","rounds":10},"note":"Choose a size change. For a willing target, mark the save failed to accept it.","options":[{"name":"Enlarge","modifiers":{"sizeFactor":2,"advantageStats":["str","strMod","strSave"],"strikeBonus":{"trait":"weapon","damage":"1d4"}}},{"name":"Reduce","modifiers":{"sizeFactor":0.5,"disadvantageStats":["str","strMod","strSave"],"strikeBonus":{"trait":"weapon","penalty":"1d4"}}}],"traits":["spell"]},
   },
   {
     id: "acid_6th_level_disintegrate",
@@ -751,7 +779,9 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"dice":"3d6"},
     facets: ["acid"],
+    table: {"icon":"disintegrate","use":"save","save":"dexSave","damage":"10d6 + 40","damageType":"force","onSave":"none","range":60,"traits":["spell"]},
   },
   {
     id: "wood_8th_level_animal_shapes",
@@ -765,6 +795,7 @@ export const alchemySpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["transmutation"],
+    table: {"icon":"animal-skull","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Animal Shapes","rounds":14400},"transientArea":true,"includeSelf":true,"chooseTargets":100,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "providence_2nd_lesser_restoration",
@@ -778,6 +809,7 @@ export const alchemySpells = [
     author: "Cleric / Paladin",
     activation: "bonus action",
     facets: ["medicine"],
+    table: {"icon":"healing","shell":true},
   },
   {
     id: "providence_5th_greater_restoration",
@@ -791,6 +823,7 @@ export const alchemySpells = [
     author: "Cleric / Abjuration",
     activation: "action",
     facets: ["medicine"],
+    table: {"icon":"holy-water","shell":true},
   },
   {
     id: "v2_alchemy_create_magen",
@@ -803,6 +836,7 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (IDRotF)",
     facets: ["transmutation"],
+    table: {"icon":"armored-boomerang","shell":true},
   },
   {
     id: "v2_alchemy_clone",
@@ -815,6 +849,7 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     facets: ["transmutation"],
+    table: {"icon":"twin-shell","shell":true},
   },
   {
     id: "v2_alchemy_detonate",
@@ -828,6 +863,7 @@ export const alchemySpells = [
     author: "D&D 5e (Arcana Unleashed)",
     activation: "action",
     facets: ["explosives"],
+    table: {"icon":"explosion-rays","use":"save","save":"conSave","damage":"10d10","damageType":"fire","onSave":"none","range":500,"traits":["spell"]},
   },
   {
     id: "v2_alchemy_mass_polymorph",
@@ -842,6 +878,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
+    table: {"icon":"drink-me","use":"save","save":"wisSave","onSave":"none","range":120,"area":{"shape":"circle","size":120},"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"transientArea":true,"includeSelf":true,"chooseTargets":10,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_steal_immortality",
@@ -855,6 +892,7 @@ export const alchemySpells = [
     author: "Grim Hollow Player's Guide",
     activation: "reaction",
     facets: ["transmutation"],
+    table: {"icon":"wrapped-heart","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Stolen immortality","modifiers":{"immuneDamage":["poison"]}},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_alter_self",
@@ -869,6 +907,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
+    table: {"icon":"half-body-crawling","use":"effect","self":true,"condition":{"name":"Alter Self","rounds":600},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_polymorph",
@@ -883,6 +922,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
+    table: {"icon":"werewolf","use":"save","save":"wisSave","onSave":"none","range":60,"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_water_to_poison",
@@ -896,6 +936,7 @@ export const alchemySpells = [
     author: "Blackstaff's Book of 1000 Spells",
     activation: "reaction",
     facets: ["poison"],
+    table: {"icon":"poison","use":"save","save":"conSave","damage":"8d8","damageType":"poison","onSave":"none","range":30,"condition":{"name":"Poisoned","rounds":1,"endsOn":"source"},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_dust_of_death",
@@ -909,6 +950,7 @@ export const alchemySpells = [
     author: "Blackstaff's Book of 1000 Spells",
     activation: "action",
     facets: ["poison"],
+    table: {"icon":"splash","use":"save","save":"conSave","damage":"10d8","damageType":"poison","onSave":"half","traits":["spell"]},
   },
   {
     id: "v2_alchemy_alchemical_form",
@@ -922,6 +964,7 @@ export const alchemySpells = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     facets: ["transmutation"],
+    table: {"icon":"body-swapping","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Alchemical Form","rounds":10,"modifiers":{"immuneDamage":["acid","poison"]}},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_create_homunculus",
@@ -934,6 +977,7 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     facets: ["transmutation"],
+    table: {"icon":"imp","shell":true},
   },
   {
     id: "v2_alchemy_unstable_reaction",
@@ -948,6 +992,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["acid","explosives"],
+    table: {"icon":"grenade","use":"save","save":"dexSave","damage":"12d6","damageType":"acid","onSave":"half","range":150,"area":{"shape":"circle","size":20},"duration":10,"note":"Use again to detonate early, including on touch. Ending concentration or reaching the time limit also detonates the bead.","zoneTrigger":"detonate","includeSelf":true,"growthDie":"d6","areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_corrosive_plume",
@@ -961,6 +1006,7 @@ export const alchemySpells = [
     author: "The Elements and Beyond",
     activation: "action",
     facets: ["acid"],
+    table: {"icon":"spray","use":"save","save":"dexSave","damage":"13d6","damageType":"acid","onSave":"half","area":{"shape":"line","size":100,"width":15},"transientArea":true,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_voracious_armor",
@@ -974,6 +1020,7 @@ export const alchemySpells = [
     author: "The Elements and Beyond: Spell Variants",
     activation: "action",
     facets: ["acid"],
+    table: {"icon":"gas-mask","use":"effect","damage":"5","tempHp":true,"self":true,"tempHpRounds":600,"traits":["spell"]},
   },
   {
     id: "v2_alchemy_wine_bomb",
@@ -987,6 +1034,7 @@ export const alchemySpells = [
     author: "Yorviing's Arcane Grimoire",
     activation: "action",
     facets: ["poison","explosives"],
+    table: {"icon":"wine-bottle","use":"save","save":"conSave","onSave":"none","range":30,"area":{"shape":"circle","size":10},"duration":10,"condition":{"name":"Incapacitated","rounds":1},"zoneTrigger":"later","includeSelf":true,"upgrades":[{"learned":"acid_adept_expanded_explosion","radius":10},{"learned":"acid_adept_extended_reach","rangeFactor":2}],"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_bolstering_brew",
@@ -1000,6 +1048,7 @@ export const alchemySpells = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     facets: ["medicine"],
+    table: {"icon":"beer-stein","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Heroic Inspiration","rounds":4800},"transientArea":true,"includeSelf":true,"chooseTargets":7,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_sustaining_meditation",
@@ -1014,6 +1063,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["medicine"],
+    table: {"icon":"lotus","use":"effect","self":true,"condition":{"name":"Healing pool","rounds":14400},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_cloak_of_serpents",
@@ -1027,6 +1077,7 @@ export const alchemySpells = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     facets: ["poison"],
+    table: {"icon":"snake-spiral","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Cloak of Serpents","rounds":100,"modifiers":{"resistDamage":["poison"]}},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_doom_of_serpent_coils",
@@ -1040,6 +1091,7 @@ export const alchemySpells = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     facets: ["poison"],
+    table: {"icon":"snake-bite","use":"save","save":"conSave","onSave":"none","area":{"shape":"circle","size":10},"transientArea":true,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_needle_shower",
@@ -1053,6 +1105,7 @@ export const alchemySpells = [
     author: "The Elements and Beyond: Spell Variants",
     activation: "action",
     facets: ["poison"],
+    table: {"icon":"raining","use":"save","save":"dexSave","damage":"2d8 + 4d6","damageType":"piercing and poison","onSave":"half","range":300,"area":{"shape":"circle","size":20},"duration":1,"includeSelf":true,"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_sulfurous_squall",
@@ -1066,6 +1119,7 @@ export const alchemySpells = [
     author: "Belzor's Magical Manifesto",
     activation: "action",
     facets: ["acid"],
+    table: {"icon":"droplets","use":"save","save":"dexSave","damage":"4d8","damageType":"acid","onSave":"half","range":150,"area":{"shape":"cube","size":10},"transientArea":true,"includeSelf":true,"layouts":[{"label":"Connected cubes","kind":"cubes","size":10,"count":10}],"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_immunity_to_poison_and_disease",
@@ -1079,6 +1133,7 @@ export const alchemySpells = [
     author: "Elminster's Guide to Magic",
     activation: "action",
     facets: ["medicine"],
+    table: {"icon":"heart-shield","iconRole":"protection","use":"effect","range":5,"condition":{"name":"Poison and disease immunity","rounds":14400,"modifiers":{"immuneDamage":["poison"]}},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_perfect_toxin",
@@ -1092,6 +1147,7 @@ export const alchemySpells = [
     author: "The Compendium of Forgotten Secrets: Awakening",
     activation: "action",
     facets: ["poison"],
+    table: {"icon":"poison-cloud","use":"effect","self":true,"condition":{"name":"Perfect Toxin","rounds":600},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_toxic_pollen_storm",
@@ -1105,6 +1161,7 @@ export const alchemySpells = [
     author: "The Elements and Beyond: Spell Revisions",
     activation: "action",
     facets: ["poison"],
+    table: {"icon":"flower-pot","use":"save","save":"dexSave","damage":"7d10","damageType":"poison","onSave":"half","range":150,"area":{"shape":"cube","size":10},"transientArea":true,"includeSelf":true,"layouts":[{"label":"Connected cubes","kind":"cubes","size":10,"count":10}],"areaColor":"#bae445","traits":["spell"]},
   },
   {
     id: "v2_alchemy_bite_of_the_king",
@@ -1119,6 +1176,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["acid"],
+    table: {"icon":"swallower","use":"attack","toHit":"1d20 + @spellAttack","range":5,"condition":{"name":"Devoured","rounds":10},"traits":["spell"]},
   },
   {
     id: "v2_alchemy_explosive_trap",
@@ -1133,6 +1191,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["explosives"],
+    table: {"icon":"land-mine","use":"save","save":"dexSave","damage":"8d6","damageType":"fire","onSave":"none","range":60,"area":{"shape":"circle","size":20},"duration":10,"zoneTrigger":"detonate","includeSelf":true,"upgrades":[{"learned":"acid_adept_expanded_explosion","radius":10},{"learned":"acid_adept_extended_reach","rangeFactor":2},{"learned":"acid_adept_explosive_savant","bonusDice":"1d6"}],"areaColor":"#bae445","traits":["spell"]},
   }
 ];
 

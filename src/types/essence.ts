@@ -139,12 +139,25 @@ export interface AbilityTable {
   durationFormula?: string;
   turnStartHeal?: number;
   turnStartDamage?: string;
+  play?: {
+    confirmArea?: boolean; protectSave?: string; mobileSave?: boolean; summonGroup?: boolean;
+    linkedAction?: 'senses' | 'share';
+    link?: { limit: string; reach: number; upgrades: { learned: string; rounds: number; reach: number; grant: string }[] };
+    phases?: { name: string; icon: string; detail: string }[];
+    form?: { ac: string; maxHp: string; size: number; speed: number; strength: number; values: Record<string, number>; actions: Record<string, unknown>[] };
+  };
+  menu?: string;
+  halfOnMiss?: true;
+  growthDie?: string;
+  zeroBurst?: { save: string; dc: string; blastSave: string; stats: string[]; die: string; damageType: string; radii: number[]; step: number };
   zoneTrigger?: 'later' | 'again' | 'detonate';
   focusRounds?: number;
   afterHit?: { trait: string; adjacent?: boolean };
   options?: { name: string; modifiers: TableModifiers }[];
+  attacks?: number;
+  upgrades?: { learned: string; radius?: number; rangeFactor?: number; bonusDice?: string }[];
   sustain?: true;
-  sustainStatus?: { rounds: number; activation: string; light?: [number, number] };
+  sustainStatus?: { uses?: number; rounds: number; activation: string; light?: [number, number] };
   weaponCast?: { trait: string; reach: number; reachTrait?: string; excludeTrait?: string };
   movementTrail?: true;
   areaColor?: string;
@@ -168,6 +181,20 @@ export interface AbilityTable {
 }
 
 export interface TableModifiers {
+  statSet?: Record<string, number>;
+  walkSpeed?: number;
+  statDelta?: Record<string, number>;
+  absent?: boolean;
+  appearance?: string;
+  sizeFactor?: number;
+  endDamage?: { dice: string; damageType: string; perRank?: boolean };
+  repeatSave?: 'start' | 'end';
+  repeatDisadvantage?: boolean;
+  advantageStats?: string[];
+  disadvantageStats?: string[];
+  strikeBonus?: { trait: string; penalty?: string; hit?: number; damage?: string };
+  incomingAdvantage?: string;
+  incomingDisadvantage?: string;
   resistDamage?: string[];
   immuneDamage?: string[];
   vulnerableDamage?: string[];

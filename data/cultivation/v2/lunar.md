@@ -24,6 +24,8 @@ damage: 6d6
 damageType: radiant and poison
 range: 60
 condition: Blinded and poisoned 1
+endsOn: sourceEnd
+icon: moon-orbit
 ```
 
 As an action, you fire a beam of toxic moonlight at a creature within 60 feet. Make a ranged spell attack:
@@ -47,8 +49,14 @@ isCantrip: false
 author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Leatrux
 activation: reaction
-use: roll
-toHit: 2d8 + @castMod
+icon: wave-crest
+use: effect
+area: sphere 30
+damage: 2d8 + @castMod
+transientArea: true
+includeSelf: true
+note: Choose a pending Dexterity save. The wave reduces damage after the save.
+play: {"confirmArea":true,"protectSave":"dexSave"}
 ```
 
 As a reaction when you or creatures within 30 feet are subjected to a Dexterity saving throw against an ability that deals damage, you summon a protective wave of water guided by lunar force. All affected creatures reduce the damage taken by 2d8 + your spellcasting modifier. The water then dissipates harmlessly.
@@ -77,6 +85,10 @@ onSave: half
 range: 120
 condition: Restrained 1
 note: At 50 hit points or fewer after it, a failed Constitution save petrifies it.
+endsOn: targetEnd
+modifiers: {"speedCap":0}
+icon: moon-claws
+iconRole: control
 ```
 
 As an action, you target one creature within 120 feet. A pillar of concentrated moonlight descends, requiring a Dexterity saving throw against your essence ability save DC:
@@ -110,6 +122,9 @@ range: 150
 area: sphere 30
 duration: 10
 condition: Lifted 1
+icon: tornado
+areaColor: "#c9bdff"
+includeSelf: true
 ```
 
 As an action, you target a point within 150 feet. A cylinder of swirling, moonlight-infused winds erupts in a 30-foot radius and 60-foot height for 1 minute.
@@ -149,7 +164,10 @@ damage: 1d4 + 1
 damageType: radiant
 range: 150
 condition: Blinded 1
-note: Up to three sabers; use it once for each.
+attacks: 3
+endsOn: targetEnd
+note: On a critical hit mark the save as failed.
+icon: crescent-blade
 ```
 
 As an action, launch up to three crescent-shaped energy blades that travel up to 150 feet. The sabers curve around cover, ignoring half and three-quarters cover.
@@ -177,6 +195,19 @@ isCantrip: false
 author: Cleric (Twilight Domain) / Druid
 activation: action
 concentration: true
+use: save
+save: dexSave
+range: 60
+onSave: none
+condition: Faerie Fire 10
+area: cube 20
+modifiers: {"incomingAdvantage":"*"}
+icon: fairy-wand
+traits: ["spell"]
+areaColor: "#c9bdff"
+transientArea: true
+includeSelf: true
+iconRole: control
 ```
 
 Creatures in a 20-foot cube within 60 feet that fail a Dexterity save glow for up to 1 minute. Attacks against them have advantage and they can't be invisible.
@@ -198,6 +229,20 @@ isCantrip: false
 author: Cleric (Twilight Domain) / Paladin (Ancients)
 activation: action
 concentration: true
+use: save
+save: conSave
+range: 120
+damage: 2d10
+damageType: radiant
+onSave: half
+area: sphere 5
+duration: 10
+zoneTrigger: again
+upcast: {"dice":"1d10"}
+icon: moon
+traits: ["spell"]
+areaColor: "#c9bdff"
+includeSelf: true
 ```
 
 A 5-foot-radius beam of moonlight within 120 feet deals 2d10 radiant damage on a failed Constitution save, or half on a success. You can move it each turn.
@@ -218,6 +263,11 @@ isSpell: true
 isCantrip: false
 author: Cleric (Twilight Domain) / Divination
 activation: action
+use: effect
+condition: See Invisibility 600
+self: true
+icon: light-bulb
+traits: ["spell"]
 ```
 
 For 1 hour you see invisible creatures and objects, and into the Ethereal Plane.
@@ -238,6 +288,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB)
 concentration: true
+use: effect
+condition: Clairvoyance 100
+self: true
+icon: eyeball
+traits: ["spell"]
 ```
 
 An invisible sensor appears at a place within 1 mile that you know or can see, and you see or hear through it for up to 10 minutes.
@@ -259,6 +314,13 @@ isCantrip: false
 author: Alustriel / Selûne
 activation: action
 concentration: true
+use: effect
+condition: Mooncloak 10
+self: true
+modifiers: {"aura":20,"resistDamage":["cold","lightning","radiant"]}
+icon: cloak
+traits: ["spell"]
+iconRole: protection
 ```
 
 Moonlight fills a 20-foot emanation for up to 1 minute. You and allies there have cover and resistance to cold, lightning and radiant damage.
@@ -279,6 +341,11 @@ isSpell: true
 isCantrip: false
 author: Cleric / Divination
 activation: action
+use: effect
+condition: Truesight 600
+range: 5
+icon: eye-target
+traits: ["spell"]
 ```
 
 A willing creature you touch has truesight out to 120 feet for 1 hour.
@@ -300,6 +367,14 @@ isCantrip: true
 author: D&D 5e (PHB)
 activation: action
 concentration: true
+use: effect
+range: 120
+area: sphere 10
+duration: 10
+icon: star-swirl
+traits: ["spell"]
+areaColor: "#c9bdff"
+includeSelf: true
 ```
 
 You create up to four hovering lights within 120 feet and move them each turn.
@@ -319,6 +394,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: Cleric / Divination
+use: effect
+condition: Foresight 4800
+range: 5
+modifiers: {"attackAdvantage":"*","incomingDisadvantage":"*","saveAdvantage":["*"]}
+icon: eye-of-horus
+traits: ["spell"]
+iconRole: protection
 ```
 
 For 8 hours a willing creature you touch has advantage on D20 Tests, and attacks against it have disadvantage.
@@ -340,6 +422,8 @@ isCantrip: false
 author: Cleric / Divination
 activation: action
 ritual: true
+icon: crystal-ball
+shell: true
 ```
 
 You ask a god one question about an event within the next 7 days and receive a truthful, possibly cryptic answer.
@@ -359,6 +443,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: Cleric (Twilight Domain) / Illusion
+use: save
+save: wisSave
+damage: 3d6
+damageType: psychic
+onSave: none
+icon: night-sleep
+traits: ["spell"]
 ```
 
 You enter a creature's dreams to speak with it, or to give it a nightmare that deals 3d6 psychic damage and denies it rest.
@@ -379,6 +470,12 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+use: effect
+damage: 2d10
+self: true
+tempHp: true
+icon: shield-echoes
+traits: ["spell"]
 ```
 
 You gain 2d10 temporary hit points. A creature that hits you in melee takes force damage equal to the temporary hit points lost.
@@ -399,6 +496,12 @@ isSpell: false
 isCantrip: false
 author: Lesbian Dragons
 location: Leatrux
+use: effect
+range: 60
+damage: 1
+heal: true
+essenceCost: 1
+icon: regeneration
 ```
 
 While under direct moonlight, you regain 1 hit point at the start of each of your turns. You can extend this regeneration to any creature within 60 feet by spending 1 essence point per creature at the start of your turn.
@@ -422,6 +525,8 @@ isSpell: true
 isCantrip: false
 author: Grim Hollow Player's Guide
 activation: reaction
+icon: shinto-shrine-mirror
+shell: true
 ```
 
 When you're targeted by a spell, you redirect it to another creature within 60 feet. A spell of 6th level or higher needs a spellcasting check.
@@ -442,6 +547,14 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB)
 activation: action
+use: save
+save: dexSave
+onSave: none
+area: cone 60
+icon: rainbow-star
+traits: ["spell"]
+areaColor: "#c9bdff"
+transientArea: true
 ```
 
 Eight colored rays fill a 60-foot cone. Each creature that fails a Dexterity save takes 12d6 damage of a random type or suffers a random effect.
@@ -462,6 +575,15 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB)
 activation: action
+use: effect
+range: 60
+area: sphere 15
+duration: 100
+layouts: [{"label":"Wall","kind":"wall","size":90,"height":30,"width":1},{"label":"Sphere","kind":"sphere","size":15,"width":1}]
+icon: radiations
+traits: ["spell"]
+areaColor: "#c9bdff"
+includeSelf: true
 ```
 
 An opaque wall or sphere of seven colored layers rises within 60 feet. Each layer deals damage or a condition to creatures that pass through it.
@@ -481,6 +603,11 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (TCE)
+use: effect
+condition: Dream of the Blue Veil 3600
+self: true
+icon: night-sky
+traits: ["spell"]
 ```
 
 You and up to eight willing creatures fall asleep and wake on another world of the Material Plane after 6 hours.
@@ -501,6 +628,8 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: reaction
+icon: time-trap
+shell: true
 ```
 
 As a reaction, you turn your failed D20 Test into a 20, or an attack roll against you into a 1.
@@ -527,6 +656,8 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: Both ranges double.
+icon: night-vision
+shell: true
 ```
 
 You have darkvision out to 60 feet, or 30 feet farther if you already have it, and you can see through magical darkness out to 10 feet.
@@ -555,6 +686,12 @@ damageType: radiant
 onSave: half
 area: cone 15
 condition: Disadvantage on next attack 1
+endsOn: targetEnd
+modifiers: {"nextAttackDisadvantage":"*"}
+icon: falling-star
+areaColor: "#c9bdff"
+transientArea: true
+iconRole: control
 ```
 
 As an action, you fling a spray of tiny shooting stars in a 15-foot cone. Each creature there makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 3d6 radiant damage and has disadvantage on its next attack roll before the end of its next turn. On a success, it takes half as much damage only.
@@ -575,9 +712,12 @@ author: Selûne
 location: Leatrux
 activation: bonus action
 concentration: true
+icon: concentric-crescents
 use: effect
 self: true
 condition: Phases of the Moon 4
+endsOn: targetEnd
+play: {"phases":[{"name":"New Moon","icon":"moon","detail":"Become invisible at turn start until attacking, dealing damage or casting a spell."},{"name":"Crescent Moon","icon":"moon","detail":"Fly at walking speed, hover, and Dash, Disengage or Dodge as a bonus action."},{"name":"Half Moon","icon":"moon","detail":"On your turn, regain HP equal to half the damage you deal."},{"name":"Full Moon","icon":"moon","detail":"Take one extra action. The effect ends after this turn."}]}
 ```
 
 As a bonus action, you mark yourself with the rising moon for up to 1 minute. You start at New Moon and move to the next phase at the end of each of your turns, other than the turn you mark yourself. You keep what each earlier phase gave you. The technique ends at the end of your Full Moon turn.
@@ -610,6 +750,10 @@ damageType: radiant
 onSave: half
 range: 120
 area: sphere 20
+icon: star-struck
+areaColor: "#c9bdff"
+transientArea: true
+includeSelf: true
 ```
 
 As an action, a globe of chilling moonlight explodes in a 20-foot-radius sphere centered on a point within 120 feet. Each creature there makes a Dexterity saving throw against your essence ability save DC, taking 6d8 radiant damage on a failure or half as much on a success. Magical darkness in the area ends.
@@ -633,6 +777,7 @@ activation: bonus action
 use: effect
 self: true
 condition: Full Moon 10
+icon: sunbeams
 ```
 
 As a bonus action on your Consecrated Ground, you flood the entire domain with moonlight for 1 minute. While it shines, nothing there can stay hidden: no creature can benefit from the Invisible condition or hide, illusions are visibly false, magical darkness ends, creatures on the Ethereal Plane are visible, and shapechangers return to their true form and can't change shape. Any number of allies you can see there are exempt from any of these effects you choose.
@@ -652,12 +797,14 @@ isCantrip: false
 author: Selûne
 location: Leatrux
 activation: action
+icon: wolf-head
 use: effect
-damage: 10 * @level
-tempHp: true
 self: true
+toggleCondition: true
 condition: Great Wolf of Selune 600
-note: The wolf's hit points; when they run out, you revert.
+modifiers: {"appearance":"wolf-head"}
+note: Use again to revert. Only your wolf actions and Lunar abilities and passives remain available.
+play: {"form":{"ac":"13 + @prof","maxHp":"10 * @level","size":3,"speed":60,"strength":28,"values":{"str":28,"dex":16,"con":24},"actions":[{"id":"wolf-bite","name":"Bite","kind":"attack","range":10,"roll":"1d20 + @prof + max(@strMod, @castMod)","amount":"2d10 + 2d6 + max(@strMod, @castMod)","damageType":"piercing + radiant","condition":{"name":"Grappled"},"note":"The 2d6 are radiant. Escape against your essence save DC.","traits":["weapon"],"icon":"fangs"},{"id":"wolf-claw","name":"Claw","kind":"attack","range":10,"roll":"1d20 + @prof + max(@strMod, @castMod)","amount":"2d6 + max(@strMod, @castMod)","damageType":"slashing","note":"You may push the target up to 10 feet. Multiattack is one Bite and two Claws.","traits":["weapon"],"icon":"claw-slashes"},{"id":"wolf-howl","name":"Howl of the Hunted Moon","kind":"save","dc":"@spellDc","save":"wisSave","amount":"6d8","damageType":"psychic","onSave":"half","area":{"shape":"circle","size":120},"condition":{"name":"Frightened","rounds":1,"endsOn":"sourceEnd"},"transientArea":true,"chooseTargets":100,"icon":"wolf-howl","note":"Bonus action. Recharge 5-6."}]}}
 ```
 
 As an action, you transform into the Great Wolf of Selûne, a Huge celestial wolf, for 1 hour, or until you revert as a bonus action. You use the statistics below, but you keep your Intelligence, Wisdom, and Charisma scores, your personality, and your memories.
@@ -702,6 +849,12 @@ damageType: radiant
 onSave: none
 range: 60
 area: cube 5
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
+icon: star-pupil
+traits: ["spell"]
+areaColor: "#c9bdff"
+transientArea: true
+includeSelf: true
 ```
 
 A mote of starlight explodes in a 5-foot cube within 60 feet for 1d8 radiant damage on a failed Charisma save.
@@ -722,6 +875,12 @@ isSpell: true
 isCantrip: false
 author: Kobold Press Expanding Codex
 activation: reaction
+use: effect
+condition: Moonbeam Form 1
+self: true
+iconRole: movement
+icon: ghost
+traits: ["spell"]
 ```
 
 As a reaction when you take damage or are restrained, you become a beam of moonlight for 1 round, immune to nonmagical weapons, passing through tiny openings, and flying 90 feet.
@@ -743,6 +902,13 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: effect
+condition: Fount of Moonlight 100
+self: true
+modifiers: {"resistDamage":["radiant"],"strikeBonus":{"trait":"melee","damage":"2d6"}}
+icon: shining-sword
+traits: ["spell"]
+iconRole: protection
 ```
 
 For up to 10 minutes you resist radiant damage and your melee attacks deal an extra 2d6 radiant damage. As a reaction when hurt, you can blind the attacker on a failed Constitution save.
@@ -763,6 +929,19 @@ isSpell: true
 isCantrip: false
 author: Belzor's Magical Manifesto
 activation: action
+use: save
+save: dexSave
+range: 60
+damage: 2d6
+damageType: radiant
+onSave: half
+area: sphere 5
+layouts: [{"label":"Four motes","kind":"bursts","size":5,"count":4}]
+icon: stars-stack
+traits: ["spell"]
+areaColor: "#c9bdff"
+transientArea: true
+includeSelf: true
 ```
 
 Four motes of starlight float within 60 feet for 1 minute. A creature moving near one sets it off for 2d6 radiant damage on a failed Dexterity save, or half on a success.
@@ -783,6 +962,15 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 4d12
+damageType: radiant
+range: 120
+icon: crown
+sustain: true
+sustainStatus: {"rounds":600,"activation":"bonus action","uses":7}
+traits: ["spell"]
 ```
 
 Seven motes of light orbit you for 1 hour. As a bonus action you hurl one as a ranged spell attack within 120 feet for 4d12 radiant damage.
@@ -804,6 +992,18 @@ isCantrip: false
 author: Kobold Press Deep Magic
 activation: action
 concentration: true
+use: save
+save: wisSave
+range: 90
+onSave: none
+condition: Charmed 10
+area: sphere 60
+chooseTargets: 100
+icon: angel-wings
+traits: ["spell"]
+areaColor: "#c9bdff"
+transientArea: true
+includeSelf: true
 ```
 
 A star in humanoid form, equal to a deva, appears within 90 feet and obeys you for up to 1 minute. Others who see it are charmed on a failed Wisdom save.
@@ -824,6 +1024,16 @@ isSpell: true
 isCantrip: false
 author: Belzor's Magical Manifesto
 activation: action
+use: effect
+damage: 12d12
+damageType: bludgeoning
+range: 500
+area: sphere 100
+icon: meteor-impact
+traits: ["spell"]
+areaColor: "#c9bdff"
+transientArea: true
+includeSelf: true
 ```
 
 A stone moon appears 1,500 feet above a point within 500 feet and falls 500 feet each turn, crushing creatures in its path. Its impact deals 12d12 bludgeoning damage within 100 feet.
@@ -844,6 +1054,19 @@ isSpell: true
 isCantrip: false
 author: Belzor's Magical Manifesto
 activation: action
+use: save
+save: conSave
+damage: 30d8
+damageType: radiant
+onSave: half
+condition: Blinded 1
+area: sphere 60
+icon: sun-radiations
+range: 10000
+includeSelf: true
+traits: ["spell"]
+areaColor: "#c9bdff"
+transientArea: true
 ```
 
 A point of light you can see explodes for 30d8 radiant damage in a 60-foot radius, blinding creatures on a failed Constitution save, or half on a success.
@@ -866,6 +1089,8 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: The range is 300 feet.
+icon: snout
+shell: true
 ```
 
 You have advantage on Wisdom (Perception) checks that rely on smell. You can smell creatures within 120 feet of you: you know the location of any creature you can smell, even if it's invisible or hidden.
@@ -890,6 +1115,10 @@ activation: bonus action
 use: effect
 self: true
 condition: Moonbound Form 600
+toggleCondition: true
+modifiers: {"speedDelta":15}
+icon: werewolf
+iconRole: utility
 ```
 
 As a bonus action, you take the hybrid shape of a wolf for 1 hour, or until you end it (no action required) or are knocked unconscious. Your speed increases by 15 feet, your unarmed strikes become claws and fangs that deal 2d8 slashing or piercing damage, and your carrying capacity and the weight you can push, drag, or lift are doubled.
@@ -908,6 +1137,11 @@ isSpell: false
 isCantrip: false
 author: Selûne
 location: Leatrux
+use: effect
+self: true
+damage: 2 * @level
+tempHp: true
+icon: evil-moon
 ```
 
 When you take a hybrid shape, you gain temporary hit points equal to twice your character level. Whenever you finish a short rest in that shape, you regain them. Any of these temporary hit points that remain disappear when the shape ends.
@@ -932,6 +1166,7 @@ activation: bonus action
 use: effect
 range: 60
 condition: Scented 600
+icon: wolf-trap
 ```
 
 As a bonus action, you take the scent of a creature you can see or smell. For 1 hour, you know the direction and distance to it while it's within 1 mile of you.
@@ -953,10 +1188,19 @@ location: Leatrux
 domain: expansion
 domainText: The range is 300 feet.
 activation: bonus action
+alliesOnly: true
+endsOn: source
+icon: wolf-howl
+areaColor: "#c9bdff"
+includeSelf: true
+iconRole: protection
 use: effect
-self: true
+area: sphere 120
 condition: Selune's Pack 1
 note: You and allies within 120 feet have advantage on saves.
+transientArea: true
+modifiers: {"saveAdvantage":["*"]}
+play: {"confirmArea":true}
 ```
 
 As a bonus action, you howl. You and each ally within 120 feet of you who can hear you have advantage on saving throws until the start of your next turn.
@@ -975,6 +1219,8 @@ isSpell: false
 isCantrip: true
 author: Heliana's Guide to Monster Hunting
 activation: action
+icon: shouting
+shell: true
 ```
 
 A howl carries for 1,000 feet. One creature you're familiar with understands your meaning if it hears it, and can answer the same way.
@@ -995,6 +1241,17 @@ isSpell: true
 isCantrip: false
 author: Kobold Press Deep Magic
 activation: action
+use: save
+save: wisSave
+damage: 7d8
+damageType: psychic
+onSave: none
+area: sphere 60
+chooseTargets: 100
+icon: maze
+traits: ["spell"]
+areaColor: "#c9bdff"
+transientArea: true
 ```
 
 Enemies within 60 feet that fail a Wisdom save believe savage beasts are hunting them in a labyrinth. Each either takes 7d8 psychic damage, or falls prone and is stunned until the end of your next turn.
@@ -1015,6 +1272,17 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: bonus action
+use: save
+save: dexSave
+range: 60
+damage: 2d8
+damageType: radiant
+onSave: half
+condition: Moonfire 1
+endsOn: targetEnd
+upcast: {"dice":"1d8"}
+icon: lunar-wand
+traits: ["spell"]
 ```
 
 A beam of lunar light strikes a creature within 60 feet. On a failed Dexterity save, it takes 2d8 radiant damage, sheds dim light, can't benefit from invisibility until the end of its next turn, and takes 1d8 more radiant damage then (half the initial damage on a success).

@@ -80,10 +80,10 @@ const splitList = value => (value ? value.split(',').map(item => item.trim()).fi
  * How a virtual tabletop resolves the ability (Puzzle Slop reads them from the catalog, scripts/catalog.ts): optional
  * fields beside the tags, written against the table's 5e stat list (`@spellDc`, `dexSave`). See data/cultivation/README.md.
  */
-const STRUCTURED_FIELDS = ['layouts', 'areaColor', 'sustainStatus', 'weaponCast', 'afterHit', 'options', 'scaling', 'durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
+const STRUCTURED_FIELDS = ['play', 'zeroBurst', 'upgrades', 'layouts', 'areaColor', 'sustainStatus', 'weaponCast', 'afterHit', 'options', 'scaling', 'durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
 const TABLE_FIELDS = ['icon', 'iconRole', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self',
-  'range', 'area', 'duration', 'condition', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'turnStartDamage', 'zoneTrigger', 'focusRounds', 'movementTrail', 'sustain', 'slotDice', 'followsUser', 'toggleCondition', 'transientArea', 'essenceCost', 'alliesOnly', 'includeSelf',
-  'shell', 'chooseTargets', 'teleport', 'negateHit', 'tempHpRounds', ...STRUCTURED_FIELDS];
+  'attacks', 'range', 'area', 'duration', 'condition', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'turnStartDamage', 'zoneTrigger', 'focusRounds', 'movementTrail', 'sustain', 'slotDice', 'followsUser', 'toggleCondition', 'transientArea', 'essenceCost', 'alliesOnly', 'includeSelf',
+  'menu', 'halfOnMiss', 'growthDie', 'shell', 'chooseTargets', 'teleport', 'negateHit', 'tempHpRounds', ...STRUCTURED_FIELDS];
 const TABLE_USES = ['attack', 'save', 'effect', 'roll'];
 const AREA_SHAPES = { sphere: 'circle', circle: 'circle', radius: 'circle', cone: 'cone', cube: 'cube', line: 'line' };
 
@@ -91,7 +91,7 @@ function tableOf(metadata) {
   const table = {};
   for (const key of TABLE_FIELDS) if (metadata[key] !== undefined && metadata[key] !== '') table[key] = metadata[key];
   if (!Object.keys(table).length) return undefined;
-  for (const key of ['range', 'duration', 'focusRounds', 'turnStartHeal', 'essenceCost', 'chooseTargets', 'tempHpRounds']) {
+  for (const key of ['attacks', 'range', 'duration', 'focusRounds', 'turnStartHeal', 'essenceCost', 'chooseTargets', 'tempHpRounds']) {
     if (table[key] !== undefined) table[key] = Number(table[key]);
   }
   if (table.area !== undefined) {

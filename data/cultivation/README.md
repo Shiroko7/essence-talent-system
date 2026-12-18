@@ -246,3 +246,19 @@ domainText: Its damage dice are d10s.
 ```
 
 A **Domain Expansion** works everywhere and adds its `domainText` line on the domain; a **restore** is a nerfed technique whose `domainText` gives back its full strength there; the app prints it under the ability with the family's domain label. A **bound** technique works only on the domain. Spells and cantrips never get a domain line. The generator rejects a domain line on a spell or cantrip, a Domain Expansion or restore without text, text without a kind, and anything domain-bound below Grandmaster. Undertow is the first path with domain lines; the design and its modifier catalogue are in [`docs/domain-expansion-design.md`](../../docs/domain-expansion-design.md). Essence left is still stored per path, and each family pool shows the sum, so older saves need no conversion.
+
+### Learned upgrades and combat modifiers
+
+- `upgrades` is a list keyed by `learned` ability ID. Each learned entry adds `radius` feet to a circle, multiplies the base range by `rangeFactor`, or adds `bonusDice` to the main amount. The base values remain valid on their own.
+- `attacks` declares a fixed volley of 2 to 10 attack rolls. Pick one target per attack. A repeated target is allowed.
+- The optional `play` object supplies additional table rules. Use `mobileSave` for a moving start-of-turn save area, `confirmArea` for a range preview before committing, and `protectSave` for reducing damage on a pending save.
+- `link` describes a concentration network with a formula for the recipient limit and learned upgrades to reach, duration and granted actions. `linkedAction` uses that network. `summonGroup` lets a single cast create several separately controlled summons.
+- `phases` names the steps shown on a timed condition. `form` supplies a new HP pool, AC, physical stats and actions. Only the source path and its passives remain available alongside those actions.
+- Use a shared `menu` label to collect independently learned abilities on one button. Each can still have its own `toggleCondition`.
+- `halfOnMiss` halves only the initial attack damage. `zeroBurst` defines a lethal hit save, the blast save, ordered scaling stats, a die, damage type and a radius per step. See Suicide Fuse.
+- On a delayed concentration area, `growthDie` adds one die per caster turn and makes ending concentration detonate the area.
+- A condition may set `appearance` to a game icon, `absent` to hide its bearer from players, `sizeFactor` to change its footprint, or `advantageStats` and `disadvantageStats` for checks and saves. A strike bonus can use `penalty` for a damage die to subtract.
+- `endDamage` contains dice and damageType, with optional perRank scaling. A failed save can set `repeatSave` to start or end and optionally set `repeatDisadvantage`.
+- A condition can set `walkSpeed` in feet, `statSet` (fixed sheet values), `statDelta` (a map from sheet IDs to signed adjustments), or `strikeBonus` with a required attack `trait`, an optional integer `hit` bonus and optional `damage` such as `"1"` or `"2d4"`. Extra dice use the attack's damage type.
+- `incomingAdvantage` and `incomingDisadvantage` match an attack trait or `*` on attacks against the bearer. `saveAdvantage` also accepts `*` for every save and `concentration` for checks to sustain an effect.
+- A timed attack may set `sustainStatus.uses` to 1 through 100. Activation pays once. Each subsequent attack spends one use, hit or miss.

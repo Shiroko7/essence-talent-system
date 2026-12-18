@@ -5,10 +5,26 @@ const count = (value, max = 10000) => Number.isInteger(value) && value > 0 && va
 const list = (items, max = 16) => Array.isArray(items) && items.length > 0 && items.length <= max;
 const words = (items, chars = 40) => list(items) && items.every(word => text(word, chars));
 
+const statChanges = data => data && list(Object.keys(data)) && Object.entries(data).every(([name, value]) =>
+  /^[a-zA-Z]\w{0,23}$/.test(name) && Number.isInteger(value) && Math.abs(value) <= 100);
+
 function validateModifiers(data, fail) {
   const valid = {
     resistDamage: words, immuneDamage: words, vulnerableDamage: words, saveAdvantage: words,
     acBonus: value => Number.isInteger(value) && Math.abs(value) <= 100,
+    incomingAdvantage: value => text(value, 40),
+    incomingDisadvantage: value => text(value, 40),
+    statDelta: statChanges, statSet: statChanges,
+    walkSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
+    absent: value => value === true,
+    appearance: value => text(value, 64) && /^[a-z0-9-]+$/.test(value),
+    sizeFactor: value => Number.isFinite(value) && value >= 0.25 && value <= 4,
+    endDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) && (value.perRank === undefined || value.perRank === true),
+    repeatSave: value => ['start', 'end'].includes(value),
+    repeatDisadvantage: value => value === true,
+    advantageStats: words, disadvantageStats: words,
+    strikeBonus: data => (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
+      && (data.damage === undefined || (typeof data.damage === 'string' && /^[1-9]\d?(?:d(?:4|6|8|10|12|20))?$/.test(data.damage))),
     attackAdvantage: value => text(value, 40),
     onDamage: value => text(value?.type, 40) && text(value.name, 40) && count(value.rounds, 14400)
       && (!value.endsOn || value.endsOn === 'targetEnd') && text(value.attackAdvantage, 40),
@@ -92,8 +108,35 @@ function validateLayouts(table, fail) {
 }
 
 export function validateExtensions(table, fail) {
+  if (table.attacks !== undefined && (table.use !== 'attack' || !count(table.attacks, 10) || table.attacks < 2)) fail('check the volley attack count.');
+  if (table.upgrades !== undefined && (!list(table.upgrades, 12) || table.upgrades.some(upgrade =>
+    !key(upgrade?.learned) || (upgrade.radius !== undefined && (table.area?.shape !== 'circle' || !count(upgrade.radius, 1000)))
+    || (upgrade.rangeFactor !== undefined && (!table.range || !count(upgrade.rangeFactor, 10) || upgrade.rangeFactor < 2))
+    || (upgrade.bonusDice !== undefined && (!table.damage || !/^[1-9]d(4|6|8|10|12|20)$/.test(upgrade.bonusDice)))))) fail('check learned upgrades.');
   if (table.layouts !== undefined) validateLayouts(table, fail);
   const { condition, resource, distanceAmounts, durationFormula } = table;
+  const play = table.play;
+  if (play !== undefined) {
+    if (!play || typeof play !== 'object') fail('play must describe an action.');
+    if (play.link && (!table.condition || !table.chooseTargets || !text(play.link.limit) || !count(play.link.reach) ||
+      !list(play.link.upgrades) || play.link.upgrades.some(u => !key(u.learned) || !count(u.rounds) || !count(u.reach) || !['share','senses'].includes(u.grant)))) fail('invalid link.');
+    if (play.linkedAction && !['share','senses'].includes(play.linkedAction)) fail('unknown linked action.');
+    if (play.mobileSave && (table.use !== 'save' || !table.duration || !table.area)) fail('a moving save zone needs a timed area save.');
+    if (play.confirmArea && !table.area) fail('confirmation requires an area.');
+    if (play.protectSave && (!key(play.protectSave) || !table.damage || !play.confirmArea)) fail('protectSave needs an amount and a confirmed area.');
+    if (play.summonGroup && table.summon?.op !== 'create') fail('group summons need a creation rule.');
+    if (play.phases && (!list(play.phases) || !play.phases.every(p => text(p.name,40) && key(p.icon) && text(p.detail)))) fail('invalid phases.');
+    if (play.form && (!table.self || !table.condition || !text(play.form.ac) || !text(play.form.maxHp) ||
+      !list(play.form.actions) || !play.form.actions.every(a => key(a.id) && text(a.name)))) fail('invalid action form.');
+  }
+  if (table.menu !== undefined && !text(table.menu, 40)) fail('provide a menu label.');
+  if (table.halfOnMiss !== undefined && (table.halfOnMiss !== true || table.use !== 'attack' || !table.damage)) fail('halfOnMiss requires a damaging attack.');
+  const die = value => /^d(4|6|8|10|12|20)$/.test(value);
+  if (table.growthDie !== undefined && (!die(table.growthDie) || table.zoneTrigger !== 'detonate')) fail('growthDie requires a delayed blast.');
+  const burst = table.zeroBurst;
+  if (burst !== undefined && (table.use !== 'attack' || !key(burst?.save) || !key(burst.blastSave) || !text(burst.dc, 64) ||
+    !words(burst.stats) || !die(burst.die) || !text(burst.damageType, 40) || !list(burst.radii) ||
+    !burst.radii.every(n => count(n)) || !count(burst.step))) fail('invalid burst on reaching zero.');
   if (table.zoneTrigger && (!['later', 'again', 'detonate'].includes(table.zoneTrigger) || !table.area || !table.duration || table.use !== 'save')) fail('zoneTrigger requires a timed area save.');
   if (table.focusRounds !== undefined && !count(table.focusRounds, 14400)) fail('check concentration duration.');
   if (table.turnStartDamage !== undefined && (!text(table.turnStartDamage) || !table.area || !table.duration || table.turnStartHeal))
@@ -115,7 +158,8 @@ export function validateExtensions(table, fail) {
       || [reachTrait, excludeTrait].some(t => t !== undefined && !text(t,40))) fail('check weaponCast attack and reach.');
   }
   if (table.sustainStatus) {
-    const { rounds, activation, light } = table.sustainStatus;
+    const { rounds, activation, light, uses } = table.sustainStatus;
+    if (uses !== undefined && !count(uses,100)) fail('check sustained uses.');
     if (!table.sustain || !count(rounds,14400) || !text(activation,40) ||
       (light && (!Array.isArray(light) || light.length !== 2 || !light.every(n => count(n,1000)) || light[0] > light[1])))
       fail('check sustainStatus timing, duration and light radii.');

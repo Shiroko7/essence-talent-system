@@ -157,7 +157,7 @@ export function buildCatalog(site: string) {
         out.payment = { label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)), minimum: 1,
           levels: Array.from({ length: 9 }, (_, i) => ({ detail: (i + 1) + sides, ...(i && { bonusDice: i + sides }) })) }
       }
-      for (const key of ['afterHit', 'weaponCast', 'options', 'sustain', 'sustainStatus', 'movementTrail', 'areaColor', 'scaling', 'zoneTrigger'] as const) {
+      for (const key of ['attacks', 'upgrades', 'afterHit', 'weaponCast', 'options', 'sustain', 'sustainStatus', 'movementTrail', 'areaColor', 'scaling', 'zoneTrigger', 'menu', 'halfOnMiss', 'growthDie', 'zeroBurst', 'play'] as const) {
         if (ability.table?.[key]) out[key] = ability.table[key]
       }
       if (ability.series) out.series = ability.series
