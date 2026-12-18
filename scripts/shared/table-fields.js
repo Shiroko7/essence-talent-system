@@ -68,7 +68,31 @@ function validateSummon(table, fail) {
   }
 }
 
+function validateLayouts(table, fail) {
+  if (!['circle', 'cube'].includes(table.area?.shape) || !table.range || !list(table.layouts, 16))
+    fail('layouts need a ranged circle or cube area and one to sixteen choices.');
+  const dimension = value => Number.isFinite(value) && value > 0 && value <= 1000;
+  const labels = new Set();
+  for (const layout of table.layouts) {
+    if (!text(layout?.label, 50) || labels.has(layout.label)) fail('each layout needs a distinct label.');
+    labels.add(layout.label);
+    const { kind, size, width, height, step, side, color } = layout;
+    if (!['wall', 'ring', 'dome', 'sphere', 'cube', 'cubes', 'bursts'].includes(kind) || !dimension(size)) fail('check layout kind and size.');
+    if ([width, height, step, side].some(value => value !== undefined && !dimension(value))) fail('layout dimensions must be positive and at most 1000 feet.');
+    if (color !== undefined && !/^#[0-9a-f]{6}$/i.test(color)) fail('layout color must be #rrggbb.');
+    const wall = kind === 'wall' || kind === 'ring';
+    if (wall && (!height || !width)) fail('walls and rings need thickness and height.');
+    if (['dome', 'sphere'].includes(kind) && !width) fail('a shell needs a thickness.');
+    if (step !== undefined && (kind !== 'wall' || !Number.isInteger(size / step))) fail('wall length must be a multiple of its panel size.');
+    if (side !== undefined && (!wall || table.zoneTrigger !== 'again')) fail('a damaging side needs a wall or ring with a repeat trigger.');
+    if (kind === 'cubes' || kind === 'bursts') {
+      if (!count(layout.count, 20) || !table.transientArea) fail('multiple shapes need a count and an instantaneous area.');
+    } else if (layout.count !== undefined) fail('only cubes and bursts need a count.');
+  }
+}
+
 export function validateExtensions(table, fail) {
+  if (table.layouts !== undefined) validateLayouts(table, fail);
   const { condition, resource, distanceAmounts, durationFormula } = table;
   if (table.zoneTrigger && (!['later', 'again', 'detonate'].includes(table.zoneTrigger) || !table.area || !table.duration || table.use !== 'save')) fail('zoneTrigger requires a timed area save.');
   if (table.focusRounds !== undefined && !count(table.focusRounds, 14400)) fail('check concentration duration.');

@@ -72,6 +72,7 @@ function actionOf(ability: Ability) {
   if (table.damageType) out.damageType = table.damageType
   if (table.range) out.range = table.range
   if (table.area) out.area = table.area
+  if (table.layouts) out.layouts = table.layouts
   if (table.duration) out.duration = table.duration
   for (const key of ['traits', 'durationFormula', 'turnStartDamage', 'turnStartHeal', 'followsUser', 'toggleCondition', 'transientArea', 'alliesOnly', 'includeSelf', 'chooseTargets',
     'teleport', 'resource', 'negateHit', 'tempHpRounds', 'distanceAmounts', 'summon'] as const) {

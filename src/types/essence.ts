@@ -110,6 +110,18 @@ export interface AbilityTable {
   range?: number;
   /** save, effect: the area it covers, in feet. */
   area?: { shape: 'circle' | 'cone' | 'cube' | 'line'; size: number; width?: number };
+  /** Pick one layout for a ranged area. Lengths and radii are in feet. */
+  layouts?: {
+    label: string;
+    kind: 'wall' | 'ring' | 'dome' | 'sphere' | 'cubes' | 'bursts' | 'cube';
+    size: number;
+    width?: number;
+    height?: number;
+    step?: number;
+    count?: number;
+    side?: number;
+    color?: string;
+  }[];
   /** How many rounds the area stays (none: until the end of the user's turn). */
   duration?: number;
   /** A condition it puts on those it lands on, and for how many rounds. */

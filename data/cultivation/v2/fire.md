@@ -352,11 +352,15 @@ traits: ["spell","explosion"]
 damage: 20d6
 range: 5280
 area: sphere 40
+layouts:
+  - { label: Four impacts, kind: bursts, size: 40, count: 4, color: "#ff7145" }
+includeSelf: true
 transientArea: true
-note: One impact here. Resolve the other three spheres and 20d6 bludgeoning manually. Count overlapping creatures once.
+onSave: half
+note: Place four different centers. Roll 20d6 bludgeoning separately using the same save. Count each creature only once.
 ```
 
-Four meteors strike points within 1 mile. Each hits a 40-foot-radius sphere for 20d6 fire and 20d6 bludgeoning damage on a failed Dexterity save, or half on a success.
+Choose four different points you can see within 1 mile. Each meteor strikes a 40-foot-radius sphere for 20d6 fire and 20d6 bludgeoning damage on a failed Dexterity save, or half on a success. Overlapping spheres affect a creature only once.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#meteor%20swarm_xphb).
 
@@ -491,16 +495,20 @@ save: dexSave
 damageType: fire
 traits: ["spell"]
 damage: 5d8
-area: sphere 120
-chooseTargets: 100
+range: 120
+area: cube 5
+layouts:
+  - { label: Straight wall, kind: wall, size: 60, height: 20, width: 1, side: 10, color: "#ff7145" }
+  - { label: Ring, kind: ring, size: 10, height: 20, width: 1, side: 10, color: "#ff7145" }
 includeSelf: true
-transientArea: true
-focusRounds: 10
+duration: 10
+onSave: half
+zoneTrigger: again
 upcast: {"dice":"1d8"}
-note: Choose only creatures touched by the wall in the reach circle. Draw the wall or ring and handle later crossings and the hot side manually.
+note: Choose the hot side when placing the wall. Trigger damage from the same button on a qualifying entry or turn end. Check line of sight by hand.
 ```
 
-A wall of fire up to 60 feet long rises within 120 feet. When it appears, creatures in the wall make a Dexterity save against 5d8 fire damage, halved on success. Choose the hot side. Entering the wall for the first time on a turn or ending a turn inside it or within 10 feet on that side deals the damage without a save. Add 1d8 per slot level above 4th.
+On a solid surface within 120 feet, raise an opaque wall up to 60 feet long or a ring up to 20 feet in diameter. Both are 20 feet high and 1 foot thick. Concentrate for up to 1 minute. When it appears, creatures in the wall make a Dexterity save against 5d8 fire damage, halved on success. Choose the hot side. Entering the wall for the first time on a turn or ending a turn inside it or within 10 feet on that side deals the damage without a save. Add 1d8 per slot level above 4th.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#wall%20of%20fire_xphb).
 
@@ -550,14 +558,17 @@ save: dexSave
 damageType: fire
 traits: ["spell"]
 damage: 7d10
-area: sphere 150
+range: 150
+area: cube 10
+layouts:
+  - { label: Connected cubes, kind: cubes, size: 10, count: 10, color: "#ff7145" }
 includeSelf: true
-chooseTargets: 100
 transientArea: true
-note: Lay out up to ten connected 10-foot cubes manually. Choose affected creatures once within the reach circle.
+onSave: half
+note: Arrange up to ten 10-foot cubes. Each cube must touch at least one other cube.
 ```
 
-Up to ten 10-foot cubes of fire within 150 feet deal 7d10 fire damage on a failed Dexterity save, or half on a success.
+Arrange up to ten 10-foot cubes of fire within 150 feet, each contiguous with at least one other. Creatures in the area take 7d10 fire damage on a failed Dexterity save, or half on a success.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#fire%20storm_xphb).
 

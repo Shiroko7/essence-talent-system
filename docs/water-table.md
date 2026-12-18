@@ -1,6 +1,6 @@
 # Water at the table
 
-The [Water source](../data/cultivation/v2/water.md) has 47 entries. The catalog publishes **37 actions, one automatic passive and nine manual cards**. An action may automate only a portion of a technique. The checks below identify the portion to verify and what remains with the table. A manual card posts the rules to the Combat log and leaves adjudication to the table. Costs and concentration still apply.
+The [Water source](../data/cultivation/v2/water.md) has 47 entries. The catalog publishes **39 actions, one automatic passive and seven manual cards**. An action may automate only a portion of a technique. The checks below identify the portion to verify and what remains with the table. A manual card posts the rules to the Combat log and leaves adjudication to the table. Costs and concentration still apply.
 
 ## Before playing
 
@@ -43,13 +43,13 @@ Ten spells scale the main roll automatically. For Create or Destroy Water, Bubbl
 | --- | --- |
 | Frostbite | Constitution failure deals 1d6 cold and imposes disadvantage on the next attack tagged `weapon`. **Question** The summary gives no time limit. The effect waits for a matching attack. |
 | Ray of Frost | Hit for 1d8 cold and reduce movement by 10 feet until the caster's next turn. |
-| Shape Water | **Manual card.** Manipulate the chosen 5-foot cube of water. |
+| Shape Water | Place a 5-foot cube within 30 feet. It lasts 600 rounds. The marker represents the affected water. Remove it for instant flow or movement. Track changes and the two-effect limit by hand. |
 | Create or Destroy Water | **Manual card.** Choose the volume or rainfall and resolve water or fog edits. |
 | Rime's Binding Ice | A 30-foot cone deals 3d8 cold, half on a Constitution success. A failure also sets speed to zero. **Question** The summary omits release timing. Remove Frozen by hand. |
 | Water Walk | Pick up to ten willing creatures in 30 feet. Check the 600-round markers. Resolve footing by hand. |
 | Control Water | Place the 100-foot cube for 100 rounds. Choose the actual size and movement mode manually. Ending concentration clears the area. |
 | Cone of Cold | A 60-foot cone deals 8d8 cold, half on Constitution success. Mark frozen statues by hand. |
-| Wall of Water | **Manual card.** Draw the wall, judge crossings and reduce fire or ranged effects. **Question** The summary omits exact penalties and duration. |
+| Wall of Water | Place a 30-foot wall 10 feet tall or a ring 20 feet across and 20 feet tall within 60 feet. Test removal on concentration loss and expiry at 100 rounds. Judge terrain, ranged attacks, fire and freezing by hand. |
 | Water Breathing | Pick up to ten willing creatures in 30 feet and check 14,400-round markers. Adjudicate breathing. |
 | Conjure Ocean | Place a 20-foot cube within 60 feet. The mark shows the initial footprint. **Question** The summary omits duration and crash direction. Track the water and 30-foot displacement manually. |
 | Bubble Lift | **Manual card.** Check weight and raise the object 4 feet. **Question** The summary gives no duration. |
@@ -63,7 +63,7 @@ Ten spells scale the main roll automatically. For Create or Destroy Water, Bubbl
 | Crustacean Form | Check AC 20 and swim speed 40. Check removal on concentration loss. **Question** Blindsight range, claw statistics and duration are unspecified. |
 | Investiture of Ice | Check cold immunity and fire resistance for 100 rounds. Handle icy terrain and the secondary 4d6 cone manually. **Question** The summary lacks the cone's saving throw terms. |
 | Otiluke's Freezing Sphere | A 60-foot burst deals 10d6 cold, half on Constitution success. Check interaction with explosion advantage. |
-| Wall of Ice | Choose only creatures touched by the wall or dome within the 120-foot reach circle. Roll 10d6 cold, half on Dexterity success. At ninth level check 16d6 wall damage. Draw the geometry and track freezing air manually (5d6 plus 1d6 per level above sixth). |
+| Wall of Ice | Within 120 feet place a flat wall in 10-foot panels, a dome or a globe. Roll 10d6 cold on placement, half on Dexterity success. At ninth level check 16d6 wall damage. Flat layouts offer rectangular arrangements of up to ten panels. Adjudicate other arrangements, displacement, breaches and freezing air by hand (5d6 plus 1d6 per level above sixth). |
 | Ice Soldiers | **Manual card.** Place two creatures at seventh level, three at eighth or four at ninth. **Question** Their statistics are missing. |
 | Triumph of Ice | **Manual card.** Judge affected magic and creatures. **Question** Element boundaries and damage are unspecified. |
 | Glacial Cascade | A 30-foot sphere around the user deals 10d8 cold, half on Constitution success. **Question** The caster is excluded. |
