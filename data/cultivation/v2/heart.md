@@ -20,12 +20,7 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: fist
-use: attack
-toHit: 1d20 + @meleeAttack
-damage: 1d4 + @strMod
-damageType: bludgeoning
-range: 5
-traits: ["melee","unarmed","magical"]
+passive: {"strikeBase":{"trait":"unarmed","die":4,"addTrait":"magical"}}
 ```
 
 Your unarmed strikes deal 1d4 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -47,12 +42,13 @@ isCantrip: false
 author: Kelemvor
 location: Leatrux
 activation: attack
-use: effect
 damage: 1d6
 damageType: radiant
-note: The extra damage of your weapon attack, made with advantage, when it hits.
 icon: sword-brandish
-afterHit: {"trait":"weapon"}
+use: attack
+toHit: 1d20 + @meleeAttack
+play: {"strike":{"trait":"weapon","advantage":true,"chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"]}}
+note: Choose a weapon. Roll with advantage and add 1d6 on a hit.
 ```
 
 **Weapon Requirement:** Any weapon.
@@ -78,12 +74,7 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: fist
-use: attack
-toHit: 1d20 + @meleeAttack
-damage: 1d6 + @strMod
-damageType: bludgeoning
-range: 5
-traits: ["melee","unarmed","magical"]
+passive: {"strikeBase":{"trait":"unarmed","die":6,"addTrait":"magical"}}
 ```
 
 Your unarmed strikes deal 1d6 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -105,15 +96,16 @@ isCantrip: false
 author: Kelemvor
 location: Leatrux
 activation: attack
-use: effect
 damage: 2d6
 damageType: radiant
 condition: AC -2 1
-note: The extra damage of your weapon attack when it hits.
 icon: shield-bash
-afterHit: {"trait":"weapon"}
 modifiers: {"acBonus":-2}
 endsOn: sourceEnd
+use: attack
+toHit: 1d20 + @meleeAttack
+play: {"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"]}}
+note: After the first form hits, strike with a weapon for an extra 2d6 and lower AC by 2.
 ```
 
 *Prerequisite: Radiant Vein Blade I*
@@ -141,12 +133,7 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: fist
-use: attack
-toHit: 1d20 + @meleeAttack
-damage: 1d8 + @strMod
-damageType: bludgeoning
-range: 5
-traits: ["melee","unarmed","magical"]
+passive: {"strikeBase":{"trait":"unarmed","die":8,"addTrait":"magical"}}
 ```
 
 Your unarmed strikes deal 1d8 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -174,9 +161,10 @@ damage: 3d8
 damageType: radiant
 onSave: half
 area: cone 15
-note: The primary target saves with disadvantage. On a failure each is pushed 10 feet.
 icon: blade-drag
 transientArea: true
+play: {"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"],"cone":true},"push":{"feet":10}}
+note: Strike with your weapon. Hit or miss, the cone follows the target. It saves with disadvantage.
 ```
 
 *Prerequisite: Radiant Vein Blade II*
@@ -234,12 +222,7 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: fist
-use: attack
-toHit: 1d20 + @meleeAttack
-damage: 1d10 + @strMod
-damageType: bludgeoning
-range: 5
-traits: ["melee","unarmed","magical"]
+passive: {"strikeBase":{"trait":"unarmed","die":10,"addTrait":"magical"}}
 ```
 
 Your unarmed strikes deal 1d10 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -261,12 +244,7 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: fist
-use: attack
-toHit: 1d20 + @meleeAttack
-damage: 1d12 + @strMod
-damageType: bludgeoning
-range: 5
-traits: ["melee","unarmed","magical"]
+passive: {"strikeBase":{"trait":"unarmed","die":12,"addTrait":"magical"}}
 ```
 
 Your unarmed strikes deal 1d12 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -391,9 +369,10 @@ location: Sirius
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack
-range: 30
-note: Move up to 30 feet first. On a hit, roll your weapon's damage.
 icon: sprint
+play: {"strike":{"trait":"piercing","rush":30}}
+range: 35
+note: Choose a piercing weapon and a target. Rush up to 30 feet into reach and strike.
 ```
 
 **Weapon Requirement:** Any melee weapon that deals piercing damage (such as a spear, pike, rapier, shortsword, trident, or dagger).
@@ -502,8 +481,9 @@ location: Phudara / Isle of Whispers
 activation: on hit
 use: save
 save: strSave
-note: After your hit. On a failure it is pushed 10 feet.
 icon: wind-slap
+play: {"push":{"feet":10,"choose":true}}
+note: After your hit, pick the target and click in the push direction. A failed save moves it 10 feet.
 ```
 
 When you hit a creature of your size or smaller, or any creature one size category larger than you, with an attack or spell, you can create a gust of wind that forces the creature to make a Strength saving throw. On a failed save, the creature is pushed 10 feet in any direction you choose.
@@ -639,9 +619,10 @@ location: Sirius
 activation: bonus action
 use: attack
 toHit: 1d20 + @finesseAttack
-note: On a hit, roll your weapon's damage.
 icon: arrow-flights
 range: 80
+play: {"strike":{"trait":"ranged"}}
+note: Choose a ranged weapon after Dash or Disengage.
 ```
 
 **Weapon Requirement:** Any ranged weapon with the Light property (such as a hand crossbow) or a shortbow.
@@ -898,12 +879,11 @@ damage: 8d10
 damageType: cold and bludgeoning
 onSave: half
 condition: Prone
-note: Then one natural weapon attack with advantage dealing an extra 4d8.
 icon: dragon-breath
-area: sphere 10
-duration: 1
-movementTrail: true
-zoneTrigger: later
+play: {"travel":{"fallDice":"2d6","follow":{"trait":"natural","damage":"4d8","types":["thunder","cold"],"name":"Ascending strike"}}}
+area: line 30x20
+transientArea: true
+note: In draconic form, choose a landing point within your speed. Creatures along the path save. Your next natural attack this turn has advantage and adds 4d8 thunder or cold damage.
 ```
 
 **Prerequisite:** Must currently be in a Draconic Form (such as under a dragon transformation, *Dragon Form*, wild shape, or draconic avatar).

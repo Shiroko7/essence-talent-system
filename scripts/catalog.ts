@@ -142,6 +142,8 @@ export function buildCatalog(site: string) {
         text: ability.description, link: `${site}${BASE}paths/${path.id}/#${ability.id}`,
         cost: getTierCost(ability.tier), minLevel,
       }
+      // A second learnable ID shares the same rules and art, without membership in the path.
+      if (ability.isSpell || ability.isCantrip) out.independentId = 'independent_' + ability.id
       // The family, capacity and per-use payment are independent of the activation (a passive may have a reaction).
       const contribution = ability.isActive || ability.isSpell ? getTierCost(ability.tier) : 0
       out.pool = {

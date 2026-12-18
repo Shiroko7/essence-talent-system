@@ -14,7 +14,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 1,
     stages: "replace",
-    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d4 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
+    table: {"icon":"fist","passive":{"strikeBase":{"trait":"unarmed","die":4,"addTrait":"magical"}}},
   },
   {
     id: "heart_initiate_radiant_vein_blade_form_1",
@@ -32,7 +32,7 @@ export const heartAbilities = [
     series: "radiant_vein_blade",
     stage: 1,
     stages: "add",
-    table: {"icon":"sword-brandish","use":"effect","damage":"1d6","damageType":"radiant","note":"The extra damage of your weapon attack, made with advantage, when it hits.","afterHit":{"trait":"weapon"}},
+    table: {"icon":"sword-brandish","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d6","damageType":"radiant","note":"Choose a weapon. Roll with advantage and add 1d6 on a hit.","play":{"strike":{"trait":"weapon","advantage":true,"chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"]}}},
   },
   {
     id: "earth_adept_stone_fist_2",
@@ -49,7 +49,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 2,
     stages: "replace",
-    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d6 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
+    table: {"icon":"fist","passive":{"strikeBase":{"trait":"unarmed","die":6,"addTrait":"magical"}}},
   },
   {
     id: "heart_adept_radiant_vein_blade_form_2",
@@ -67,7 +67,7 @@ export const heartAbilities = [
     series: "radiant_vein_blade",
     stage: 2,
     stages: "add",
-    table: {"icon":"shield-bash","use":"effect","damage":"2d6","damageType":"radiant","condition":{"name":"AC -2","rounds":1,"modifiers":{"acBonus":-2},"endsOn":"sourceEnd"},"note":"The extra damage of your weapon attack when it hits.","afterHit":{"trait":"weapon"}},
+    table: {"icon":"shield-bash","use":"attack","toHit":"1d20 + @meleeAttack","damage":"2d6","damageType":"radiant","condition":{"name":"AC -2","rounds":1,"modifiers":{"acBonus":-2},"endsOn":"sourceEnd"},"note":"After the first form hits, strike with a weapon for an extra 2d6 and lower AC by 2.","play":{"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"]}}},
   },
   {
     id: "earth_master_stone_fist_3",
@@ -84,7 +84,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 3,
     stages: "replace",
-    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d8 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
+    table: {"icon":"fist","passive":{"strikeBase":{"trait":"unarmed","die":8,"addTrait":"magical"}}},
   },
   {
     id: "heart_master_radiant_vein_blade_form_3",
@@ -102,7 +102,7 @@ export const heartAbilities = [
     series: "radiant_vein_blade",
     stage: 3,
     stages: "add",
-    table: {"icon":"blade-drag","use":"save","save":"dexSave","damage":"3d8","damageType":"radiant","onSave":"half","area":{"shape":"cone","size":15},"note":"The primary target saves with disadvantage. On a failure each is pushed 10 feet.","transientArea":true},
+    table: {"icon":"blade-drag","use":"save","save":"dexSave","damage":"3d8","damageType":"radiant","onSave":"half","area":{"shape":"cone","size":15},"note":"Strike with your weapon. Hit or miss, the cone follows the target. It saves with disadvantage.","transientArea":true,"play":{"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"],"cone":true},"push":{"feet":10}}},
   },
   {
     id: "wind_master_sky_piercing_execution",
@@ -134,7 +134,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 4,
     stages: "replace",
-    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d10 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
+    table: {"icon":"fist","passive":{"strikeBase":{"trait":"unarmed","die":10,"addTrait":"magical"}}},
   },
   {
     id: "heart_greatgrandmaster_stone_fist_5",
@@ -151,7 +151,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 5,
     stages: "replace",
-    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d12 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
+    table: {"icon":"fist","passive":{"strikeBase":{"trait":"unarmed","die":12,"addTrait":"magical"}}},
   },
   {
     id: "water_initiate_frozen_insight",
@@ -210,7 +210,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "attack",
     facets: ["spears"],
-    table: {"icon":"sprint","use":"attack","toHit":"1d20 + @meleeAttack","range":30,"note":"Move up to 30 feet first. On a hit, roll your weapon's damage."},
+    table: {"icon":"sprint","use":"attack","toHit":"1d20 + @meleeAttack","range":35,"note":"Choose a piercing weapon and a target. Rush up to 30 feet into reach and strike.","play":{"strike":{"trait":"piercing","rush":30}}},
   },
   {
     id: "heart_initiate_pommel_strike",
@@ -270,7 +270,7 @@ export const heartAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "on hit",
     facets: ["body-mind"],
-    table: {"icon":"wind-slap","use":"save","save":"strSave","note":"After your hit. On a failure it is pushed 10 feet."},
+    table: {"icon":"wind-slap","use":"save","save":"strSave","note":"After your hit, pick the target and click in the push direction. A failed save moves it 10 feet.","play":{"push":{"feet":10,"choose":true}}},
   },
   {
     id: "wind_adept_ascending_dragon_gale",
@@ -346,7 +346,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "bonus action",
     facets: ["ranged"],
-    table: {"icon":"arrow-flights","use":"attack","toHit":"1d20 + @finesseAttack","range":80,"note":"On a hit, roll your weapon's damage."},
+    table: {"icon":"arrow-flights","use":"attack","toHit":"1d20 + @finesseAttack","range":80,"note":"Choose a ranged weapon after Dash or Disengage.","play":{"strike":{"trait":"ranged"}}},
   },
   {
     id: "wind_master_static_slipstream",
@@ -466,7 +466,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "bonus action",
     facets: ["unarmed"],
-    table: {"icon":"dragon-breath","use":"save","save":"strSave","damage":"8d10","damageType":"cold and bludgeoning","onSave":"half","area":{"shape":"circle","size":10},"duration":1,"condition":{"name":"Prone"},"note":"Then one natural weapon attack with advantage dealing an extra 4d8.","zoneTrigger":"later","movementTrail":true},
+    table: {"icon":"dragon-breath","use":"save","save":"strSave","damage":"8d10","damageType":"cold and bludgeoning","onSave":"half","area":{"shape":"line","size":30,"width":20},"condition":{"name":"Prone"},"note":"In draconic form, choose a landing point within your speed. Creatures along the path save. Your next natural attack this turn has advantage and adds 4d8 thunder or cold damage.","transientArea":true,"play":{"travel":{"fallDice":"2d6","follow":{"trait":"natural","damage":"4d8","types":["thunder","cold"],"name":"Ascending strike"}}}},
   },
   {
     id: "lightning_adept_thunderous_speed",

@@ -277,5 +277,25 @@ test('Earth, Wisdom and Heart have complete books and publish their play rules',
   expect(entry('Lost Thought')).toMatchObject({play:{breakFocus:true}})
   expect(entry('Entangling Reach')).toMatchObject({action:{chooseTargets:5},pool:{cost:1},play:{costPerTarget:true}})
   expect(entry('Heart Exchange')).toMatchObject({play:{shareVitals:true}})
-  expect(entry('Stone Fist V')).toMatchObject({action:{kind:'attack',amount:'1d12 + @strMod'}})
+  expect(entry('Stone Fist V')).toMatchObject({kind:'passive',passive:{strikeBase:{trait:'unarmed',die:12}}})
+  expect(entry('Stone Fist V')?.action).toBeUndefined()
+  expect(entry('Borrowed Knowledge')?.options).toHaveLength(18)
+  expect(entry('Rush Attack')).toMatchObject({play:{strike:{rush:30}}})
+  expect(entry('Gale Force Strike')).toMatchObject({play:{push:{feet:10,choose:true}}})
+  expect(entry('Azure Dragon Ascending the Waves')).toMatchObject({action:{area:{shape:'line',width:20}},play:{travel:{fallDice:'2d6',follow:{types:['thunder','cold']}}}})
+  expect(entry('Radiant Vein Blade I: Twin Strike of Conviction')?.afterHit).toBeUndefined()
+})
+
+test('only spells and cantrips offer a distinct, stable independent learning ID', () => {
+  const ids = new Set(catalog.abilities.map(item => item.id))
+  for (const item of catalog.abilities) {
+    if (item.kind !== 'spell' && item.kind !== 'cantrip') {
+      expect(item.independentId).toBeUndefined()
+      continue
+    }
+    expect(item.independentId).toBe('independent_' + item.id)
+    expect(String(item.independentId).length).toBeLessThanOrEqual(64)
+    expect(ids.has(item.independentId)).toBe(false)
+    ids.add(item.independentId)
+  }
 })

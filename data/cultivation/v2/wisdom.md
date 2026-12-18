@@ -592,7 +592,9 @@ icon: bookmark
 use: effect
 self: true
 condition: Borrowed Knowledge 600
-note: Choose one skill.
+play: {"training":true}
+options: [{"name":"Acrobatics","modifiers":{"statDelta":{"acrobaticsProf":1}}},{"name":"Animal Handling","modifiers":{"statDelta":{"animalHandlingProf":1}}},{"name":"Arcana","modifiers":{"statDelta":{"arcanaProf":1}}},{"name":"Athletics","modifiers":{"statDelta":{"athleticsProf":1}}},{"name":"Deception","modifiers":{"statDelta":{"deceptionProf":1}}},{"name":"History","modifiers":{"statDelta":{"historyProf":1}}},{"name":"Insight","modifiers":{"statDelta":{"insightProf":1}}},{"name":"Intimidation","modifiers":{"statDelta":{"intimidationProf":1}}},{"name":"Investigation","modifiers":{"statDelta":{"investigationProf":1}}},{"name":"Medicine","modifiers":{"statDelta":{"medicineProf":1}}},{"name":"Nature","modifiers":{"statDelta":{"natureProf":1}}},{"name":"Perception","modifiers":{"statDelta":{"perceptionProf":1}}},{"name":"Performance","modifiers":{"statDelta":{"performanceProf":1}}},{"name":"Persuasion","modifiers":{"statDelta":{"persuasionProf":1}}},{"name":"Religion","modifiers":{"statDelta":{"religionProf":1}}},{"name":"Sleight of Hand","modifiers":{"statDelta":{"sleightOfHandProf":1}}},{"name":"Stealth","modifiers":{"statDelta":{"stealthProf":1}}},{"name":"Survival","modifiers":{"statDelta":{"survivalProf":1}}}]
+note: Choose a skill you lack. Gain proficiency for 1 hour. Casting again replaces the previous choice.
 ```
 
 Spirits of the past lend you proficiency in one skill for 1 hour.
