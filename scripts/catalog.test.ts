@@ -79,7 +79,10 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
 test('ranged layouts use real dimensions and apply the same cast to every affected creature', () => {
   const byName = (name: string) => catalog.abilities.find(entry => entry.name === name)!
   const layouts = catalog.abilities.filter(entry => entry.action?.layouts)
-  expect(layouts).toHaveLength(6)
+  expect(layouts).toHaveLength(13)
+  expect(byName('Field of Stars').action).toMatchObject({layouts:[{kind:'bursts',size:5,count:4}]})
+  expect(byName('Sulfurous Squall').action).toMatchObject({layouts:[{kind:'cubes',size:10,count:10}]})
+  expect(byName('Forcecage').action).toMatchObject({layouts:[{kind:'cube',size:20},{kind:'cube',size:10}]})
   for (const entry of layouts) {
     expect(entry.action).not.toHaveProperty('chooseTargets')
     expect(entry.action).toMatchObject({ includeSelf: true })
@@ -220,4 +223,37 @@ test('invalid nested fields fail generation', () => {
     { durationFormula: '@groupMax' }, { area: {}, chooseTargets: 101 }, { tempHpRounds: 600 },
     { use: 'attack', damage: '1d6', distanceAmounts: [{ range: 20, amount: '2d6' }, { range: 10, amount: '3d6' }] },
   ]) expect(() => validateExtensions(invalid, fail)).toThrow()
+})
+
+test('Alchemy, Metal and Lunar publish all stages with an action or explicit manual card', () => {
+  for (const [group, count] of [['alchemy',80],['metal',35],['lunar',44]] as const) {
+    const entries = catalog.abilities.filter(item => item.group === group)
+    expect(entries).toHaveLength(count)
+    expect(entries.every(item => item.icon && (item.art || item.iconColor))).toBeTrue()
+    expect(entries.every(item => !!item.action !== !!item.shell)).toBeTrue()
+    for (const item of entries) {
+      for (const upgrade of item.upgrades as {learned:string}[] ?? []) {
+        expect(entries.some(other => other.id === upgrade.learned)).toBeTrue()
+      }
+    }
+  }
+  const entry = (id: string) => catalog.abilities.find(a => a.id === id)
+  expect(entry('acid_initiate_caustic_bomb')).toMatchObject({ action: { amount:'4d6',range:30 }, upgrades:[
+    {radius:10}, {rangeFactor:2}, {bonusDice:'1d6'},
+  ] })
+  expect(entry('poison_adept_enhanced_mutagen')).toMatchObject({
+    action:{condition:{modifiers:{statDelta:{str:2,int:-2}}}},
+  })
+  expect(entry('metal_adept_enhanced_armor')?.options).toHaveLength(13)
+  expect(entry('wind_master_essence_waning_moon_sabers')).toMatchObject({attacks:3,action:{save:'conSave'}})
+  expect(entry('v2_sun_crown_of_stars')).toMatchObject({sustain:true,sustainStatus:{uses:7,rounds:600}})
+  expect(entry('v2_lunar_supernova')).toMatchObject({action:{amount:'30d8'}})
+})
+
+test('reject invalid learned upgrades, volleys and strike modifiers', () => {
+  const fail = (error: string) => { throw new Error(error) }
+  for (const table of [{attacks:3,use:'save'},{upgrades:[{learned:'a',radius:10}]},
+    {passive:{strikeBonus:{trait:'weapon',damage:'0d3'}}},{passive:{statDelta:{focus:101}}}]) {
+    expect(() => validateExtensions(table,fail)).toThrow()
+  }
 })

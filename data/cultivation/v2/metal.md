@@ -14,6 +14,8 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: anvil-impact
+shell: true
 ```
 
 You gain proficiency with smith's tools.
@@ -32,10 +34,10 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: bonus action
-icon: magnet
 use: save
 save: strSave
 range: 60
+icon: magnet
 ```
 
 As a bonus action, you can pull or push a metal object weighing up to 10 pounds within 60 feet, moving it up to 10 feet toward or away from you:
@@ -56,6 +58,11 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: action
+use: effect
+area: sphere 30
+duration: 1
+icon: radar-sweep
+areaColor: "#8bb7ce"
 ```
 
 You can detect the presence of metal within 30 feet of you. You sense the type and general location of metal objects, including hidden compartments or concealed weapons.
@@ -77,6 +84,9 @@ activation: bonus action
 use: effect
 self: true
 condition: Keen Edge (+1) 600
+modifiers: {"strikeBonus":{"trait":"weapon","hit":1,"damage":"1"}}
+icon: sword-brandish
+iconRole: utility
 ```
 
 As a bonus action, you can temporarily sharpen a weapon or ammunition, granting it a +1 bonus to attack and damage rolls for the next hour.
@@ -95,6 +105,8 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
+icon: magnet-blast
+shell: true
 ```
 
 As a reaction, you can magnetically attract a metal weapon you can see within 30 feet of you to your hand, provided it's not being worn or carried by another creature.
@@ -113,12 +125,16 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: on hit
-icon: ringing-bell
 use: save
 save: conSave
 range: 5
 area: sphere 10
 condition: Deafened 1
+endsOn: targetEnd
+icon: ringing-bell
+areaColor: "#8bb7ce"
+transientArea: true
+includeSelf: true
 ```
 
 When you strike a metallic object with a melee weapon, you can create a ringing sound that echoes in a 10-foot radius. Creatures in the area must succeed on a Constitution saving throw or be deafened until the end of their next turn.
@@ -140,6 +156,7 @@ use: effect
 self: true
 condition: Loom of the Bronze Conduit 100
 note: Linked creatures speak telepathically.
+icon: linked-rings
 ```
 
 As an action, you weave a Loom: bronze threads that tie you to willing creatures within 30 feet whose names you know, up to a number equal to your proficiency bonus. You and they are the linked creatures. For up to 10 minutes, every linked creature can speak telepathically with any other linked creature. A creature that understands no language can't use the telepathy.
@@ -168,6 +185,8 @@ use: effect
 self: true
 condition: Enhanced Armor 600
 note: Resistance to the damage type you chose while you wear armor.
+options: [{"name":"Acid","modifiers":{"resistDamage":["acid"]}},{"name":"Bludgeoning","modifiers":{"resistDamage":["bludgeoning"]}},{"name":"Cold","modifiers":{"resistDamage":["cold"]}},{"name":"Fire","modifiers":{"resistDamage":["fire"]}},{"name":"Force","modifiers":{"resistDamage":["force"]}},{"name":"Lightning","modifiers":{"resistDamage":["lightning"]}},{"name":"Necrotic","modifiers":{"resistDamage":["necrotic"]}},{"name":"Piercing","modifiers":{"resistDamage":["piercing"]}},{"name":"Poison","modifiers":{"resistDamage":["poison"]}},{"name":"Psychic","modifiers":{"resistDamage":["psychic"]}},{"name":"Radiant","modifiers":{"resistDamage":["radiant"]}},{"name":"Slashing","modifiers":{"resistDamage":["slashing"]}},{"name":"Thunder","modifiers":{"resistDamage":["thunder"]}}]
+icon: shield-reflect
 ```
 
 You can spend 10 minutes to reinforce any armor. For the next hour, you gain resistance to one type of damage (chosen when you use this ability) while wearing armor.
@@ -188,6 +207,7 @@ location: Phudara / Isle of Whispers
 activation: reaction
 use: roll
 toHit: 1d10 + @conMod
+icon: shield-bash
 ```
 
 As a reaction when you are hit by an attack, you can create a magnetic field that reduces the damage by 1d10 + your Constitution modifier. If the attacker is wielding a metal weapon, they must make a Strength saving throw or be disarmed.
@@ -212,6 +232,9 @@ damage: 7d6
 damageType: slashing
 onSave: half
 area: sphere 30
+icon: whirlwind
+areaColor: "#8bb7ce"
+transientArea: true
 ```
 
 As an action, you can create a whirlwind of metallic shards in a 30-foot radius around you. Each creature within the area must make a Dexterity saving throw, taking 7d6 slashing damage on a failed save, or half as much damage on a successful one.
@@ -236,6 +259,9 @@ tempHp: true
 self: true
 condition: Gem Cocoon
 note: Speed 0, no actions or reactions while the temporary hit points last.
+modifiers: {"speedCap":0}
+icon: crystal-growth
+iconRole: utility
 ```
 
 As an action, you lock yourself into an immovable, crystalline gem-like shell, gaining temporary hit points equal to 10 × your proficiency bonus + 10. While you possess any of these temporary hit points, your speed is 0, you cannot move or be moved by external forces, and you cannot take actions or reactions. You can dismiss this ability at will on your turn (no action required), losing any remaining temporary hit points. When this ability ends or when the temporary hit points are reduced to 0, you immediately regain normal movement and actions.
@@ -257,6 +283,7 @@ activation: bonus action
 use: effect
 self: true
 condition: Shared Senses 1
+icon: sound-waves
 ```
 
 Any linked creature can use a bonus action to see and hear through another linked creature's senses until the start of its next turn, and it gains any special senses that creature has.
@@ -285,6 +312,9 @@ onSave: half
 range: 60
 condition: Restrained
 note: 2d8 for each karmic debt you discern (up to 18d8); roll the rest by hand. You gain the damage dealt as temporary hit points.
+modifiers: {"speedCap":0}
+icon: scales
+iconRole: control
 ```
 
 As an action, target a creature within 60 feet to make a Charisma saving throw. The creature takes 2d8 force damage per karmic debt you discern (up to a maximum of 18d8):
@@ -312,6 +342,7 @@ damage: 10 * @prof + 10
 tempHp: true
 range: 5
 note: Resistance to all damage while it has them.
+icon: turtle-shell
 ```
 
 As an action, you touch a construct, object, structure, or magical wall or barrier (such as a door, vehicle, fortification, or a wall or barrier created by a spell). The target gains temporary hit points equal to 10 × your proficiency bonus + 10. While the target possesses any of these temporary hit points, it gains resistance to all damage.
@@ -328,6 +359,8 @@ isPassive: false
 isSpell: false
 isCantrip: false
 activation: reaction
+icon: breaking-chain
+shell: true
 ```
 
 When a linked creature takes damage, any linked creature can use its reaction to share the burden. Every other linked creature chooses whether to join, and the damage is divided equally between the creature that took it and every creature that joined, rounded down.
@@ -354,6 +387,8 @@ concentration: true
 use: effect
 self: true
 condition: Blade Ward 10
+icon: shield
+traits: ["spell"]
 ```
 
 For up to 1 minute, attackers subtract 1d4 from attack rolls against you.
@@ -378,6 +413,11 @@ damage: 1d6
 damageType: force
 onSave: none
 area: sphere 5
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d6"}
+icon: sword-slice
+traits: ["spell"]
+areaColor: "#8bb7ce"
+transientArea: true
 ```
 
 Spectral blades sweep around you. Each other creature within 5 feet takes 1d6 force damage on a failed Dexterity save.
@@ -397,6 +437,14 @@ isSpell: true
 isCantrip: false
 author: Deep Magic (01-20)
 activation: action
+use: effect
+range: 60
+damage: 1d10
+damageType: bludgeoning
+icon: ring
+save: strSave
+condition: Push 5 ft 1
+traits: ["spell"]
 ```
 
 Two metal rings orbit you. When you hit a creature within 60 feet with an attack, you can launch a ring at it for 1d10 bludgeoning damage, pushing it 5 feet on a failed Strength save.
@@ -416,6 +464,17 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: effect
+range: 60
+area: cube 5
+duration: 10
+damage: 4d4
+damageType: slashing
+turnStartDamage: 4d4
+icon: dagger-rose
+traits: ["spell"]
+areaColor: "#8bb7ce"
+includeSelf: true
 ```
 
 Spinning daggers fill a 5-foot cube within 60 feet, dealing 4d4 slashing damage to creatures in it or entering it.
@@ -435,6 +494,14 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: effect
+range: 60
+damage: 2d8
+damageType: fire
+focusRounds: 10
+upcast: {"dice":"1d8"}
+icon: sword-smithing
+traits: ["spell"]
 ```
 
 A metal object within 60 feet glows red-hot, dealing 2d8 fire damage to whoever touches it. You can repeat the damage as a bonus action.
@@ -454,6 +521,19 @@ isSpell: true
 isCantrip: false
 author: Belzor's Magical Manifesto
 activation: action
+use: save
+save: dexSave
+damage: 6d8
+damageType: piercing
+onSave: half
+condition: Impaled 1
+modifiers: {"speedCap":0}
+area: sphere 20
+icon: spikes
+traits: ["spell"]
+areaColor: "#8bb7ce"
+transientArea: true
+iconRole: control
 ```
 
 Iron spikes impale creatures within 20 feet of you for 6d8 piercing damage and stop their movement on a failed Dexterity save, or half damage on a success. The spikes hurt anyone moving through them until your next turn.
@@ -473,6 +553,14 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: effect
+condition: Animated 10
+chooseTargets: 10
+area: sphere 120
+icon: robot-golem
+traits: ["spell"]
+areaColor: "#8bb7ce"
+transientArea: true
 ```
 
 Up to ten nonmagical objects within 120 feet come to life and fight for you for up to 1 minute.
@@ -492,6 +580,20 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: save
+save: dexSave
+range: 90
+damage: 6d10
+damageType: slashing
+onSave: half
+area: sphere 10
+duration: 100
+zoneTrigger: later
+layouts: [{"label":"Wall","kind":"wall","size":100,"height":20,"width":5},{"label":"Ring","kind":"ring","size":30,"width":5,"height":20}]
+icon: blade-drag
+traits: ["spell"]
+areaColor: "#8bb7ce"
+includeSelf: true
 ```
 
 A wall of whirling blades up to 100 feet long rises within 90 feet. Creatures entering it take 6d10 slashing damage on a failed Dexterity save.
@@ -511,6 +613,15 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 4d12 + @castMod
+damageType: force
+range: 90
+sustain: true
+focusRounds: 10
+icon: broadsword
+traits: ["spell"]
 ```
 
 A spectral sword within 90 feet attacks for 4d12 + your spellcasting modifier force damage, and again as a bonus action each turn.
@@ -531,6 +642,13 @@ isCantrip: false
 author: D&D 5e (PHB)
 activation: bonus action
 concentration: true
+use: effect
+condition: Magic Weapon 600
+range: 5
+modifiers: {"strikeBonus":{"trait":"weapon","hit":1,"damage":"1"}}
+icon: rune-sword
+traits: ["spell"]
+iconRole: utility
 ```
 
 A nonmagical weapon you touch becomes magic, with +1 to attack and damage rolls for 1 hour.
@@ -555,6 +673,13 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: effect
+condition: Elemental Weapon 600
+range: 5
+modifiers: {"strikeBonus":{"trait":"weapon","hit":1,"damage":"1d4"}}
+icon: lightning-bow
+traits: ["spell"]
+iconRole: utility
 ```
 
 A weapon you touch gains +1 to attack rolls and an extra 1d4 damage of an element you choose for up to 1 hour.
@@ -574,6 +699,11 @@ isSpell: true
 isCantrip: false
 author: Grim Hollow Player's Guide
 activation: bonus action
+use: effect
+condition: Enspelled Armament
+self: true
+icon: energy-sword
+traits: ["spell"]
 ```
 
 A weapon of energy appears in your hands. You're proficient with it and use your spellcasting modifier for its attacks.
@@ -593,6 +723,13 @@ isSpell: true
 isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 2d12
+damageType: bludgeoning
+range: 30
+icon: stone-pile
+traits: ["spell"]
 ```
 
 A pillar of stone or wood hits a creature within 30 feet for 2d12 bludgeoning damage on a ranged spell attack and pushes it 10 feet.
@@ -613,6 +750,15 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: effect
+range: 120
+area: sphere 10
+duration: 100
+layouts: [{"label":"Wall","kind":"wall","size":100,"height":10,"width":1,"step":10},{"label":"Dome","kind":"dome","size":10,"width":1},{"label":"Sphere","kind":"sphere","size":10,"width":1}]
+icon: defensive-wall
+traits: ["spell"]
+areaColor: "#8bb7ce"
+includeSelf: true
 ```
 
 An invisible, indestructible wall of force appears within 120 feet for up to 10 minutes.
@@ -633,6 +779,16 @@ isCantrip: false
 author: D&D 5e (TCE)
 activation: bonus action
 concentration: true
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 4d12
+damageType: force
+range: 60
+attacks: 2
+sustain: true
+focusRounds: 10
+icon: sword-break
+traits: ["spell"]
 ```
 
 A rift-blade within 60 feet makes two melee spell attacks a turn for 4d12 force damage each, critting on 18 or higher.
@@ -651,6 +807,15 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
+use: save
+save: wisSave
+range: 30
+onSave: none
+condition: Imprisoned
+modifiers: {"speedCap":0}
+icon: padlock
+traits: ["spell"]
+iconRole: control
 ```
 
 A creature within 30 feet that fails a Wisdom save is imprisoned by a method you choose, such as burial or sleep, until a condition you name is met.
@@ -670,6 +835,14 @@ isSpell: true
 isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
+use: effect
+range: 60
+area: sphere 20
+duration: 1
+icon: empty-metal-bucket
+traits: ["spell"]
+areaColor: "#8bb7ce"
+includeSelf: true
 ```
 
 An iron pot within 60 feet sucks in loose objects up to 10 pounds within 20 feet, then pulls creatures toward it.
@@ -690,6 +863,15 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: effect
+range: 100
+area: cube 20
+duration: 600
+layouts: [{"label":"Cage","kind":"cube","size":20},{"label":"Box","kind":"cube","size":10}]
+icon: cage
+traits: ["spell"]
+areaColor: "#8bb7ce"
+includeSelf: true
 ```
 
 An invisible cube of force traps creatures within 100 feet for 1 hour. It can't be dispelled.
@@ -710,6 +892,13 @@ isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: action
 concentration: true
+use: effect
+condition: Iron Body 10
+range: 5
+modifiers: {"resistDamage":["bludgeoning","fire","piercing","slashing"],"immuneDamage":["poison"]}
+icon: metal-scales
+traits: ["spell"]
+iconRole: protection
 ```
 
 A willing creature you touch turns to living metal: resistance to bludgeoning, fire, piercing and slashing damage and immunity to poison, paralysis and petrification.
@@ -729,6 +918,22 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+use: save
+save: dexSave
+range: 90
+damage: 5d6
+damageType: force
+onSave: half
+condition: Restrained 1
+endsOn: sourceEnd
+modifiers: {"speedCap":0}
+area: sphere 20
+icon: crossed-chains
+traits: ["spell"]
+areaColor: "#8bb7ce"
+transientArea: true
+includeSelf: true
+iconRole: control
 ```
 
 A sigil erupts in a 20-foot-radius sphere within 90 feet. Creatures that fail a Dexterity save take 5d6 force damage, are pulled 10 feet toward its center, and are restrained until the end of your next turn; on a success, they take half damage and lose 10 feet of speed.

@@ -143,8 +143,10 @@ export interface AbilityTable {
   focusRounds?: number;
   afterHit?: { trait: string; adjacent?: boolean };
   options?: { name: string; modifiers: TableModifiers }[];
+  attacks?: number;
+  upgrades?: { learned: string; radius?: number; rangeFactor?: number; bonusDice?: string }[];
   sustain?: true;
-  sustainStatus?: { rounds: number; activation: string; light?: [number, number] };
+  sustainStatus?: { uses?: number; rounds: number; activation: string; light?: [number, number] };
   weaponCast?: { trait: string; reach: number; reachTrait?: string; excludeTrait?: string };
   movementTrail?: true;
   areaColor?: string;
@@ -168,6 +170,12 @@ export interface AbilityTable {
 }
 
 export interface TableModifiers {
+  statSet?: Record<string, number>;
+  walkSpeed?: number;
+  statDelta?: Record<string, number>;
+  strikeBonus?: { trait: string; hit?: number; damage?: string };
+  incomingAdvantage?: string;
+  incomingDisadvantage?: string;
   resistDamage?: string[];
   immuneDamage?: string[];
   vulnerableDamage?: string[];
