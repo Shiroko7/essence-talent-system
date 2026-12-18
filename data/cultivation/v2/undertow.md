@@ -42,8 +42,11 @@ author: Yhal'etsu
 location: Sirius / Forbidden Sea
 domain: expansion
 domainText: It works out of water too.
-shell: true
 icon: water-splash
+use: effect
+self: true
+condition: Dash 1
+modifiers: {"speedFactor":2}
 ```
 
 While you're underwater, you can take the Dash action as a bonus action.
@@ -63,8 +66,13 @@ author: Yhal'etsu
 location: Sirius / Forbidden Sea
 domain: expansion
 domainText: Both ranges double.
-shell: true
 icon: awareness
+use: effect
+self: true
+condition: Pressure Sense
+modifiers: {"sightFeet":10}
+options: [{"name":"In air","modifiers":{"sightFeet":10}},{"name":"In water or ink","modifiers":{"sightFeet":30}}]
+note: Choose the environment. The DM identifies hidden movement.
 ```
 
 You feel moving things by the pressure they push ahead of them. You have blindsight out to 10 feet, or 30 feet while you're in water or ink.
@@ -820,6 +828,7 @@ range: 120
 summon: {"op":"create","key":"leviathan","name":"Leviathan Avatar","rounds":600,"max":1,"ac":"16","maxHp":"80","speed":"60","attacks":[{"id":"strike","name":"Strike","range":15,"roll":"1d20 + @spellAttack","amount":"3d10 + 6","damageType":"bludgeoning"}]}
 note: Practice stat block. Adjust the summoned token for the form you choose.
 icon: sea-serpent
+play: {"summonIcon":"sea-serpent"}
 ```
 
 A leviathan spirit appears in water within 120 feet and fights for you, acting right after your turn.

@@ -458,8 +458,11 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
-shell: true
 icon: whirlwind
+use: effect
+range: 5280
+condition: Whispering Winds 1
+note: Choose the recipient. Exchange the message at the table.
 ```
 
 You can use your action to send a message carried by the wind to any creature within 1 mile of you. The message is heard as a whisper by the intended recipient. This ability allows for secret communications or covert information exchange.
@@ -482,6 +485,7 @@ toHit: 1d20 + @perception
 play: {"rollAdvantage":true}
 note: For sounds within 300 feet.
 icon: earbuds
+range: 300
 ```
 
 You can accurately determine the source and direction of any sound within 300 feet of you. This ability can be used to track creatures or detect hidden enemies. It provides you advantage on Wisdom (Perception) checks related to sound.
@@ -657,8 +661,11 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB)
 activation: action
-shell: true
 icon: conversation
+use: effect
+range: 120
+condition: Message 1
+note: Choose the recipient. Exchange the message at the table.
 ```
 
 You whisper a message to a creature within 120 feet, and only it hears you and can whisper back.
@@ -764,8 +771,11 @@ isSpell: false
 isCantrip: false
 author: Faelara Rest of the Lluvia Tribe
 location: Phudara / Isle of Whispers
-shell: true
 icon: arrow-flights
+use: roll
+toHit: 1d20
+resource: {"label":"Spell slot","minimum":1,"stats":["slots1","slots2","slots3","slots4","slots5","slots6","slots7","slots8","slots9"]}
+play: {"interaction":{"kind":"reroll"}}
 ```
 
 When you miss with a ranged attack roll (including spell attacks), you can use your reaction and expend a spell slot of 1st level or higher to reroll the attack. You must use the new roll, and the spell slot is expended regardless of the outcome.
@@ -1194,11 +1204,10 @@ save: dexSave
 damage: 30d12 + 10d12
 damageType: lightning
 range: 1000
-area: sphere 1000
-chooseTargets: 10
-transientArea: true
-note: Select the primary and up to nine leaps. Ten dice are thunder. Correct resistance manually.
 icon: lightning-storm
+play: {"bounces":{"count":9,"range":1000},"secondDamage":{"lastDice":10,"type":"thunder","ignoreResistance":true}}
+onSave: none
+note: Choose the primary and up to nine more targets. The last ten dice are thunder. Ignore resistance.
 ```
 
 A primordial bolt hits a creature within 1,000 feet for 30d12 lightning and 10d12 thunder damage on a failed Dexterity save, then chains to up to nine more. It ignores resistance.

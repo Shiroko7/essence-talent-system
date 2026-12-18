@@ -27,7 +27,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "Difficult terrain doesn't slow you in combat either.",
     facets: ["travel"],
-    table: {"icon":"stone-path","shell":true},
+    table: {"icon":"stone-path","use":"effect","range":5,"condition":{"name":"Wanderer's Road"},"note":"Choose your mount or vehicle. Apply travel and divination rules at the table.","play":{"interaction":{"kind":"piece"}}},
   },
   {
     id: "navigation_initiate_steady_hand",
@@ -41,7 +41,7 @@ export const navigationAbilities = [
     author: "Selûne",
     location: "Leatrux",
     facets: ["vehicles"],
-    table: {"icon":"ship-wheel","shell":true},
+    table: {"icon":"ship-wheel","use":"roll","toHit":"1d20 + @strMod + @prof","note":"Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.","options":[{"name":"Land vehicle - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Land vehicle - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Land vehicle - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Land vehicle - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Land vehicle - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Land vehicle - CHA","roll":"1d20 + @chaMod + @prof","advantage":false},{"name":"Water vehicle - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Water vehicle - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Water vehicle - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Water vehicle - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Water vehicle - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Water vehicle - CHA","roll":"1d20 + @chaMod + @prof","advantage":false},{"name":"Air vehicle - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Air vehicle - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Air vehicle - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Air vehicle - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Air vehicle - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Air vehicle - CHA","roll":"1d20 + @chaMod + @prof","advantage":false},{"name":"Underground vehicle - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Underground vehicle - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Underground vehicle - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Underground vehicle - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Underground vehicle - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Underground vehicle - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}],"passive":{"checkMinimum":{"LandvehicleProf":1,"WatervehicleProf":1,"AirvehicleProf":1,"UndergroundvehicleProf":1}}},
   },
   {
     id: "lightning_initiate_storm_navigator",
@@ -57,7 +57,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "The advantage applies in any weather.",
     facets: ["wayfinding"],
-    table: {"icon":"windsock","shell":true},
+    table: {"icon":"windsock","use":"roll","toHit":"1d20 + @survival","note":"Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.","options":[{"name":"Survival in a storm","roll":"1d20 + @survival","advantage":true},{"name":"Navigator - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Navigator - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Navigator - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Navigator - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Navigator - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Navigator - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}],"passive":{"checkMinimum":{"NavigatorProf":1}}},
   },
   {
     id: "navigation_initiate_zenith_mark",
@@ -154,7 +154,7 @@ export const navigationAbilities = [
     author: "Selûne",
     location: "Leatrux",
     facets: ["vehicles"],
-    table: {"icon":"sun-cloud","shell":true},
+    table: {"icon":"sun-cloud","use":"effect","range":5,"condition":{"name":"Clouded Stars"},"note":"Choose your mount or vehicle. Apply travel and divination rules at the table.","play":{"interaction":{"kind":"piece"}}},
   },
   {
     id: "navigation_adept_safest_course",

@@ -195,7 +195,7 @@ export const heartAbilities = [
     author: "Bingsan Mun Sect",
     location: "Sirius",
     facets: ["unarmed"],
-    table: {"icon":"linked-rings","shell":true},
+    table: {"icon":"linked-rings","use":"effect","self":true,"condition":{"name":"Grapple bonus"},"play":{"interaction":{"kind":"counter"}},"options":[{"name":"Reset","modifiers":{"statDelta":{"strSave":0,"dexSave":0,"conSave":0,"intSave":0,"wisSave":0,"chaSave":0}}},{"name":"+1","modifiers":{"statDelta":{"strSave":1,"dexSave":1,"conSave":1,"intSave":1,"wisSave":1,"chaSave":1}}},{"name":"+2","modifiers":{"statDelta":{"strSave":2,"dexSave":2,"conSave":2,"intSave":2,"wisSave":2,"chaSave":2}}},{"name":"+3","modifiers":{"statDelta":{"strSave":3,"dexSave":3,"conSave":3,"intSave":3,"wisSave":3,"chaSave":3}}},{"name":"+4","modifiers":{"statDelta":{"strSave":4,"dexSave":4,"conSave":4,"intSave":4,"wisSave":4,"chaSave":4}}},{"name":"+5","modifiers":{"statDelta":{"strSave":5,"dexSave":5,"conSave":5,"intSave":5,"wisSave":5,"chaSave":5}}},{"name":"+6","modifiers":{"statDelta":{"strSave":6,"dexSave":6,"conSave":6,"intSave":6,"wisSave":6,"chaSave":6}}},{"name":"+7","modifiers":{"statDelta":{"strSave":7,"dexSave":7,"conSave":7,"intSave":7,"wisSave":7,"chaSave":7}}},{"name":"+8","modifiers":{"statDelta":{"strSave":8,"dexSave":8,"conSave":8,"intSave":8,"wisSave":8,"chaSave":8}}},{"name":"+9","modifiers":{"statDelta":{"strSave":9,"dexSave":9,"conSave":9,"intSave":9,"wisSave":9,"chaSave":9}}},{"name":"+10","modifiers":{"statDelta":{"strSave":10,"dexSave":10,"conSave":10,"intSave":10,"wisSave":10,"chaSave":10}}}]},
   },
   {
     id: "heart_initiate_rush_attack",

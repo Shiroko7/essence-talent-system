@@ -26,7 +26,7 @@ export const undertowAbilities = [
     location: "Sirius / Forbidden Sea",
     domain: "expansion",
     domainText: "It works out of water too.",
-    table: {"icon":"water-splash","shell":true},
+    table: {"icon":"water-splash","use":"effect","self":true,"condition":{"name":"Dash","rounds":1,"modifiers":{"speedFactor":2}}},
   },
   {
     id: "undertow_initiate_pressure_sense",
@@ -41,7 +41,7 @@ export const undertowAbilities = [
     location: "Sirius / Forbidden Sea",
     domain: "expansion",
     domainText: "Both ranges double.",
-    table: {"icon":"awareness","shell":true},
+    table: {"icon":"awareness","use":"effect","self":true,"condition":{"name":"Pressure Sense","modifiers":{"sightFeet":10}},"note":"Choose the environment. The DM identifies hidden movement.","options":[{"name":"In air","modifiers":{"sightFeet":10}},{"name":"In water or ink","modifiers":{"sightFeet":30}}]},
   },
   {
     id: "undertow_initiate_grasping_tentacle",
@@ -414,7 +414,7 @@ export const undertowSpells = [
     author: "Kobold Press Northlands Worldbook",
     activation: "action",
     concentration: true,
-    table: {"icon":"sea-serpent","use":"effect","range":120,"note":"Practice stat block. Adjust the summoned token for the form you choose.","summon":{"op":"create","key":"leviathan","name":"Leviathan Avatar","rounds":600,"max":1,"ac":"16","maxHp":"80","speed":"60","attacks":[{"id":"strike","name":"Strike","range":15,"roll":"1d20 + @spellAttack","amount":"3d10 + 6","damageType":"bludgeoning"}]}},
+    table: {"icon":"sea-serpent","use":"effect","range":120,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"sea-serpent"},"summon":{"op":"create","key":"leviathan","name":"Leviathan Avatar","rounds":600,"max":1,"ac":"16","maxHp":"80","speed":"60","attacks":[{"id":"strike","name":"Strike","range":15,"roll":"1d20 + @spellAttack","amount":"3d10 + 6","damageType":"bludgeoning"}]}},
   },
   {
     id: "v2_undertow_undertow",

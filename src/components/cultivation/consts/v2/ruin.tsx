@@ -29,7 +29,7 @@ export const ruinAbilities = [
     domainBonus: {"passive":{"bloodiedBonus":{"trait":"weapon","damage":"1d6"}}},
     domainText: "Its extra damage die is a d6.",
     facets: ["murder"],
-    table: {"icon":"bleeding-wound","passive":{"bloodiedBonus":{"trait":"weapon","damage":"1d4"}}},
+    table: {"icon":"bleeding-wound","use":"roll","toHit":"1d20 + @perception","options":[{"name":"Perception","roll":"1d20 + @perception","advantage":true},{"name":"Survival","roll":"1d20 + @survival","advantage":true}],"passive":{"bloodiedBonus":{"trait":"weapon","damage":"1d4"}}},
   },
   {
     id: "ruin_initiate_bhaal_s_tribute",

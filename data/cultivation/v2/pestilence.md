@@ -869,6 +869,7 @@ range: 60
 summon: {"op":"create","key":"giant-insect","name":"Giant Insect","rounds":100,"max":1,"ac":"14","maxHp":"30","speed":"40","attacks":[{"id":"strike","name":"Strike","range":5,"roll":"1d20 + @spellAttack","amount":"2d6 + 3","damageType":"piercing"}]}
 note: Practice stat block. Adjust the summoned token for the form you choose.
 icon: centipede
+play: {"summonIcon":"centipede"}
 ```
 
 You summon a giant centipede, spider or wasp within 60 feet that fights for you for up to 10 minutes.
@@ -947,8 +948,19 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
-shell: true
 icon: rune-sword
+use: save
+save: conSave
+damage: 10d10
+damageType: necrotic
+onSave: half
+range: 5
+area: sphere 60
+duration: 10000
+zoneTrigger: later
+condition: Symbol 1
+options: [{"name":"Death","amount":"10d10","condition":"Death glyph 1"},{"name":"Fear","amount":"0","save":"wisSave","condition":"Frightened"},{"name":"Sleep","amount":"0","save":"wisSave","condition":"Unconscious"},{"name":"Insanity","amount":"0","save":"intSave","condition":"Insanity"}]
+note: Place the trigger area. Trigger it manually and adjudicate secondary effects.
 ```
 
 You inscribe a 10-foot glyph that triggers a harmful effect you choose, such as death, fear, sleep or insanity, on creatures nearby.

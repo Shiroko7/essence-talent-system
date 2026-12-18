@@ -58,7 +58,7 @@ export const tempestAbilities = [
     author: "Lei Zhen",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"sonic-lightning","use":"roll","toHit":"1d20 + @chaMod + 2 * @prof"},
+    table: {"icon":"sonic-lightning","use":"roll","toHit":"1d20 + @performance + max(0, 2 * @prof - floor(@performanceProf * @prof))"},
   },
   {
     id: "lightning_adept_thunderous_strike",

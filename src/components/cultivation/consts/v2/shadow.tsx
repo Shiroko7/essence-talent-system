@@ -10,7 +10,7 @@ export const shadowAbilities = [
     isCantrip: false,
     author: "Shar's Shadow Disciple",
     location: "Leatrux",
-    table: {"icon":"hood","use":"effect","self":true,"condition":{"name":"Shadow Veil","modifiers":{"advantageStats":["stealth"]}},"note":"Enable in dim light or darkness. Resolve darkvision and hiding manually.","toggleCondition":true},
+    table: {"icon":"hood","use":"effect","self":true,"condition":{"name":"Shadow Veil","modifiers":{"advantageStats":["stealth"],"sightFeet":60,"extendSightFeet":30}},"note":"Enable in dim light or darkness. Resolve darkvision and hiding manually.","toggleCondition":true},
   },
   {
     id: "void_initiate_netherdark_fist",
@@ -195,7 +195,7 @@ export const shadowCantrips = [
     isCantrip: true,
     author: "Cleric (Trickery) / Illusion",
     activation: "action",
-    table: {"icon":"magic-swirl","shell":true},
+    table: {"icon":"magic-swirl","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   }
 ];
 
@@ -431,7 +431,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     ritual: true,
-    table: {"icon":"horse-head","use":"effect","range":30,"note":"Practice horse. Set to Large and move its rider by hand.","summon":{"op":"create","key":"phantom-steed","name":"Phantom Steed","ac":"10","maxHp":"13","speed":"100","rounds":600,"max":1,"attacks":[]}},
+    table: {"icon":"horse-head","use":"effect","range":30,"note":"Practice horse. Set to Large and move its rider by hand.","play":{"summonIcon":"horse-head"},"summon":{"op":"create","key":"phantom-steed","name":"Phantom Steed","ac":"10","maxHp":"13","speed":"100","rounds":600,"max":1,"attacks":[]}},
   },
   {
     id: "wood_5th_level_creation",
@@ -443,7 +443,7 @@ export const shadowSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
-    table: {"icon":"cube","shell":true},
+    table: {"icon":"cube","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   },
   {
     id: "v2_shadow_sequester",
@@ -510,7 +510,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Kobold Press Tales from the Shadows",
     concentration: true,
-    table: {"icon":"giant","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","summon":{"op":"create","key":"shadow-titan","name":"Shadow Titan","rounds":600,"max":1,"ac":"17","maxHp":"100","speed":"40","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"3d10 + 6","damageType":"bludgeoning"}]}},
+    table: {"icon":"giant","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"giant"},"summon":{"op":"create","key":"shadow-titan","name":"Shadow Titan","rounds":600,"max":1,"ac":"17","maxHp":"100","speed":"40","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"3d10 + 6","damageType":"bludgeoning"}]}},
   },
   {
     id: "v2_shadow_dying_of_the_light",

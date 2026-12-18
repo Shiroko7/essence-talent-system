@@ -64,7 +64,7 @@ export const woodAbilities = [
     isCantrip: false,
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"wood-beam","shell":true},
+    table: {"icon":"wood-beam","use":"roll","toHit":"1d20 + @strMod + @prof","note":"Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.","options":[{"name":"Woodcarver - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Woodcarver - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Woodcarver - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Woodcarver - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Woodcarver - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Woodcarver - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}],"passive":{"checkMinimum":{"WoodcarverProf":1}}},
   },
   {
     id: "wood_adept_plant_bond",
@@ -90,7 +90,7 @@ export const woodAbilities = [
     isCantrip: false,
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"footsteps","shell":true},
+    table: {"icon":"footsteps","use":"effect","self":true,"condition":{"name":"Woodland Stride"},"note":"Optional reminder. This passive applies even without the marker."},
   },
   {
     id: "wood_adept_verdant_armor",
@@ -184,7 +184,7 @@ export const woodCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB)",
     activation: "action",
-    table: {"icon":"plant-seed","shell":true},
+    table: {"icon":"plant-seed","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   }
 ];
 
@@ -301,7 +301,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
-    table: {"icon":"tree-door","shell":true},
+    table: {"icon":"tree-door","use":"effect","range":10,"area":{"shape":"circle","size":5},"duration":1,"note":"Place the entrance. The DM can link the destination using the portal tool.","play":{"interaction":{"kind":"portal"}}},
   },
   {
     id: "wood_1st_level_ensnaring_strike",
@@ -328,7 +328,7 @@ export const woodSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     ritual: true,
-    table: {"icon":"owl","use":"effect","range":10,"note":"Practice stat block. Adjust the summoned token for the form you choose.","summon":{"op":"create","key":"forest-familiar","name":"Forest Familiar","rounds":10000,"max":1,"ac":"11","maxHp":"1","speed":"30","attacks":[],"channel":["spell","cantrip"]}},
+    table: {"icon":"owl","use":"effect","range":10,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"owl"},"summon":{"op":"create","key":"forest-familiar","name":"Forest Familiar","rounds":10000,"max":1,"ac":"11","maxHp":"1","speed":"30","attacks":[],"channel":["spell","cantrip"]}},
   },
   {
     id: "wood_1st_level_forest_guard",
@@ -341,7 +341,7 @@ export const woodSpells = [
     isCantrip: false,
     author: "Obojima: Tales from the Tall Grass",
     activation: "action",
-    table: {"icon":"vine-leaf","use":"effect","range":60,"note":"Practice stat block. Adjust the summoned token for the form you choose.","summon":{"op":"create","key":"shrub","name":"Forest Guard","rounds":10,"max":1,"ac":"12","maxHp":"10","speed":"5","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d6 + @castMod","damageType":"slashing"}]}},
+    table: {"icon":"vine-leaf","use":"effect","range":60,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"tree-face"},"summon":{"op":"create","key":"shrub","name":"Forest Guard","rounds":10,"max":1,"ac":"12","maxHp":"10","speed":"5","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d6 + @castMod","damageType":"slashing"}]}},
   },
   {
     id: "wood_1st_level_sprout_foliage",
@@ -423,7 +423,7 @@ export const woodSpells = [
     author: "Grim Hollow Player's Guide",
     activation: "action",
     concentration: true,
-    table: {"icon":"plant-roots","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","summon":{"op":"create","key":"plant-spirit","name":"Plant Spirit","rounds":600,"max":1,"ac":"14","maxHp":"30","speed":"30","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d8 + 7","damageType":"bludgeoning"}]}},
+    table: {"icon":"plant-roots","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"plant-roots"},"summon":{"op":"create","key":"plant-spirit","name":"Plant Spirit","rounds":600,"max":1,"ac":"14","maxHp":"30","speed":"30","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d8 + 7","damageType":"bludgeoning"}]}},
   },
   {
     id: "wood_5th_level_awaken",
@@ -488,7 +488,7 @@ export const woodSpells = [
     author: "D&D 5e (Arcana Unleashed)",
     activation: "action",
     concentration: true,
-    table: {"icon":"dinosaur-rex","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","summon":{"op":"create","key":"dinosaur-spirit","name":"Dinosaur Spirit","rounds":600,"max":1,"ac":"16","maxHp":"60","speed":"40","attacks":[{"id":"strike","name":"Strike","range":5,"roll":"1d20 + @spellAttack","amount":"2d8 + 6","damageType":"piercing"}]}},
+    table: {"icon":"dinosaur-rex","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"dinosaur-rex"},"summon":{"op":"create","key":"dinosaur-spirit","name":"Dinosaur Spirit","rounds":600,"max":1,"ac":"16","maxHp":"60","speed":"40","attacks":[{"id":"strike","name":"Strike","range":5,"roll":"1d20 + @spellAttack","amount":"2d8 + 6","damageType":"piercing"}]}},
   },
   {
     id: "v2_wood_regenerate",
@@ -578,7 +578,7 @@ export const woodSpells = [
     author: "D&D 5e (PHB)",
     activation: "action",
     concentration: true,
-    table: {"icon":"werewolf","shell":true},
+    table: {"icon":"werewolf","use":"effect","self":true,"condition":{"name":"Shapechange","rounds":600},"note":"Wolf and bear are practice forms. Edit additional forms on your actor. Confirm eligibility and later switches with the DM.","toggleCondition":true,"play":{"interaction":{"kind":"form"}},"options":[{"name":"Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Prepared actor form","condition":"Shapechange"}]},
   },
   {
     id: "v2_wood_emerald_blossom",

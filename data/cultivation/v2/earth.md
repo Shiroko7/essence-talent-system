@@ -34,7 +34,11 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: mining
-shell: true
+use: roll
+toHit: 1d20 + @strMod + @prof
+options: [{"name":"Mason - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Mason - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Mason - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Mason - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Mason - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Mason - CHA","roll":"1d20 + @chaMod + @prof","advantage":false},{"name":"Miner - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Miner - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Miner - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Miner - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Miner - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Miner - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}]
+passive: {"checkMinimum":{"MasonProf":1,"MinerProf":1}}
+note: Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.
 ```
 
 Gain proficiency with mason’s tools and miner’s tools.
@@ -72,7 +76,9 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: radar-sweep
-shell: true
+use: roll
+toHit: 1d20 + @survival
+options: [{"name":"Survival","roll":"1d20 + @survival","advantage":true},{"name":"Perception","roll":"1d20 + @perception","advantage":true}]
 ```
 
 You have advantage on Survival and Perception checks to navigate underground or in rocky terrain.
@@ -140,7 +146,8 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: stone-pile
-shell: true
+use: roll
+toHit: 1d20 + @athletics + max(0, 2 * @prof - floor(@athleticsProf * @prof))
 ```
 
 Gain expertise in Athletics when performing tasks involving lifting, pushing, or pulling heavy objects made of stone or earth.
@@ -159,7 +166,8 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: stone-wall
-shell: true
+use: roll
+toHit: 1d20 + @stealth + max(0, 2 * @prof - floor(@stealthProf * @prof))
 ```
 
 You have expertise on Stealth checks to hide in rocky terrain or against stone surfaces.
@@ -297,7 +305,11 @@ isCantrip: false
 author: Shadow Sect
 location: Sirius
 icon: mountain-climbing
-shell: true
+use: effect
+self: true
+condition: Save DC bonus
+play: {"interaction":{"kind":"counter"}}
+options: [{"name":"Reset","modifiers":{"statDelta":{"spellDcBonus":0}}},{"name":"+1","modifiers":{"statDelta":{"spellDcBonus":1}}},{"name":"+2","modifiers":{"statDelta":{"spellDcBonus":2}}},{"name":"+3","modifiers":{"statDelta":{"spellDcBonus":3}}}]
 ```
 
 Each time you fail a saving throw against a hostile creature’s effect, your essence ability save DC increases by 1 until you complete a long rest. This increase can stack up to a maximum of +3.
@@ -608,7 +620,9 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: gem-pendant
-shell: true
+use: roll
+toHit: 1d20 + @perception + max(0, 2 * @prof - floor(@perceptionProf * @prof))
+options: [{"name":"Find minerals","roll":"1d20 + @perception + max(0, 2 * @prof - floor(@perceptionProf * @prof))","advantage":false},{"name":"Appraise minerals","roll":"1d20 + @investigation","advantage":false}]
 ```
 
 You gain expertise in Perception checks to locate hidden gemstones or precious minerals. When you find such items, you can appraise their value with a successful Intelligence (Investigation) check.

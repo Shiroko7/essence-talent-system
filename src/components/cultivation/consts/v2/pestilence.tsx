@@ -460,7 +460,7 @@ export const pestilenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["venom"],
-    table: {"icon":"centipede","use":"effect","range":60,"note":"Practice stat block. Adjust the summoned token for the form you choose.","summon":{"op":"create","key":"giant-insect","name":"Giant Insect","rounds":100,"max":1,"ac":"14","maxHp":"30","speed":"40","attacks":[{"id":"strike","name":"Strike","range":5,"roll":"1d20 + @spellAttack","amount":"2d6 + 3","damageType":"piercing"}]}},
+    table: {"icon":"centipede","use":"effect","range":60,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"centipede"},"summon":{"op":"create","key":"giant-insect","name":"Giant Insect","rounds":100,"max":1,"ac":"14","maxHp":"30","speed":"40","attacks":[{"id":"strike","name":"Strike","range":5,"roll":"1d20 + @spellAttack","amount":"2d6 + 3","damageType":"piercing"}]}},
   },
   {
     id: "poison_6th_level_investiture_of_venom",
@@ -502,7 +502,7 @@ export const pestilenceSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     facets: ["curses"],
-    table: {"icon":"rune-sword","shell":true},
+    table: {"icon":"rune-sword","use":"save","save":"conSave","damage":"10d10","damageType":"necrotic","onSave":"half","range":5,"area":{"shape":"circle","size":60},"duration":10000,"condition":{"name":"Symbol","rounds":1},"note":"Place the trigger area. Trigger it manually and adjudicate secondary effects.","zoneTrigger":"later","options":[{"name":"Death","amount":"10d10","condition":"Death glyph 1"},{"name":"Fear","amount":"0","save":"wisSave","condition":"Frightened"},{"name":"Sleep","amount":"0","save":"wisSave","condition":"Unconscious"},{"name":"Insanity","amount":"0","save":"intSave","condition":"Insanity"}]},
   },
   {
     id: "v2_pestilence_abi_dalzims_horrid_wilting",

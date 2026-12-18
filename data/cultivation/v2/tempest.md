@@ -552,8 +552,8 @@ author: Lei Zhen
 location: Phudara / Isle of Whispers
 activation: action
 use: roll
-toHit: 1d20 + @chaMod + 2 * @prof
 icon: sonic-lightning
+toHit: 1d20 + @performance + max(0, 2 * @prof - floor(@performanceProf * @prof))
 ```
 
 You can make a dramatic entrance by creating a booming thunderclap that announces your presence. This effect grants you expertise on Charisma (Performance) checks to make a memorable first impression.

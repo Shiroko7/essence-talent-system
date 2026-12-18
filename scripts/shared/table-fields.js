@@ -24,7 +24,8 @@ function validateModifiers(data, fail) {
     acBonus: value => Number.isInteger(value) && Math.abs(value) <= 100,
     incomingAdvantage: value => text(value, 40),
     incomingDisadvantage: value => text(value, 40),
-    statDelta: statChanges, statSet: statChanges,
+    sightFeet: n=>count(n), extendSightFeet:n=>count(n), onRankSpend:v=>text(v?.label,40) && count(v.count,10),
+    checkMinimum: statChanges, statDelta: statChanges, statSet: statChanges,
     walkSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
     absent: value => value === true,
     appearance: value => text(value, 64) && /^[a-z0-9-]+$/.test(value),
@@ -35,6 +36,7 @@ function validateModifiers(data, fail) {
     repeatSave: value => ['start', 'end'].includes(value),
     repeatDisadvantage: value => value === true,
     advantageStats: words, disadvantageStats: words,
+    trainedWeapons: words,
     strikeBase: v => text(v?.trait,40) && [4,6,8,10,12,20].includes(v.die) && text(v.addTrait,40),
     nextStrike: v => text(v?.trait,40) && /^[1-9]d(4|6|8|10|12|20)$/.test(v.damage),
     strikeBonus: data => (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
@@ -137,6 +139,20 @@ export function validateExtensions(table, fail) {
   const play = table.play;
   if (play !== undefined) {
     if (!play || typeof play !== 'object') fail('play must describe an action.');
+    const interaction = play.interaction;
+    if (interaction) {
+      const kinds = ['piece','pull','draw','counter','clone','reroll','portal','fixedPortal','form','copy','restore','extract'];
+      if (!kinds.includes(interaction.kind)) fail('unknown action interaction.');
+      if (interaction.kind === 'restore' && !words(interaction.types)) fail('choose removable condition types.');
+      if (interaction.kind === 'extract' && (!count(interaction.stage,4) || interaction.failure?.length !== 5 ||
+        !interaction.failure.every(n => Number.isInteger(n) && n >= 0 && n <= 100) ||
+        ![interaction.tiers,interaction.rewards].every(labels => words(labels,32) && labels.length === 5))) fail('check the extraction tiers.');
+      if (['portal','fixedPortal'].includes(interaction.kind) && !table.area) fail('place a portal on an area.');
+      if (interaction.kind === 'reroll' && (table.use !== 'roll' || !table.resource)) fail('a reroll needs a paid roll.');
+    }
+    if (play.summonIcon && (!key(play.summonIcon) || table.summon?.op !== 'create')) fail('choose a summon icon.');
+    if (play.summonCount && !count(play.summonCount,table.summon?.max)) fail('too many summons.');
+    if (play.secondDamage && (!count(play.secondDamage.lastDice,100) || !text(play.secondDamage.type,24) || table.use !== 'save')) fail('check typed damage.');
     if (play.training && (!table.self || !table.options?.every(o => Object.keys(o.modifiers?.statDelta ?? {}).length === 1))) fail('training needs a self effect with skill choices.');
     if (play.strike && (!key(play.strike.trait) || (play.strike.cone ? table.use !== 'save' || table.area?.shape !== 'cone' : table.use !== 'attack') ||
         (play.strike.chain && !play.strike.chain.every(k => key(k))) || (play.strike.rush && !count(play.strike.rush)))) fail('check weapon and sequence.');
@@ -191,6 +207,8 @@ export function validateExtensions(table, fail) {
   if (table.options) {
     if (!list(table.options, 64) || table.options.length < 2) fail('provide at least two choices.');
     for (const option of table.options) {
+      if (option.advantage !== undefined && (typeof option.advantage !== 'boolean' || table.use !== 'roll')) fail('advantage needs a check.');
+      if (option.form && (!table.self || !table.toggleCondition || !condition || !list(option.form.actions))) fail('a form needs actions and a switch.');
       if (!text(option.name, 36)) fail('name each option.');
       if ((option.modifiers || option.condition) && !condition) fail('a condition choice needs a condition.');
       if (option.modifiers) validateModifiers(option.modifiers, fail);
@@ -235,7 +253,7 @@ export function validateExtensions(table, fail) {
   if (table.teleport && (table.use !== 'effect' || table.area || !table.range)) fail('teleport requires a ranged effect.');
   if (table.negateHit && !table.self) fail('negateHit requires a self effect.');
   if (resource !== undefined) {
-    if (!table.self || !text(resource?.label, 60) || !list(resource.stats, 20) || new Set(resource.stats).size !== resource.stats.length
+    if ((!table.self && table.use !== 'roll') || !text(resource?.label, 60) || !list(resource.stats, 20) || new Set(resource.stats).size !== resource.stats.length
         || resource.stats.some(id => !text(id, 24) || !/^[a-zA-Z]\w*$/.test(id))) fail('resource needs a self effect, a label and up to 20 distinct stats.');
   }
   if (table.tempHpRounds !== undefined && !(table.tempHp && count(table.tempHpRounds))) fail('tempHpRounds needs temporary HP for 1 to 10000 rounds.');

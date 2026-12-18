@@ -134,7 +134,7 @@ export const providenceAbilities = [
     author: "Wang Dabao",
     location: "Phudara / Isle of Whispers",
     facets: ["endurance"],
-    table: {"icon":"dice-shield","shell":true},
+    table: {"icon":"dice-shield","passive":{"onRankSpend":{"label":"Wind die","count":1}}},
   }
 ];
 

@@ -514,8 +514,8 @@ isSpell: false
 isCantrip: false
 author: Wang Dabao
 location: Phudara / Isle of Whispers
-shell: true
 icon: dice-shield
+passive: {"onRankSpend":{"label":"Wind die","count":1}}
 ```
 
 Whenever you expend a spell slot, you gain a d6 “wind die”. You can add it to one d20 roll before the end of your next turn.

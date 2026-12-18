@@ -29,7 +29,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid"],
-    table: {"icon":"bubbling-flask","shell":true},
+    table: {"icon":"bubbling-flask","use":"roll","toHit":"1d20 + @arcana","options":[{"name":"Intelligence (Arcana)","roll":"1d20 + @arcana","advantage":true},{"name":"Wisdom (Nature)","roll":"1d20 + @nature - @intMod + @wisMod","advantage":true}]},
   },
   {
     id: "acid_initiate_alchemy_proficiency",
@@ -43,7 +43,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid","medicine"],
-    table: {"icon":"test-tubes","shell":true},
+    table: {"icon":"test-tubes","use":"roll","toHit":"1d20 + @strMod + @prof","note":"Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.","options":[{"name":"Alchemist - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Alchemist - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Alchemist - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Alchemist - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Alchemist - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Alchemist - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}],"passive":{"checkMinimum":{"AlchemistProf":1}}},
   },
   {
     id: "acid_adept_explosive_savant",
@@ -245,7 +245,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 1,
     stages: "add",
-    table: {"icon":"vial","shell":true},
+    table: {"icon":"vial","use":"effect","range":5,"condition":{"name":"Distillation"},"note":"Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.","play":{"interaction":{"kind":"extract","stage":1,"failure":[0,20,40,80,100],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}},
   },
   {
     id: "poison_initiate_herbalists_knowledge",
@@ -259,7 +259,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["medicine","poison"],
-    table: {"icon":"curled-leaf","shell":true},
+    table: {"icon":"curled-leaf","use":"roll","toHit":"1d20 + @medicine","play":{"rollAdvantage":true},"passive":{"checkMinimum":{"medicineProf":1}}},
   },
   {
     id: "poison_adept_vital_essence_sublimation_ii",
@@ -276,7 +276,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 2,
     stages: "add",
-    table: {"icon":"drop","shell":true},
+    table: {"icon":"drop","use":"effect","range":5,"condition":{"name":"Distillation"},"note":"Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.","play":{"interaction":{"kind":"extract","stage":2,"failure":[0,0,20,60,80],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}},
   },
   {
     id: "poison_master_vital_essence_sublimation_iii",
@@ -293,7 +293,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 3,
     stages: "add",
-    table: {"icon":"blood","shell":true},
+    table: {"icon":"blood","use":"effect","range":5,"condition":{"name":"Distillation"},"note":"Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.","play":{"interaction":{"kind":"extract","stage":3,"failure":[0,0,0,40,60],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}},
   },
   {
     id: "poison_grandmaster_vital_essence_sublimation_iv",
@@ -310,7 +310,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 4,
     stages: "add",
-    table: {"icon":"round-potion","shell":true},
+    table: {"icon":"round-potion","use":"effect","range":5,"condition":{"name":"Distillation"},"note":"Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.","play":{"interaction":{"kind":"extract","stage":4,"failure":[0,0,0,0,50],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}},
   },
   {
     id: "alchemy_grandmaster_suicide_fuse",
@@ -389,7 +389,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid"],
-    table: {"icon":"targeting","shell":true},
+    table: {"icon":"targeting","passive":{"trainedWeapons":["thrown","improvised-thrown"]}},
   },
   {
     id: "acid_adept_extended_reach",
@@ -585,7 +585,7 @@ export const alchemyAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["poison"],
-    table: {"icon":"snake","shell":true},
+    table: {"icon":"snake","use":"effect","range":30,"note":"Placeholder stats. Edit the summoned sheet and end it manually when appropriate.","play":{"summonIcon":"snake","summonCount":1},"summon":{"op":"create","key":"snake","name":"Snake Horror","rounds":600,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Venomous bite","roll":"1d20 + 4","amount":"2d6 + 3","damageType":"poison","range":5}]}},
   }
 ];
 
@@ -627,7 +627,7 @@ export const alchemyCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB)",
     facets: ["transmutation"],
-    table: {"icon":"sewing-needle","shell":true},
+    table: {"icon":"sewing-needle","use":"effect","range":5,"condition":{"name":"Mending","rounds":1},"play":{"interaction":{"kind":"piece"}}},
   }
 ];
 
@@ -818,7 +818,7 @@ export const alchemySpells = [
     author: "Cleric / Paladin",
     activation: "bonus action",
     facets: ["medicine"],
-    table: {"icon":"healing","shell":true},
+    table: {"icon":"healing","use":"effect","range":5,"condition":{"name":"Restore"},"play":{"interaction":{"kind":"restore","types":["blind","deaf","paraly","poison"]}}},
   },
   {
     id: "providence_5th_greater_restoration",
@@ -832,7 +832,7 @@ export const alchemySpells = [
     author: "Cleric / Abjuration",
     activation: "action",
     facets: ["medicine"],
-    table: {"icon":"holy-water","shell":true},
+    table: {"icon":"holy-water","use":"effect","range":5,"condition":{"name":"Restore"},"play":{"interaction":{"kind":"restore","types":["exhaust","charm","petrif","curse","reduc","drain"],"decrement":"exhaustion"}}},
   },
   {
     id: "v2_alchemy_create_magen",
@@ -845,7 +845,7 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (IDRotF)",
     facets: ["transmutation"],
-    table: {"icon":"armored-boomerang","shell":true},
+    table: {"icon":"armored-boomerang","use":"effect","range":5,"note":"Placeholder stats. Edit the summoned sheet and end it manually when appropriate.","play":{"summonIcon":"golem-head","summonCount":1},"summon":{"op":"create","key":"golem-head","name":"Magen","rounds":10000,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Slam","roll":"1d20 + 4","amount":"1d6 + 2","damageType":"bludgeoning","range":5}]}},
   },
   {
     id: "v2_alchemy_clone",
@@ -858,7 +858,7 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     facets: ["transmutation"],
-    table: {"icon":"twin-shell","shell":true},
+    table: {"icon":"twin-shell","use":"effect","range":5,"condition":{"name":"Clone","rounds":1},"note":"Duplicate a controlled token in place. Handle maturation and soul transfer manually.","play":{"interaction":{"kind":"clone"}}},
   },
   {
     id: "v2_alchemy_detonate",
@@ -986,7 +986,7 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     facets: ["transmutation"],
-    table: {"icon":"imp","shell":true},
+    table: {"icon":"imp","use":"effect","range":5,"note":"Placeholder stats. Edit the summoned sheet and end it manually when appropriate.","play":{"summonIcon":"imp","summonCount":1},"summon":{"op":"create","key":"imp","name":"Homunculus","rounds":10000,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Bite","roll":"1d20 + 4","amount":"1d4","damageType":"piercing","range":5}]}},
   },
   {
     id: "v2_alchemy_unstable_reaction",

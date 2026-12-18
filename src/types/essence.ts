@@ -142,6 +142,10 @@ export interface AbilityTable {
   turnStartHeal?: number;
   turnStartDamage?: string;
   play?: {
+    interaction?: Record<string,unknown>;
+    secondDamage?: { lastDice:number; type:string; ignoreResistance?:boolean };
+    summonCount?: number;
+    summonIcon?: string;
     confirmArea?: boolean; protectSave?: string; mobileSave?: boolean; enemiesOnly?: boolean; summonGroup?: boolean;
     training?: boolean;
     drain?: 'heal' | 'tempHp'; sacrifice?: string; atZero?: string[]; selfHeal?: string; healOthers?: string;
@@ -170,7 +174,7 @@ export interface AbilityTable {
   zoneTrigger?: 'later' | 'again' | 'detonate';
   focusRounds?: number;
   afterHit?: { trait: string; adjacent?: boolean };
-  options?: { name: string; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
+  options?: { name: string; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
   attacks?: number;
   upgrades?: { learned: string; radius?: number; rangeFactor?: number; bonusDice?: string }[];
   sustain?: true;
@@ -200,6 +204,10 @@ export interface AbilityTable {
 export interface TableModifiers {
   statSet?: Record<string, number>;
   walkSpeed?: number;
+  sightFeet?: number;
+  extendSightFeet?: number;
+  onRankSpend?: { label:string; count:number };
+  checkMinimum?: Record<string, number>;
   statDelta?: Record<string, number>;
   absent?: boolean;
   appearance?: string;
@@ -211,6 +219,7 @@ export interface TableModifiers {
   repeatDisadvantage?: boolean;
   advantageStats?: string[];
   disadvantageStats?: string[];
+  trainedWeapons?: string[];
   strikeBase?: { trait: string; die: number; addTrait: string };
   mark?: { advantage?: boolean; damage?: string; sourceOnly?: boolean; once?: boolean };
   markSource?: string;

@@ -179,6 +179,7 @@ export function buildCatalog(site: string) {
         out.payment = { poolAlternative: !!(ability.table?.essenceCost ?? contribution), label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)),
           minimum: parseInt(ability.tier, 10), ...(ability.upcast && { levels: castLevels(ability) }), ...(ability.ritual && { waiver: 'Ritual' }) }
       }
+      if (ability.table?.use === 'roll' && ability.table.resource) out.payment = { ...ability.table.resource, minimum: 1 }
       if (ability.table?.slotDice) {
         const sides = ability.table.slotDice.slice(1)
         out.payment = { label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)), minimum: 1,
@@ -213,6 +214,7 @@ export function buildCatalog(site: string) {
       if (ability.domain) out.domain = {kind:ability.domain, text:ability.domainText, bonus:ability.domainBonus}
       if (ability.table?.passive) out.passive = ability.table.passive
       const action = actionOf(ability)
+      if (action && ability.table?.use === 'roll') delete action.resource
       if (action) out.action = action
       return out
     })

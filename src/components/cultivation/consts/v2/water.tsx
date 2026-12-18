@@ -243,7 +243,7 @@ export const waterSpells = [
     activation: "action",
     upcast: {"details":["10 gallons or 30 ft cube","20 gallons or 35 ft cube","30 gallons or 40 ft cube","40 gallons or 45 ft cube","50 gallons or 50 ft cube","60 gallons or 55 ft cube","70 gallons or 60 ft cube","80 gallons or 65 ft cube","90 gallons or 70 ft cube"]},
     facets: ["water"],
-    table: {"icon":"water-gallon","shell":true},
+    table: {"icon":"water-gallon","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   },
   {
     id: "water_2nd_level_rimes_binding_ice",
@@ -357,7 +357,7 @@ export const waterSpells = [
     activation: "action",
     upcast: {"details":["Up to 500 lb","Up to 1000 lb","Up to 1500 lb","Up to 2000 lb","Up to 2500 lb","Up to 3000 lb","Up to 3500 lb","Up to 4000 lb","Up to 4500 lb"]},
     facets: ["water"],
-    table: {"icon":"bubble-field","iconRole":"movement","shell":true},
+    table: {"icon":"bubble-field","iconRole":"movement","use":"effect","range":60,"condition":{"name":"Bubble Lift"},"play":{"interaction":{"kind":"piece"}}},
   },
   {
     id: "water_1st_level_frost_fingers",
@@ -538,7 +538,7 @@ export const waterSpells = [
     activation: "action",
     upcast: {"details":["2 soldiers","3 soldiers","4 soldiers"]},
     facets: ["ice"],
-    table: {"icon":"snowman","iconRole":"summon","shell":true},
+    table: {"icon":"snowman","iconRole":"summon","use":"effect","range":30,"note":"Placeholder stats. Edit the summoned sheet and end it manually when appropriate.","play":{"summonIcon":"ice-golem","summonCount":2},"summon":{"op":"create","key":"ice-golem","name":"Ice Soldier","rounds":10000,"max":2,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Ice sword","roll":"1d20 + 4","amount":"1d8 + 2","damageType":"cold","range":5}]}},
   },
   {
     id: "v2_water_triumph_of_ice",
@@ -553,7 +553,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["ice"],
-    table: {"icon":"ice-iris","iconRole":"control","shell":true},
+    table: {"icon":"ice-iris","iconRole":"control","use":"effect","range":100,"condition":{"name":"Transmuted to ice"},"play":{"interaction":{"kind":"piece"}}},
   },
   {
     id: "v2_water_glacial_cascade",
@@ -582,7 +582,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["water"],
-    table: {"icon":"big-wave","iconRole":"control","shell":true},
+    table: {"icon":"big-wave","iconRole":"control","use":"effect","range":100,"area":{"shape":"cube","size":5},"duration":1,"note":"Extend the wave with casting time. Resolve the impact by hand.","includeSelf":true,"layouts":[{"kind":"wall","label":"50 ft wave","size":50,"height":50,"width":5,"step":10,"color":"#3798de"},{"kind":"wall","label":"100 ft wave","size":100,"height":50,"width":5,"step":10,"color":"#3798de"},{"kind":"wall","label":"150 ft wave","size":150,"height":50,"width":5,"step":10,"color":"#3798de"}]},
   },
   {
     id: "v2_water_grand_flood",
@@ -596,7 +596,7 @@ export const waterSpells = [
     author: "The Elements and Beyond",
     activation: "action",
     facets: ["water"],
-    table: {"icon":"flood","iconRole":"control","shell":true},
+    table: {"icon":"flood","iconRole":"control","use":"effect","area":{"shape":"circle","size":5280},"duration":1,"note":"Mark the flood. Raise the water 20 ft per round by hand."},
   },
   {
     id: "v2_water_glacial_tide",
@@ -639,7 +639,7 @@ export const waterSpells = [
     author: "The Elemental Spellbook",
     activation: "action",
     facets: ["ice"],
-    table: {"icon":"snowflake-2","iconRole":"control","shell":true},
+    table: {"icon":"snowflake-2","iconRole":"control","use":"effect","range":5280,"area":{"shape":"circle","size":100},"duration":1,"note":"Approximate footprint for a 200 ft mountain. Resolve the impact by hand."},
   },
   {
     id: "v2_water_chains_of_ice",

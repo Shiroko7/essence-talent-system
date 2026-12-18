@@ -29,7 +29,7 @@ export const wisdomAbilities = [
     author: "Harphonia \"Harpy\"",
     location: "Sirius",
     facets: ["knowledge"],
-    table: {"icon":"open-book","shell":true},
+    table: {"icon":"open-book","use":"effect","self":true,"condition":{"name":"Gleaned Knowledge"},"play":{"training":true},"options":[{"name":"Acrobatics","modifiers":{"statDelta":{"acrobaticsProf":1}}},{"name":"Animal Handling","modifiers":{"statDelta":{"animalHandlingProf":1}}},{"name":"Arcana","modifiers":{"statDelta":{"arcanaProf":1}}},{"name":"Athletics","modifiers":{"statDelta":{"athleticsProf":1}}},{"name":"Deception","modifiers":{"statDelta":{"deceptionProf":1}}},{"name":"History","modifiers":{"statDelta":{"historyProf":1}}},{"name":"Insight","modifiers":{"statDelta":{"insightProf":1}}},{"name":"Intimidation","modifiers":{"statDelta":{"intimidationProf":1}}},{"name":"Investigation","modifiers":{"statDelta":{"investigationProf":1}}},{"name":"Medicine","modifiers":{"statDelta":{"medicineProf":1}}},{"name":"Nature","modifiers":{"statDelta":{"natureProf":1}}},{"name":"Perception","modifiers":{"statDelta":{"perceptionProf":1}}},{"name":"Performance","modifiers":{"statDelta":{"performanceProf":1}}},{"name":"Persuasion","modifiers":{"statDelta":{"persuasionProf":1}}},{"name":"Religion","modifiers":{"statDelta":{"religionProf":1}}},{"name":"Sleight of Hand","modifiers":{"statDelta":{"sleightOfHandProf":1}}},{"name":"Stealth","modifiers":{"statDelta":{"stealthProf":1}}},{"name":"Survival","modifiers":{"statDelta":{"survivalProf":1}}},{"name":"Woodcarver","modifiers":{"statDelta":{"WoodcarverProf":1}}},{"name":"Mason","modifiers":{"statDelta":{"MasonProf":1}}},{"name":"Miner","modifiers":{"statDelta":{"MinerProf":1}}},{"name":"Smith","modifiers":{"statDelta":{"SmithProf":1}}},{"name":"Alchemist","modifiers":{"statDelta":{"AlchemistProf":1}}},{"name":"Land vehicle","modifiers":{"statDelta":{"LandvehicleProf":1}}},{"name":"Water vehicle","modifiers":{"statDelta":{"WatervehicleProf":1}}},{"name":"Air vehicle","modifiers":{"statDelta":{"AirvehicleProf":1}}},{"name":"Underground vehicle","modifiers":{"statDelta":{"UndergroundvehicleProf":1}}},{"name":"Navigator","modifiers":{"statDelta":{"NavigatorProf":1}}}]},
   },
   {
     id: "wisdom_initiate_lost_thought",
@@ -196,7 +196,7 @@ export const wisdomAbilities = [
     author: "Harphonia \"Harpy\"",
     location: "Sirius",
     facets: ["knowledge"],
-    table: {"icon":"scroll-quill","shell":true},
+    table: {"icon":"scroll-quill","use":"effect","range":1000,"condition":{"name":"Copied action","rounds":10},"note":"Select a spell approved by the DM within one minute. Check level, components and special effects manually.","play":{"interaction":{"kind":"copy"}}},
   },
   {
     id: "wisdom_adept_never_twice",
@@ -210,7 +210,7 @@ export const wisdomAbilities = [
     author: "Harphonia \"Harpy\"",
     location: "Sirius",
     facets: ["memory"],
-    table: {"icon":"mirror-mirror","shell":true},
+    table: {"icon":"mirror-mirror","use":"effect","self":true,"condition":{"name":"Never Twice"},"note":"Optional reminder. This passive applies even without the marker."},
   },
   {
     id: "wisdom_grandmaster_bestow_title",
@@ -270,7 +270,7 @@ export const wisdomCantrips = [
     isCantrip: true,
     author: "Orana's Expanded Spellbook",
     facets: ["knowledge"],
-    table: {"icon":"quill-ink","shell":true},
+    table: {"icon":"quill-ink","use":"effect","range":5,"condition":{"name":"Transfer Lore","rounds":1},"note":"Choose the recipient. Exchange the message at the table.","play":{"interaction":{"kind":"piece"}}},
   },
   {
     id: "v2_wisdom_psychic_shock",
@@ -301,7 +301,7 @@ export const wisdomSpells = [
     author: "D&D 5e (PHB 2024)",
     ritual: true,
     facets: ["knowledge"],
-    table: {"icon":"magnifying-glass","shell":true},
+    table: {"icon":"magnifying-glass","use":"effect","range":5,"condition":{"name":"Identify","rounds":1},"play":{"interaction":{"kind":"piece"}}},
   },
   {
     id: "v2_wisdom_comprehend_languages",
@@ -331,7 +331,7 @@ export const wisdomSpells = [
     activation: "action",
     ritual: true,
     facets: ["knowledge"],
-    table: {"icon":"eye-target","shell":true},
+    table: {"icon":"eye-target","use":"effect","range":60,"condition":{"name":"Faultfinder","rounds":1},"play":{"interaction":{"kind":"piece"}}},
   },
   {
     id: "v2_wisdom_perfect_recollection",
@@ -390,7 +390,7 @@ export const wisdomSpells = [
     concentration: true,
     ritual: true,
     facets: ["knowledge"],
-    table: {"icon":"hand-bag","shell":true},
+    table: {"icon":"hand-bag","use":"effect","range":5,"condition":{"name":"Read Object","rounds":1},"play":{"interaction":{"kind":"piece"}}},
   },
   {
     id: "v2_wisdom_tongues",

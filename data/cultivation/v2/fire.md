@@ -240,8 +240,12 @@ isSpell: false
 isCantrip: true
 activation: action
 icon: flame-spin
-shell: true
 iconRole: control
+use: effect
+self: true
+condition: Draw the effect 1
+play: {"interaction":{"kind":"draw"}}
+note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
 ```
 
 You expand, extinguish, brighten or shape nonmagical flame in a 5-foot cube within 60 feet.
@@ -682,7 +686,11 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 icon: candle-flame
-shell: true
+use: effect
+self: true
+condition: Draw the effect 1
+play: {"interaction":{"kind":"draw"}}
+note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
 ```
 
 This 2nd-level spell consumes 50 gp of ruby dust to create a heatless flame on an object you touch. It sheds bright light for 20 feet and dim light for another 20 feet until dispelled. A higher slot does not change its brightness or duration.

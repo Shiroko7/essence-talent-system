@@ -176,7 +176,7 @@ export const skyAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"whirlwind","shell":true},
+    table: {"icon":"whirlwind","use":"effect","range":5280,"condition":{"name":"Whispering Winds","rounds":1},"note":"Choose the recipient. Exchange the message at the table."},
   },
   {
     id: "wind_adept_sound_analysis",
@@ -189,7 +189,7 @@ export const skyAbilities = [
     isCantrip: false,
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"earbuds","use":"roll","toHit":"1d20 + @perception","note":"For sounds within 300 feet.","play":{"rollAdvantage":true}},
+    table: {"icon":"earbuds","use":"roll","toHit":"1d20 + @perception","range":300,"note":"For sounds within 300 feet.","play":{"rollAdvantage":true}},
   },
   {
     id: "wind_initiate_whispers_of_the_gale",
@@ -202,7 +202,7 @@ export const skyAbilities = [
     isCantrip: false,
     author: "Faelara Rest of the Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"arrow-flights","shell":true},
+    table: {"icon":"arrow-flights","use":"roll","toHit":"1d20","play":{"interaction":{"kind":"reroll"}},"resource":{"label":"Spell slot","minimum":1,"stats":["slots1","slots2","slots3","slots4","slots5","slots6","slots7","slots8","slots9"]}},
   },
   {
     id: "wind_adept_wind_sprint",
@@ -273,7 +273,7 @@ export const skyCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB)",
     activation: "action",
-    table: {"icon":"conversation","shell":true},
+    table: {"icon":"conversation","use":"effect","range":120,"condition":{"name":"Message","rounds":1},"note":"Choose the recipient. Exchange the message at the table."},
   },
   {
     id: "tempest_cantrip_thunderclap",
@@ -627,7 +627,7 @@ export const skySpells = [
     isCantrip: false,
     author: "Fragments of the Forbidden Tome",
     activation: "action",
-    table: {"icon":"lightning-storm","use":"save","save":"dexSave","damage":"30d12 + 10d12","damageType":"lightning","range":1000,"area":{"shape":"circle","size":1000},"note":"Select the primary and up to nine leaps. Ten dice are thunder. Correct resistance manually.","transientArea":true,"chooseTargets":10},
+    table: {"icon":"lightning-storm","use":"save","save":"dexSave","damage":"30d12 + 10d12","damageType":"lightning","onSave":"none","range":1000,"note":"Choose the primary and up to nine more targets. The last ten dice are thunder. Ignore resistance.","play":{"bounces":{"count":9,"range":1000},"secondDamage":{"lastDice":10,"type":"thunder","ignoreResistance":true}}},
   },
   {
     id: "v2_sky_wind_wake",

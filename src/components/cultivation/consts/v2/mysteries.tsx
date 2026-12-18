@@ -68,7 +68,7 @@ export const mysteriesCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
-    table: {"icon":"magic-palm","shell":true},
+    table: {"icon":"magic-palm","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   },
   {
     id: "v2_mystery_mage_hand",
@@ -229,7 +229,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
-    table: {"icon":"circle","shell":true},
+    table: {"icon":"circle","use":"effect","range":5,"area":{"shape":"circle","size":5},"duration":1,"note":"Place the entrance. The DM can link the destination using the portal tool.","play":{"interaction":{"kind":"portal"}}},
   },
   {
     id: "v2_mysteries_arcane_gate",
@@ -308,7 +308,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
-    table: {"icon":"castle","shell":true},
+    table: {"icon":"castle","use":"effect","range":300,"area":{"shape":"circle","size":5},"duration":14400,"note":"Set the destination in the area panel. Future casts on this scene remember it.","play":{"interaction":{"kind":"fixedPortal"}}},
   },
   {
     id: "v2_mysteries_demiplane",
@@ -349,7 +349,7 @@ export const mysteriesSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
-    table: {"icon":"magic-gate","shell":true},
+    table: {"icon":"magic-gate","use":"effect","range":60,"area":{"shape":"circle","size":5},"duration":10,"note":"Place the entrance. The DM can link the destination using the portal tool.","play":{"interaction":{"kind":"portal"}}},
   },
   {
     id: "water_9th_level_time_stop",

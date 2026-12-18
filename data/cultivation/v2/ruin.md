@@ -52,6 +52,9 @@ domainText: Its extra damage die is a d6.
 domainBonus: {"passive":{"bloodiedBonus":{"trait":"weapon","damage":"1d6"}}}
 passive: {"bloodiedBonus":{"trait":"weapon","damage":"1d4"}}
 icon: bleeding-wound
+use: roll
+toHit: 1d20 + @perception
+options: [{"name":"Perception","roll":"1d20 + @perception","advantage":true},{"name":"Survival","roll":"1d20 + @survival","advantage":true}]
 ```
 
 You instinctively track the scent of open wounds. You have advantage on Wisdom (Perception) and Wisdom (Survival) checks to detect or track any creature that is below its hit point maximum. In addition, your weapon attacks deal an extra 1d4 damage against targets below half their maximum hit points.

@@ -20,11 +20,11 @@ author: Shar's Shadow Disciple
 location: Leatrux
 use: effect
 condition: Shadow Veil
-modifiers: {"advantageStats":["stealth"]}
 self: true
 toggleCondition: true
 note: Enable in dim light or darkness. Resolve darkvision and hiding manually.
 icon: hood
+modifiers: {"advantageStats":["stealth"],"sightFeet":60,"extendSightFeet":30}
 ```
 
 You wrap yourself in the silence and obscurity of the Void. You gain darkvision out to 60 feet (or increase existing darkvision by 30 feet). While you are in dim light or darkness, you have advantage on Dexterity (Stealth) checks and can take the Hide action as a bonus action.
@@ -369,8 +369,12 @@ isSpell: false
 isCantrip: true
 author: Cleric (Trickery) / Illusion
 activation: action
-shell: true
 icon: magic-swirl
+use: effect
+self: true
+condition: Draw the effect 1
+play: {"interaction":{"kind":"draw"}}
+note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
 ```
 
 You create a sound or an image of an object within 30 feet for 1 minute. A creature can study it to see through it.
@@ -844,6 +848,7 @@ range: 30
 summon: {"op":"create","key":"phantom-steed","name":"Phantom Steed","ac":"10","maxHp":"13","speed":"100","rounds":600,"max":1,"attacks":[]}
 note: Practice horse. Set to Large and move its rider by hand.
 icon: horse-head
+play: {"summonIcon":"horse-head"}
 ```
 
 A Large phantom horse with a 100-foot speed appears within 30 feet for 1 hour for a creature of your choice to ride.
@@ -862,8 +867,12 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
-shell: true
 icon: cube
+use: effect
+self: true
+condition: Draw the effect 1
+play: {"interaction":{"kind":"draw"}}
+note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
 ```
 
 You make a nonliving object of vegetable or mineral matter, up to a 5-foot cube, within 30 feet. How long it lasts depends on the material.
@@ -1002,6 +1011,7 @@ range: 90
 summon: {"op":"create","key":"shadow-titan","name":"Shadow Titan","rounds":600,"max":1,"ac":"17","maxHp":"100","speed":"40","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"3d10 + 6","damageType":"bludgeoning"}]}
 note: Practice stat block. Adjust the summoned token for the form you choose.
 icon: giant
+play: {"summonIcon":"giant"}
 ```
 
 You summon a shadow titan within 90 feet that fights for you and obeys your commands for up to 1 hour.

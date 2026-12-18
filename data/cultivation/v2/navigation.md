@@ -38,8 +38,12 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: Difficult terrain doesn't slow you in combat either.
-shell: true
 icon: stone-path
+use: effect
+range: 5
+condition: Wanderer's Road
+play: {"interaction":{"kind":"piece"}}
+note: Choose your mount or vehicle. Apply travel and divination rules at the table.
 ```
 
 Outside combat, difficult terrain doesn't slow you or the creatures traveling with you, whether you travel by land, by water, through the air, or underground. A vehicle you steer gains the same benefit and travels 1 mile per hour faster.
@@ -58,8 +62,12 @@ isSpell: false
 isCantrip: false
 author: Selûne
 location: Leatrux
-shell: true
 icon: ship-wheel
+use: roll
+toHit: 1d20 + @strMod + @prof
+options: [{"name":"Land vehicle - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Land vehicle - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Land vehicle - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Land vehicle - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Land vehicle - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Land vehicle - CHA","roll":"1d20 + @chaMod + @prof","advantage":false},{"name":"Water vehicle - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Water vehicle - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Water vehicle - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Water vehicle - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Water vehicle - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Water vehicle - CHA","roll":"1d20 + @chaMod + @prof","advantage":false},{"name":"Air vehicle - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Air vehicle - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Air vehicle - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Air vehicle - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Air vehicle - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Air vehicle - CHA","roll":"1d20 + @chaMod + @prof","advantage":false},{"name":"Underground vehicle - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Underground vehicle - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Underground vehicle - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Underground vehicle - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Underground vehicle - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Underground vehicle - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}]
+passive: {"checkMinimum":{"LandvehicleProf":1,"WatervehicleProf":1,"AirvehicleProf":1,"UndergroundvehicleProf":1}}
+note: Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.
 ```
 
 You gain proficiency in ability checks to steer vehicles, including wagons, ships, airships, and vehicles built for underground travel.
@@ -80,8 +88,12 @@ author: Lei Zhen
 location: Phudara / Isle of Whispers
 domain: expansion
 domainText: The advantage applies in any weather.
-shell: true
 icon: windsock
+use: roll
+toHit: 1d20 + @survival
+options: [{"name":"Survival in a storm","roll":"1d20 + @survival","advantage":true},{"name":"Navigator - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Navigator - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Navigator - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Navigator - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Navigator - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Navigator - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}]
+passive: {"checkMinimum":{"NavigatorProf":1}}
+note: Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.
 ```
 
 Your understanding of storms helps you predict their patterns and avoid hazards. You gain proficiency in Navigator’s Tools and have advantage on Wisdom (Survival) checks made to navigate or map out sea routes in stormy weather.
@@ -229,8 +241,12 @@ isSpell: false
 isCantrip: false
 author: Selûne
 location: Leatrux
-shell: true
 icon: sun-cloud
+use: effect
+range: 5
+condition: Clouded Stars
+play: {"interaction":{"kind":"piece"}}
+note: Choose your mount or vehicle. Apply travel and divination rules at the table.
 ```
 
 While you steer a vehicle, a creature casting a divination spell that would perceive the vehicle or anyone aboard must succeed on a spellcasting ability check against your essence ability save DC, or the spell can't perceive them. Creatures aboard also have advantage on saving throws against divination spells.

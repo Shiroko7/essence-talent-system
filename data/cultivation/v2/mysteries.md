@@ -142,8 +142,12 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB 2024)
 activation: action
-shell: true
 icon: magic-palm
+use: effect
+self: true
+condition: Draw the effect 1
+play: {"interaction":{"kind":"draw"}}
+note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
 ```
 
 You make a minor magical trick within 10 feet: a sensory effect, a small flame, cleaning or soiling, a mark, or a trinket.
@@ -444,8 +448,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
-shell: true
 icon: circle
+use: effect
+range: 5
+area: sphere 5
+duration: 1
+play: {"interaction":{"kind":"portal"}}
+note: Place the entrance. The DM can link the destination using the portal tool.
 ```
 
 You draw a circle that opens a portal to a permanent teleportation circle you know, for one round.
@@ -598,8 +607,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
-shell: true
 icon: castle
+use: effect
+range: 300
+area: sphere 5
+duration: 14400
+play: {"interaction":{"kind":"fixedPortal"}}
+note: Set the destination in the area panel. Future casts on this scene remember it.
 ```
 
 A door within 300 feet opens into an extradimensional mansion with servants and a feast for 24 hours.
@@ -672,8 +686,13 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
-shell: true
 icon: magic-gate
+use: effect
+range: 60
+area: sphere 5
+duration: 10
+play: {"interaction":{"kind":"portal"}}
+note: Place the entrance. The DM can link the destination using the portal tool.
 ```
 
 A portal opens to a precise location on another plane for up to 1 minute. Speaking a creature's name pulls it through.

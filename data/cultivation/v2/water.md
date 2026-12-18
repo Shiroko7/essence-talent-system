@@ -499,7 +499,11 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
-shell: true
+use: effect
+self: true
+condition: Draw the effect 1
+play: {"interaction":{"kind":"draw"}}
+note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
 ```
 
 You create up to 10 gallons of water or rain in a 30-foot cube within 30 feet, or destroy as much water or fog.
@@ -730,7 +734,10 @@ isSpell: true
 isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
-shell: true
+use: effect
+range: 60
+condition: Bubble Lift
+play: {"interaction":{"kind":"piece"}}
 ```
 
 A bubble lifts an object of up to 500 pounds within 60 feet 4 feet off the ground, so it can be pushed along.
@@ -1095,7 +1102,11 @@ isSpell: true
 isCantrip: false
 author: Kobold Press Deep Magic
 activation: action
-shell: true
+use: effect
+range: 30
+play: {"summonIcon":"ice-golem","summonCount":2}
+note: Placeholder stats. Edit the summoned sheet and end it manually when appropriate.
+summon: {"op":"create","key":"ice-golem","name":"Ice Soldier","rounds":10000,"max":2,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Ice sword","roll":"1d20 + 4","amount":"1d8 + 2","damageType":"cold","range":5}]}
 ```
 
 Two ice soldiers appear within 30 feet and fight a target you name until it dies.
@@ -1119,7 +1130,10 @@ isCantrip: false
 author: Kobold Press Deep Magic
 activation: action
 concentration: true
-shell: true
+use: effect
+range: 100
+condition: Transmuted to ice
+play: {"interaction":{"kind":"piece"}}
 ```
 
 You turn one element within 100 feet into ice or snow, harming creatures of that element and neutralizing related magic.
@@ -1171,7 +1185,13 @@ isCantrip: false
 author: Spells That Don't Suck
 activation: action
 concentration: true
-shell: true
+use: effect
+range: 100
+area: cube 5
+layouts: [{"kind":"wall","label":"50 ft wave","size":50,"height":50,"width":5,"step":10,"color":"#3798de"},{"kind":"wall","label":"100 ft wave","size":100,"height":50,"width":5,"step":10,"color":"#3798de"},{"kind":"wall","label":"150 ft wave","size":150,"height":50,"width":5,"step":10,"color":"#3798de"}]
+duration: 1
+note: Extend the wave with casting time. Resolve the impact by hand.
+includeSelf: true
 ```
 
 A wall of water at least 50 feet long and high crashes down on everything in its path. Taking longer to cast makes it bigger.
@@ -1194,7 +1214,10 @@ isSpell: true
 isCantrip: false
 author: The Elements and Beyond
 activation: action
-shell: true
+use: effect
+area: sphere 5280
+duration: 1
+note: Mark the flood. Raise the water 20 ft per round by hand.
 ```
 
 Water rises 20 feet a round across a 1-mile area until it equals 20 feet of rainfall, flooding the land.
@@ -1277,7 +1300,11 @@ isSpell: true
 isCantrip: false
 author: The Elemental Spellbook
 activation: action
-shell: true
+use: effect
+area: sphere 100
+range: 5280
+duration: 1
+note: Approximate footprint for a 200 ft mountain. Resolve the impact by hand.
 ```
 
 A 200-foot mountain of ice erupts within 1 mile, wrecking structures and burying or hurling creatures where it rises.

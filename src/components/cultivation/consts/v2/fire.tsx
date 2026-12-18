@@ -135,7 +135,7 @@ export const fireCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
-    table: {"icon":"flame-spin","iconRole":"control","shell":true},
+    table: {"icon":"flame-spin","iconRole":"control","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   },
   {
     id: "fire_cantrip_create_bonfire",
@@ -332,7 +332,7 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
-    table: {"icon":"candle-flame","shell":true},
+    table: {"icon":"candle-flame","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   },
   {
     id: "fire_2nd_level_flaming_sphere",

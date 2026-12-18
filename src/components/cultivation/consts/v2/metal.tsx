@@ -10,7 +10,7 @@ export const metalAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"anvil-impact","shell":true},
+    table: {"icon":"anvil-impact","use":"roll","toHit":"1d20 + @strMod + @prof","note":"Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.","options":[{"name":"Smith - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Smith - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Smith - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Smith - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Smith - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Smith - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}],"passive":{"checkMinimum":{"SmithProf":1}}},
   },
   {
     id: "metal_initiate_magnetic_attraction",
@@ -66,7 +66,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
-    table: {"icon":"magnet-blast","shell":true},
+    table: {"icon":"magnet-blast","use":"effect","range":30,"condition":{"name":"Magnetic Focus","rounds":1},"play":{"interaction":{"kind":"pull"}}},
   },
   {
     id: "metal_initiate_metallic_echo",

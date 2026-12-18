@@ -134,8 +134,12 @@ isSpell: false
 isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
-shell: true
 icon: wood-beam
+use: roll
+toHit: 1d20 + @strMod + @prof
+options: [{"name":"Woodcarver - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Woodcarver - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Woodcarver - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Woodcarver - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Woodcarver - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Woodcarver - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}]
+passive: {"checkMinimum":{"WoodcarverProf":1}}
+note: Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.
 ```
 
 You gain proficiency with woodcarver’s tools and the ability to craft simple wooden items. You can create small wooden objects (e.g., a carved figurine, a simple tool) in 1 hour, provided you have access to suitable materials. You can also use your tools to make minor repairs to wooden objects.
@@ -172,8 +176,11 @@ isSpell: false
 isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
-shell: true
 icon: footsteps
+use: effect
+self: true
+condition: Woodland Stride
+note: Optional reminder. This passive applies even without the marker.
 ```
 
 Moving through nonmagical plant life, such as undergrowth or vines, costs you no extra movement. You can also move through difficult terrain caused by plant life without penalty.
@@ -542,8 +549,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
-shell: true
 icon: tree-door
+use: effect
+range: 10
+area: sphere 5
+duration: 1
+play: {"interaction":{"kind":"portal"}}
+note: Place the entrance. The DM can link the destination using the portal tool.
 ```
 
 A Large plant within 10 feet links to another plant you've seen on the same plane, and creatures can step between them for 1 round.
@@ -563,8 +575,12 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB)
 activation: action
-shell: true
 icon: plant-seed
+use: effect
+self: true
+condition: Draw the effect 1
+play: {"interaction":{"kind":"draw"}}
+note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
 ```
 
 You create a minor nature effect within 30 feet: a weather sign, a blooming flower, a harmless sensory effect, or lighting a small flame.
@@ -621,6 +637,7 @@ range: 10
 summon: {"op":"create","key":"forest-familiar","name":"Forest Familiar","rounds":10000,"max":1,"ac":"11","maxHp":"1","speed":"30","attacks":[],"channel":["spell","cantrip"]}
 note: Practice stat block. Adjust the summoned token for the form you choose.
 icon: owl
+play: {"summonIcon":"owl"}
 ```
 
 You gain a spirit familiar in the form of a small animal. It shares its senses with you and can deliver your touch spells.
@@ -645,6 +662,7 @@ range: 60
 summon: {"op":"create","key":"shrub","name":"Forest Guard","rounds":10,"max":1,"ac":"12","maxHp":"10","speed":"5","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d6 + @castMod","damageType":"slashing"}]}
 note: Practice stat block. Adjust the summoned token for the form you choose.
 icon: vine-leaf
+play: {"summonIcon":"tree-face"}
 ```
 
 An animated shrub within 60 feet lashes hostile creatures that come within 10 feet of it.
@@ -797,6 +815,7 @@ range: 90
 summon: {"op":"create","key":"plant-spirit","name":"Plant Spirit","rounds":600,"max":1,"ac":"14","maxHp":"30","speed":"30","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d8 + 7","damageType":"bludgeoning"}]}
 note: Practice stat block. Adjust the summoned token for the form you choose.
 icon: plant-roots
+play: {"summonIcon":"plant-roots"}
 ```
 
 A plant spirit appears within 90 feet and fights for you for up to 1 hour.
@@ -922,6 +941,7 @@ range: 90
 summon: {"op":"create","key":"dinosaur-spirit","name":"Dinosaur Spirit","rounds":600,"max":1,"ac":"16","maxHp":"60","speed":"40","attacks":[{"id":"strike","name":"Strike","range":5,"roll":"1d20 + @spellAttack","amount":"2d8 + 6","damageType":"piercing"}]}
 note: Practice stat block. Adjust the summoned token for the form you choose.
 icon: dinosaur-rex
+play: {"summonIcon":"dinosaur-rex"}
 ```
 
 A dinosaur spirit appears within 90 feet and fights for you for up to 1 hour.
@@ -1084,8 +1104,14 @@ isCantrip: false
 author: D&D 5e (PHB)
 activation: action
 concentration: true
-shell: true
 icon: werewolf
+use: effect
+self: true
+condition: Shapechange 600
+play: {"interaction":{"kind":"form"}}
+toggleCondition: true
+options: [{"name":"Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Prepared actor form","condition":"Shapechange"}]
+note: Wolf and bear are practice forms. Edit additional forms on your actor. Confirm eligibility and later switches with the DM.
 ```
 
 For up to 1 hour you take the form of any creature you've seen with a CR up to your level, and can change form again as an action.

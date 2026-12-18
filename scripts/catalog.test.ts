@@ -29,7 +29,7 @@ test('each V2 source section reaches the board as an action, passive or explicit
       expect(entry.group).toBe(path)
       expect(entry.name).toBe(section.split('\n')[0].trim())
       expect(entry.text).toBeTruthy()
-      expect([entry.action, entry.passive, entry.shell].filter(Boolean)).toHaveLength(1)
+      expect([entry.action || entry.passive, entry.shell].filter(Boolean)).toHaveLength(1)
       exported.delete(id)
     }
   }
@@ -47,15 +47,12 @@ test('every Water entry has a stable catalog ID and one of the expected table ro
   const source = importCultivationData('v2')
   const ids = [...source.abilities.water, ...source.cantrips.water, ...source.spells.water].map(item => item.id)
   expect(water.map(item => item.id)).toEqual(ids)
-  expect(water.filter(item => item.action)).toHaveLength(39)
+  expect(water.filter(item => item.action)).toHaveLength(46)
   expect(water.filter(item => item.passive)).toEqual([expect.objectContaining({
     id: 'water_adept_aqua_agility', passive: { swimAsWalk: true },
   })])
   expect(water.filter(item => !item.action && !item.passive)).toEqual(water.filter(item => item.shell))
-  expect(water.filter(item => item.shell).map(item => item.name)).toEqual([
-    'Create or Destroy Water', 'Bubble Lift',
-    'Ice Soldiers', 'Triumph of Ice', 'Great Wave', 'Grand Flood', 'Ice Mountain',
-  ])
+  expect(water.filter(item => item.shell)).toEqual([])
 })
 
 test('damage and effect colours are independent of path, shape and secondary damage', () => {
@@ -84,7 +81,7 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
   const fire = catalog.abilities.filter(item => item.group === 'fire')
   const entry = (name: string) => fire.find(item => item.name === name)!
   expect(fire).toHaveLength(41)
-  expect(fire.filter(item => item.shell).map(item => item.name)).toEqual(['Control Flames', 'Continual Flame'])
+  expect(fire.filter(item => item.shell).map(item => item.name)).toEqual([])
   expect(fire.filter(item => item.action || item.passive || item.shell)).toHaveLength(41)
   expect(fire.every(item => item.art)).toBeTrue()
   expect(new Set(fire.map(item => JSON.stringify(item.art))).size).toBe(41)
@@ -110,7 +107,7 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
 test('ranged layouts use real dimensions and apply the same cast to every affected creature', () => {
   const byName = (name: string) => catalog.abilities.find(entry => entry.name === name)!
   const layouts = catalog.abilities.filter(entry => entry.action?.layouts)
-  expect(layouts).toHaveLength(19)
+  expect(layouts).toHaveLength(20)
   expect(byName('Wind Wall').action).toMatchObject({layouts:[{kind:'wall',size:50,height:15,width:1}]})
   expect(byName('Wall of Thorns').action).toMatchObject({layouts:[{kind:'wall',size:60,height:10,width:5}]})
   expect(byName('Tears of Selûne').action).toMatchObject({layouts:[{kind:'bursts',size:10,count:3}]})
@@ -267,7 +264,7 @@ test('Alchemy, Metal and Lunar publish all stages with an action or explicit man
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     expect(entries.every(item => item.icon && (item.art || item.iconColor))).toBeTrue()
-    expect(entries.every(item => !!item.action !== !!item.shell)).toBeTrue()
+    expect(entries.every(item => !!(item.action || item.passive) !== !!item.shell)).toBeTrue()
     for (const item of entries) {
       for (const upgrade of item.upgrades as {learned:string}[] ?? []) {
         expect(entries.some(other => other.id === upgrade.learned)).toBeTrue()
@@ -416,4 +413,17 @@ test('the domain catalog carries the rules, pairings and ability overrides', () 
   expect(entries).toHaveLength(62)
   expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(9)
   expect(entries.find(a => a.name === 'Grasping Tentacle')?.domain).toMatchObject({kind:'expansion',bonus:expect.any(Object)})
+})
+
+test('training, typed dice, practice summons and portal destinations are catalog rules', () => {
+  const entry = (name:string) => catalog.abilities.find(a=>a.name===name)!
+  expect(entry('Acidic Insight').options).toMatchObject([{advantage:true},{advantage:true}])
+  expect(entry('Acidic Precision').passive).toMatchObject({trainedWeapons:['thrown','improvised-thrown']})
+  expect(entry('Heavenstorm').play).toMatchObject({bounces:{count:9},secondDamage:{lastDice:10,type:'thunder',ignoreResistance:true}})
+  expect(entry('Ice Soldiers').play).toMatchObject({summonCount:2})
+  expect(entry("Mordenkainen's Magnificent Mansion").play).toMatchObject({interaction:{kind:'fixedPortal'}})
+  expect(entry('Shapechange').options).toHaveLength(3)
+  expect(entry('Gleaned Knowledge').options).toHaveLength(28)
+  expect(entry('Magic Mirror').shell).toBeTrue()
+  expect(entry('Ethereal Phase Barrier').shell).toBeTrue()
 })

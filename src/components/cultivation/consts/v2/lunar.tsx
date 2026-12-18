@@ -104,9 +104,10 @@ export const lunarAbilities = [
     author: "Selûne",
     location: "Leatrux",
     domain: "expansion",
+    domainBonus: {"modifiers":{"sightFeet":120,"extendSightFeet":60}},
     domainText: "Both ranges double.",
     facets: ["moonlight"],
-    table: {"icon":"night-vision","shell":true},
+    table: {"icon":"night-vision","use":"effect","self":true,"condition":{"name":"Moonsight","modifiers":{"sightFeet":60,"extendSightFeet":30}},"note":"Extends radius vision. Resolve magical darkness by hand."},
   },
   {
     id: "lunar_initiate_shower_of_stars",
@@ -203,9 +204,10 @@ export const lunarAbilities = [
     author: "Selûne",
     location: "Leatrux",
     domain: "expansion",
+    domainBonus: {"range":300},
     domainText: "The range is 300 feet.",
     facets: ["lycanthropy"],
-    table: {"icon":"snout","shell":true},
+    table: {"icon":"snout","use":"roll","toHit":"1d20 + @perception","range":120,"note":"Smell within 120 ft. Ask the DM about unseen creatures.","play":{"rollAdvantage":true}},
   },
   {
     id: "lunar_adept_moonbound_form",
@@ -319,7 +321,7 @@ export const lunarCantrips = [
     author: "Heliana's Guide to Monster Hunting",
     activation: "action",
     facets: ["lycanthropy"],
-    table: {"icon":"shouting","shell":true},
+    table: {"icon":"shouting","use":"effect","range":1000,"condition":{"name":"Howl","rounds":1},"note":"Choose the recipient. Exchange the message at the table."},
   }
 ];
 
@@ -533,7 +535,7 @@ export const lunarSpells = [
     author: "D&D 5e (Arcana Unleashed)",
     activation: "reaction",
     facets: ["visions"],
-    table: {"icon":"time-trap","shell":true},
+    table: {"icon":"time-trap","use":"effect","self":true,"condition":{"name":"Prescience","rounds":1},"note":"Announce the replacement and correct the result at the table.","options":[{"name":"Your failed test","condition":"Treat as a natural 20"},{"name":"Incoming attack","condition":"Treat as a natural 1"}]},
   },
   {
     id: "v2_lunar_moonbeam_form",

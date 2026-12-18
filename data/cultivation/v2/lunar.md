@@ -630,7 +630,11 @@ isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: reaction
 icon: time-trap
-shell: true
+use: effect
+self: true
+condition: Prescience 1
+options: [{"name":"Your failed test","condition":"Treat as a natural 20"},{"name":"Incoming attack","condition":"Treat as a natural 1"}]
+note: Announce the replacement and correct the result at the table.
 ```
 
 As a reaction, you turn your failed D20 Test into a 20, or an attack roll against you into a 1.
@@ -658,7 +662,12 @@ location: Leatrux
 domain: expansion
 domainText: Both ranges double.
 icon: night-vision
-shell: true
+use: effect
+self: true
+condition: Moonsight
+modifiers: {"sightFeet":60,"extendSightFeet":30}
+domainBonus: {"modifiers":{"sightFeet":120,"extendSightFeet":60}}
+note: Extends radius vision. Resolve magical darkness by hand.
 ```
 
 You have darkvision out to 60 feet, or 30 feet farther if you already have it, and you can see through magical darkness out to 10 feet.
@@ -1093,7 +1102,12 @@ location: Leatrux
 domain: expansion
 domainText: The range is 300 feet.
 icon: snout
-shell: true
+use: roll
+toHit: 1d20 + @perception
+play: {"rollAdvantage":true}
+note: Smell within 120 ft. Ask the DM about unseen creatures.
+range: 120
+domainBonus: {"range":300}
 ```
 
 You have advantage on Wisdom (Perception) checks that rely on smell. You can smell creatures within 120 feet of you: you know the location of any creature you can smell, even if it's invisible or hidden.
@@ -1226,7 +1240,10 @@ isCantrip: true
 author: Heliana's Guide to Monster Hunting
 activation: action
 icon: shouting
-shell: true
+use: effect
+range: 1000
+condition: Howl 1
+note: Choose the recipient. Exchange the message at the table.
 ```
 
 A howl carries for 1,000 feet. One creature you're familiar with understands your meaning if it hears it, and can answer the same way.

@@ -51,7 +51,9 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 icon: bubbling-flask
-shell: true
+use: roll
+toHit: 1d20 + @arcana
+options: [{"name":"Intelligence (Arcana)","roll":"1d20 + @arcana","advantage":true},{"name":"Wisdom (Nature)","roll":"1d20 + @nature - @intMod + @wisMod","advantage":true}]
 ```
 
 You have developed a keen understanding of acidic substances and their effects. You gain advantage on Intelligence (Arcana) and Wisdom (Nature) checks related to acids, alchemical reactions, and chemical processes. This knowledge allows you to identify and analyse unknown substances or toxins with ease.
@@ -71,7 +73,11 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 icon: test-tubes
-shell: true
+use: roll
+toHit: 1d20 + @strMod + @prof
+options: [{"name":"Alchemist - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Alchemist - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Alchemist - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Alchemist - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Alchemist - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Alchemist - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}]
+passive: {"checkMinimum":{"AlchemistProf":1}}
+note: Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.
 ```
 
 Gain proficiency in Alchemist’s Supplies. You can craft basic alchemical substances, such as acid flasks, potions of healing, and other simple concoctions.
@@ -555,7 +561,10 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB)
 icon: sewing-needle
-shell: true
+use: effect
+range: 5
+condition: Mending 1
+play: {"interaction":{"kind":"piece"}}
 ```
 
 You repair a single break or tear up to 1 foot across in an object you touch.
@@ -706,7 +715,11 @@ isCantrip: false
 author: Phudara's unknown inheritance
 location: Phudara / Isle of Whispers
 icon: vial
-shell: true
+use: effect
+range: 5
+condition: Distillation
+note: Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.
+play: {"interaction":{"kind":"extract","stage":1,"failure":[0,20,40,80,100],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}
 ```
 
 When you harvest the blood of a fallen creature, you can distill its essence into a single potion. You may either extract one of its abilities (action, bonus action, or reaction) and bottle it as a potion, or create a potion whose rarity depends on the creature’s level.
@@ -738,7 +751,10 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 icon: curled-leaf
-shell: true
+use: roll
+toHit: 1d20 + @medicine
+passive: {"checkMinimum":{"medicineProf":1}}
+play: {"rollAdvantage":true}
 ```
 
 You gain proficiency with the Medicine skill and advantage on checks to identify or use medicinal herbs and poisons.
@@ -762,7 +778,11 @@ isCantrip: false
 author: Phudara's unknown inheritance
 location: Phudara / Isle of Whispers
 icon: drop
-shell: true
+use: effect
+range: 5
+condition: Distillation
+note: Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.
+play: {"interaction":{"kind":"extract","stage":2,"failure":[0,0,20,60,80],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}
 ```
 
 Your distillation technique improves, reducing failure rates and expanding capacity:
@@ -793,7 +813,11 @@ isCantrip: false
 author: Phudara's unknown inheritance
 location: Phudara / Isle of Whispers
 icon: blood
-shell: true
+use: effect
+range: 5
+condition: Distillation
+note: Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.
+play: {"interaction":{"kind":"extract","stage":3,"failure":[0,0,0,40,60],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}
 ```
 
 Your mastery over distillation reaches its zenith:
@@ -839,7 +863,11 @@ isCantrip: false
 author: Phudara's unknown inheritance
 location: Phudara / Isle of Whispers
 icon: round-potion
-shell: true
+use: effect
+range: 5
+condition: Distillation
+note: Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.
+play: {"interaction":{"kind":"extract","stage":4,"failure":[0,0,0,0,50],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}
 ```
 
 Your distillation becomes nearly flawless:
@@ -1017,7 +1045,7 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 icon: targeting
-shell: true
+passive: {"trainedWeapons":["thrown","improvised-thrown"]}
 ```
 
 Your expertise with corrosive substances has honed your skill in turning everyday objects into deadly weapons. You gain proficiency with all thrown weapons and improvised thrown weapons.
@@ -1347,7 +1375,11 @@ author: Lord Kai (Shadow Sect)
 location: Sirius
 activation: action
 icon: snake
-shell: true
+use: effect
+range: 30
+play: {"summonIcon":"snake","summonCount":1}
+note: Placeholder stats. Edit the summoned sheet and end it manually when appropriate.
+summon: {"op":"create","key":"snake","name":"Snake Horror","rounds":600,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Venomous bite","roll":"1d20 + 4","amount":"2d6 + 3","damageType":"poison","range":5}]}
 ```
 
 As an Action, through concentrated biochemical reagents and alchemical cultivation, you conjure a monstrous, hissing Snake Horror homunculus in an unoccupied space you can see within 30 feet. The creature is friendly to you and your companions, acts immediately after you in the initiative order, and remains for 1 hour, until it drops to 0 hit points, or until you dismiss it as an action.
@@ -1516,7 +1548,10 @@ isCantrip: false
 author: Cleric / Paladin
 activation: bonus action
 icon: healing
-shell: true
+use: effect
+range: 5
+condition: Restore
+play: {"interaction":{"kind":"restore","types":["blind","deaf","paraly","poison"]}}
 ```
 
 You touch a creature and end one condition on it: blinded, deafened, paralyzed or poisoned.
@@ -1538,7 +1573,10 @@ isCantrip: false
 author: Cleric / Abjuration
 activation: action
 icon: holy-water
-shell: true
+use: effect
+range: 5
+condition: Restore
+play: {"interaction":{"kind":"restore","types":["exhaust","charm","petrif","curse","reduc","drain"],"decrement":"exhaustion"}}
 ```
 
 You touch a creature and remove one level of exhaustion, charm or petrification, a curse, or a reduction to an ability score or hit point maximum.
@@ -1559,7 +1597,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (IDRotF)
 icon: armored-boomerang
-shell: true
+use: effect
+range: 5
+play: {"summonIcon":"golem-head","summonCount":1}
+note: Placeholder stats. Edit the summoned sheet and end it manually when appropriate.
+summon: {"op":"create","key":"golem-head","name":"Magen","rounds":10000,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Slam","roll":"1d20 + 4","amount":"1d6 + 2","damageType":"bludgeoning","range":5}]}
 ```
 
 You turn a prepared doll into a magen, a construct servant that obeys your commands.
@@ -1580,7 +1622,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 icon: twin-shell
-shell: true
+use: effect
+range: 5
+condition: Clone 1
+play: {"interaction":{"kind":"clone"}}
+note: Duplicate a controlled token in place. Handle maturation and soul transfer manually.
 ```
 
 You grow an inert duplicate of a creature over 120 days. If the original dies, its soul moves into the clone.
@@ -1829,7 +1875,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 icon: imp
-shell: true
+use: effect
+range: 5
+play: {"summonIcon":"imp","summonCount":1}
+note: Placeholder stats. Edit the summoned sheet and end it manually when appropriate.
+summon: {"op":"create","key":"imp","name":"Homunculus","rounds":10000,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Bite","roll":"1d20 + 4","amount":"1d4","damageType":"piercing","range":5}]}
 ```
 
 Over 1 hour, you bleed onto prepared components and turn them into a homunculus, a construct companion that dies if you die. After a long rest, you can give it some of your Hit Dice as hit points.
