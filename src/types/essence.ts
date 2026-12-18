@@ -65,6 +65,8 @@ export interface Ability {
   domain?: 'expansion' | 'restore' | 'bound';
   /** The one line a Domain Expansion or restore adds on the domain. */
   domainText?: string;
+  /** Structured tabletop changes for this technique on its own domain. */
+  domainBonus?: Record<string, unknown>;
   /** Facet ids from its path's Facets line (V2 only), used to filter the path's abilities. */
   facets?: string[];
   /**
@@ -140,11 +142,27 @@ export interface AbilityTable {
   turnStartHeal?: number;
   turnStartDamage?: string;
   play?: {
-    confirmArea?: boolean; protectSave?: string; mobileSave?: boolean; summonGroup?: boolean;
+    interaction?: Record<string,unknown>;
+    grants?: Record<string,unknown>[];
+    barrier?: boolean;
+    burningAura?: {radius:number; dice:string; type:string};
+    secondDamage?: { lastDice:number; type:string; ignoreResistance?:boolean };
+    summonCount?: number;
+    summonIcon?: string;
+    confirmArea?: boolean; protectSave?: string; mobileSave?: boolean; enemiesOnly?: boolean; summonGroup?: boolean;
     training?: boolean;
+    drain?: 'heal' | 'tempHp'; sacrifice?: string; atZero?: string[]; selfHeal?: string; healOthers?: string;
+    execute?: number; executeBloodied?: boolean; hpLimit?: number; otherwiseSlow?: string;
+    woundedDie?: number; walkRange?: boolean; blink?: boolean; splitAmount?: boolean;
+    firstDisadvantage?: boolean; rollAdvantage?: boolean;
     strike?: { trait: string; advantage?: boolean; rush?: number; chain?: string[]; cone?: boolean };
-    push?: { feet: number; choose?: boolean };
-    travel?: { fallDice?: string; follow?: { trait: string; damage: string; types?: string[]; name: string } };
+    push?: { feet: number; choose?: boolean; pull?: boolean; maxSize?: number };
+    /** Each additional target must be in range of the first creature. */
+    bounces?: { range: number; count: number };
+    chainRange?: number;
+    conditionRounds?: string;
+    waiveWith?: string;
+    travel?: { fixedRange?: boolean; fallDice?: string; follow?: { trait: string; damage: string; types?: string[]; name: string } };
     breakFocus?: boolean; clear?: string[]; costPerTarget?: boolean; repeatCheck?: string; repeatDc?: string;
     shareVitals?: boolean; bringSelf?: boolean;
     linkedAction?: 'senses' | 'share';
@@ -159,7 +177,7 @@ export interface AbilityTable {
   zoneTrigger?: 'later' | 'again' | 'detonate';
   focusRounds?: number;
   afterHit?: { trait: string; adjacent?: boolean };
-  options?: { name: string; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
+  options?: { name: string; preparedForm?: boolean; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
   attacks?: number;
   upgrades?: { learned: string; radius?: number; rangeFactor?: number; bonusDice?: string }[];
   sustain?: true;
@@ -189,6 +207,14 @@ export interface AbilityTable {
 export interface TableModifiers {
   statSet?: Record<string, number>;
   walkSpeed?: number;
+  invisible?: 'always' | 'turn' | 'untilAction';
+  detectInvisible?: number;
+  revealInvisible?: boolean;
+  resistOrdinaryWeapons?: boolean;
+  sightFeet?: number;
+  extendSightFeet?: number;
+  onRankSpend?: { label:string; count:number };
+  checkMinimum?: Record<string, number>;
   statDelta?: Record<string, number>;
   absent?: boolean;
   appearance?: string;
@@ -200,7 +226,28 @@ export interface TableModifiers {
   repeatDisadvantage?: boolean;
   advantageStats?: string[];
   disadvantageStats?: string[];
+  trainedWeapons?: string[];
   strikeBase?: { trait: string; die: number; addTrait: string };
+  mark?: { advantage?: boolean; damage?: string; sourceOnly?: boolean; once?: boolean };
+  markSource?: string;
+  retaliate?: { dice: string; damageType: string; cap?: boolean };
+  nextHit?: { trait: string; damage: string };
+  bloodiedBonus?: { trait: string; damage: string };
+  advantageAgainst?: string;
+  damageWard?: { range: number; amount: string };
+  noHealing?: boolean;
+  noTempHp?: boolean;
+  maxHealing?: boolean;
+  survive?: boolean;
+  hpBonus?: number;
+  healingBonus?: string;
+  mend?: string;
+  mirrorDamage?: boolean;
+  firstAdvantage?: boolean;
+  attackDisadvantage?: string;
+  attackDie?: string;
+  nextSavePenalty?: string;
+  saveDie?: { die: string; against?: string[] };
   nextStrike?: { trait: string; damage: string; types?: string[] };
   strikeBonus?: { trait: string; penalty?: string; hit?: number; damage?: string };
   incomingAdvantage?: string;
@@ -213,9 +260,19 @@ export interface TableModifiers {
   speedCap?: number;
   swimAsWalk?: true;
   swimSpeed?: number;
+  flySpeed?: number;
+  startHeal?: string;
+  minAc?: number;
+  anchored?: boolean;
+  reflectTemp?: string;
+  rootDamage?: string;
+  grantAttack?: { id: string; name: string; roll: string; amount: string; damageType: string; range: number };
+  imbue?: { trait: string; ability: string; die: number; damageType?: string };
   ac?: number;
   aura?: number;
   saveAdvantage?: string[];
+  /** Save stats rolled with advantage, taking half damage on failure and none on success. */
+  evasion?: string[];
   nextAttackDisadvantage?: string;
   acBonus?: number;
   attackAdvantage?: string;

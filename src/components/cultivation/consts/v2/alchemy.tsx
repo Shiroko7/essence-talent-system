@@ -12,6 +12,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     domain: "expansion",
+    domainBonus: {"choose":100},
     domainText: "You choose which creatures in the area it affects.",
     facets: ["explosives","acid"],
     table: {"icon":"acid","use":"save","save":"dexSave","damage":"4d6","damageType":"acid","onSave":"half","range":30,"area":{"shape":"circle","size":10},"transientArea":true,"includeSelf":true,"upgrades":[{"learned":"acid_adept_expanded_explosion","radius":10},{"learned":"acid_adept_extended_reach","rangeFactor":2},{"learned":"acid_adept_explosive_savant","bonusDice":"1d6"}],"areaColor":"#bae445"},
@@ -28,7 +29,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid"],
-    table: {"icon":"bubbling-flask","shell":true},
+    table: {"icon":"bubbling-flask","use":"roll","toHit":"1d20 + @arcana","options":[{"name":"Intelligence (Arcana)","roll":"1d20 + @arcana","advantage":true},{"name":"Wisdom (Nature)","roll":"1d20 + @nature - @intMod + @wisMod","advantage":true}]},
   },
   {
     id: "acid_initiate_alchemy_proficiency",
@@ -42,7 +43,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid","medicine"],
-    table: {"icon":"test-tubes","shell":true},
+    table: {"icon":"test-tubes","use":"roll","toHit":"1d20 + @strMod + @prof","note":"Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.","options":[{"name":"Alchemist - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Alchemist - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Alchemist - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Alchemist - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Alchemist - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Alchemist - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}],"passive":{"checkMinimum":{"AlchemistProf":1}}},
   },
   {
     id: "acid_adept_explosive_savant",
@@ -85,6 +86,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     domain: "expansion",
+    domainBonus: {"size":20},
     domainText: "Its radius is 20 feet.",
     facets: ["acid"],
     table: {"icon":"poison-gas","use":"save","save":"conSave","damage":"6d6","damageType":"acid","onSave":"none","area":{"shape":"circle","size":10},"duration":10,"condition":{"name":"Blinded","rounds":1,"endsOn":"targetEnd"},"note":"The cloud follows you. Creatures starting their turns inside owe a Constitution save.","play":{"mobileSave":true},"areaColor":"#bae445"},
@@ -223,6 +225,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     domain: "expansion",
+    domainBonus: {"condition":"Quickened (+20 ft)","modifiers":{"speedDelta":20}},
     domainText: "Your speed increases by 20 feet instead.",
     facets: ["medicine"],
     table: {"icon":"sprint","iconRole":"movement","use":"effect","self":true,"condition":{"name":"Quickened (+10 ft)","rounds":100,"modifiers":{"speedDelta":10}}},
@@ -242,7 +245,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 1,
     stages: "add",
-    table: {"icon":"vial","shell":true},
+    table: {"icon":"vial","use":"effect","range":5,"condition":{"name":"Distillation"},"note":"Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.","play":{"interaction":{"kind":"extract","stage":1,"failure":[0,20,40,80,100],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}},
   },
   {
     id: "poison_initiate_herbalists_knowledge",
@@ -256,7 +259,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["medicine","poison"],
-    table: {"icon":"curled-leaf","shell":true},
+    table: {"icon":"curled-leaf","use":"roll","toHit":"1d20 + @medicine","play":{"rollAdvantage":true},"passive":{"checkMinimum":{"medicineProf":1}}},
   },
   {
     id: "poison_adept_vital_essence_sublimation_ii",
@@ -273,7 +276,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 2,
     stages: "add",
-    table: {"icon":"drop","shell":true},
+    table: {"icon":"drop","use":"effect","range":5,"condition":{"name":"Distillation"},"note":"Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.","play":{"interaction":{"kind":"extract","stage":2,"failure":[0,0,20,60,80],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}},
   },
   {
     id: "poison_master_vital_essence_sublimation_iii",
@@ -290,7 +293,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 3,
     stages: "add",
-    table: {"icon":"blood","shell":true},
+    table: {"icon":"blood","use":"effect","range":5,"condition":{"name":"Distillation"},"note":"Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.","play":{"interaction":{"kind":"extract","stage":3,"failure":[0,0,0,40,60],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}},
   },
   {
     id: "poison_grandmaster_vital_essence_sublimation_iv",
@@ -307,7 +310,7 @@ export const alchemyAbilities = [
     series: "vital_essence_sublimation",
     stage: 4,
     stages: "add",
-    table: {"icon":"round-potion","shell":true},
+    table: {"icon":"round-potion","use":"effect","range":5,"condition":{"name":"Distillation"},"note":"Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.","play":{"interaction":{"kind":"extract","stage":4,"failure":[0,0,0,0,50],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}},
   },
   {
     id: "alchemy_grandmaster_suicide_fuse",
@@ -369,6 +372,7 @@ export const alchemyAbilities = [
     location: "Sirius",
     activation: "action",
     domain: "expansion",
+    domainBonus: {"amount":"8d8"},
     domainText: "It deals 8d8 acid damage instead of 6d8.",
     facets: ["acid"],
     table: {"icon":"dripping-goo","use":"save","save":"conSave","damage":"6d8","damageType":"acid","onSave":"half","range":60,"condition":{"name":"Banished","rounds":10,"modifiers":{"absent":true,"endDamage":{"dice":"2d8","damageType":"acid"},"repeatSave":"end"}},"note":"2d8 acid at the end of each of its turns while banished."},
@@ -385,7 +389,7 @@ export const alchemyAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["acid"],
-    table: {"icon":"targeting","shell":true},
+    table: {"icon":"targeting","passive":{"trainedWeapons":["thrown","improvised-thrown"]}},
   },
   {
     id: "acid_adept_extended_reach",
@@ -429,6 +433,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     domain: "expansion",
+    domainBonus: {"condition":"Strength Booster (+1d6)","note":"Add 1d6 to the Strength checks described above."},
     domainText: "The bonus is a d6 instead.",
     facets: ["transmutation"],
     table: {"icon":"biceps","use":"effect","self":true,"condition":{"name":"Strength Booster (+1d4)","rounds":100}},
@@ -446,6 +451,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     domain: "expansion",
+    domainBonus: {"radius":30,"choose":2,"allies":true,"includeSelf":true},
     domainText: "One ally within 30 feet also gains the benefit.",
     facets: ["medicine"],
     table: {"icon":"perfume-bottle","use":"effect","self":true,"condition":{"name":"Enchanting Perfume (+1d4)","rounds":600}},
@@ -525,6 +531,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     domain: "expansion",
+    domainBonus: {"modifiers":{"grantAttack":{"id":"claw-graft","name":"Claw Graft","range":5,"roll":"1d20 + @strMod + @prof","amount":"1d10 + @strMod","damageType":"slashing"}},"note":"Climb at full speed."},
     domainText: "Its damage dice are d10s.",
     facets: ["transmutation"],
     table: {"icon":"claws","iconRole":"movement","use":"effect","self":true,"condition":{"name":"Claw Graft","rounds":10},"note":"Unarmed strikes deal 1d8 slashing; climb at full speed."},
@@ -542,6 +549,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     domain: "expansion",
+    domainBonus: {"rounds":600,"flyAsWalk":true},
     domainText: "It lasts 1 hour instead.",
     facets: ["transmutation"],
     table: {"icon":"feathered-wing","iconRole":"movement","use":"effect","self":true,"condition":{"name":"Wing Graft","rounds":10},"note":"A flying speed equal to your walking speed."},
@@ -559,6 +567,7 @@ export const alchemyAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     domain: "expansion",
+    domainBonus: {"amount":"4d8 + @castMod"},
     domainText: "It restores 4d8 + your essence ability modifier instead.",
     facets: ["medicine"],
     table: {"icon":"health-potion","use":"effect","damage":"2d8 + @castMod","heal":true,"range":60,"area":{"shape":"circle","size":10},"transientArea":true,"includeSelf":true,"chooseTargets":100,"upgrades":[{"learned":"acid_adept_expanded_explosion","radius":10},{"learned":"acid_adept_extended_reach","rangeFactor":2}],"areaColor":"#bae445"},
@@ -576,7 +585,7 @@ export const alchemyAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["poison"],
-    table: {"icon":"snake","shell":true},
+    table: {"icon":"snake","use":"effect","range":30,"note":"Placeholder stats. Edit the summoned sheet and end it manually when appropriate.","play":{"summonIcon":"snake","summonCount":1},"summon":{"op":"create","key":"snake","name":"Snake Horror","rounds":600,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Venomous bite","roll":"1d20 + 4","amount":"2d6 + 3","damageType":"poison","range":5}]}},
   }
 ];
 
@@ -618,7 +627,7 @@ export const alchemyCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB)",
     facets: ["transmutation"],
-    table: {"icon":"sewing-needle","shell":true},
+    table: {"icon":"sewing-needle","use":"effect","range":5,"condition":{"name":"Mending","rounds":1},"play":{"interaction":{"kind":"piece"}}},
   }
 ];
 
@@ -651,7 +660,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
-    table: {"icon":"morph-ball","use":"save","save":"wisSave","onSave":"none","range":30,"condition":{"name":"True Polymorph","rounds":600,"modifiers":{"appearance":"goat"}},"traits":["spell"]},
+    table: {"icon":"morph-ball","use":"save","save":"wisSave","onSave":"none","range":30,"condition":{"name":"True Polymorph","rounds":600,"modifiers":{"appearance":"goat"}},"note":"Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.","play":{"interaction":{"kind":"form"}},"options":[{"name":"Choose targets","condition":"True Polymorph"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"True Polymorph","preparedForm":true}],"traits":["spell"]},
   },
   {
     id: "metal_4th_level_fabricate",
@@ -809,7 +818,7 @@ export const alchemySpells = [
     author: "Cleric / Paladin",
     activation: "bonus action",
     facets: ["medicine"],
-    table: {"icon":"healing","shell":true},
+    table: {"icon":"healing","use":"effect","range":5,"condition":{"name":"Restore"},"play":{"interaction":{"kind":"restore","types":["blind","deaf","paraly","poison"]}}},
   },
   {
     id: "providence_5th_greater_restoration",
@@ -823,7 +832,7 @@ export const alchemySpells = [
     author: "Cleric / Abjuration",
     activation: "action",
     facets: ["medicine"],
-    table: {"icon":"holy-water","shell":true},
+    table: {"icon":"holy-water","use":"effect","range":5,"condition":{"name":"Restore"},"play":{"interaction":{"kind":"restore","types":["exhaust","charm","petrif","curse","reduc","drain"],"decrement":"exhaustion"}}},
   },
   {
     id: "v2_alchemy_create_magen",
@@ -836,7 +845,7 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (IDRotF)",
     facets: ["transmutation"],
-    table: {"icon":"armored-boomerang","shell":true},
+    table: {"icon":"armored-boomerang","use":"effect","range":5,"note":"Placeholder stats. Edit the summoned sheet and end it manually when appropriate.","play":{"summonIcon":"golem-head","summonCount":1},"summon":{"op":"create","key":"golem-head","name":"Magen","rounds":10000,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Slam","roll":"1d20 + 4","amount":"1d6 + 2","damageType":"bludgeoning","range":5}]}},
   },
   {
     id: "v2_alchemy_clone",
@@ -849,7 +858,7 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     facets: ["transmutation"],
-    table: {"icon":"twin-shell","shell":true},
+    table: {"icon":"twin-shell","use":"effect","range":5,"condition":{"name":"Clone","rounds":1},"note":"Duplicate a controlled token in place. Handle maturation and soul transfer manually.","play":{"interaction":{"kind":"clone"}}},
   },
   {
     id: "v2_alchemy_detonate",
@@ -878,7 +887,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
-    table: {"icon":"drink-me","use":"save","save":"wisSave","onSave":"none","range":120,"area":{"shape":"circle","size":120},"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"transientArea":true,"includeSelf":true,"chooseTargets":10,"areaColor":"#bae445","traits":["spell"]},
+    table: {"icon":"drink-me","use":"save","save":"wisSave","onSave":"none","range":120,"area":{"shape":"circle","size":120},"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"note":"Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.","transientArea":true,"includeSelf":true,"chooseTargets":10,"play":{"interaction":{"kind":"form"}},"areaColor":"#bae445","options":[{"name":"Choose targets","condition":"Polymorphed"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"Polymorphed","preparedForm":true}],"traits":["spell"]},
   },
   {
     id: "v2_alchemy_steal_immortality",
@@ -907,7 +916,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
-    table: {"icon":"half-body-crawling","use":"effect","self":true,"condition":{"name":"Alter Self","rounds":600},"traits":["spell"]},
+    table: {"icon":"half-body-crawling","use":"effect","self":true,"condition":{"name":"Alter Self","rounds":600},"note":"Choose a prepared form for a different appearance. The DM checks the limits of the form.","toggleCondition":true,"play":{"interaction":{"kind":"form"}},"options":[{"name":"Aquatic adaptation","modifiers":{"swimAsWalk":true}},{"name":"Natural weapons","modifiers":{"grantAttack":{"id":"alter_self_claw","name":"Claws","range":5,"roll":"1d20 + @prof + @strMod + 1","amount":"1d6 + @strMod + 1","damageType":"slashing"}}},{"name":"Change appearance","condition":"Alter Self","preparedForm":true},{"name":"Practice disguise","condition":"Disguised","modifiers":{"appearance":"hood"}}],"traits":["spell"]},
   },
   {
     id: "v2_alchemy_polymorph",
@@ -922,7 +931,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
-    table: {"icon":"werewolf","use":"save","save":"wisSave","onSave":"none","range":60,"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"traits":["spell"]},
+    table: {"icon":"werewolf","use":"save","save":"wisSave","onSave":"none","range":60,"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"note":"Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.","play":{"interaction":{"kind":"form"}},"options":[{"name":"Choose targets","condition":"Polymorphed"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"Polymorphed","preparedForm":true}],"traits":["spell"]},
   },
   {
     id: "v2_alchemy_water_to_poison",
@@ -977,7 +986,7 @@ export const alchemySpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     facets: ["transmutation"],
-    table: {"icon":"imp","shell":true},
+    table: {"icon":"imp","use":"effect","range":5,"note":"Placeholder stats. Edit the summoned sheet and end it manually when appropriate.","play":{"summonIcon":"imp","summonCount":1},"summon":{"op":"create","key":"imp","name":"Homunculus","rounds":10000,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Bite","roll":"1d20 + 4","amount":"1d4","damageType":"piercing","range":5}]}},
   },
   {
     id: "v2_alchemy_unstable_reaction",

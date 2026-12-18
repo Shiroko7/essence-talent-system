@@ -11,6 +11,7 @@ export const providenceAbilities = [
     author: "Order of the Broken Arrow (Ilmater)",
     location: "Leatrux",
     facets: ["endurance"],
+    table: {"icon":"templar-heart","passive":{"aura":15,"saveDie":{"die":"1d4","against":["Frightened","Charmed","Death"]}}},
   },
   {
     id: "providence_initiate_touch_of_respite",
@@ -25,7 +26,7 @@ export const providenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["endurance"],
-    table: {"use":"effect","damage":"1d4","tempHp":true,"range":5,"note":"It may repeat a save against being poisoned or one level of exhaustion."},
+    table: {"icon":"healing","use":"effect","damage":"1d4","tempHp":true,"range":5,"note":"It may repeat a save against being poisoned or one level of exhaustion."},
   },
   {
     id: "providence_initiate_boon_of_fortitude",
@@ -41,7 +42,7 @@ export const providenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["endurance"],
-    table: {"use":"effect","range":60,"condition":{"name":"Boon of Fortitude","rounds":10}},
+    table: {"icon":"hand-of-god","use":"effect","range":60,"condition":{"name":"Boon of Fortitude","rounds":10,"modifiers":{"saveAdvantage":["Frightened","Charmed"]}}},
   },
   {
     id: "providence_adept_gift_of_enduring_faith",
@@ -56,7 +57,7 @@ export const providenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["martyrdom"],
-    table: {"use":"effect","damage":"10d10","heal":true,"range":5,"note":"You take necrotic damage equal to half of it."},
+    table: {"icon":"shining-heart","use":"effect","damage":"10d10","heal":true,"range":5,"note":"You take necrotic damage equal to half of it.","play":{"sacrifice":"necrotic","atZero":["Stable","Exhaustion"]}},
   },
   {
     id: "providence_adept_endurance_of_ilmater",
@@ -72,7 +73,7 @@ export const providenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["endurance"],
-    table: {"use":"effect","damage":"40","tempHp":true,"range":5,"condition":{"name":"Endurance of Ilmater","rounds":10}},
+    table: {"icon":"temporary-shield","use":"effect","damage":"40","tempHp":true,"range":5,"condition":{"name":"Endurance of Ilmater","rounds":10,"modifiers":{"advantageStats":["strSave","conSave"]}},"tempHpRounds":10},
   },
   {
     id: "fire_essence_martyrs_flame_aura",
@@ -88,7 +89,7 @@ export const providenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["martyrdom","wards"],
-    table: {"use":"effect","self":true,"condition":{"name":"Martyr's Flame Aura","rounds":10},"note":"Allies within 30 feet resist fire, and gain 2d6 + your Charisma modifier temporary hit points as they enter it or start their turn in it."},
+    table: {"icon":"fire-shield","use":"effect","self":true,"condition":{"name":"Martyr's Flame Aura","rounds":10,"modifiers":{"aura":30,"resistDamage":["fire"]}},"note":"Allies within 30 feet resist fire, and gain 2d6 + your Charisma modifier temporary hit points as they enter it or start their turn in it."},
   },
   {
     id: "wind_master_essence_liberations_gale",
@@ -103,7 +104,7 @@ export const providenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["wards"],
-    table: {"use":"effect","self":true,"condition":{"name":"Unyielding Force","rounds":10},"note":"Up to six creatures within 60 feet each end one condition and have advantage against it for 1 minute."},
+    table: {"icon":"wind-slap","use":"effect","area":{"shape":"circle","size":60},"condition":{"name":"Unyielding Force","rounds":10},"note":"End one condition on each chosen creature. Track advantage against that condition for 1 minute.","transientArea":true,"includeSelf":true,"chooseTargets":6},
   },
   {
     id: "providence_master_agony_of_the_martyr",
@@ -119,7 +120,7 @@ export const providenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["martyrdom"],
-    table: {"use":"save","save":"wisSave","damage":"4d10","damageType":"necrotic","onSave":"half","range":120,"condition":{"name":"Stunned","rounds":1},"note":"The first save has disadvantage. It repeats the save each turn for up to 4 rounds."},
+    table: {"icon":"bleeding-heart","use":"save","save":"wisSave","damage":"4d10","damageType":"necrotic","onSave":"half","range":120,"condition":{"name":"Stunned","rounds":1,"endsOn":"source"},"note":"The first save has disadvantage. It repeats the save each turn for up to 4 rounds.","focusRounds":4,"play":{"firstDisadvantage":true}},
   },
   {
     id: "wind_adept_fortune_favors_the_swift",
@@ -133,6 +134,7 @@ export const providenceAbilities = [
     author: "Wang Dabao",
     location: "Phudara / Isle of Whispers",
     facets: ["endurance"],
+    table: {"icon":"dice-shield","passive":{"onRankSpend":{"label":"Wind die","count":1}}},
   }
 ];
 
@@ -149,7 +151,7 @@ export const providenceCantrips = [
     author: "Cleric / Necromancy",
     activation: "action",
     facets: ["endurance"],
-    table: {"use":"effect","range":15,"condition":{"name":"Stable"}},
+    table: {"icon":"heart-plus","use":"effect","range":15,"condition":{"name":"Stable"}},
   },
   {
     id: "providence_cantrip_guidance",
@@ -164,7 +166,7 @@ export const providenceCantrips = [
     activation: "action",
     concentration: true,
     facets: ["endurance"],
-    table: {"use":"effect","range":5,"condition":{"name":"Guidance (+1d4)","rounds":10}},
+    table: {"icon":"sunbeams","use":"effect","range":5,"condition":{"name":"Guidance (+1d4)","rounds":10}},
   },
   {
     id: "providence_cantrip_resistance",
@@ -179,7 +181,7 @@ export const providenceCantrips = [
     activation: "action",
     concentration: true,
     facets: ["wards"],
-    table: {"use":"effect","range":5,"condition":{"name":"Resistance (-1d4)","rounds":10}},
+    table: {"icon":"shield-echoes","use":"effect","range":5,"condition":{"name":"Resistance (-1d4)","rounds":10}},
   }
 ];
 
@@ -197,6 +199,7 @@ export const providenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["endurance"],
+    table: {"icon":"sunrise","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Beacon of Hope","rounds":10,"modifiers":{"maxHealing":true,"advantageStats":["wisSave"]}},"transientArea":true,"includeSelf":true,"chooseTargets":100},
   },
   {
     id: "providence_4th_death_ward",
@@ -210,6 +213,7 @@ export const providenceSpells = [
     author: "Cleric / Paladin",
     activation: "action",
     facets: ["endurance"],
+    table: {"icon":"skull-shield","use":"effect","range":5,"condition":{"name":"Death Ward","rounds":4800,"modifiers":{"survive":true}}},
   },
   {
     id: "providence_2nd_aid",
@@ -223,6 +227,7 @@ export const providenceSpells = [
     author: "Cleric / Paladin",
     activation: "action",
     facets: ["endurance"],
+    table: {"icon":"attached-shield","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Aid","rounds":4800,"modifiers":{"hpBonus":5}},"transientArea":true,"includeSelf":true,"chooseTargets":3},
   },
   {
     id: "providence_2nd_warding_bond",
@@ -236,6 +241,7 @@ export const providenceSpells = [
     author: "Cleric / Peace Domain",
     activation: "action",
     facets: ["martyrdom"],
+    table: {"icon":"chained-heart","use":"effect","range":5,"condition":{"name":"Warding Bond","rounds":600,"modifiers":{"acBonus":1,"resistDamage":["*"],"mirrorDamage":true,"statDelta":{"strSave":1,"dexSave":1,"conSave":1,"intSave":1,"wisSave":1,"chaSave":1}}}},
   },
   {
     id: "providence_4th_freedom_of_movement",
@@ -249,6 +255,7 @@ export const providenceSpells = [
     author: "Cleric / Paladin",
     activation: "action",
     facets: ["wards"],
+    table: {"icon":"winged-shield","use":"effect","range":5,"condition":{"name":"Freedom of Movement","rounds":600,"modifiers":{"blockConditions":["Paralyzed","Restrained","Slowed"]}}},
   },
   {
     id: "v2_providence_bless",
@@ -263,6 +270,7 @@ export const providenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["endurance"],
+    table: {"icon":"cross-flare","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Bless","rounds":10,"modifiers":{"attackDie":"1d4","saveDie":{"die":"1d4"}}},"transientArea":true,"includeSelf":true,"chooseTargets":3},
   },
   {
     id: "providence_1st_heroism",
@@ -277,6 +285,7 @@ export const providenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["endurance"],
+    table: {"icon":"crowned-heart","use":"effect","damage":"@castMod","tempHp":true,"range":5,"condition":{"name":"Heroism","rounds":10,"modifiers":{"blockConditions":["Frightened"]}},"note":"Renew these temporary hit points at the start of each turn.","tempHpRounds":10},
   },
   {
     id: "acid_1st_level_absorb_elements",
@@ -290,6 +299,7 @@ export const providenceSpells = [
     author: "D&D 5e (XGE)",
     activation: "reaction",
     facets: ["wards"],
+    table: {"icon":"shield-reflect","use":"effect","self":true,"condition":{"name":"Absorb Elements","rounds":1},"options":[{"name":"Acid","modifiers":{"resistDamage":["acid"],"nextHit":{"damage":"1d6","trait":"melee"}}},{"name":"Cold","modifiers":{"resistDamage":["cold"],"nextHit":{"damage":"1d6","trait":"melee"}}},{"name":"Fire","modifiers":{"resistDamage":["fire"],"nextHit":{"damage":"1d6","trait":"melee"}}},{"name":"Lightning","modifiers":{"resistDamage":["lightning"],"nextHit":{"damage":"1d6","trait":"melee"}}},{"name":"Thunder","modifiers":{"resistDamage":["thunder"],"nextHit":{"damage":"1d6","trait":"melee"}}}]},
   },
   {
     id: "acid_3rd_level_glyph_of_warding",
@@ -301,7 +311,9 @@ export const providenceSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    upcast: {"dice":"1d8"},
     facets: ["wards"],
+    table: {"icon":"magic-swirl","use":"save","save":"dexSave","damage":"5d8","damageType":"elemental","onSave":"half","range":5,"area":{"shape":"circle","size":20},"duration":10000,"note":"Trigger the explosive glyph when its condition is met. Remove the area afterward. Stored spells are adjudicated separately.","zoneTrigger":"later"},
   },
   {
     id: "wood_3rd_level_leomunds_tiny_hut",
@@ -315,6 +327,7 @@ export const providenceSpells = [
     author: "D&D 5e (PHB 2024)",
     ritual: true,
     facets: ["wards"],
+    table: {"icon":"house","use":"effect","area":{"shape":"circle","size":10},"duration":4800,"note":"The dome blocks passage and spells by table ruling."},
   },
   {
     id: "wood_3rd_level_spirit_guardians",
@@ -327,8 +340,10 @@ export const providenceSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"dice":"1d8"},
     concentration: true,
     facets: ["wards"],
+    table: {"icon":"angel-wings","use":"save","save":"wisSave","damage":"3d8","damageType":"radiant","onSave":"half","area":{"shape":"circle","size":15},"duration":100,"condition":{"name":"Slowed","rounds":1,"modifiers":{"speedFactor":0.5}},"play":{"mobileSave":true,"enemiesOnly":true}},
   },
   {
     id: "wood_4th_level_guardian_of_faith",
@@ -342,6 +357,7 @@ export const providenceSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["wards"],
+    table: {"icon":"templar-shield","use":"save","save":"dexSave","damage":"20","damageType":"radiant","onSave":"half","range":30,"area":{"shape":"circle","size":10},"duration":4800,"note":"Trigger on entry. Remove the guardian after 60 total damage.","zoneTrigger":"later"},
   },
   {
     id: "wood_6th_level_planar_ally",
@@ -354,6 +370,7 @@ export const providenceSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     facets: ["wards"],
+    table: {"icon":"shaking-hands","shell":true},
   },
   {
     id: "v2_providence_circle_of_power",
@@ -368,6 +385,7 @@ export const providenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["wards"],
+    table: {"icon":"surrounded-shield","use":"effect","self":true,"condition":{"name":"Circle of Power","rounds":100,"modifiers":{"aura":30,"saveAdvantage":["spell","magical"]}}},
   },
   {
     id: "v2_providence_holy_weapon",
@@ -382,6 +400,7 @@ export const providenceSpells = [
     activation: "bonus action",
     concentration: true,
     facets: ["wards"],
+    table: {"icon":"shining-sword","use":"effect","range":5,"condition":{"name":"Holy Weapon","rounds":600,"modifiers":{"strikeBonus":{"trait":"weapon","damage":"2d8"}}},"note":"Use on the wielder. Resolve the optional blinding burst separately."},
   },
   {
     id: "v2_providence_heroes_feast",
@@ -394,6 +413,7 @@ export const providenceSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     facets: ["endurance"],
+    table: {"icon":"meal","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Heroes’ Feast","rounds":14400,"modifiers":{"blockConditions":["Poisoned","Frightened"]}},"note":"Apply the feast’s 2d10 HP increase and remove disease and poison at the table.","transientArea":true,"includeSelf":true,"chooseTargets":12},
   },
   {
     id: "v2_providence_power_word_fortify",
@@ -407,6 +427,7 @@ export const providenceSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["endurance"],
+    table: {"icon":"shieldcomb","use":"effect","damage":"120","tempHp":true,"area":{"shape":"circle","size":60},"note":"Shares the 120 temporary HP evenly among selected creatures.","transientArea":true,"includeSelf":true,"chooseTargets":6,"play":{"splitAmount":true}},
   },
   {
     id: "v2_providence_holy_aura",
@@ -421,6 +442,7 @@ export const providenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["wards"],
+    table: {"icon":"angel-outfit","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Holy Aura","rounds":10,"modifiers":{"incomingDisadvantage":"*","saveAdvantage":["*"]}},"transientArea":true,"includeSelf":true,"chooseTargets":100},
   },
   {
     id: "v2_providence_perfection",
@@ -434,6 +456,7 @@ export const providenceSpells = [
     author: "Grim Hollow Player's Guide",
     activation: "action",
     facets: ["endurance"],
+    table: {"icon":"star-medal","use":"effect","damage":"9999","heal":true,"range":60,"condition":{"name":"Perfection"},"note":"Set low scores to 18 and choose the archangel blessing at the table.","play":{"clear":["Poisoned"]}},
   },
   {
     id: "v2_providence_phoenix_flames",
@@ -447,6 +470,7 @@ export const providenceSpells = [
     author: "Grim Hollow Player's Guide",
     activation: "action",
     facets: ["martyrdom"],
+    table: {"icon":"burning-meteor","use":"save","save":"conSave","damage":"30d6","damageType":"radiant","onSave":"half","area":{"shape":"circle","size":30},"condition":{"name":"Exhaustion"},"note":"Resolve the caster’s death and return at the table.","transientArea":true},
   },
   {
     id: "v2_providence_power_word_shield",
@@ -460,6 +484,7 @@ export const providenceSpells = [
     author: "Heliana's Guide to Monster Hunting",
     activation: "reaction",
     facets: ["wards"],
+    table: {"icon":"energy-shield","use":"effect","range":60,"condition":{"name":"Power Word Shield","rounds":1,"modifiers":{"immuneDamage":["bludgeoning","slashing","piercing","force","poison","necrotic","radiant","acid","cold","fire","lightning","thunder"],"saveAdvantage":["*"]},"endsOn":"targetEnd"}},
   },
   {
     id: "wood_7th_level_conjure_celestial",
@@ -474,6 +499,7 @@ export const providenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["wards"],
+    table: {"icon":"sun-priest","use":"effect","range":90,"area":{"shape":"circle","size":10},"duration":100,"note":"Choose healing or radiant damage in the pillar and resolve the amount at the table."},
   },
   {
     id: "v2_providence_consecration",
@@ -488,6 +514,7 @@ export const providenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["wards"],
+    table: {"icon":"sun-radiations","use":"effect","damageType":"radiant","area":{"shape":"circle","size":15},"duration":10,"note":"Apply damage to chosen creatures. Difficult terrain for fiends and undead.","turnStartDamage":"1d8"},
   },
   {
     id: "v2_providence_guided_prayer",
@@ -500,7 +527,9 @@ export const providenceSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "reaction",
+    upcast: {"dice":"2d4"},
     facets: ["endurance"],
+    table: {"icon":"heart-wings","use":"effect","damage":"8d4 + @castMod","heal":true,"self":true,"condition":{"name":"Guided Prayer","rounds":1,"modifiers":{"firstAdvantage":true},"endsOn":"sourceEnd"}},
   },
   {
     id: "v2_providence_prayer_of_mending",
@@ -514,6 +543,7 @@ export const providenceSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
     facets: ["wards"],
+    table: {"icon":"wrapped-heart","use":"effect","range":60,"condition":{"name":"Prayer of Mending","rounds":10,"modifiers":{"mend":"1d8 + @castMod"}},"note":"After triggering, move the ward to another ally within 30 ft, up to five heals."},
   },
   {
     id: "v2_providence_divine_shield",
@@ -527,6 +557,7 @@ export const providenceSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "reaction",
     facets: ["wards"],
+    table: {"icon":"shield-impact","use":"effect","self":true,"condition":{"name":"Divine Shield","rounds":1,"modifiers":{"immuneDamage":["*"]}},"note":"Undo any triggering damage already applied."},
   },
   {
     id: "v2_providence_holy_nova",
@@ -540,6 +571,7 @@ export const providenceSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
     facets: ["endurance"],
+    table: {"icon":"sun","use":"save","save":"conSave","damage":"5d6","damageType":"radiant","onSave":"half","area":{"shape":"circle","size":30},"transientArea":true,"includeSelf":true,"chooseTargets":100,"play":{"healOthers":"3d6"}},
   },
   {
     id: "v2_providence_apotheosis",
@@ -553,6 +585,7 @@ export const providenceSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "bonus action",
     facets: ["endurance"],
+    table: {"icon":"angel-wings","use":"effect","self":true,"condition":{"name":"Apotheosis","rounds":10,"modifiers":{"resistDamage":["bludgeoning","piercing","slashing","radiant"]}},"note":"Fly 90 ft. Choose the adjusted slot level for healing and radiant spells."},
   }
 ];
 

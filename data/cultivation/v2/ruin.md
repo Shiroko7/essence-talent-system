@@ -17,6 +17,12 @@ isCantrip: false
 author: Bhaal / Portfolio (Murder)
 location: Leatrux
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+range: 5
+condition: Decaying
+note: For a worn item, attack the wearer. Resolve object aging and the magic item save at the table.
+icon: broken-shield
 ```
 
 As an action, you touch nonliving material up to 1 cubic foot per character level and accelerate its aging process. For every hour that passes, the affected material ages 1 day. Additionally, any stress or strain on the material is magnified twentyfold.
@@ -43,6 +49,12 @@ author: Cult of the Lord of Murder
 location: Leatrux
 domain: expansion
 domainText: Its extra damage die is a d6.
+domainBonus: {"passive":{"bloodiedBonus":{"trait":"weapon","damage":"1d6"}}}
+passive: {"bloodiedBonus":{"trait":"weapon","damage":"1d4"}}
+icon: bleeding-wound
+use: roll
+toHit: 1d20 + @perception
+options: [{"name":"Perception","roll":"1d20 + @perception","advantage":true},{"name":"Survival","roll":"1d20 + @survival","advantage":true}]
 ```
 
 You instinctively track the scent of open wounds. You have advantage on Wisdom (Perception) and Wisdom (Survival) checks to detect or track any creature that is below its hit point maximum. In addition, your weapon attacks deal an extra 1d4 damage against targets below half their maximum hit points.
@@ -62,6 +74,14 @@ isCantrip: false
 author: Bhaal / Portfolio (Murder)
 location: Leatrux
 ritual: true
+use: save
+save: wisSave
+range: 5
+condition: Hazy memory
+onSave: none
+area: sphere 30
+transientArea: true
+icon: bloody-stash
 ```
 
 Over 10 minutes, you perform a dark ritual on a corpse that died within the last 24 hours to erase all evidence of a murder. The ritual affects a 30-foot radius centered on the corpse.
@@ -94,10 +114,13 @@ activation: bonus action
 concentration: true
 domain: restore
 domainText: It doesn't require concentration.
+domainBonus: {"noFocus":true}
 use: save
 save: wisSave
 range: 60
 condition: Marked for Death 10
+modifiers: {"noHealing":true,"noTempHp":true,"mark":{"advantage":true,"damage":"1d8","sourceOnly":true}}
+icon: targeted
 ```
 
 As a bonus action, you mark one creature you can see within 60 feet for assassination. The target must make a Wisdom saving throw. On a success, nothing happens. On a failure, the target is doomed to die and gains the following effects for up to 1 minute (concentration):
@@ -133,6 +156,8 @@ damageType: necrotic
 onSave: half
 range: 60
 area: sphere 30
+transientArea: true
+icon: death-zone
 ```
 
 As an action, you release a wave of necrotic energy from a point you can see within 60 feet. Choose up to six creatures within 30 feet of that point. Each must make a Constitution saving throw against your essence ability save DC, taking 5d10 necrotic damage on a failed save, or half as much on a successful one.
@@ -159,8 +184,10 @@ activation: bonus action
 domain: bound
 use: save
 save: wisSave
-condition: Marked for Doom
-note: It lasts 24 hours; take it off when they pass.
+condition: Marked for Doom 14400
+modifiers: {"mark":{"advantage":true,"sourceOnly":true}}
+note: Death and locating saves automatically fail.
+icon: cursed-star
 ```
 
 As a bonus action, you mark a single creature on the same plane for death, at any distance, while holding an object that belongs to it or blood from one of its relatives. The target must make a Wisdom saving throw. On a success, nothing happens and the object or blood is consumed.
@@ -196,6 +223,9 @@ damageType: necrotic
 onSave: none
 range: 60
 note: 1d12 instead if it is missing any hit points.
+play: {"woundedDie":12}
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
+icon: bell-shield
 ```
 
 A creature within 60 feet takes 1d8 necrotic damage on a failed Wisdom save, or 1d12 if it's missing any hit points.
@@ -222,6 +252,9 @@ damage: 1d10
 damageType: necrotic
 range: 5
 condition: Can't regain hit points 1
+modifiers: {"noHealing":true}
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d10"}
+icon: skeletal-hand
 ```
 
 A melee spell attack deals 1d10 necrotic damage, and the target can't regain hit points until the end of your next turn.
@@ -245,6 +278,14 @@ isCantrip: false
 author: Blackstaff's Book of 1000 Spells
 activation: action
 concentration: true
+use: effect
+condition: Haunted by twin 1
+range: 60
+modifiers: {"nextAttackDisadvantage":"*"}
+damage: 2d6
+damageType: psychic
+focusRounds: 10
+icon: double-face-mask
 ```
 
 A shadowy double of a creature within 60 feet appears beside it for up to 1 minute and attacks it, dealing 2d6 psychic damage and disadvantage on its next attack.
@@ -266,6 +307,16 @@ isCantrip: false
 author: Cleric (Death Domain) / Necromancy
 activation: action
 concentration: true
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 3d6
+damageType: necrotic
+range: 5
+sustain: true
+focusRounds: 10
+play: {"drain":"heal"}
+upcast: {"dice":"1d6"}
+icon: evil-hand
 ```
 
 For up to 1 minute, each turn you can make a melee spell attack for 3d6 necrotic damage and regain half the damage dealt.
@@ -286,6 +337,11 @@ isSpell: true
 isCantrip: false
 author: The Compendium of Forgotten Secrets: Awakening
 activation: action
+use: effect
+condition: Assassin's Promise 14400
+range: 30
+note: Track curse layers. Resolve healing on death or psychic damage at expiry.
+icon: death-note
 ```
 
 You promise a humanoid within 30 feet its death for 24 hours. Each time you damage it you can add a curse layer: you heal for each layer if it dies, and it takes 1d6 psychic damage per layer if it survives.
@@ -306,6 +362,16 @@ isSpell: true
 isCantrip: false
 author: Cleric (Death Domain) / Necromancy
 activation: action
+use: save
+save: conSave
+damage: 8d8
+damageType: necrotic
+range: 150
+onSave: half
+area: sphere 60
+transientArea: true
+upcast: {"dice":"2d8"}
+icon: death-star
 ```
 
 Negative energy fills a 60-foot-radius sphere within 150 feet, dealing 8d8 necrotic damage on a failed Constitution save, or half on a success.
@@ -326,6 +392,14 @@ isSpell: true
 isCantrip: false
 author: Cleric (Death Domain) / Necromancy
 activation: action
+use: save
+save: conSave
+damage: 7d8 + 30
+damageType: necrotic
+range: 60
+onSave: half
+note: Raise a killed humanoid as a zombie at the table.
+icon: finger-print
 ```
 
 A creature within 60 feet takes 7d8 + 30 necrotic damage on a failed Constitution save, or half on a success. A Humanoid it kills rises as your zombie.
@@ -347,6 +421,11 @@ isCantrip: false
 author: Paladin (Oath of Vengeance)
 activation: bonus action
 concentration: true
+use: effect
+condition: Hunter's Mark 600
+range: 90
+modifiers: {"mark":{"damage":"1d6","sourceOnly":true}}
+icon: archery-target
 ```
 
 You mark a creature within 90 feet for up to 1 hour and deal an extra 1d6 force damage whenever you hit it with an attack.
@@ -367,6 +446,12 @@ isSpell: true
 isCantrip: false
 author: Enchantment / Death
 activation: action
+use: effect
+range: 60
+damage: 12d12
+damageType: psychic
+play: {"execute":100}
+icon: death-skull
 ```
 
 A creature within 60 feet with 100 hit points or fewer dies. Otherwise it takes 12d12 psychic damage.
@@ -391,12 +476,16 @@ activation: on hit
 oncePerTurn: true
 domain: expansion
 domainText: It deals extra damage equal to your PB.
+domainBonus: {"amount":"1d6 + @prof"}
 use: effect
 save: wisSave
 damage: 1d6
 damageType: piercing
 condition: Disadvantage on next attack 1
 note: After your attack hits.
+afterHit: {"trait":"weapon"}
+modifiers: {"nextAttackDisadvantage":"*"}
+icon: whip
 ```
 
 You channel vitality through inflicting suffering. Once per turn, when you hit a creature with an attack, you can invoke barbed ethereal lashes to lacerate the foe, dealing an additional 1d6 piercing damage. The target must succeed on a Wisdom saving throw or have disadvantage on its next attack roll.
@@ -417,6 +506,14 @@ isSpell: true
 isCantrip: false
 author: Cleric / Necromancy
 activation: action
+use: save
+save: conSave
+damage: 2d10
+damageType: necrotic
+range: 5
+onSave: half
+upcast: {"dice":"1d10"}
+icon: black-hand-shield
 ```
 
 A creature you touch takes 2d10 necrotic damage on a failed Constitution save, or half on a success.
@@ -437,6 +534,14 @@ isSpell: true
 isCantrip: false
 author: Cleric / Necromancy
 activation: action
+use: save
+save: conSave
+damage: 14d6
+damageType: necrotic
+range: 60
+onSave: half
+note: On failure also reduce maximum HP by damage taken.
+icon: scar-wound
 ```
 
 A creature within 60 feet takes 14d6 necrotic damage and loses that much hit point maximum on a failed Constitution save, or half damage on a success.
@@ -460,6 +565,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: Its range is 60 feet.
+domainBonus: {"range":60}
 use: save
 save: conSave
 damage: 6d6
@@ -467,6 +573,7 @@ damageType: fire
 onSave: half
 range: 15
 note: Only on a bloodied creature. At 0 hit points from it, it dies.
+icon: broken-heart
 ```
 
 As an action, you can target one bloodied creature you can see within 15 feet of you. The target must make a Constitution saving throw, taking 6d6 fire damage on a failed save, or half as much damage on a successful one. If this damage reduces the target to 0 hit points, its heart is crushed and it dies instantly.
@@ -485,6 +592,8 @@ isSpell: false
 isCantrip: false
 author: Cyric
 location: Leatrux
+passive: {"advantageAgainst":"Frightened"}
+icon: beast-eye
 ```
 
 You have advantage on attack rolls against any creature that is currently frightened.
@@ -505,6 +614,9 @@ author: Maiden of Pain (Loviatar)
 location: Leatrux
 domain: restore
 domainText: You gain temporary hit points equal to your character level instead.
+domainBonus: {"passive":{"damageWard":{"range":30,"amount":"@level"}}}
+passive: {"damageWard":{"range":30,"amount":"@prof"}}
+icon: blood
 ```
 
 Whenever a creature within 30 feet takes damage from your attacks or spells, you convert their agony into physical resilience, gaining temporary hit points equal to your proficiency bonus.
@@ -526,6 +638,11 @@ isCantrip: false
 author: D&D 5e (PHB)
 activation: action
 concentration: true
+use: effect
+condition: Invisible 600
+self: true
+icon: domino-mask
+modifiers: {"invisible":"untilAction"}
 ```
 
 You turn invisible while an illusory double appears in your place for up to 1 hour. You can move it and see and hear through it.
@@ -546,6 +663,16 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB)
 activation: action
+use: save
+save: chaSave
+condition: Disguised 4800
+onSave: none
+area: sphere 30
+chooseTargets: 100
+includeSelf: true
+transientArea: true
+note: Willing targets can choose to fail.
+icon: drama-masks
 ```
 
 Any number of creatures within 30 feet take on an illusory appearance you choose for 8 hours. Unwilling ones make a Charisma save.
@@ -570,6 +697,8 @@ activation: bonus action
 use: effect
 self: true
 condition: Crown of Agony 10
+modifiers: {"retaliate":{"dice":"3d8","damageType":"psychic","cap":true}}
+icon: sharp-crown
 ```
 
 As a bonus action, you wreathe yourself in a mantle of barbed needles and psychic torment for 1 minute. Any creature that hits you with a melee attack takes psychic damage equal to the damage dealt or 3d8 (whichever is lower), and cannot take reactions until the start of its next turn.
@@ -595,6 +724,9 @@ damageType: psychic
 onSave: none
 range: 60
 condition: -1d4 on next save 1
+modifiers: {"nextSavePenalty":"1d4"}
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d6"}
+icon: brain-leak
 ```
 
 A creature within 60 feet takes 1d6 psychic damage on a failed Intelligence save and subtracts 1d4 from its next saving throw.
@@ -617,6 +749,12 @@ isSpell: true
 isCantrip: false
 author: Enchantment / Pure Agony
 activation: action
+use: effect
+condition: Pain 10
+range: 60
+modifiers: {"speedCap":10,"attackDisadvantage":"*","disadvantageStats":["strSave","dexSave","intSave","wisSave","chaSave"]}
+play: {"hpLimit":100}
+icon: back-pain
 ```
 
 A creature within 60 feet with 100 hit points or fewer is wracked with pain: its speed drops to 10 feet and it has disadvantage on attacks, checks and most saves.
@@ -640,10 +778,13 @@ location: Leatrux
 activation: bonus action
 domain: expansion
 domainText: The extra damage is 3d6 instead of 2d6.
+domainBonus: {"modifiers":{"nextHit":{"trait":"*","damage":"3d6"}},"note":"First hit adds 3d6 necrotic and ends the shroud."}
 use: effect
 self: true
 condition: Assassin's Shroud 10
 note: Your first hit deals an extra 2d6 necrotic and ends it.
+modifiers: {"nextHit":{"damage":"2d6","trait":"*"}}
+icon: hooded-assassin
 ```
 
 As a bonus action, you cloak yourself in deceptive shadows for 1 minute. While cloaked, you make no sound when moving and leave behind neither physical footprints nor forensic trace. The first attack you hit while cloaked deals an extra 2d6 necrotic damage and ends the cloak.
@@ -665,8 +806,10 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: You have advantage on the Intimidation check.
+domainBonus: {"advantage":true}
 use: roll
 toHit: 1d20 + @intimidation
+icon: sunken-eye
 ```
 
 As a bonus action, you can attempt an Intimidation check. If successful, the creature is unsettled and has disadvantage on saving throws against being frightened or charmed by you for 1 minute.
@@ -688,11 +831,15 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: Its save DC is 2 higher.
+domainBonus: {"dc":"@spellDc + 2"}
 use: save
 save: wisSave
 area: sphere 10
 condition: Frightened 1
 note: You also have advantage on Intimidation checks.
+transientArea: true
+traits: ["Frightened"]
+icon: burning-skull
 ```
 
 Your fiery aura gives you a commanding presence. You can use your action to create a burst of heat and light, giving you advantage on Intimidation checks and causing those who fail a Wisdom saving throw to be frightened until the end of your next turn.
@@ -715,6 +862,14 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: reaction
+use: save
+save: dexSave
+damage: 2d10
+damageType: fire
+range: 60
+onSave: half
+upcast: {"dice":"1d10"}
+icon: fire-wave
 ```
 
 As a reaction to being damaged, the creature that hurt you takes 2d10 fire damage on a failed Dexterity save, or half on a success.
@@ -735,6 +890,10 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: effect
+condition: Speak with Dead 100
+range: 10
+icon: skull-staff
 ```
 
 A corpse within 10 feet answers up to five questions with what it knew in life.
@@ -756,6 +915,11 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: effect
+area: sphere 10
+duration: 600
+note: Move the shell with its caster. Living creatures cannot cross.
+icon: shield-opposition
 ```
 
 A 10-foot aura keeps living creatures other than Constructs and Undead from reaching you for up to 1 hour.
@@ -776,6 +940,17 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: save
+save: intSave
+damage: 8d6
+damageType: psychic
+range: 120
+condition: Muddled 10
+onSave: half
+modifiers: {"strikeBonus":{"trait":"*","penalty":"1d6"},"repeatSave":"end"}
+area: sphere 20
+transientArea: true
+icon: brainstorm
 ```
 
 Psychic energy bursts in a 20-foot-radius sphere within 120 feet for 8d6 psychic damage on a failed Intelligence save, or half on a success. Those who fail subtract 1d6 from attacks and checks.
@@ -796,6 +971,12 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: effect
+condition: Stunned
+range: 60
+modifiers: {"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}
+play: {"hpLimit":150,"otherwiseSlow":"Immobilized","repeatCheck":"conSave","repeatDc":"@spellDc"}
+icon: thunder-skull
 ```
 
 A creature within 60 feet with 150 hit points or fewer is stunned until it succeeds on a Constitution save. Otherwise its speed is 0 for a turn.
@@ -816,6 +997,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: effect
+condition: Glibness 600
+self: true
+note: Treat a Charisma check roll below 15 as 15.
+icon: lips
 ```
 
 For 1 hour you can treat any Charisma check roll as a 15, and magic that detects lies reads you as truthful.
@@ -836,6 +1022,18 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 activation: action
+use: save
+save: intSave
+damage: 14d6
+damageType: psychic
+condition: Stunned
+onSave: half
+modifiers: {"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}
+area: sphere 90
+chooseTargets: 10
+includeSelf: true
+transientArea: true
+icon: screaming
 ```
 
 Up to ten creatures within 90 feet take 14d6 psychic damage and are stunned on a failed Intelligence save, or half damage on a success. A creature it kills has its head explode.
@@ -856,6 +1054,18 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: action
+use: save
+save: conSave
+damage: 12d10
+damageType: psychic
+condition: Deafened
+onSave: half
+area: sphere 60
+chooseTargets: 10
+includeSelf: true
+transientArea: true
+play: {"execute":50}
+icon: dread-skull
 ```
 
 Up to ten creatures within 60 feet with 50 hit points or fewer die. Stronger ones take 12d10 psychic damage and are deafened on a failed Constitution save, or half on a success.
@@ -876,6 +1086,13 @@ isSpell: true
 isCantrip: false
 author: Grim Hollow Player's Guide
 activation: action
+use: effect
+condition: Prone
+range: 60
+damage: 8d10
+damageType: necrotic
+play: {"hpLimit":125,"otherwiseSlow":"Immobilized"}
+icon: severed-hand
 ```
 
 A creature within 60 feet with 125 hit points or fewer takes 8d10 necrotic damage and falls prone. Otherwise its speed is 0 for a turn.
@@ -897,6 +1114,11 @@ isCantrip: false
 author: Cthulhu by Torchlight
 activation: bonus action
 concentration: true
+use: effect
+condition: Dread Curse 3
+range: 120
+note: At the end of its third turn, the target dies if the curse is unbroken.
+icon: tentacle-heart
 ```
 
 A creature within 120 feet gains a curse point at the end of each of its turns and dies on the third, unless the spell is broken.
@@ -918,6 +1140,15 @@ isCantrip: false
 author: Kobold Press Book of Ebon Tides
 activation: action
 concentration: true
+use: save
+save: chaSave
+condition: Compelled 10
+onSave: none
+area: sphere 60
+chooseTargets: 2
+includeSelf: true
+transientArea: true
+icon: crossed-swords
 ```
 
 Two creatures within 60 feet that fail a Charisma save must move toward and attack each other for up to 1 minute.
@@ -939,6 +1170,12 @@ isCantrip: false
 author: Grim Hollow Player's Guide
 activation: action
 concentration: true
+use: effect
+condition: Blinded and incapacitated
+range: 60
+modifiers: {"incomingAdvantage":"*","attackDisadvantage":"*","repeatSave":"end"}
+play: {"repeatCheck":"conSave","repeatDc":"@spellDc"}
+icon: cracked-mask
 ```
 
 A creature within 60 feet has its face sealed over: it's blinded, incapacitated and suffocating until it succeeds on a Constitution save.
@@ -959,6 +1196,14 @@ isSpell: true
 isCantrip: false
 author: Cthulhu by Torchlight
 activation: action
+use: save
+save: conSave
+condition: Disintegrated
+onSave: none
+area: cone 30
+transientArea: true
+play: {"executeBloodied":true}
+icon: dust-cloud
 ```
 
 Each bloodied creature in a 30-foot cone that fails a Constitution save dies and turns to dust.
@@ -979,6 +1224,15 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+use: save
+save: conSave
+damage: 4d4
+damageType: force
+range: 60
+onSave: half
+play: {"drain":"tempHp"}
+upcast: {"dice":"1d4"}
+icon: ghost
 ```
 
 You drain the essence from a creature within 60 feet. On a failed Constitution save, it takes 4d4 force damage and you gain temporary hit points equal to half the damage dealt (half damage only on a success).
@@ -999,6 +1253,13 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: bonus action
+use: save
+save: strSave
+range: 30
+onSave: none
+play: {"push":{"feet":30,"pull":true}}
+traits: ["movement"]
+icon: grab
 ```
 
 Runic energy binds a creature within 30 feet. On a failed Strength save, it is pulled straight toward you to the nearest unoccupied space within 5 feet.
@@ -1019,6 +1280,15 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+use: save
+save: wisSave
+damage: 1d10 + @castMod
+damageType: psychic
+range: 60
+condition: Pain 10
+onSave: half
+modifiers: {"startDamage":{"dice":"1d10","damageType":"psychic"},"repeatSave":"end"}
+icon: brain-tentacle
 ```
 
 A word of Void power wracks a creature within 60 feet for 1d10 + your spellcasting modifier psychic damage on a failed Wisdom save (half on a success) and curses it for 1 minute to take 1d10 psychic damage each turn until it succeeds on the save.
@@ -1040,6 +1310,11 @@ isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
 concentration: true
+use: effect
+condition: Vampiric Blood 10
+modifiers: {"hpBonus":10,"healingBonus":"1d6"}
+self: true
+icon: heart-bottle
 ```
 
 For up to 1 minute, your hit point maximum increases by 10, and whenever you regain hit points you regain an extra 1d6 hit points.
@@ -1060,6 +1335,12 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: bonus action
+use: effect
+damage: 3d8
+damageType: necrotic
+afterHit: {"trait":"melee"}
+play: {"selfHeal":"3d4"}
+icon: dripping-sword
 ```
 
 Immediately after hitting with a melee weapon or unarmed strike, you deal an extra 3d8 necrotic damage and regain 3d4 hit points.
@@ -1080,6 +1361,15 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+use: save
+save: conSave
+damage: 4d8
+damageType: necrotic
+onSave: half
+area: sphere 10
+transientArea: true
+play: {"selfHeal":"4d6"}
+icon: bone-knife
 ```
 
 A whirl of bone and gore erupts in a 10-foot emanation around you. You regain 4d6 hit points, and creatures there take 4d8 necrotic damage on a failed Constitution save, or half on a success.

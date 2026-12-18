@@ -156,6 +156,7 @@ author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Leatrux
 domain: restore
 domainText: You can use it as a bonus action instead.
+domainBonus: {"activation":"bonus action"}
 activation: action
 use: attack
 toHit: 1d20 + @spellAttack
@@ -201,13 +202,13 @@ range: 60
 onSave: none
 condition: Faerie Fire 10
 area: cube 20
-modifiers: {"incomingAdvantage":"*"}
 icon: fairy-wand
 traits: ["spell"]
 areaColor: "#c9bdff"
 transientArea: true
 includeSelf: true
 iconRole: control
+modifiers: {"incomingAdvantage":"*","revealInvisible":true}
 ```
 
 Creatures in a 20-foot cube within 60 feet that fail a Dexterity save glow for up to 1 minute. Attacks against them have advantage and they can't be invisible.
@@ -268,6 +269,7 @@ condition: See Invisibility 600
 self: true
 icon: light-bulb
 traits: ["spell"]
+modifiers: {"detectInvisible":10000}
 ```
 
 For 1 hour you see invisible creatures and objects, and into the Ethereal Plane.
@@ -346,6 +348,7 @@ condition: Truesight 600
 range: 5
 icon: eye-target
 traits: ["spell"]
+modifiers: {"detectInvisible":120}
 ```
 
 A willing creature you touch has truesight out to 120 feet for 1 hour.
@@ -629,7 +632,11 @@ isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: reaction
 icon: time-trap
-shell: true
+use: effect
+self: true
+condition: Prescience 1
+options: [{"name":"Your failed test","condition":"Treat as a natural 20"},{"name":"Incoming attack","condition":"Treat as a natural 1"}]
+note: Announce the replacement and correct the result at the table.
 ```
 
 As a reaction, you turn your failed D20 Test into a 20, or an attack roll against you into a 1.
@@ -657,7 +664,12 @@ location: Leatrux
 domain: expansion
 domainText: Both ranges double.
 icon: night-vision
-shell: true
+use: effect
+self: true
+condition: Moonsight
+modifiers: {"sightFeet":60,"extendSightFeet":30}
+domainBonus: {"modifiers":{"sightFeet":120,"extendSightFeet":60}}
+note: Extends radius vision. Resolve magical darkness by hand.
 ```
 
 You have darkvision out to 60 feet, or 30 feet farther if you already have it, and you can see through magical darkness out to 10 feet.
@@ -679,6 +691,7 @@ location: Leatrux
 activation: action
 domain: expansion
 domainText: The cone is 60 feet.
+domainBonus: {"size":60}
 use: save
 save: dexSave
 damage: 3d6
@@ -718,6 +731,7 @@ self: true
 condition: Phases of the Moon 4
 endsOn: targetEnd
 play: {"phases":[{"name":"New Moon","icon":"moon","detail":"Become invisible at turn start until attacking, dealing damage or casting a spell."},{"name":"Crescent Moon","icon":"moon","detail":"Fly at walking speed, hover, and Dash, Disengage or Dodge as a bonus action."},{"name":"Half Moon","icon":"moon","detail":"On your turn, regain HP equal to half the damage you deal."},{"name":"Full Moon","icon":"moon","detail":"Take one extra action. The effect ends after this turn."}]}
+modifiers: {"invisible":"turn"}
 ```
 
 As a bonus action, you mark yourself with the rising moon for up to 1 minute. You start at New Moon and move to the next phase at the end of each of your turns, other than the turn you mark yourself. You keep what each earlier phase gave you. The technique ends at the end of your Full Moon turn.
@@ -742,6 +756,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: You choose which creatures in the area it affects.
+domainBonus: {"choose":100}
 activation: action
 use: save
 save: dexSave
@@ -1090,7 +1105,12 @@ location: Leatrux
 domain: expansion
 domainText: The range is 300 feet.
 icon: snout
-shell: true
+use: roll
+toHit: 1d20 + @perception
+play: {"rollAdvantage":true}
+note: Smell within 120 ft. Ask the DM about unseen creatures.
+range: 120
+domainBonus: {"range":300}
 ```
 
 You have advantage on Wisdom (Perception) checks that rely on smell. You can smell creatures within 120 feet of you: you know the location of any creature you can smell, even if it's invisible or hidden.
@@ -1111,6 +1131,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: You're one size larger, and your reach is 10 feet longer.
+domainBonus: {"modifiers":{"sizeFactor":2,"speedDelta":15},"reach":10}
 activation: bonus action
 use: effect
 self: true
@@ -1162,6 +1183,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: The range is 5 miles.
+domainBonus: {"range":26400}
 activation: bonus action
 use: effect
 range: 60
@@ -1187,6 +1209,7 @@ author: Selûne
 location: Leatrux
 domain: expansion
 domainText: The range is 300 feet.
+domainBonus: {"size":300}
 activation: bonus action
 alliesOnly: true
 endsOn: source
@@ -1220,7 +1243,10 @@ isCantrip: true
 author: Heliana's Guide to Monster Hunting
 activation: action
 icon: shouting
-shell: true
+use: effect
+range: 1000
+condition: Howl 1
+note: Choose the recipient. Exchange the message at the table.
 ```
 
 A howl carries for 1,000 feet. One creature you're familiar with understands your meaning if it hears it, and can answer the same way.
@@ -1283,6 +1309,7 @@ endsOn: targetEnd
 upcast: {"dice":"1d8"}
 icon: lunar-wand
 traits: ["spell"]
+modifiers: {"revealInvisible":true}
 ```
 
 A beam of lunar light strikes a creature within 60 feet. On a failed Dexterity save, it takes 2d8 radiant damage, sheds dim light, can't benefit from invisibility until the end of its next turn, and takes 1d8 more radiant damage then (half the initial damage on a success).

@@ -9,12 +9,25 @@ const statChanges = data => data && list(Object.keys(data)) && Object.entries(da
   /^[a-zA-Z]\w{0,23}$/.test(name) && Number.isInteger(value) && Math.abs(value) <= 100);
 
 function validateModifiers(data, fail) {
+  const dice = d => /^[1-9]d(4|6|8|10|12|20)$/.test(d);
+  const bonus = v => text(v?.trait,40) && dice(v.damage);
+  const flag = v => v === true;
   const valid = {
-    resistDamage: words, immuneDamage: words, vulnerableDamage: words, saveAdvantage: words,
+    mark: v => (v?.advantage === true || dice(v?.damage)) && (!v.damage || dice(v.damage)),
+    retaliate: v => dice(v?.dice) && text(v.damageType,24),
+    nextHit: bonus, bloodiedBonus: bonus, advantageAgainst: v => text(v,40),
+    damageWard: v => count(v?.range) && text(v.amount),
+    noHealing: flag, noTempHp: flag, maxHealing: flag, survive: flag, mirrorDamage: flag, firstAdvantage: flag,
+    hpBonus: v => count(v,1000), healingBonus: dice, mend: v => text(v), attackDisadvantage: v => text(v,40),
+    attackDie: dice, nextSavePenalty: dice, saveDie: v => dice(v?.die) && (!v.against || words(v.against)),
+    resistDamage: words, immuneDamage: words, vulnerableDamage: words, saveAdvantage: words, evasion: words,
     acBonus: value => Number.isInteger(value) && Math.abs(value) <= 100,
     incomingAdvantage: value => text(value, 40),
     incomingDisadvantage: value => text(value, 40),
-    statDelta: statChanges, statSet: statChanges,
+    invisible:v=>['always','turn','untilAction'].includes(v), detectInvisible:n=>count(n),
+    revealInvisible:flag, resistOrdinaryWeapons:flag,
+    sightFeet: n=>count(n), extendSightFeet:n=>count(n), onRankSpend:v=>text(v?.label,40) && count(v.count,10),
+    checkMinimum: statChanges, statDelta: statChanges, statSet: statChanges,
     walkSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
     absent: value => value === true,
     appearance: value => text(value, 64) && /^[a-z0-9-]+$/.test(value),
@@ -25,6 +38,7 @@ function validateModifiers(data, fail) {
     repeatSave: value => ['start', 'end'].includes(value),
     repeatDisadvantage: value => value === true,
     advantageStats: words, disadvantageStats: words,
+    trainedWeapons: words,
     strikeBase: v => text(v?.trait,40) && [4,6,8,10,12,20].includes(v.die) && text(v.addTrait,40),
     nextStrike: v => text(v?.trait,40) && /^[1-9]d(4|6|8|10|12|20)$/.test(v.damage),
     strikeBonus: data => (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
@@ -39,6 +53,10 @@ function validateModifiers(data, fail) {
     speedCap: value => Number.isFinite(value) && value >= 0 && value <= 10000,
     swimSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
     swimAsWalk: value => value === true,
+    flySpeed: v => count(v), startHeal: v => dice(v) || /^[1-9]\d?$/.test(v),
+    minAc: v => count(v,99), anchored: flag, reflectTemp: v => text(v,24), rootDamage: dice,
+    grantAttack: v => key(v?.id) && text(v.name,40) && text(v.roll) && text(v.amount) && text(v.damageType,24) && count(v.range),
+    imbue: v => key(v?.trait) && key(v.ability) && [4,6,8,10,12,20].includes(v.die) && (!v.damageType || text(v.damageType,24)),
     ac: value => Number.isInteger(value) && value >= 0 && value <= 99,
   };
   if (!data || !Object.keys(data).length) fail('provide at least one modifier.');
@@ -123,10 +141,39 @@ export function validateExtensions(table, fail) {
   const play = table.play;
   if (play !== undefined) {
     if (!play || typeof play !== 'object') fail('play must describe an action.');
+    if (play.grants && (!table.self || !condition || !list(play.grants) || !play.grants.every(g => key(g.id) && text(g.name) && ['effect','attack','save','roll'].includes(g.kind)))) fail('invalid granted actions.');
+    if (play.barrier && !table.layouts) fail('a barrier needs a wall layout.');
+    if (play.burningAura && (!table.self || !condition || !count(play.burningAura.radius) || !damageDice(play.burningAura.dice) || !key(play.burningAura.type))) fail('invalid burning aura.');
+    const interaction = play.interaction;
+    if (interaction) {
+      const kinds = ['piece','pull','draw','counter','clone','reroll','portal','fixedPortal','form','copy','restore','extract'];
+      if (!kinds.includes(interaction.kind)) fail('unknown action interaction.');
+      if (interaction.kind === 'restore' && !words(interaction.types)) fail('choose removable condition types.');
+      if (interaction.kind === 'extract' && (!count(interaction.stage,4) || interaction.failure?.length !== 5 ||
+        !interaction.failure.every(n => Number.isInteger(n) && n >= 0 && n <= 100) ||
+        ![interaction.tiers,interaction.rewards].every(labels => words(labels,32) && labels.length === 5))) fail('check the extraction tiers.');
+      if (['portal','fixedPortal'].includes(interaction.kind) && !table.area) fail('place a portal on an area.');
+      if (interaction.kind === 'reroll' && (table.use !== 'roll' || !table.resource)) fail('a reroll needs a paid roll.');
+    }
+    if (play.summonIcon && (!key(play.summonIcon) || table.summon?.op !== 'create')) fail('choose a summon icon.');
+    if (play.summonCount && !count(play.summonCount,table.summon?.max)) fail('too many summons.');
+    if (play.secondDamage && (!count(play.secondDamage.lastDice,100) || !text(play.secondDamage.type,24) || table.use !== 'save')) fail('check typed damage.');
     if (play.training && (!table.self || !table.options?.every(o => Object.keys(o.modifiers?.statDelta ?? {}).length === 1))) fail('training needs a self effect with skill choices.');
     if (play.strike && (!key(play.strike.trait) || (play.strike.cone ? table.use !== 'save' || table.area?.shape !== 'cone' : table.use !== 'attack') ||
         (play.strike.chain && !play.strike.chain.every(k => key(k))) || (play.strike.rush && !count(play.strike.rush)))) fail('check weapon and sequence.');
-    if (play.push && (!count(play.push.feet) || table.use !== 'save')) fail('a push needs a save and distance.');
+    if (play.drain && (!['heal','tempHp'].includes(play.drain) || !table.damage)) fail('check drain amount and type.');
+    if (play.atZero && (!play.sacrifice || !words(play.atZero))) fail('provide the effects of a lethal sacrifice.');
+    if (play.otherwiseSlow && (!count(play.hpLimit) || !text(play.otherwiseSlow,40))) fail('provide a threshold and condition.');
+    if (play.sacrifice && !table.heal) fail('a sacrifice requires healing.');
+    if (play.blink && (!table.range || table.area?.shape !== 'circle')) fail('blink needs a destination and radius.');
+    if (play.splitAmount && (!table.chooseTargets || !table.tempHp)) fail('split temporary HP among chosen targets.');
+    if (play.push && (!count(play.push.feet) || (!table.save && table.use !== 'attack') || (play.push.maxSize && !count(play.push.maxSize,100)))) fail('a push needs a save or attack and distance.');
+    if (play.waiveWith && !key(play.waiveWith)) fail('check the waiver prerequisite.');
+    if (play.bounces && (!count(play.bounces.range) || !count(play.bounces.count, 100) ||
+        table.use !== 'save' || !table.range || !table.damage || table.area || play.chainRange))
+      fail('bounces need a ranged single-target damaging save, a distance and a count.')
+    if (play.chainRange && (!count(play.chainRange) || table.use !== 'save' || table.area || !table.damage)) fail('chains require a single target damaging save.');
+    if (play.conditionRounds && (!condition || !text(play.conditionRounds))) fail('duration formula needs a condition.');
     if (play.travel && (!table.transientArea || table.area?.shape !== 'line' || table.use !== 'save' ||
         (play.travel.follow && (!key(play.travel.follow.trait) || !text(play.travel.follow.name,40) || !damageDice(play.travel.follow.damage) ||
           (play.travel.follow.types && (!Array.isArray(play.travel.follow.types) || !play.travel.follow.types.length ||
@@ -165,6 +212,9 @@ export function validateExtensions(table, fail) {
   if (table.options) {
     if (!list(table.options, 64) || table.options.length < 2) fail('provide at least two choices.');
     for (const option of table.options) {
+      if (option.advantage !== undefined && (typeof option.advantage !== 'boolean' || table.use !== 'roll')) fail('advantage needs a check.');
+      if ((option.form || option.preparedForm) && (table.play?.interaction?.kind !== 'form' || !condition ||
+        (option.form && (!list(option.form.actions) || option.preparedForm)))) fail('invalid form choice.');
       if (!text(option.name, 36)) fail('name each option.');
       if ((option.modifiers || option.condition) && !condition) fail('a condition choice needs a condition.');
       if (option.modifiers) validateModifiers(option.modifiers, fail);
@@ -209,7 +259,7 @@ export function validateExtensions(table, fail) {
   if (table.teleport && (table.use !== 'effect' || table.area || !table.range)) fail('teleport requires a ranged effect.');
   if (table.negateHit && !table.self) fail('negateHit requires a self effect.');
   if (resource !== undefined) {
-    if (!table.self || !text(resource?.label, 60) || !list(resource.stats, 20) || new Set(resource.stats).size !== resource.stats.length
+    if ((!table.self && table.use !== 'roll') || !text(resource?.label, 60) || !list(resource.stats, 20) || new Set(resource.stats).size !== resource.stats.length
         || resource.stats.some(id => !text(id, 24) || !/^[a-zA-Z]\w*$/.test(id))) fail('resource needs a self effect, a label and up to 20 distinct stats.');
   }
   if (table.tempHpRounds !== undefined && !(table.tempHp && count(table.tempHpRounds))) fail('tempHpRounds needs temporary HP for 1 to 10000 rounds.');
@@ -219,7 +269,10 @@ export function validateExtensions(table, fail) {
   if (table.essenceCost !== undefined && !(table.essenceCost === 0 || count(table.essenceCost, 1000))) fail('essenceCost must be 0 to 1000.');
   if (table.toggleCondition && (!table.self || !table.condition)) fail('toggleCondition needs a condition on the user.')
   if (table.transientArea && (!table.area || table.duration || durationFormula)) fail('transientArea needs an instantaneous area.')
-  if (table.followsUser && (table.area?.shape !== 'circle' || table.range || !table.turnStartHeal || !(durationFormula || table.duration))) fail('followsUser needs a timed healing circle on its user.');
+  if (table.followsUser && (table.use !== 'effect' || table.area?.shape !== 'circle' || table.range ||
+      table.damage || condition || table.chooseTargets || table.summon || table.teleport ||
+      !(table.turnStartHeal || table.turnStartDamage) || !(durationFormula || table.duration)))
+    fail('followsUser needs a timed healing or damaging circle on its user.');
   if (table.turnStartHeal !== undefined && (!table.area || table.use !== 'effect' || !count(table.turnStartHeal, 9999))) fail('turnStartHeal needs an area effect that restores 1 to 9999 HP.');
   if (distanceAmounts !== undefined) {
     if (table.use !== 'attack' || !table.damage || !list(distanceAmounts, 20)) fail('distanceAmounts needs attack damage and up to 20 bands.');

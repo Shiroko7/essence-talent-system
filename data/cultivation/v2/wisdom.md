@@ -18,6 +18,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: Its damage dice are d12s.
+domainBonus: {"amount":"2d12"}
 activation: action
 use: save
 save: wisSave
@@ -47,7 +48,11 @@ isCantrip: false
 author: Harphonia "Harpy"
 location: Sirius
 icon: open-book
-shell: true
+use: effect
+self: true
+condition: Gleaned Knowledge
+play: {"training":true}
+options: [{"name":"Acrobatics","modifiers":{"statDelta":{"acrobaticsProf":1}}},{"name":"Animal Handling","modifiers":{"statDelta":{"animalHandlingProf":1}}},{"name":"Arcana","modifiers":{"statDelta":{"arcanaProf":1}}},{"name":"Athletics","modifiers":{"statDelta":{"athleticsProf":1}}},{"name":"Deception","modifiers":{"statDelta":{"deceptionProf":1}}},{"name":"History","modifiers":{"statDelta":{"historyProf":1}}},{"name":"Insight","modifiers":{"statDelta":{"insightProf":1}}},{"name":"Intimidation","modifiers":{"statDelta":{"intimidationProf":1}}},{"name":"Investigation","modifiers":{"statDelta":{"investigationProf":1}}},{"name":"Medicine","modifiers":{"statDelta":{"medicineProf":1}}},{"name":"Nature","modifiers":{"statDelta":{"natureProf":1}}},{"name":"Perception","modifiers":{"statDelta":{"perceptionProf":1}}},{"name":"Performance","modifiers":{"statDelta":{"performanceProf":1}}},{"name":"Persuasion","modifiers":{"statDelta":{"persuasionProf":1}}},{"name":"Religion","modifiers":{"statDelta":{"religionProf":1}}},{"name":"Sleight of Hand","modifiers":{"statDelta":{"sleightOfHandProf":1}}},{"name":"Stealth","modifiers":{"statDelta":{"stealthProf":1}}},{"name":"Survival","modifiers":{"statDelta":{"survivalProf":1}}},{"name":"Woodcarver","modifiers":{"statDelta":{"WoodcarverProf":1}}},{"name":"Mason","modifiers":{"statDelta":{"MasonProf":1}}},{"name":"Miner","modifiers":{"statDelta":{"MinerProf":1}}},{"name":"Smith","modifiers":{"statDelta":{"SmithProf":1}}},{"name":"Alchemist","modifiers":{"statDelta":{"AlchemistProf":1}}},{"name":"Land vehicle","modifiers":{"statDelta":{"LandvehicleProf":1}}},{"name":"Water vehicle","modifiers":{"statDelta":{"WatervehicleProf":1}}},{"name":"Air vehicle","modifiers":{"statDelta":{"AirvehicleProf":1}}},{"name":"Underground vehicle","modifiers":{"statDelta":{"UndergroundvehicleProf":1}}},{"name":"Navigator","modifiers":{"statDelta":{"NavigatorProf":1}}}]
 ```
 
 When you finish a long rest, choose one skill or tool. You have proficiency in it until you finish your next long rest.
@@ -68,6 +73,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: The target has disadvantage on the saving throw.
+domainBonus: {"disadvantage":true}
 activation: action
 use: save
 save: intSave
@@ -98,6 +104,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: You can target one more ally.
+domainBonus: {"radius":30,"choose":2,"allies":true}
 activation: bonus action
 icon: broken-heart
 use: effect
@@ -126,6 +133,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: You can read one more creature.
+domainBonus: {"radius":60,"choose":2}
 activation: bonus action
 use: effect
 range: 60
@@ -152,6 +160,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: It lasts up to 1 minute instead, and the target repeats the saving throw at the end of each of its turns, ending the effect on a success.
+domainBonus: {"rounds":10,"modifiers":{"repeatSave":"end"}}
 activation: bonus action
 use: save
 save: wisSave
@@ -207,6 +216,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: Its damage dice are d12s.
+domainBonus: {"amount":"4d12"}
 activation: action
 use: save
 save: wisSave
@@ -288,6 +298,7 @@ author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
 domainText: The target has disadvantage on the saving throw.
+domainBonus: {"disadvantage":true}
 activation: action
 use: save
 save: chaSave
@@ -314,7 +325,11 @@ isCantrip: false
 author: Harphonia "Harpy"
 location: Sirius
 icon: scroll-quill
-shell: true
+use: effect
+range: 1000
+condition: Copied action 10
+play: {"interaction":{"kind":"copy"}}
+note: Select a spell approved by the DM within one minute. Check level, components and special effects manually.
 ```
 
 Once you have seen a spell cast, you understand it. Within 1 minute after you see a creature cast a spell of 4th level or lower, you can cast a lesser copy of it once, at the level it was cast, using its normal casting time and your essence ability as your spellcasting ability. You need no spell slot, and no material components unless they have a cost. The copy deals half damage, restores half as many hit points, and lasts half as long. You don't learn the spell, and you can't copy it into a spellbook.
@@ -334,7 +349,10 @@ isCantrip: false
 author: Harphonia "Harpy"
 location: Sirius
 icon: mirror-mirror
-shell: true
+use: effect
+self: true
+condition: Never Twice
+note: Optional reminder. This passive applies even without the marker.
 ```
 
 No trick works on you twice. When a creature's spell, technique, or special action forces you to make a saving throw, you remember it. Until you finish a long rest, when the same creature uses the same ability on you again, you take half damage from it, or none if you succeed on the save.
@@ -444,7 +462,11 @@ isSpell: false
 isCantrip: true
 author: Orana's Expanded Spellbook
 icon: quill-ink
-shell: true
+use: effect
+range: 5
+condition: Transfer Lore 1
+note: Choose the recipient. Exchange the message at the table.
+play: {"interaction":{"kind":"piece"}}
 ```
 
 You draw a page of writing into your mind, leaving the page blank, and can write it out again onto another page.
@@ -496,7 +518,10 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 ritual: true
 icon: magnifying-glass
-shell: true
+use: effect
+range: 5
+condition: Identify 1
+play: {"interaction":{"kind":"piece"}}
 ```
 
 You learn a magic item's properties and how to use it, or which spells are affecting a creature or object.
@@ -544,7 +569,10 @@ author: Fragments of the Forbidden Tome
 activation: action
 ritual: true
 icon: eye-target
-shell: true
+use: effect
+range: 60
+condition: Faultfinder 1
+play: {"interaction":{"kind":"piece"}}
 ```
 
 You learn a creature's or object's exact hit points, AC, damage resistances, immunities, and vulnerabilities.
@@ -644,7 +672,10 @@ author: Kobold Press Deep Magic
 concentration: true
 ritual: true
 icon: hand-bag
-shell: true
+use: effect
+range: 5
+condition: Read Object 1
+play: {"interaction":{"kind":"piece"}}
 ```
 
 By handling an object, you learn pieces of its history: who owned it and what was done with it.

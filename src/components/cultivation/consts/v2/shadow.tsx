@@ -1,61 +1,5 @@
 export const shadowAbilities = [
   {
-    id: "fire_master_essence_shadowflame_dream",
-    name: "Shadowflame Dream",
-    description: "As an action, you hurl a swirling torrent of flames laced with negative energy at one creature within 60 feet. The target must make a Charisma saving throw against your essence ability save DC:\n- **On a failed save:** The creature takes 5d10 fire damage and 5d10 necrotic damage, and falls unconscious until the start of your next turn.\n- **On a successful save:** The target takes only the fire damage and is not affected by the unconscious condition.",
-    tier: "master",
-    isActive: true,
-    isPassive: false,
-    isSpell: false,
-    isCantrip: false,
-    author: "Shadow Sect",
-    location: "Sirius",
-    activation: "action",
-    table: {"use":"save","save":"chaSave","damage":"10d10","damageType":"fire and necrotic","onSave":"half","range":60,"condition":{"name":"Unconscious","rounds":1},"note":"On a success it takes only the fire half."},
-  },
-  {
-    id: "void_adept_netherdark_fist_ii",
-    name: "Netherdark Fist II: Voidstride",
-    description: "*Prerequisite: Netherdark Fist*\n\nWhen you use Netherdark Fist, you can spend **2 essences** instead of 1:\n\n- Your movement before the strike does not provoke opportunity attacks.\n- The damage increases to **4d10 force damage**.\n- On a failed save, the target's speed is reduced by 10 feet until the start of your next turn as shadowy tendrils latch onto them.",
-    tier: "adept",
-    isActive: false,
-    isPassive: true,
-    isSpell: false,
-    isCantrip: false,
-    author: "Netherdark Emperor \"Yuji\" (Shadow Sect)",
-    location: "Leatrux",
-    series: "netherdark_fist",
-    stage: 2,
-    stages: "add",
-  },
-  {
-    id: "void_master_netherdark_fist_iii",
-    name: "Netherdark Fist III: Gravitic Collapse",
-    description: "*Prerequisite: Netherdark Fist II*\n\nWhen you use Netherdark Fist, you can spend **3 essences**:\n\n- You can move up to your full speed without provoking opportunity attacks before the strike.\n- The damage increases to **6d10 force damage**.\n- On a failed save, the target is knocked prone and cannot take reactions until the start of your next turn.",
-    tier: "master",
-    isActive: false,
-    isPassive: true,
-    isSpell: false,
-    isCantrip: false,
-    author: "Netherdark Emperor \"Yuji\" (Shadow Sect)",
-    location: "Leatrux",
-    series: "netherdark_fist",
-    stage: 3,
-    stages: "add",
-  },
-  {
-    id: "acid_grandmaster_ethereal_phase_barrier",
-    name: "Ethereal Phase Barrier",
-    description: "When you cast wall of force, the wall manifests on the Ethereal Plane rather than the Material Plane, appearing as a shimmering, translucent membrane of acidic essence. The spell no longer requires concentration.\n\nThe wall cannot be destroyed or dispelled by any attack, spell, or magical effect unless that effect originates from the Ethereal Plane or is capable of transcending planar boundaries.\n\n**Essence Refinement.** When you cast wall of force with this feature, you may imbue it with additional essences. For each essence spent, choose one of the following benefits:\n\n- Extend the wall's duration by 1 hour.\n- Increase the wall's size by an additional 10-foot radius (or equivalent panel area).",
-    tier: "grandmaster",
-    isActive: false,
-    isPassive: true,
-    isSpell: false,
-    isCantrip: false,
-    author: "Malzareth (Dryad Cyric Cultist)",
-    location: "Sirius",
-  },
-  {
     id: "void_initiate_shadow_veil",
     name: "Shadow Veil",
     description: "You wrap yourself in the silence and obscurity of the Void. You gain darkvision out to 60 feet (or increase existing darkvision by 30 feet). While you are in dim light or darkness, you have advantage on Dexterity (Stealth) checks and can take the Hide action as a bonus action.",
@@ -66,6 +10,7 @@ export const shadowAbilities = [
     isCantrip: false,
     author: "Shar's Shadow Disciple",
     location: "Leatrux",
+    table: {"icon":"hood","use":"effect","self":true,"condition":{"name":"Shadow Veil","modifiers":{"advantageStats":["stealth"],"sightFeet":60,"extendSightFeet":30}},"note":"Enable in dim light or darkness. Resolve darkvision and hiding manually.","toggleCondition":true},
   },
   {
     id: "void_initiate_netherdark_fist",
@@ -82,7 +27,24 @@ export const shadowAbilities = [
     series: "netherdark_fist",
     stage: 1,
     stages: "add",
-    table: {"use":"save","save":"chaSave","damage":"2d10","damageType":"force","onSave":"half"},
+    table: {"icon":"fist","use":"save","save":"chaSave","damage":"2d10","damageType":"force","onSave":"half","note":"Move up to half speed before striking. Check reach against half your speed."},
+  },
+  {
+    id: "void_adept_netherdark_fist_ii",
+    name: "Netherdark Fist II: Voidstride",
+    description: "*Prerequisite: Netherdark Fist*\n\nWhen you use Netherdark Fist, you can spend **2 essences** instead of 1:\n\n- Your movement before the strike does not provoke opportunity attacks.\n- The damage increases to **4d10 force damage**.\n- On a failed save, the target's speed is reduced by 10 feet until the start of your next turn as shadowy tendrils latch onto them.",
+    tier: "adept",
+    isActive: false,
+    isPassive: true,
+    isSpell: false,
+    isCantrip: false,
+    author: "Netherdark Emperor \"Yuji\" (Shadow Sect)",
+    location: "Leatrux",
+    activation: "action",
+    series: "netherdark_fist",
+    stage: 2,
+    stages: "add",
+    table: {"icon":"fist","use":"save","save":"chaSave","damage":"4d10","damageType":"force","onSave":"half","condition":{"name":"Slowed","rounds":1,"modifiers":{"speedDelta":-10},"endsOn":"source"},"note":"Move the caster before striking. Check movement and reach against current speed.","essenceCost":2},
   },
   {
     id: "wind_adept_umbral_form",
@@ -96,7 +58,7 @@ export const shadowAbilities = [
     author: "Kwon Jae-Hwan",
     location: "Sirius",
     activation: "bonus action",
-    table: {"use":"effect","self":true,"condition":{"name":"Umbral Form","rounds":100}},
+    table: {"icon":"hood","use":"effect","self":true,"condition":{"name":"Umbral Form","rounds":100,"modifiers":{"invisible":"untilAction"}},"note":"Use in shadow. The DM adjudicates bright light and shadow leaps.","toggleCondition":true},
   },
   {
     id: "void_adept_armor_of_darkness",
@@ -110,7 +72,7 @@ export const shadowAbilities = [
     author: "Portfolio (Darkness / Shar)",
     location: "Leatrux",
     activation: "action",
-    table: {"use":"effect","self":true,"condition":{"name":"Armor of Darkness (+2 AC)","rounds":600}},
+    table: {"icon":"armor-vest","use":"effect","self":true,"condition":{"name":"Armor of Darkness (+2 AC)","rounds":600,"modifiers":{"acBonus":2,"resistDamage":["necrotic","radiant"]}},"note":"Use current lighting. Adjust concealment if the light changes. The extra damage is necrotic.","options":[{"name":"Bright light","modifiers":{"acBonus":2,"resistDamage":["necrotic","radiant"]}},{"name":"Dim light or darkness","modifiers":{"acBonus":2,"resistDamage":["necrotic","radiant"],"incomingDisadvantage":"*","advantageStats":["stealth"],"nextHit":{"trait":"*","damage":"2d6"}}}]},
   },
   {
     id: "void_adept_darkbolt",
@@ -125,7 +87,51 @@ export const shadowAbilities = [
     location: "Leatrux",
     activation: "action",
     concentration: true,
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"5d8","damageType":"force","range":120,"condition":{"name":"Silenced","rounds":10}},
+    table: {"icon":"dark-squad","use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"5d8","damageType":"force","range":120,"condition":{"name":"Silenced","rounds":10,"modifiers":{"repeatSave":"end"}},"traits":["ranged","spell"]},
+  },
+  {
+    id: "fire_master_essence_shadowflame_dream",
+    name: "Shadowflame Dream",
+    description: "As an action, you hurl a swirling torrent of flames laced with negative energy at one creature within 60 feet. The target must make a Charisma saving throw against your essence ability save DC:\n- **On a failed save:** The creature takes 5d10 fire damage and 5d10 necrotic damage, and falls unconscious until the start of your next turn.\n- **On a successful save:** The target takes only the fire damage and is not affected by the unconscious condition.",
+    tier: "master",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "Shadow Sect",
+    location: "Sirius",
+    activation: "action",
+    table: {"icon":"flame","use":"save","save":"chaSave","damage":"10d10","damageType":"fire and necrotic","onSave":"half","range":60,"condition":{"name":"Unconscious","rounds":1,"modifiers":{"speedCap":0,"incomingAdvantage":"*"},"endsOn":"source"},"note":"Five dice are fire and five necrotic. On a success apply just the fire. Adjust split damage manually."},
+  },
+  {
+    id: "void_master_netherdark_fist_iii",
+    name: "Netherdark Fist III: Gravitic Collapse",
+    description: "*Prerequisite: Netherdark Fist II*\n\nWhen you use Netherdark Fist, you can spend **3 essences**:\n\n- You can move up to your full speed without provoking opportunity attacks before the strike.\n- The damage increases to **6d10 force damage**.\n- On a failed save, the target is knocked prone and cannot take reactions until the start of your next turn.",
+    tier: "master",
+    isActive: false,
+    isPassive: true,
+    isSpell: false,
+    isCantrip: false,
+    author: "Netherdark Emperor \"Yuji\" (Shadow Sect)",
+    location: "Leatrux",
+    activation: "action",
+    series: "netherdark_fist",
+    stage: 3,
+    stages: "add",
+    table: {"icon":"fist","use":"save","save":"chaSave","damage":"6d10","damageType":"force","onSave":"half","condition":{"name":"Prone and unable to react","rounds":1,"endsOn":"source"},"note":"Move the caster before striking. Check movement and reach against current speed.","essenceCost":3},
+  },
+  {
+    id: "acid_grandmaster_ethereal_phase_barrier",
+    name: "Ethereal Phase Barrier",
+    description: "When you cast wall of force, the wall manifests on the Ethereal Plane rather than the Material Plane, appearing as a shimmering, translucent membrane of acidic essence. The spell no longer requires concentration.\n\nThe wall cannot be destroyed or dispelled by any attack, spell, or magical effect unless that effect originates from the Ethereal Plane or is capable of transcending planar boundaries.\n\n**Essence Refinement.** When you cast wall of force with this feature, you may imbue it with additional essences. For each essence spent, choose one of the following benefits:\n\n- Extend the wall's duration by 1 hour.\n- Increase the wall's size by an additional 10-foot radius (or equivalent panel area).",
+    tier: "grandmaster",
+    isActive: false,
+    isPassive: true,
+    isSpell: false,
+    isCantrip: false,
+    author: "Malzareth (Dryad Cyric Cultist)",
+    location: "Sirius",
+    table: {"icon":"magic-shield","shell":true},
   },
   {
     id: "void_grandmaster_netherdark_fist_iv",
@@ -138,9 +144,11 @@ export const shadowAbilities = [
     isCantrip: false,
     author: "Netherdark Emperor \"Yuji\" (Shadow Sect)",
     location: "Leatrux",
+    activation: "action",
     series: "netherdark_fist",
     stage: 4,
     stages: "add",
+    table: {"icon":"fist","use":"save","save":"chaSave","damage":"8d10","damageType":"force","onSave":"half","condition":{"name":"Reality Rend","rounds":1,"modifiers":{"noHealing":true,"nextSavePenalty":"1d4"},"endsOn":"sourceEnd"},"note":"Move before striking. If the save penalty remains unused when healing returns, track it manually for the rest of the minute.","essenceCost":4},
   },
   {
     id: "void_greatgrandmaster_netherdark_fist_v",
@@ -153,9 +161,11 @@ export const shadowAbilities = [
     isCantrip: false,
     author: "Netherdark Emperor \"Yuji\" (Shadow Sect)",
     location: "Leatrux",
+    activation: "action",
     series: "netherdark_fist",
     stage: 5,
     stages: "add",
+    table: {"icon":"fist","use":"save","save":"chaSave","damage":"10d10","damageType":"force","onSave":"half","condition":{"name":"Exhausted"},"note":"Move the caster before striking. Check movement and reach against current speed.","essenceCost":5},
   },
   {
     id: "wind_adept_echoing_footsteps",
@@ -169,7 +179,7 @@ export const shadowAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"use":"effect","self":true,"condition":{"name":"Echoing Footsteps","rounds":100}},
+    table: {"icon":"footsteps","use":"effect","self":true,"condition":{"name":"Echoing Footsteps","rounds":100,"modifiers":{"advantageStats":["stealth"]}},"note":"Apply disadvantage on hearing checks within 100 feet."},
   }
 ];
 
@@ -185,6 +195,7 @@ export const shadowCantrips = [
     isCantrip: true,
     author: "Cleric (Trickery) / Illusion",
     activation: "action",
+    table: {"icon":"magic-swirl","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   }
 ];
 
@@ -200,6 +211,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Cleric / Transmutation",
     activation: "action",
+    table: {"icon":"invisible","use":"effect","self":true,"condition":{"name":"Etherealness","rounds":4800,"modifiers":{"absent":true}},"note":"Move through solid objects on the Ethereal Plane.","toggleCondition":true},
   },
   {
     id: "void_2nd_blindness_deafness",
@@ -212,6 +224,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Cleric / Necromancy",
     activation: "action",
+    table: {"icon":"sight-disabled","use":"save","save":"conSave","range":120,"condition":{"name":"Blinded","rounds":10},"options":[{"name":"Blinded","condition":"Blinded","modifiers":{"attackDisadvantage":"*","incomingAdvantage":"*","repeatSave":"end"}},{"name":"Deafened","condition":"Deafened","modifiers":{"repeatSave":"end"}}]},
   },
   {
     id: "void_8th_antimagic_field",
@@ -225,6 +238,7 @@ export const shadowSpells = [
     author: "Cleric / Abjuration (Severance)",
     activation: "action",
     concentration: true,
+    table: {"icon":"magic-shield","use":"effect","self":true,"condition":{"name":"Antimagic Field","rounds":600,"modifiers":{"aura":10}},"note":"Suppress magic in the aura manually."},
   },
   {
     id: "void_2nd_pass_without_trace",
@@ -238,6 +252,7 @@ export const shadowSpells = [
     author: "Cleric (Trickery Domain) / Abjuration",
     activation: "action",
     concentration: true,
+    table: {"icon":"footsteps","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Pass without Trace","rounds":600,"modifiers":{"statDelta":{"stealth":10}}},"note":"Update recipients when they cross the aura boundary.","transientArea":true,"includeSelf":true,"chooseTargets":100},
   },
   {
     id: "void_2nd_darkness",
@@ -251,6 +266,7 @@ export const shadowSpells = [
     author: "Cleric (Trickery Domain) / Evocation",
     activation: "action",
     concentration: true,
+    table: {"icon":"moon","use":"effect","range":60,"area":{"shape":"circle","size":15},"duration":100,"note":"Adjudicate visibility through magical darkness.","areaColor":"#33284a"},
   },
   {
     id: "void_2nd_silence",
@@ -265,6 +281,7 @@ export const shadowSpells = [
     activation: "action",
     concentration: true,
     ritual: true,
+    table: {"icon":"silenced","use":"effect","range":120,"area":{"shape":"circle","size":20},"duration":100,"note":"No sound or verbal components within this area."},
   },
   {
     id: "void_3rd_hunger_of_hadar",
@@ -278,6 +295,7 @@ export const shadowSpells = [
     author: "Void / Conjuration",
     activation: "action",
     concentration: true,
+    table: {"icon":"tentacles-skull","use":"effect","damageType":"cold","range":150,"area":{"shape":"circle","size":20},"duration":10,"note":"At turn end also resolve a Dexterity save against 2d6 acid damage.","turnStartDamage":"2d6"},
   },
   {
     id: "void_3rd_nondetection",
@@ -290,6 +308,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Cleric (Trickery Domain) / Abjuration",
     activation: "action",
+    table: {"icon":"hood","use":"effect","range":5,"condition":{"name":"Nondetection","rounds":4800}},
   },
   {
     id: "void_4th_greater_invisibility",
@@ -303,6 +322,7 @@ export const shadowSpells = [
     author: "Cleric (Twilight/Trickery) / Illusion",
     activation: "action",
     concentration: true,
+    table: {"icon":"invisible","use":"effect","range":5,"condition":{"name":"Invisible","rounds":10,"modifiers":{"invisible":"always"}}},
   },
   {
     id: "void_4th_shadow_of_moil",
@@ -316,6 +336,7 @@ export const shadowSpells = [
     author: "Shadow Weave / Necromancy",
     activation: "action",
     concentration: true,
+    table: {"icon":"shadow-follower","use":"effect","self":true,"condition":{"name":"Shadow of Moil","rounds":10,"modifiers":{"attackAdvantage":"*","incomingDisadvantage":"*","resistDamage":["radiant"],"retaliate":{"dice":"2d8","damageType":"necrotic"}}}},
   },
   {
     id: "void_8th_maddening_darkness",
@@ -329,6 +350,7 @@ export const shadowSpells = [
     author: "Shadow Weave / Evocation",
     activation: "action",
     concentration: true,
+    table: {"icon":"brain","use":"save","save":"wisSave","damage":"8d8","damageType":"psychic","onSave":"half","range":150,"area":{"shape":"circle","size":60},"duration":100,"zoneTrigger":"later","areaColor":"#312441"},
   },
   {
     id: "v2_moon_mirror_image",
@@ -341,6 +363,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB)",
     activation: "action",
+    table: {"icon":"mirror-mirror","use":"effect","self":true,"condition":{"name":"Mirror Image","rounds":10},"note":"Track the three duplicates and redirect hits by hand."},
   },
   {
     id: "v2_moon_blur",
@@ -354,6 +377,7 @@ export const shadowSpells = [
     author: "D&D 5e (PHB)",
     activation: "action",
     concentration: true,
+    table: {"icon":"invisible","use":"effect","self":true,"condition":{"name":"Blur","rounds":10,"modifiers":{"incomingDisadvantage":"*"}},"note":"Ignore this against creatures that do not rely on sight."},
   },
   {
     id: "wood_1st_level_unseen_servant",
@@ -367,6 +391,7 @@ export const shadowSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     ritual: true,
+    table: {"icon":"magic-palm","use":"effect","self":true,"condition":{"name":"Unseen Servant","rounds":600},"note":"Direct the servant within 60 feet."},
   },
   {
     id: "acid_2nd_level_elminsters_elusion",
@@ -380,6 +405,7 @@ export const shadowSpells = [
     author: "D&D 5e (Heroes of Faerûn)",
     activation: "bonus action",
     concentration: true,
+    table: {"icon":"magic-shield","use":"effect","self":true,"condition":{"name":"Elusion","rounds":10,"modifiers":{"saveAdvantage":["magic","spell"],"evasion":["strSave","dexSave","conSave","intSave","wisSave","chaSave"]}},"note":"Apply only against magical effects."},
   },
   {
     id: "poison_2nd_level_swallow_magic",
@@ -392,6 +418,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Obojima: Tales from the Tall Grass",
     activation: "reaction",
+    table: {"icon":"magic-swirl","use":"effect","damage":"1d4 + @castMod","heal":true,"self":true,"note":"Apply the speed or roll bonus manually.","options":[{"name":"Heal","amount":"1d4 + @castMod"},{"name":"Gain 15 feet of speed","amount":"0"},{"name":"Add 1d4 to a roll","amount":"0"}]},
   },
   {
     id: "wood_3rd_level_phantom_steed",
@@ -404,6 +431,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     ritual: true,
+    table: {"icon":"horse-head","use":"effect","range":30,"note":"Practice horse. Set to Large and move its rider by hand.","play":{"summonIcon":"horse-head"},"summon":{"op":"create","key":"phantom-steed","name":"Phantom Steed","ac":"10","maxHp":"13","speed":"100","rounds":600,"max":1,"attacks":[]}},
   },
   {
     id: "wood_5th_level_creation",
@@ -415,6 +443,7 @@ export const shadowSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    table: {"icon":"cube","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   },
   {
     id: "v2_shadow_sequester",
@@ -427,6 +456,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"invisible","use":"effect","range":5,"condition":{"name":"Sequestered","modifiers":{"invisible":"always","speedCap":0}},"note":"Remove when the specified condition is met."},
   },
   {
     id: "v2_shadow_dark_star",
@@ -440,6 +470,7 @@ export const shadowSpells = [
     author: "D&D 5e (EGW)",
     activation: "action",
     concentration: true,
+    table: {"icon":"black-hole-bolas","use":"save","save":"conSave","damage":"8d10","damageType":"force","onSave":"half","range":150,"area":{"shape":"circle","size":40},"duration":10,"zoneTrigger":"later"},
   },
   {
     id: "v2_shadow_ravenous_void",
@@ -453,6 +484,7 @@ export const shadowSpells = [
     author: "D&D 5e (EGW)",
     activation: "action",
     concentration: true,
+    table: {"icon":"vortex","use":"effect","damageType":"force","range":1000,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}},"note":"Pull pieces within 100 feet toward the sphere manually. Update restraint as creatures enter and leave.","turnStartDamage":"5d10"},
   },
   {
     id: "v2_shadow_vision_of_elapsing_eons",
@@ -465,6 +497,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D 5e (Arcana Unleashed)",
     activation: "action",
+    table: {"icon":"hourglass","use":"save","save":"intSave","damage":"10d12","damageType":"psychic","onSave":"none","range":120,"condition":{"name":"Paralyzed","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}},"note":"Add exhaustion each time the target fails to break free."},
   },
   {
     id: "v2_shadow_conjure_shadow_titan",
@@ -477,6 +510,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Kobold Press Tales from the Shadows",
     concentration: true,
+    table: {"icon":"giant","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"giant"},"summon":{"op":"create","key":"shadow-titan","name":"Shadow Titan","rounds":600,"max":1,"ac":"17","maxHp":"100","speed":"40","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"3d10 + 6","damageType":"bludgeoning"}]}},
   },
   {
     id: "v2_shadow_dying_of_the_light",
@@ -490,6 +524,7 @@ export const shadowSpells = [
     author: "Kobold Press Tales from the Shadows",
     activation: "action",
     concentration: true,
+    table: {"icon":"moon","use":"effect","area":{"shape":"circle","size":120},"duration":10,"note":"Extinguish light sources and dispel light through sixth level.","areaColor":"#312441"},
   },
   {
     id: "v2_shadow_void_star",
@@ -502,6 +537,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D Beyond Drops",
     activation: "action",
+    table: {"icon":"star-swirl","use":"attack","toHit":"1d20 + @spellAttack","damage":"6d12","damageType":"necrotic","range":120,"note":"Hit or miss, deal 3d12 more at the end of the next turn and heal by that amount manually.","traits":["ranged","spell"]},
   },
   {
     id: "v2_shadow_creeping_darkness",
@@ -515,6 +551,7 @@ export const shadowSpells = [
     author: "Kobold Press Tales from the Shadows",
     activation: "action",
     concentration: true,
+    table: {"icon":"tentacle-strike","use":"effect","range":60,"area":{"shape":"cube","size":10},"duration":10,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}},"note":"Mark the other two cubes. Move them up to 20 feet each round and update affected creatures."},
   },
   {
     id: "v2_shadow_umbral_storm",
@@ -528,6 +565,7 @@ export const shadowSpells = [
     author: "Kobold Press Tales from the Shadows",
     activation: "action",
     concentration: true,
+    table: {"icon":"dark-squad","use":"save","save":"conSave","damage":"6d8","damageType":"necrotic","onSave":"half","range":120,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Exhausted"},"zoneTrigger":"again"},
   },
   {
     id: "v2_shadow_shadow_form",
@@ -541,6 +579,7 @@ export const shadowSpells = [
     author: "Elminster's Guide to Magic",
     activation: "action",
     concentration: true,
+    table: {"icon":"hood","use":"effect","range":5,"condition":{"name":"Shadow Form","rounds":10,"modifiers":{"advantageStats":["stealth"],"statSet":{"stealthProf":2}}},"note":"Squeeze through small gaps."},
   },
   {
     id: "v2_shadow_devouring_darkness",
@@ -553,6 +592,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Kibbles' Compendium of Legends and Legacies",
     activation: "action",
+    table: {"icon":"vortex","use":"save","save":"conSave","damage":"6d8","damageType":"necrotic","onSave":"half","area":{"shape":"circle","size":20},"note":"Restore a quarter of total damage manually.","transientArea":true,"chooseTargets":100,"play":{"push":{"feet":20,"pull":true}}},
   },
   {
     id: "v2_shadow_grace_of_shar",
@@ -565,6 +605,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Grimlore's Grimoire",
     activation: "action",
+    table: {"icon":"third-eye","use":"effect","range":5,"condition":{"name":"Blindsight 30 ft","modifiers":{"aura":30}}},
   },
   {
     id: "v2_shadow_investiture_of_shadow",
@@ -577,6 +618,8 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Dark Arts Player's Companion",
     activation: "action",
+    concentration: true,
+    table: {"icon":"invisible","use":"effect","self":true,"condition":{"name":"Investiture of Shadow","rounds":100,"modifiers":{"invisible":"turn","sightFeet":120}},"note":"Invisibility returns at turn start. Magical darkness marks an area for the DM to adjudicate.","play":{"grants":[{"icon":"invisible","id":"investiture_shadow","name":"Magical darkness","kind":"effect","area":{"shape":"circle","size":15},"range":60,"duration":10}]}},
   },
   {
     id: "v2_shadow_entropic_embrace",
@@ -589,6 +632,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "reaction",
+    table: {"icon":"hood","use":"effect","self":true,"condition":{"name":"Entropic Embrace","rounds":10},"note":"Apply concentration successes and the extra 1d4 necrotic once per turn by hand."},
   },
   {
     id: "v2_shadow_collapsing_star",
@@ -601,6 +645,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    table: {"icon":"star-swirl","use":"save","save":"conSave","damage":"4d12","damageType":"force","onSave":"half","range":60,"area":{"shape":"circle","size":20},"transientArea":true,"chooseTargets":100},
   },
   {
     id: "v2_shadow_psychic_horror",
@@ -613,6 +658,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    table: {"icon":"screaming","use":"save","save":"wisSave","damage":"2d10","damageType":"psychic","onSave":"half","range":30,"condition":{"name":"Frightened","rounds":10,"modifiers":{"attackDisadvantage":"*","repeatSave":"end"}},"note":"Also stun on failure until the end of your next turn."},
   },
   {
     id: "v2_shadow_void_eruption",
@@ -626,6 +672,7 @@ export const shadowSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "bonus action",
     concentration: true,
+    table: {"icon":"black-hole-bolas","use":"save","save":"conSave","damage":"5d6","damageType":"necrotic","onSave":"half","range":120,"area":{"shape":"circle","size":20},"note":"Track Void form manually. In dim light or darkness you are invisible. Void Bolt deals 2d6 + your casting modifier within 60 feet.","focusRounds":10,"transientArea":true},
   }
 ];
 

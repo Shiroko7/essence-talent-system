@@ -73,6 +73,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "action",
     domain: "restore",
+    domainBonus: {"activation":"bonus action"},
     domainText: "You can use it as a bonus action instead.",
     facets: ["moonlight"],
     table: {"icon":"crescent-blade","use":"attack","toHit":"1d20 + @spellAttack","save":"conSave","damage":"1d4 + 1","damageType":"radiant","attacks":3,"range":150,"condition":{"name":"Blinded","rounds":1,"endsOn":"targetEnd"},"note":"On a critical hit mark the save as failed."},
@@ -103,9 +104,10 @@ export const lunarAbilities = [
     author: "Selûne",
     location: "Leatrux",
     domain: "expansion",
+    domainBonus: {"modifiers":{"sightFeet":120,"extendSightFeet":60}},
     domainText: "Both ranges double.",
     facets: ["moonlight"],
-    table: {"icon":"night-vision","shell":true},
+    table: {"icon":"night-vision","use":"effect","self":true,"condition":{"name":"Moonsight","modifiers":{"sightFeet":60,"extendSightFeet":30}},"note":"Extends radius vision. Resolve magical darkness by hand."},
   },
   {
     id: "lunar_initiate_shower_of_stars",
@@ -120,6 +122,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "action",
     domain: "expansion",
+    domainBonus: {"size":60},
     domainText: "The cone is 60 feet.",
     facets: ["stars"],
     table: {"icon":"falling-star","iconRole":"control","use":"save","save":"dexSave","damage":"3d6","damageType":"radiant","onSave":"half","area":{"shape":"cone","size":15},"condition":{"name":"Disadvantage on next attack","rounds":1,"modifiers":{"nextAttackDisadvantage":"*"},"endsOn":"targetEnd"},"transientArea":true,"areaColor":"#c9bdff"},
@@ -138,7 +141,7 @@ export const lunarAbilities = [
     activation: "bonus action",
     concentration: true,
     facets: ["moonlight"],
-    table: {"icon":"concentric-crescents","use":"effect","self":true,"condition":{"name":"Phases of the Moon","rounds":4,"endsOn":"targetEnd"},"play":{"phases":[{"name":"New Moon","icon":"moon","detail":"Become invisible at turn start until attacking, dealing damage or casting a spell."},{"name":"Crescent Moon","icon":"moon","detail":"Fly at walking speed, hover, and Dash, Disengage or Dodge as a bonus action."},{"name":"Half Moon","icon":"moon","detail":"On your turn, regain HP equal to half the damage you deal."},{"name":"Full Moon","icon":"moon","detail":"Take one extra action. The effect ends after this turn."}]}},
+    table: {"icon":"concentric-crescents","use":"effect","self":true,"condition":{"name":"Phases of the Moon","rounds":4,"modifiers":{"invisible":"turn"},"endsOn":"targetEnd"},"play":{"phases":[{"name":"New Moon","icon":"moon","detail":"Become invisible at turn start until attacking, dealing damage or casting a spell."},{"name":"Crescent Moon","icon":"moon","detail":"Fly at walking speed, hover, and Dash, Disengage or Dodge as a bonus action."},{"name":"Half Moon","icon":"moon","detail":"On your turn, regain HP equal to half the damage you deal."},{"name":"Full Moon","icon":"moon","detail":"Take one extra action. The effect ends after this turn."}]}},
   },
   {
     id: "lunar_master_moonburst",
@@ -153,6 +156,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "action",
     domain: "expansion",
+    domainBonus: {"choose":100},
     domainText: "You choose which creatures in the area it affects.",
     facets: ["moonlight"],
     table: {"icon":"star-struck","use":"save","save":"dexSave","damage":"6d8","damageType":"radiant","onSave":"half","range":120,"area":{"shape":"circle","size":20},"transientArea":true,"includeSelf":true,"areaColor":"#c9bdff"},
@@ -200,9 +204,10 @@ export const lunarAbilities = [
     author: "Selûne",
     location: "Leatrux",
     domain: "expansion",
+    domainBonus: {"range":300},
     domainText: "The range is 300 feet.",
     facets: ["lycanthropy"],
-    table: {"icon":"snout","shell":true},
+    table: {"icon":"snout","use":"roll","toHit":"1d20 + @perception","range":120,"note":"Smell within 120 ft. Ask the DM about unseen creatures.","play":{"rollAdvantage":true}},
   },
   {
     id: "lunar_adept_moonbound_form",
@@ -217,6 +222,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     domain: "expansion",
+    domainBonus: {"modifiers":{"sizeFactor":2,"speedDelta":15},"reach":10},
     domainText: "You're one size larger, and your reach is 10 feet longer.",
     facets: ["lycanthropy"],
     table: {"icon":"werewolf","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Moonbound Form","rounds":600,"modifiers":{"speedDelta":15}},"toggleCondition":true},
@@ -248,6 +254,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     domain: "expansion",
+    domainBonus: {"range":26400},
     domainText: "The range is 5 miles.",
     facets: ["lycanthropy"],
     table: {"icon":"wolf-trap","use":"effect","range":60,"condition":{"name":"Scented","rounds":600}},
@@ -265,6 +272,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     domain: "expansion",
+    domainBonus: {"size":300},
     domainText: "The range is 300 feet.",
     facets: ["lycanthropy"],
     table: {"icon":"wolf-howl","iconRole":"protection","use":"effect","area":{"shape":"circle","size":120},"condition":{"name":"Selune's Pack","rounds":1,"modifiers":{"saveAdvantage":["*"]},"endsOn":"source"},"note":"You and allies within 120 feet have advantage on saves.","transientArea":true,"alliesOnly":true,"includeSelf":true,"play":{"confirmArea":true},"areaColor":"#c9bdff"},
@@ -313,7 +321,7 @@ export const lunarCantrips = [
     author: "Heliana's Guide to Monster Hunting",
     activation: "action",
     facets: ["lycanthropy"],
-    table: {"icon":"shouting","shell":true},
+    table: {"icon":"shouting","use":"effect","range":1000,"condition":{"name":"Howl","rounds":1},"note":"Choose the recipient. Exchange the message at the table."},
   }
 ];
 
@@ -331,7 +339,7 @@ export const lunarSpells = [
     activation: "action",
     concentration: true,
     facets: ["moonlight"],
-    table: {"icon":"fairy-wand","iconRole":"control","use":"save","save":"dexSave","onSave":"none","range":60,"area":{"shape":"cube","size":20},"condition":{"name":"Faerie Fire","rounds":10,"modifiers":{"incomingAdvantage":"*"}},"transientArea":true,"includeSelf":true,"areaColor":"#c9bdff","traits":["spell"]},
+    table: {"icon":"fairy-wand","iconRole":"control","use":"save","save":"dexSave","onSave":"none","range":60,"area":{"shape":"cube","size":20},"condition":{"name":"Faerie Fire","rounds":10,"modifiers":{"incomingAdvantage":"*","revealInvisible":true}},"transientArea":true,"includeSelf":true,"areaColor":"#c9bdff","traits":["spell"]},
   },
   {
     id: "moon_2nd_moonbeam",
@@ -361,7 +369,7 @@ export const lunarSpells = [
     author: "Cleric (Twilight Domain) / Divination",
     activation: "action",
     facets: ["visions"],
-    table: {"icon":"light-bulb","use":"effect","self":true,"condition":{"name":"See Invisibility","rounds":600},"traits":["spell"]},
+    table: {"icon":"light-bulb","use":"effect","self":true,"condition":{"name":"See Invisibility","rounds":600,"modifiers":{"detectInvisible":10000}},"traits":["spell"]},
   },
   {
     id: "v2_lunar_clairvoyance",
@@ -404,7 +412,7 @@ export const lunarSpells = [
     author: "Cleric / Divination",
     activation: "action",
     facets: ["visions"],
-    table: {"icon":"eye-target","use":"effect","range":5,"condition":{"name":"Truesight","rounds":600},"traits":["spell"]},
+    table: {"icon":"eye-target","use":"effect","range":5,"condition":{"name":"Truesight","rounds":600,"modifiers":{"detectInvisible":120}},"traits":["spell"]},
   },
   {
     id: "moon_9th_foresight",
@@ -527,7 +535,7 @@ export const lunarSpells = [
     author: "D&D 5e (Arcana Unleashed)",
     activation: "reaction",
     facets: ["visions"],
-    table: {"icon":"time-trap","shell":true},
+    table: {"icon":"time-trap","use":"effect","self":true,"condition":{"name":"Prescience","rounds":1},"note":"Announce the replacement and correct the result at the table.","options":[{"name":"Your failed test","condition":"Treat as a natural 20"},{"name":"Incoming attack","condition":"Treat as a natural 1"}]},
   },
   {
     id: "v2_lunar_moonbeam_form",
@@ -656,7 +664,7 @@ export const lunarSpells = [
     activation: "bonus action",
     upcast: {"dice":"1d8"},
     facets: ["moonlight"],
-    table: {"icon":"lunar-wand","use":"save","save":"dexSave","damage":"2d8","damageType":"radiant","onSave":"half","range":60,"condition":{"name":"Moonfire","rounds":1,"endsOn":"targetEnd"},"traits":["spell"]},
+    table: {"icon":"lunar-wand","use":"save","save":"dexSave","damage":"2d8","damageType":"radiant","onSave":"half","range":60,"condition":{"name":"Moonfire","rounds":1,"modifiers":{"revealInvisible":true},"endsOn":"targetEnd"},"traits":["spell"]},
   }
 ];
 

@@ -19,7 +19,9 @@ use: save
 save: conSave
 area: sphere 10
 condition: Deafened 10
-note: A failure also pushes it 10 feet away.
+play: {"push":{"feet":10}}
+transientArea: true
+icon: shouting
 ```
 
 You can let out a powerful roar that creates a shockwave, forcing all creatures within 10 feet to make a Constitution saving throw or be pushed 10 feet away from you and become deafened for 1 minute.
@@ -37,6 +39,8 @@ isSpell: false
 isCantrip: false
 author: Lei Zhen
 location: Phudara / Isle of Whispers
+passive: {"saveAdvantage":["lightning","trap","quick reflexes"]}
+icon: quick-slash
 ```
 
 You gain advantage on Dexterity saving throws against effects that deal lightning damage or require quick reflexes, such as traps or spells.
@@ -52,6 +56,8 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+shell: true
+icon: fog
 ```
 
 The Misty Step spell does not consume a spell slot if you begin or end your movement in a heavily obscured area.
@@ -80,6 +86,8 @@ damage: 5d12
 damageType: lightning
 range: 60
 condition: No reactions 1
+traits: ["spell","ranged"]
+icon: power-lightning
 ```
 
 You hurl a javelin of pure lightning at a target within 60 feet. Make a ranged spell attack:
@@ -105,7 +113,9 @@ damage: 3d8
 damageType: lightning
 onSave: half
 range: 120
-note: On a failure it leaps to another creature within 30 feet; use it again on that one.
+play: {"chainRange":30}
+note: On a failed save the nearest unstruck creature within 30 feet owes the next save.
+icon: lightning-branches
 ```
 
 Choose a creature within 120 feet. The target must make a Dexterity saving throw, taking 3d8 lightning damage on a failed save, or half as much on a successful one.
@@ -127,6 +137,15 @@ isSpell: true
 isCantrip: false
 author: Evocation / Lightning
 activation: action
+use: save
+save: dexSave
+damage: 8d6
+damageType: lightning
+area: line 100x5
+onSave: half
+transientArea: true
+upcast: {"dice":"1d6"}
+icon: heavy-lightning
 ```
 
 A 100-foot line of lightning deals 8d6 lightning damage on a failed Dexterity save, or half on a success.
@@ -151,7 +170,8 @@ use: effect
 damage: 2d12
 damageType: lightning
 range: 5
-note: After your melee attack hits.
+afterHit: {"trait":"melee"}
+icon: electric
 ```
 
 When you hit a creature with a melee attack, you can choose to deal an extra 2d12 lightning damage.
@@ -177,6 +197,9 @@ damage: 1d8
 damageType: lightning
 range: 5
 condition: No opportunity attacks 1
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
+traits: ["spell","melee"]
+icon: focused-lightning
 ```
 
 A melee spell attack deals 1d8 lightning damage, and the target can't make opportunity attacks until its next turn.
@@ -202,6 +225,9 @@ activation: bonus action
 use: effect
 self: true
 condition: Lightning Step 1
+endsOn: sourceEnd
+note: Triple jump distance. Movement does not provoke opportunity attacks.
+icon: wingfoot
 ```
 
 As a bonus action, you can harness the power of lightning to enhance your movement. Your jump distance is tripled, and your movement does not provoke opportunity attacks until the end of your turn.
@@ -219,6 +245,11 @@ isSpell: false
 isCantrip: false
 author: Lei Zhen
 location: Phudara / Isle of Whispers
+use: roll
+toHit: 1d20 + @perception
+play: {"rollAdvantage":true}
+note: Use in stormy or charged environments.
+icon: awareness
 ```
 
 You have developed a heightened sense of awareness in stormy or electrically charged environments. You gain advantage on Wisdom (Perception) checks to notice hidden details or track creatures in such conditions.
@@ -242,7 +273,9 @@ range: 90
 area: cube 30
 duration: 10
 condition: Caged 10
-note: Speed halved and no reactions inside. Passing through the bars deals 4d10 lightning.
+modifiers: {"speedFactor":0.5}
+note: Speed halved and no reactions. Resolve contact with the bars and escape attempts separately.
+icon: cage
 ```
 
 You conjure a crackling triangular cage of lightning in a 30-foot area centered on a point within 90 feet, lasting for 1 minute:
@@ -266,6 +299,16 @@ isCantrip: false
 author: D&D 5e (PHB)
 activation: action
 concentration: true
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 1d12
+damageType: lightning
+range: 30
+sustain: true
+focusRounds: 10
+traits: ["ranged","spell"]
+note: Activate once. Use again for the attack. Apply repeat damage to the same target manually.
+icon: lightning-arc
 ```
 
 A ranged spell attack within 30 feet deals 1d12 lightning damage. While you concentrate, you can deal 1d12 more each turn as a bonus action.
@@ -285,6 +328,14 @@ isSpell: true
 isCantrip: false
 author: Blackstaff's Book of 1000 Spells
 activation: action
+use: save
+save: dexSave
+damage: 6d10
+damageType: lightning
+range: 90
+onSave: half
+note: Apply disadvantage for metal armor.
+icon: electric-whip
 ```
 
 An arc of lightning hits a creature you can see for 6d10 lightning damage on a failed Dexterity save, or half on a success. A creature in metal armor has disadvantage on the save.
@@ -304,6 +355,15 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB)
 activation: action
+use: save
+save: dexSave
+damage: 10d8
+damageType: lightning
+range: 150
+onSave: half
+play: {"bounces":{"range":30,"count":3}}
+note: Pick the first target, then up to three other creatures within 30 feet of it.
+icon: lightning-tree
 ```
 
 Lightning strikes a creature within 150 feet and leaps to three more within 30 feet of it, each taking 10d8 lightning damage on a failed Dexterity save, or half on a success.
@@ -327,6 +387,10 @@ activation: bonus action
 use: effect
 area: sphere 30
 condition: Calm Breeze 100
+modifiers: {"saveAdvantage":["frightened","charmed"]}
+includeSelf: true
+transientArea: true
+icon: windy-stripes
 ```
 
 You can use a bonus action to create a soothing breeze that relaxes and calms creatures within a 30-foot radius, providing them with advantage on saving throws against being frightened or charmed. This effect lasts for 10 minutes.
@@ -351,6 +415,8 @@ use: save
 save: conSave
 area: sphere 30
 condition: Stunned 1
+transientArea: true
+icon: sonic-boom
 ```
 
 You can use an action to make a sudden, loud noise, creating a brief but intense thunderclap that can be heard up to 300 feet away. Creatures within 30 feet of you must make a Constitution saving throw or be stunned until the end of your next turn.
@@ -372,7 +438,8 @@ activation: reaction
 use: effect
 self: true
 condition: Wind Barrier 1
-note: +2 AC and saves; attacks against you have disadvantage.
+modifiers: {"acBonus":2,"incomingDisadvantage":"*","statDelta":{"strSave":2,"dexSave":2,"conSave":2,"intSave":2,"wisSave":2,"chaSave":2}}
+icon: wind-slap
 ```
 
 As a reaction to being targeted by an attack or harmful spell, you can summon a barrier of wind around you. You gain a +2 bonus to AC and saving throws until the start of your next turn. Additionally, attacks against you have disadvantage.
@@ -391,6 +458,11 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
+icon: whirlwind
+use: effect
+range: 5280
+condition: Whispering Winds 1
+note: Choose the recipient. Exchange the message at the table.
 ```
 
 You can use your action to send a message carried by the wind to any creature within 1 mile of you. The message is heard as a whisper by the intended recipient. This ability allows for secret communications or covert information exchange.
@@ -408,6 +480,12 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+use: roll
+toHit: 1d20 + @perception
+play: {"rollAdvantage":true}
+note: For sounds within 300 feet.
+icon: earbuds
+range: 300
 ```
 
 You can accurately determine the source and direction of any sound within 300 feet of you. This ability can be used to track creatures or detect hidden enemies. It provides you advantage on Wisdom (Perception) checks related to sound.
@@ -428,7 +506,9 @@ activation: action
 use: save
 save: strSave
 range: 30
-note: On a failure it is pushed 5 feet.
+play: {"push":{"feet":5,"maxSize":1}}
+note: Choose a Medium or smaller creature.
+icon: wind-slap
 ```
 
 You push a Medium or smaller creature 5 feet on a failed Strength save, push a small object 10 feet, or make a harmless gust within 30 feet.
@@ -451,6 +531,12 @@ isCantrip: false
 author: Cleric / Transmutation
 activation: action
 concentration: true
+use: effect
+range: 300
+area: cube 100
+duration: 600
+note: Choose gusts, downdraft or updraft at the table.
+icon: windmill
 ```
 
 You command the air in a 100-foot cube within 300 feet for up to 1 hour: gusts, a downdraft or an updraft.
@@ -469,6 +555,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: reaction
+use: effect
+condition: Feather Fall 10
+area: sphere 60
+includeSelf: true
+chooseTargets: 5
+transientArea: true
+icon: feather
 ```
 
 As a reaction, up to five falling creatures within 60 feet descend slowly and take no falling damage.
@@ -488,6 +581,11 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: effect
+condition: Fly 100
+range: 5
+modifiers: {"flySpeed":60}
+icon: angel-wings
 ```
 
 A willing creature you touch gains a 60-foot fly speed and can hover for up to 10 minutes.
@@ -507,6 +605,18 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: save
+save: strSave
+damage: 4d8
+damageType: bludgeoning
+range: 120
+area: cube 50
+onSave: half
+includeSelf: true
+layouts: [{"label":"Wall","kind":"wall","size":50,"height":15,"width":1}]
+duration: 10
+note: Block projectiles, gas and small flyers at the table.
+icon: windy-stripes
 ```
 
 A wall of wind up to 50 feet long rises within 120 feet. It deals 4d8 bludgeoning damage on a failed Strength save and blocks arrows, gas and small flyers.
@@ -524,6 +634,14 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+use: effect
+condition: Wind Walk 4800
+modifiers: {"flySpeed":300}
+area: sphere 30
+includeSelf: true
+chooseTargets: 11
+transientArea: true
+icon: cloud-ring
 ```
 
 You and up to ten willing creatures within 30 feet become clouds with a 300-foot fly speed for 8 hours.
@@ -543,6 +661,11 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB)
 activation: action
+icon: conversation
+use: effect
+range: 120
+condition: Message 1
+note: Choose the recipient. Exchange the message at the table.
 ```
 
 You whisper a message to a creature within 120 feet, and only it hears you and can whisper back.
@@ -562,6 +685,16 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB)
 activation: action
+use: save
+save: conSave
+damage: 3d8
+damageType: thunder
+range: 60
+area: sphere 10
+onSave: half
+upcast: {"dice":"1d8"}
+transientArea: true
+icon: shattered-glass
 ```
 
 A painful ringing erupts in a 10-foot-radius sphere within 60 feet for 3d8 thunder damage on a failed Constitution save, or half on a success.
@@ -587,6 +720,9 @@ damage: 1d6
 damageType: thunder
 onSave: none
 area: sphere 5
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d6"}
+transientArea: true
+icon: thunder-skull
 ```
 
 Each creature within 5 feet of you takes 1d6 thunder damage on a failed Constitution save.
@@ -606,6 +742,16 @@ isSpell: true
 isCantrip: false
 author: Cleric (Tempest Domain) / Evocation
 activation: action
+use: save
+save: conSave
+damage: 2d8
+damageType: thunder
+area: cube 15
+onSave: half
+play: {"push":{"feet":10}}
+upcast: {"dice":"1d8"}
+transientArea: true
+icon: sonic-boom
 ```
 
 A 15-foot cube of thunder deals 2d8 thunder damage and pushes creatures 10 feet on a failed Constitution save, or half damage on a success.
@@ -625,6 +771,11 @@ isSpell: false
 isCantrip: false
 author: Faelara Rest of the Lluvia Tribe
 location: Phudara / Isle of Whispers
+icon: arrow-flights
+use: roll
+toHit: 1d20
+resource: {"label":"Spell slot","minimum":1,"stats":["slots1","slots2","slots3","slots4","slots5","slots6","slots7","slots8","slots9"]}
+play: {"interaction":{"kind":"reroll"}}
 ```
 
 When you miss with a ranged attack roll (including spell attacks), you can use your reaction and expend a spell slot of 1st level or higher to reroll the attack. You must use the new roll, and the spell slot is expended regardless of the outcome.
@@ -649,8 +800,11 @@ activation: free
 oncePerTurn: true
 use: effect
 self: true
-condition: Wind Sprint
-note: Lasts as many rounds as your proficiency bonus.
+modifiers: {"speedFactor":2}
+condition: Wind Sprint 6
+toggleCondition: true
+play: {"conditionRounds":"@prof"}
+icon: sprint
 ```
 
 You can double your movement speed for a number of rounds equal to your proficiency bonus.
@@ -672,6 +826,9 @@ activation: reaction
 use: effect
 self: true
 condition: Wind Form 1
+modifiers: {"resistDamage":["bludgeoning","slashing","piercing"]}
+note: Ignore nonmagical physical damage and pass through solid objects until your next turn.
+icon: dust-cloud
 ```
 
 As a reaction, you dissolve into wind until the start of your next turn, passing through solid objects, becoming immune to nonmagical slashing, piercing, and bludgeoning damage and resistant to magical slashing, piercing, and bludgeoning damage.
@@ -693,6 +850,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: bonus action
+use: effect
+condition: Jump 10
+range: 5
+note: Spend 10 feet of movement to jump up to 30 feet once per turn.
+icon: jump-across
 ```
 
 A willing creature you touch can jump up to 30 feet once per turn by spending 10 feet of movement, for 1 minute.
@@ -713,6 +875,12 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+use: effect
+condition: Warding Wind 100
+modifiers: {"aura":10,"incomingDisadvantage":"ranged"}
+self: true
+note: Deafening wind blocks gases and flames. Apply disadvantage on shots through it.
+icon: whirlwind
 ```
 
 A 10-foot wind around you deafens, blows out flames, hedges out gas, and imposes disadvantage on ranged attacks through it for up to 10 minutes.
@@ -732,6 +900,10 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (AAG)
 activation: action
+use: effect
+condition: Air Bubble 14400
+range: 60
+icon: bubbles
 ```
 
 A globe of fresh air surrounds a willing creature's head within 60 feet for 24 hours, so it can't suffocate.
@@ -752,6 +924,18 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+use: save
+save: strSave
+damage: 1d8
+damageType: bludgeoning
+range: 60
+area: sphere 5
+onSave: half
+duration: 10
+zoneTrigger: later
+play: {"push":{"feet":10}}
+upcast: {"dice":"1d8"}
+icon: twister
 ```
 
 A dust devil within 60 feet deals 1d8 bludgeoning damage and pushes nearby creatures 10 feet on a failed Strength save. You can move it each turn.
@@ -772,6 +956,13 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: save
+save: strSave
+area: line 60x10
+duration: 10
+zoneTrigger: again
+play: {"push":{"feet":15}}
+icon: wind-slap
 ```
 
 A 60-foot line of wind pushes creatures 15 feet on a failed Strength save, and costs extra movement to walk into, for up to 1 minute.
@@ -791,6 +982,12 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: bonus action
+use: effect
+range: 30
+teleport: true
+note: Use the free casting option if Mistbound Step applies.
+play: {"waiveWith":"wind_initiate_mistbound_step"}
+icon: teleport
 ```
 
 You teleport up to 30 feet to a space you can see.
@@ -811,6 +1008,16 @@ isCantrip: false
 author: D&D 5e (Heroes of Faerûn)
 activation: action
 concentration: true
+use: save
+save: conSave
+damage: 3d6
+damageType: thunder
+area: sphere 10
+onSave: half
+duration: 100
+play: {"mobileSave":true,"enemiesOnly":true}
+condition: Deafened 1
+icon: sonic-shout
 ```
 
 A 10-foot aura of thunder deals 3d6 thunder damage and deafens creatures that enter it or end their turn there on a failed Constitution save, or half on a success.
@@ -831,6 +1038,12 @@ isCantrip: false
 author: Tal'Dorei Campaign Setting Reborn
 activation: action
 concentration: true
+use: effect
+condition: Freedom of the Winds 100
+modifiers: {"flySpeed":60}
+self: true
+note: When targeted you can also move up to 60 feet as a reaction.
+icon: wingfoot
 ```
 
 You gain a 60-foot fly speed and can teleport 60 feet as a reaction when you're targeted, for up to 10 minutes.
@@ -851,6 +1064,12 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: effect
+condition: Gaseous Form 600
+range: 5
+modifiers: {"flySpeed":10,"resistDamage":["bludgeoning","piercing","slashing"]}
+note: Ignore these resistances against magical damage.
+icon: cloudy-fork
 ```
 
 A willing creature you touch becomes a slow-flying cloud for up to 1 hour. It can slip through small gaps and resists nonmagical damage.
@@ -871,6 +1090,14 @@ isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
 concentration: true
+use: save
+save: conSave
+area: sphere 60
+condition: Levitating 100
+chooseTargets: 6
+transientArea: true
+note: Fail willing creatures by hand. Raise the affected pieces 20 feet.
+icon: angel-wings
 ```
 
 Up to six creatures or objects within 60 feet, each up to 500 pounds, rise 20 feet and hang there. Unwilling ones make a Constitution save.
@@ -891,6 +1118,13 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+use: effect
+condition: Investiture of Wind 100
+modifiers: {"flySpeed":60,"incomingDisadvantage":"ranged"}
+self: true
+icon: winged-shield
+play: {"grants":[{"icon":"winged-shield","id":"investiture_wind","name":"Cube of wind","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"2d10","damageType":"bludgeoning","area":{"shape":"cube","size":15},"transientArea":true,"range":60}]}
+note: Use Cube of wind while active. Move affected creatures by hand.
 ```
 
 For up to 10 minutes you fly at 60 feet, ranged attacks against you have disadvantage, and you can hurl a 15-foot cube of wind for 2d10 bludgeoning damage.
@@ -911,6 +1145,11 @@ isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: action
 concentration: true
+use: effect
+condition: Aura of Evasion 100
+self: true
+modifiers: {"aura":30,"evasion":["dexSave"]}
+icon: dodging
 ```
 
 You and allies in a 30-foot aura have advantage on Dexterity saves and take no damage on a success, half on a failure.
@@ -931,6 +1170,17 @@ isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: bonus action
 concentration: true
+use: save
+save: conSave
+damage: 6d6
+damageType: lightning
+area: sphere 10
+onSave: half
+duration: 100
+play: {"mobileSave":true,"enemiesOnly":true}
+condition: Deafened 1
+note: Three of the six dice are thunder. Adjust mixed resistances manually.
+icon: lightning-frequency
 ```
 
 A 10-foot ring of electricity around you deals 3d6 lightning and 3d6 thunder damage and deafens creatures on a failed Constitution save, or half on a success.
@@ -950,6 +1200,15 @@ isSpell: true
 isCantrip: false
 author: Fragments of the Forbidden Tome
 activation: action
+use: save
+save: dexSave
+damage: 30d12 + 10d12
+damageType: lightning
+range: 1000
+icon: lightning-storm
+play: {"bounces":{"count":9,"range":1000},"secondDamage":{"lastDice":10,"type":"thunder","ignoreResistance":true}}
+onSave: none
+note: Choose the primary and up to nine more targets. The last ten dice are thunder. Ignore resistance.
 ```
 
 A primordial bolt hits a creature within 1,000 feet for 30d12 lightning and 10d12 thunder damage on a failed Dexterity save, then chains to up to nine more. It ignores resistance.
@@ -970,6 +1229,12 @@ isCantrip: false
 author: The Elements and Beyond
 activation: action
 concentration: true
+use: effect
+condition: Wind Wake 10
+modifiers: {"aura":100,"incomingDisadvantage":"ranged"}
+self: true
+note: Resolve push direction and missed ranged attacks through the hurricane at the table.
+icon: wind-hole
 ```
 
 A hurricane wind fills a 200-foot cube around you and follows you. It makes ranged attacks through it miss and pushes creatures in the direction you chose.
@@ -990,6 +1255,18 @@ isCantrip: false
 author: The Harbinger
 activation: action
 concentration: true
+use: save
+save: dexSave
+damage: 10d6
+damageType: bludgeoning
+area: sphere 40
+onSave: half
+duration: 10
+zoneTrigger: again
+condition: Restrained 10
+modifiers: {"speedCap":0,"incomingAdvantage":"*"}
+play: {"push":{"feet":40,"pull":true}}
+icon: tornado
 ```
 
 A hurricane lifts you and pulls creatures within 40 feet into it on a failed Dexterity save, dealing 10d6 bludgeoning damage and restraining them.
@@ -1010,6 +1287,12 @@ isCantrip: false
 author: Heliana's Guide to Monster Hunting
 activation: action
 concentration: true
+use: effect
+range: 150
+area: cube 10
+duration: 10
+note: Place a storm cube. Mark additional cubes and adjudicate lightning damage with the DM.
+icon: magnet-blast
 ```
 
 A storm of up to ten 10-foot cubes within 150 feet deals lightning damage to creatures inside. You can move one cube each turn.
@@ -1030,6 +1313,13 @@ isCantrip: false
 author: Kobold Press Deep Magic
 activation: action
 concentration: true
+use: effect
+condition: Deafened 10
+range: 150
+area: cube 10
+duration: 10
+note: Mark additional cubes and resolve the chaotic damage with the DM.
+icon: whirlwind
 ```
 
 A chaotic windstorm of twelve 10-foot cubes within 150 feet deafens creatures inside and batters them with damage.

@@ -13,6 +13,12 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+use: effect
+range: 5
+damage: 1
+heal: true
+note: Heal one creature per berry. Track the ten berries and waive payment on later uses at the table.
+icon: berries-bowl
 ```
 
 Ten magic berries appear in your hand for 24 hours. Each restores 1 hit point and feeds a creature for a day.
@@ -32,6 +38,8 @@ isSpell: false
 isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
+passive: {"statDelta":{"natureProf":1,"survivalProf":1}}
+icon: oak
 ```
 
 You gain proficiency in Nature and Survival skills. If you are already proficient in either of these skills, you gain expertise, doubling your proficiency bonus for those skills.
@@ -54,7 +62,9 @@ use: save
 save: strSave
 range: 30
 condition: Restrained
-note: Grappled instead, if you choose. Barriers make a 10-foot square of difficult terrain for 1 minute.
+options: [{"name":"Restrain","condition":"Restrained","modifiers":{"speedCap":0,"incomingAdvantage":"*","attackDisadvantage":"*"}},{"name":"Grapple","condition":"Grappled","modifiers":{"speedCap":0}}]
+note: Alternatively draw a 10-foot square of difficult terrain for 1 minute.
+icon: vine-whip
 ```
 
 You gain the ability to manipulate vines and roots within 30 feet of you.
@@ -76,6 +86,13 @@ isSpell: false
 isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
+use: effect
+condition: Fertile Ground
+modifiers: {"blockConditions":["Prone"],"saveAdvantage":["grappled","restrained"],"anchored":true}
+self: true
+toggleCondition: true
+note: Switch on while standing on fertile soil.
+icon: root-tip
 ```
 
 When you are standing on or above fertile soil (such as grasslands, forests, or similar natural terrain), you can use your reaction to gain immunity to effects that would knock you prone or push you away. Additionally, while on such terrain, you gain advantage on saving throws against being grappled or restrained.
@@ -99,6 +116,7 @@ damage: 4d4
 damageType: piercing
 range: 5
 note: Used on the attacker that hit you in melee.
+icon: thorn-helix
 ```
 
 When a creature hits you with a melee attack, you can use your reaction to cause thorns to erupt from your skin. The attacker takes 4d4 piercing damage.
@@ -116,6 +134,12 @@ isSpell: false
 isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
+icon: wood-beam
+use: roll
+toHit: 1d20 + @strMod + @prof
+options: [{"name":"Woodcarver - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Woodcarver - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Woodcarver - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Woodcarver - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Woodcarver - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Woodcarver - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}]
+passive: {"checkMinimum":{"WoodcarverProf":1}}
+note: Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.
 ```
 
 You gain proficiency with woodcarver’s tools and the ability to craft simple wooden items. You can create small wooden objects (e.g., a carved figurine, a simple tool) in 1 hour, provided you have access to suitable materials. You can also use your tools to make minor repairs to wooden objects.
@@ -133,6 +157,8 @@ isSpell: false
 isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
+shell: true
+icon: plant-seed
 ```
 
 You can communicate with plants in a basic way. You understand their emotions and can ask simple questions (e.g., \"Where is the nearest source of water?\"). Plants can also provide you with basic information about their immediate surroundings.
@@ -150,6 +176,11 @@ isSpell: false
 isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
+icon: footsteps
+use: effect
+self: true
+condition: Woodland Stride
+note: Optional reminder. This passive applies even without the marker.
 ```
 
 Moving through nonmagical plant life, such as undergrowth or vines, costs you no extra movement. You can also move through difficult terrain caused by plant life without penalty.
@@ -171,7 +202,8 @@ activation: bonus action
 use: effect
 self: true
 condition: Verdant Armor 10
-note: Regain 1d6 hit points at the start of each of your turns while it lasts.
+modifiers: {"startHeal":"1d6"}
+icon: tree-face
 ```
 
 As a bonus action, you encase yourself in a layer of living wood and leaves for 1 minute. At the start of each of your turns while this armor is active, you regain hit points equal to 1d6.
@@ -196,6 +228,10 @@ damage: 8d4
 damageType: piercing
 onSave: half
 condition: Speed halved 1
+modifiers: {"speedFactor":0.5}
+range: 60
+note: Use the table default of 60 feet for the unspecified range.
+icon: needle-drill
 ```
 
 You unleash a torrent of wooden needles that streak toward one creature you can see within range. The target must make a Dexterity saving throw:
@@ -221,7 +257,12 @@ damage: 2 * @level
 tempHp: true
 self: true
 condition: Tree Form 10
-note: AC 17, a +6 slam for 2d6 + 4 bludgeoning, and a rooted stance. Once per long rest.
+modifiers: {"ac":17,"grantAttack":{"id":"tree-slam","name":"Slam","roll":"1d20 + 6","amount":"2d6 + 4","damageType":"bludgeoning","range":5}}
+toggleCondition: true
+tempHpRounds: 10
+options: [{"name":"Mobile","modifiers":{"ac":17,"grantAttack":{"id":"tree-slam","name":"Slam","roll":"1d20 + 6","amount":"2d6 + 4","damageType":"bludgeoning","range":5}}},{"name":"Rooted","modifiers":{"ac":17,"grantAttack":{"id":"tree-slam","name":"Slam","roll":"1d20 + 6","amount":"2d6 + 4","damageType":"bludgeoning","range":5},"speedCap":0,"advantageStats":["strSave","conSave"],"aura":5,"rootDamage":"1d6"}}]
+note: Once per long rest. Choose a stance when transforming. Use again to revert.
+icon: tree-branch
 ```
 
 You can use your action to transform into a treelike creature for 1 minute or until you use your action to revert to your normal form (usable once per long rest).
@@ -251,7 +292,10 @@ toHit: 1d20 + @spellAttack
 damage: 1d6
 damageType: piercing
 range: 30
-note: A Large or smaller target is pulled 10 feet toward you.
+traits: ["spell","melee"]
+play: {"push":{"feet":10,"pull":true,"maxSize":2}}
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d6"}
+icon: vine-whip
 ```
 
 A thorny vine makes a melee spell attack within 30 feet for 1d6 piercing damage and pulls a Large or smaller target 10 feet toward you.
@@ -273,7 +317,10 @@ activation: bonus action
 use: effect
 self: true
 condition: Shillelagh 10
-note: Your club or quarterstaff uses your spellcasting ability and deals a d8.
+modifiers: {"imbue":{"trait":"wooden","ability":"castMod","die":8}}
+options: [{"name":"Normal damage","modifiers":{"imbue":{"trait":"wooden","ability":"castMod","die":8}}},{"name":"Force damage","modifiers":{"imbue":{"trait":"wooden","ability":"castMod","die":8,"damageType":"force"}}}]
+note: Equip a club or quarterstaff marked with the wooden trait.
+icon: wood-club
 ```
 
 For 1 minute your club or quarterstaff uses your spellcasting ability for attacks and deals a d8 force or normal damage.
@@ -295,6 +342,9 @@ activation: reaction
 use: effect
 range: 5
 condition: Speed -10 ft 1
+modifiers: {"speedDelta":-10}
+endsOn: source
+icon: root-tip
 ```
 
 As a reaction to a creature provoking your opportunity attack, roots reduce its speed by 10 feet until your next turn.
@@ -314,6 +364,12 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: effect
+range: 150
+area: sphere 20
+duration: 100
+note: Apply 2d4 piercing for every 5 feet a creature moves through the area.
+icon: spikes
 ```
 
 A 20-foot-radius area within 150 feet becomes hidden spikes for up to 10 minutes. Creatures take 2d4 piercing damage for every 5 feet they move there.
@@ -333,6 +389,15 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: save
+save: strSave
+range: 90
+area: cube 20
+duration: 10
+condition: Restrained 10
+modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}
+note: Difficult terrain. Remove restraint on a successful escape check.
+icon: vine-leaf
 ```
 
 Plants fill a 20-foot square within 90 feet as difficult terrain, restraining creatures that fail a Strength save for up to 1 minute.
@@ -351,6 +416,12 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+use: effect
+range: 150
+area: sphere 100
+duration: 10
+note: Movement costs four times as much. Remove the area when finished.
+icon: plant-roots
 ```
 
 Plants in a 100-foot radius become overgrown, so creatures move at a quarter speed, or over 8 hours the land within half a mile becomes twice as fertile.
@@ -369,6 +440,11 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+use: effect
+condition: Speak with Plants 100
+modifiers: {"aura":30}
+self: true
+icon: talk
 ```
 
 For 10 minutes plants in a 30-foot area around you can talk with you, answer questions about the past day, and move aside or entangle at your command.
@@ -388,6 +464,16 @@ isSpell: true
 isCantrip: false
 activation: bonus action
 concentration: true
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 4d8
+damageType: bludgeoning
+range: 60
+sustain: true
+focusRounds: 10
+traits: ["spell","melee"]
+play: {"push":{"feet":30,"pull":true}}
+icon: vine-whip
 ```
 
 A vine within 60 feet makes a melee spell attack for 4d8 bludgeoning damage and pulls the target 30 feet, again as a bonus action each turn.
@@ -407,6 +493,12 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: effect
+range: 500
+teleport: true
+focusRounds: 10
+note: Choose a tree of the same kind. Move subsequent steps manually.
+icon: tree-door
 ```
 
 For up to 1 minute you can step into a tree and out of another of the same kind within 500 feet.
@@ -426,6 +518,19 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+use: save
+save: dexSave
+damage: 7d8
+damageType: piercing
+range: 120
+area: cube 60
+onSave: half
+duration: 100
+includeSelf: true
+layouts: [{"label":"Wall","kind":"wall","size":60,"height":10,"width":5}]
+zoneTrigger: again
+upcast: {"dice":"1d8"}
+icon: thorn-helix
 ```
 
 A wall of thorns up to 60 feet long rises within 120 feet. Creatures in it or passing through take 7d8 piercing damage on a failed Dexterity save.
@@ -444,6 +549,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: tree-door
+use: effect
+range: 10
+area: sphere 5
+duration: 1
+play: {"interaction":{"kind":"portal"}}
+note: Place the entrance. The DM can link the destination using the portal tool.
 ```
 
 A Large plant within 10 feet links to another plant you've seen on the same plane, and creatures can step between them for 1 round.
@@ -463,6 +575,12 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB)
 activation: action
+icon: plant-seed
+use: effect
+self: true
+condition: Draw the effect 1
+play: {"interaction":{"kind":"draw"}}
+note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
 ```
 
 You create a minor nature effect within 30 feet: a weather sign, a blooming flower, a harmless sensory effect, or lighting a small flame.
@@ -487,6 +605,14 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: bonus action
 concentration: true
+use: effect
+condition: Restrained 10
+range: 10000
+modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","startDamage":{"dice":"1d6","damageType":"piercing"}}
+save: strSave
+afterHit: {"trait":"weapon"}
+note: On a hit. Remove the vines after a successful escape.
+icon: vine-whip
 ```
 
 When you hit with a weapon, vines restrain the target on a failed Strength save and deal 1d6 piercing damage each turn.
@@ -506,6 +632,12 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 ritual: true
+use: effect
+range: 10
+summon: {"op":"create","key":"forest-familiar","name":"Forest Familiar","rounds":10000,"max":1,"ac":"11","maxHp":"1","speed":"30","attacks":[],"channel":["spell","cantrip"]}
+note: Practice stat block. Adjust the summoned token for the form you choose.
+icon: owl
+play: {"summonIcon":"owl"}
 ```
 
 You gain a spirit familiar in the form of a small animal. It shares its senses with you and can deliver your touch spells.
@@ -525,6 +657,12 @@ isSpell: true
 isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
+use: effect
+range: 60
+summon: {"op":"create","key":"shrub","name":"Forest Guard","rounds":10,"max":1,"ac":"12","maxHp":"10","speed":"5","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d6 + @castMod","damageType":"slashing"}]}
+note: Practice stat block. Adjust the summoned token for the form you choose.
+icon: vine-leaf
+play: {"summonIcon":"tree-face"}
 ```
 
 An animated shrub within 60 feet lashes hostile creatures that come within 10 feet of it.
@@ -544,6 +682,12 @@ isSpell: true
 isCantrip: false
 author: Obojima: Tales from the Tall Grass
 activation: action
+use: effect
+condition: Sprout Foliage
+self: true
+toggleCondition: true
+note: While still and prone, you resemble a bush.
+icon: vine-leaf
 ```
 
 Leaves cover your body so that while prone and still you look like a bush.
@@ -563,6 +707,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: bonus action
+use: effect
+condition: Barkskin 600
+range: 5
+modifiers: {"minAc":17}
+icon: spiked-shield
 ```
 
 A willing creature you touch has an AC of at least 17 for 1 hour.
@@ -583,6 +732,8 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 ritual: true
+shell: true
+icon: animal-skull
 ```
 
 You learn the direction and distance to the nearest Beast or plant of a kind you name within 5 miles.
@@ -602,6 +753,13 @@ isSpell: true
 isCantrip: false
 author: Grim Hollow Player's Guide
 activation: action
+use: effect
+condition: Thorn Armor
+range: 5
+modifiers: {"reflectTemp":"piercing"}
+damage: 3d6
+tempHp: true
+icon: thorny-vine
 ```
 
 A thorny shell gives a willing creature 3d6 temporary hit points. Creatures that hit it in melee take piercing damage equal to the temporary hit points lost.
@@ -622,6 +780,16 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: save
+save: wisSave
+damage: 5d8
+damageType: force
+area: sphere 10
+onSave: half
+duration: 100
+play: {"mobileSave":true,"enemiesOnly":true}
+upcast: {"dice":"1d8"}
+icon: fairy
 ```
 
 Nature spirits fill a 10-foot emanation around you for up to 10 minutes, dealing 5d8 force damage to creatures in it on a failed Wisdom save, or half on a success.
@@ -642,6 +810,12 @@ isCantrip: false
 author: Grim Hollow Player's Guide
 activation: action
 concentration: true
+use: effect
+range: 90
+summon: {"op":"create","key":"plant-spirit","name":"Plant Spirit","rounds":600,"max":1,"ac":"14","maxHp":"30","speed":"30","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d8 + 7","damageType":"bludgeoning"}]}
+note: Practice stat block. Adjust the summoned token for the form you choose.
+icon: plant-roots
+play: {"summonIcon":"plant-roots"}
 ```
 
 A plant spirit appears within 90 feet and fights for you for up to 1 hour.
@@ -660,6 +834,12 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
+use: effect
+condition: Awakened
+range: 5
+modifiers: {"statSet":{"int":10}}
+note: The target speaks and is charmed for 30 days.
+icon: brain
 ```
 
 A Beast or plant you touch gains Intelligence 10, the ability to speak, and is charmed by you for 30 days.
@@ -679,6 +859,8 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 ritual: true
+shell: true
+icon: forest
 ```
 
 You learn up to three facts about the land within 3 miles, such as terrain, water, creatures or settlements.
@@ -699,6 +881,17 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+use: save
+save: strSave
+range: 120
+area: cube 60
+duration: 10
+condition: Restrained 1
+modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}
+zoneTrigger: again
+play: {"enemiesOnly":true}
+note: Trigger grasping roots. Handle terrain and branch damage separately.
+icon: forest
 ```
 
 Trees, rocks and grass in a 60-foot cube within 120 feet attack your enemies for up to 1 minute: difficult terrain, slashing branches and grasping roots.
@@ -717,6 +910,12 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
+use: effect
+range: 5
+area: cube 90
+duration: 10000
+note: Mark the protected grove. Refresh the template if it is needed beyond 10000 rounds.
+icon: forest
 ```
 
 You ward an outdoor area up to a 90-foot cube for 24 hours with fog, grasping undergrowth, guardian trees and other protections.
@@ -737,6 +936,12 @@ isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: action
 concentration: true
+use: effect
+range: 90
+summon: {"op":"create","key":"dinosaur-spirit","name":"Dinosaur Spirit","rounds":600,"max":1,"ac":"16","maxHp":"60","speed":"40","attacks":[{"id":"strike","name":"Strike","range":5,"roll":"1d20 + @spellAttack","amount":"2d8 + 6","damageType":"piercing"}]}
+note: Practice stat block. Adjust the summoned token for the form you choose.
+icon: dinosaur-rex
+play: {"summonIcon":"dinosaur-rex"}
 ```
 
 A dinosaur spirit appears within 90 feet and fights for you for up to 1 hour.
@@ -755,6 +960,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
+use: effect
+condition: Regenerate 600
+range: 5
+modifiers: {"startHeal":"1"}
+damage: 4d8 + 15
+heal: true
+icon: healing
 ```
 
 A creature you touch regains 4d8 + 15 hit points, then 1 hit point each turn for 1 hour, and regrows lost body parts.
@@ -773,6 +985,12 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: Kobold Press Deep Magic
+use: effect
+range: 300
+area: cube 200
+duration: 600
+note: Mark the protected area. Adjudicate weather and plant growth.
+icon: forest
 ```
 
 In a forest, a 200-foot cube within 300 feet is shielded from storms, floods and blight, and plants there grow and heal.
@@ -792,6 +1010,8 @@ isSpell: true
 isCantrip: false
 author: Fragments of the Forbidden Tome
 ritual: true
+shell: true
+icon: oak
 ```
 
 You grow a colossal living tree up to 5 miles tall that becomes part of the world.
@@ -811,6 +1031,12 @@ isSpell: true
 isCantrip: false
 author: Orana's Expanded Spellbook
 activation: action
+use: effect
+range: 150
+area: cube 150
+duration: 100
+note: Mark overgrowth and resolve attacks from the forest at the table.
+icon: forest
 ```
 
 A rainforest fills a 150-foot cube within 150 feet for up to 10 minutes, overgrowing structures and fighting your enemies. Planted over time, it becomes permanent.
@@ -830,6 +1056,13 @@ isSpell: true
 isCantrip: false
 author: Grim Hollow Player's Guide
 activation: action
+use: save
+save: conSave
+range: 60
+condition: Turning to wood 10
+modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","repeatSave":"end"}
+note: Count failures. On the third, change the creature to a tree.
+icon: tree-face
 ```
 
 A creature within 60 feet is restrained as it hardens into wood on a failed Constitution save, and becomes a tree after three failed saves.
@@ -849,6 +1082,8 @@ isSpell: true
 isCantrip: false
 author: Kobold Press Deep Magic
 ritual: true
+shell: true
+icon: flower-pot
 ```
 
 As a ritual, you plant a silver acorn and make the land within 1 mile extremely fertile for a year.
@@ -869,6 +1104,14 @@ isCantrip: false
 author: D&D 5e (PHB)
 activation: action
 concentration: true
+icon: werewolf
+use: effect
+self: true
+condition: Shapechange 600
+play: {"interaction":{"kind":"form"}}
+toggleCondition: true
+note: Wolf and bear are practice forms. Edit additional forms on your actor. Confirm eligibility and later switches with the DM.
+options: [{"name":"Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Prepared actor form","condition":"Shapechange","preparedForm":true}]
 ```
 
 For up to 1 hour you take the form of any creature you've seen with a CR up to your level, and can change form again as an action.
@@ -889,6 +1132,14 @@ isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: bonus action
 concentration: true
+use: effect
+range: 60
+area: sphere 10
+duration: 10
+turnStartHeal: 5
+alliesOnly: true
+note: Heals allies at turn start. End the zone manually after 20 total healing.
+icon: flower-pot
 ```
 
 A spectral bulb sprouts from the ground within 60 feet for up to 1 minute. At the end of each of your turns, chosen allies within 10 feet of it regain 5 hit points, until it has restored 20 hit points in total.

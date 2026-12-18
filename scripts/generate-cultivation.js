@@ -36,7 +36,7 @@ function parseMarkdownFile(content, pathName) {
       const match = line.match(/^(\w+):\s*([\s\S]*)$/);
       if (!match) continue;
       const [, key, raw] = match;
-      if (key === 'upcast' || STRUCTURED_FIELDS.includes(key)) {
+      if (key === 'upcast' || key === 'domainBonus' || STRUCTURED_FIELDS.includes(key)) {
         try { metadata[key] = YAML.parse(line)[key]; }
         catch { throw new Error(`Invalid ${key} YAML for "${extractName(section)}" in ${pathName}.`); }
       } else metadata[key] = raw === 'true' ? true : raw === 'false' ? false : raw;
@@ -62,6 +62,7 @@ function parseMarkdownFile(content, pathName) {
       ritual: metadata.ritual || undefined,
       domain: metadata.domain || undefined,
       domainText: metadata.domainText || undefined,
+      domainBonus: metadata.domainBonus,
       facets: metadata.facets ? splitList(metadata.facets).map(facetId) : undefined,
       series: metadata.series || undefined,
       stages: metadata.stages || undefined,
@@ -172,6 +173,7 @@ function formatAbility(ability) {
   if (ability.oncePerTurn) out += `\n    oncePerTurn: true,`;
   if (ability.ritual) out += `\n    ritual: true,`;
   if (ability.domain) out += `\n    domain: "${ability.domain}",`;
+  if (ability.domainBonus) out += `\n    domainBonus: ${JSON.stringify(ability.domainBonus)},`;
   if (ability.domainText) out += `\n    domainText: "${escapeString(ability.domainText)}",`;
   if (ability.facets) out += `\n    facets: ${JSON.stringify(ability.facets)},`;
   if (ability.series) out += `\n    series: "${ability.series}",\n    stage: ${ability.stage},\n    stages: "${ability.stages}",`;
@@ -218,6 +220,8 @@ function validateFacets(ability, facets, where) {
  * only Grandmaster or higher techniques can be domain-bound, and spells and cantrips get no domain line at all.
  */
 function validateDomain(ability, where) {
+  if (ability.domainBonus && (!ability.domainText || !ability.table || ability.domain === 'bound'))
+    throw new Error('A domain bonus needs a table entry and a domain line for ' + ability.name);
   if (!ability.domain) {
     if (ability.domainText) throw new Error(`"${ability.name}" in ${where} has domainText but no domain.`);
     return;

@@ -135,7 +135,7 @@ export const fireCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
-    table: {"icon":"flame-spin","iconRole":"control","shell":true},
+    table: {"icon":"flame-spin","iconRole":"control","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   },
   {
     id: "fire_cantrip_create_bonfire",
@@ -332,7 +332,7 @@ export const fireSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
-    table: {"icon":"candle-flame","shell":true},
+    table: {"icon":"candle-flame","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   },
   {
     id: "fire_2nd_level_flaming_sphere",
@@ -433,7 +433,7 @@ export const fireSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"pyromaniac","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Investiture of Flame","rounds":100,"modifiers":{"immuneDamage":["fire"],"resistDamage":["cold"]}},"note":"Handle the burning aura, light and optional line attack at the table."},
+    table: {"icon":"pyromaniac","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Investiture of Flame","rounds":100,"modifiers":{"immuneDamage":["fire"],"resistDamage":["cold"],"aura":5}},"note":"Use Line of fire while active. The aura burns at turn start. Resolve light and entry damage with the DM.","play":{"grants":[{"icon":"pyromaniac","id":"investiture_flame","name":"Line of fire","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"half","amount":"4d6","damageType":"fire","area":{"shape":"line","size":15},"transientArea":true}],"burningAura":{"radius":5,"dice":"1d10","type":"fire"}}},
   },
   {
     id: "fire_7th_level_delayed_blast_fireball",

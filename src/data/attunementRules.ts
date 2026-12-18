@@ -125,7 +125,9 @@ export const DOMAIN_LABELS: Record<string, string> = Object.fromEntries(ATTUNEME
 export const GENERAL_RULES = [
   'You hold one Attunement and one domain: a single Favored Domain, Consecrated Ground, or Sanctum, from one path you have learned.',
   'You gain the Attunement’s benefit for each tier you reach.',
-  'The DM decides whether you are in your domain.'
+  'The DM decides whether you are in your domain.',
+  'Domain expansions and clashes are optional for each combat. When you use a power that expands your domain, the DM decides whether to include domains in this fight.',
+  'At the start of a round you can declare a clash. The DM assigns participating creatures to sides before anyone rolls.'
 ];
 
 /** Domain clashes: what happens when enemy domains meet. Player-facing; the odds stay off the page. */

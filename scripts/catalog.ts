@@ -12,6 +12,7 @@
  *
  * An ability with table fields (data/cultivation/README.md) also carries the action the table resolves.
  */
+import { ATTUNEMENTS, DOMAIN_CLASH, matchup } from '../src/data/attunementRules'
 import { TIERS, calculateEssencePoints, getTierCost, type Ability, type SpellLevel, type TierId } from '../src/types/essence'
 import { importCultivationData } from '../src/utils/cultivationData'
 import { waterArt } from './water-art'
@@ -21,7 +22,7 @@ import { isTierUnlocked } from '../src/utils/cultivationUtils'
 /** Shared by the tabletop's sheet actions and illustrations for every path.
  * The first damage type is the primary one. These colours have no rules effect. */
 export const iconPalette = {
-  acid: '#c6ec51', bludgeoning: '#f2ac70', cold: '#5ecbff', fire: '#ff7145',
+  elemental: '#e6adfa', acid: '#c6ec51', bludgeoning: '#f2ac70', cold: '#5ecbff', fire: '#ff7145',
   force: '#fb72b4', lightning: '#929eff', necrotic: '#bb83e6', piercing: '#ff847c',
   poison: '#82d254', psychic: '#f187ee', radiant: '#fff093', slashing: '#f35768', thunder: '#8295ea',
   healing: '#4ee491', protection: '#ffd065', movement: '#36e1d1', control: '#b391ff',
@@ -78,6 +79,10 @@ function actionOf(ability: Ability) {
     'teleport', 'resource', 'negateHit', 'tempHpRounds', 'distanceAmounts', 'summon'] as const) {
     if (table[key] !== undefined) out[key] = table[key]
   }
+  // Dismissing a timed personal buff is free. Leave spells, concentration and instant payloads to their own rules.
+  if (kindOf(ability) === 'active' && table.use === 'effect' && table.self && table.condition?.rounds &&
+      !ability.concentration && !table.damage && !table.area && !table.save && !table.summon && !table.teleport)
+    out.toggleCondition = table.toggleCondition ?? true
   if (table.condition) out.condition = table.condition
   if (table.icon) out.icon = table.icon
   if (table.note) out.note = table.note
@@ -109,9 +114,29 @@ function castLevels(ability: Ability) {
 
 export function buildCatalog(site: string) {
   const data = importCultivationData('v2')
+  const domains = {
+    ranks: ['cr', 'level'], duration: 600, minimum: DOMAIN_CLASH.levels[0].level,
+    levels: DOMAIN_CLASH.levels.map(({level, clash, overcome}) => ({
+      level, die: clash.split('+')[0].slice(1), stronger: overcome.split('+')[0].slice(1),
+      bonus: Number(clash.split('+')[1] ?? 0),
+    })),
+    paths: ATTUNEMENTS.flatMap(family => family.domains.map(domain => ({
+      ...domain, label: family.domainLabel, expansion: family.tiers[3].name,
+      pool: 'pool_' + family.family, tiers: family.tiers.map((t,i) => ({level:1+i*4, name:t.name, text:t.text})),
+      ...(family.id === 'immortal' && { endures: true, initiativeHp: '10 + @rank' }),
+      ...(family.id === 'divine' && { inspiration: 'inspiration' }),
+      ...(family.id === 'elemental' && { supremacy: true }),
+      ...(domain.path === 'water' && {movement:'swim'}),
+      ...(domain.path === 'sky' && {movement:'fly'}),
+    }))),
+    pairs: data.paths.flatMap(a => data.paths.flatMap(b => {
+      const {kind, why} = matchup(a.id,b.id)
+      return kind === 'clash' || kind === 'overcome-by' ? [] : [{a:a.id,b:b.id,kind,why}]
+    })),
+  }
   const groups = [
     ...data.groups.map(group => ({ id: group.id, name: group.label })),
-    ...data.paths.map(path => ({ id: path.id, name: path.name, parent: path.tradition, description: `${path.concept}. ${path.description}` })),
+    ...data.paths.map(path => ({ id: path.id, name: path.name, parent: path.tradition, accentColor: path.accentColor, description: `${path.concept}. ${path.description}` })),
   ]
   const abilities = data.paths.flatMap(path => {
     const inPath = [...data.abilities[path.id], ...data.cantrips[path.id], ...data.spells[path.id]]
@@ -154,6 +179,7 @@ export function buildCatalog(site: string) {
         out.payment = { poolAlternative: !!(ability.table?.essenceCost ?? contribution), label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)),
           minimum: parseInt(ability.tier, 10), ...(ability.upcast && { levels: castLevels(ability) }), ...(ability.ritual && { waiver: 'Ritual' }) }
       }
+      if (ability.table?.use === 'roll' && ability.table.resource) out.payment = { ...ability.table.resource, minimum: 1 }
       if (ability.table?.slotDice) {
         const sides = ability.table.slotDice.slice(1)
         out.payment = { label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)), minimum: 1,
@@ -185,8 +211,10 @@ export function buildCatalog(site: string) {
         if (Array.isArray(paths)) out.art = { paths, color }
         else out.iconColor = color
       }
+      if (ability.domain) out.domain = {kind:ability.domain, text:ability.domainText, bonus:ability.domainBonus}
       if (ability.table?.passive) out.passive = ability.table.passive
       const action = actionOf(ability)
+      if (action && ability.table?.use === 'roll') delete action.resource
       if (action) out.action = action
       return out
     })
@@ -198,6 +226,7 @@ export function buildCatalog(site: string) {
     homepage: `${site}${BASE}`,
     credit: 'Essence Dao by Shiroko7. Spells link to 5e.tools.',
     groups,
+    domains,
     iconPalette,
     learning: {
       points: 'Essence points',

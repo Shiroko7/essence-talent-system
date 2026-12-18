@@ -15,7 +15,11 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: anvil-impact
-shell: true
+use: roll
+toHit: 1d20 + @strMod + @prof
+options: [{"name":"Smith - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Smith - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Smith - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Smith - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Smith - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Smith - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}]
+passive: {"checkMinimum":{"SmithProf":1}}
+note: Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.
 ```
 
 You gain proficiency with smith's tools.
@@ -106,7 +110,10 @@ author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: reaction
 icon: magnet-blast
-shell: true
+use: effect
+range: 30
+condition: Magnetic Focus 1
+play: {"interaction":{"kind":"pull"}}
 ```
 
 As a reaction, you can magnetically attract a metal weapon you can see within 30 feet of you to your hand, provided it's not being worn or carried by another creature.
@@ -780,6 +787,8 @@ icon: defensive-wall
 traits: ["spell"]
 areaColor: "#8bb7ce"
 includeSelf: true
+play: {"barrier":true}
+note: Blocks direct targeting across the surface. The DM handles movement and passage through the wall.
 ```
 
 An invisible, indestructible wall of force appears within 120 feet for up to 10 minutes.

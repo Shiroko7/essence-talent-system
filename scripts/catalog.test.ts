@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { expect, test } from 'bun:test'
 import { buildCatalog } from './catalog'
 import { validateExtensions } from './shared/table-fields.js'
@@ -5,6 +7,35 @@ import { importCultivationData } from '../src/utils/cultivationData'
 import { calculatePathEssenceStatus } from '../src/utils/cultivationUtils'
 
 const catalog = buildCatalog('https://example.test')
+test('path groups carry the same accent colours as the talent system', () => {
+  for (const {id,accentColor} of importCultivationData('v2').paths) {
+    expect(catalog.groups.find(group => group.id === id)).toMatchObject({accentColor})
+  }
+})
+
+// Read the Markdown independently. Comparing only the generated arrays misses dropped sections.
+test('each V2 source section reaches the board as an action, passive or explicit card', () => {
+  const dir = join(import.meta.dir, '../data/cultivation/v2')
+  const exported = new Map(catalog.abilities.map(entry => [entry.id, entry]))
+  expect(exported.size).toBe(catalog.abilities.length)
+  for (const file of readdirSync(dir).filter(file => file.endsWith('.md'))) {
+    const path = file.slice(0, -3)
+    const sections = readFileSync(join(dir, file), 'utf8').replaceAll('\r', '').split(/^### +/m).slice(1)
+    expect(sections.length).toBeGreaterThan(0)
+    for (const section of sections) {
+      const id = section.match(/^id: *(\S+)/m)?.[1]
+      const entry = exported.get(id)
+      if (!entry) throw new Error(file + ' missing or duplicate entry: ' + section.split('\n')[0])
+      expect(entry.group).toBe(path)
+      expect(entry.name).toBe(section.split('\n')[0].trim())
+      expect(entry.text).toBeTruthy()
+      expect([entry.action || entry.passive, entry.shell].filter(Boolean)).toHaveLength(1)
+      exported.delete(id)
+    }
+  }
+  expect([...exported.keys()]).toEqual([])
+})
+
 const water = catalog.abilities.filter(item => item.group === 'water')
 const find = (id: string) => {
   const entry = water.find(item => item.id === id)
@@ -16,15 +47,12 @@ test('every Water entry has a stable catalog ID and one of the expected table ro
   const source = importCultivationData('v2')
   const ids = [...source.abilities.water, ...source.cantrips.water, ...source.spells.water].map(item => item.id)
   expect(water.map(item => item.id)).toEqual(ids)
-  expect(water.filter(item => item.action)).toHaveLength(39)
+  expect(water.filter(item => item.action)).toHaveLength(46)
   expect(water.filter(item => item.passive)).toEqual([expect.objectContaining({
     id: 'water_adept_aqua_agility', passive: { swimAsWalk: true },
   })])
   expect(water.filter(item => !item.action && !item.passive)).toEqual(water.filter(item => item.shell))
-  expect(water.filter(item => item.shell).map(item => item.name)).toEqual([
-    'Create or Destroy Water', 'Bubble Lift',
-    'Ice Soldiers', 'Triumph of Ice', 'Great Wave', 'Grand Flood', 'Ice Mountain',
-  ])
+  expect(water.filter(item => item.shell)).toEqual([])
 })
 
 test('damage and effect colours are independent of path, shape and secondary damage', () => {
@@ -53,7 +81,7 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
   const fire = catalog.abilities.filter(item => item.group === 'fire')
   const entry = (name: string) => fire.find(item => item.name === name)!
   expect(fire).toHaveLength(41)
-  expect(fire.filter(item => item.shell).map(item => item.name)).toEqual(['Control Flames', 'Continual Flame'])
+  expect(fire.filter(item => item.shell).map(item => item.name)).toEqual([])
   expect(fire.filter(item => item.action || item.passive || item.shell)).toHaveLength(41)
   expect(fire.every(item => item.art)).toBeTrue()
   expect(new Set(fire.map(item => JSON.stringify(item.art))).size).toBe(41)
@@ -79,7 +107,10 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
 test('ranged layouts use real dimensions and apply the same cast to every affected creature', () => {
   const byName = (name: string) => catalog.abilities.find(entry => entry.name === name)!
   const layouts = catalog.abilities.filter(entry => entry.action?.layouts)
-  expect(layouts).toHaveLength(16)
+  expect(layouts).toHaveLength(20)
+  expect(byName('Wind Wall').action).toMatchObject({layouts:[{kind:'wall',size:50,height:15,width:1}]})
+  expect(byName('Wall of Thorns').action).toMatchObject({layouts:[{kind:'wall',size:60,height:10,width:5}]})
+  expect(byName('Tears of Selûne').action).toMatchObject({layouts:[{kind:'bursts',size:10,count:3}]})
   expect(byName('Bones of the Earth').action).toMatchObject({layouts:[{kind:'cubes',size:5,count:6}]})
   expect(byName('Wall of Stone').action).toMatchObject({layouts:[{kind:'wall',size:100,step:10}]})
   expect(byName('Wall of Sand').action).toMatchObject({layouts:[{kind:'wall',size:30,width:10}]})
@@ -233,7 +264,7 @@ test('Alchemy, Metal and Lunar publish all stages with an action or explicit man
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     expect(entries.every(item => item.icon && (item.art || item.iconColor))).toBeTrue()
-    expect(entries.every(item => !!item.action !== !!item.shell)).toBeTrue()
+    expect(entries.every(item => !!(item.action || item.passive) !== !!item.shell)).toBeTrue()
     for (const item of entries) {
       for (const upgrade of item.upgrades as {learned:string}[] ?? []) {
         expect(entries.some(other => other.id === upgrade.learned)).toBeTrue()
@@ -298,4 +329,117 @@ test('only spells and cantrips offer a distinct, stable independent learning ID'
     expect(ids.has(item.independentId)).toBe(false)
     ids.add(item.independentId)
   }
+})
+
+test('the four divine paths publish complete books and preserve mechanical rules', () => {
+  for (const [group, count] of [['providence',40],['ruin',48],['tempest',31],['navigation',33]] as const) {
+    const entries = catalog.abilities.filter(item => item.group === group)
+    expect(entries).toHaveLength(count)
+    for (const item of entries) {
+      expect(item.icon).toBeTruthy()
+      expect(!!(item.action || item.passive)).toBe(!item.shell)
+      if (item.kind === 'spell') expect(item.payment).toBeTruthy()
+    }
+  }
+  const named = (name:string) => catalog.abilities.find(item => item.name === name)
+  expect(named('Death Ward')?.action).toMatchObject({ condition:{ rounds:4800,modifiers:{survive:true} } })
+  expect(named('Spirit Guardians')?.play).toMatchObject({mobileSave:true,enemiesOnly:true})
+  expect(named('Mark for Death')?.action).toMatchObject({condition:{modifiers:{mark:{sourceOnly:true},noHealing:true}}})
+  expect(named('Vampiric Touch')).toMatchObject({sustain:true,play:{drain:'heal'}})
+  expect(named('Lightning Lure')).toMatchObject({play:{push:{pull:true,feet:10}},scaling:{dice:'1d8'}})
+  expect(named('Ride the Lightning')).toMatchObject({action:{range:60},play:{travel:{fixedRange:true}}})
+  expect(named('Star Step')).toMatchObject({play:{blink:true},action:{range:150,area:{size:30}}})
+  expect(named('Longstrider')?.action).toMatchObject({condition:{modifiers:{speedDelta:10}}})
+})
+
+test('Sky and Wood publish complete books and their movement and turn effects', () => {
+  for (const [group, count] of [['sky',50],['wood',45]] as const) {
+    const entries = catalog.abilities.filter(item => item.group === group)
+    expect(entries).toHaveLength(count)
+    for (const item of entries) {
+      expect(item.icon).toBeTruthy()
+      expect(!!(item.action || item.passive)).toBe(!item.shell)
+      if (item.kind === 'spell') expect(item.payment).toBeTruthy()
+    }
+  }
+  const entry = (name:string) => catalog.abilities.find(item => ['sky','wood'].includes(item.group) && item.name === name)
+  expect(entry('Arc Chain')?.play).toMatchObject({chainRange:30})
+  expect(entry('Wind Sprint')).toMatchObject({play:{conditionRounds:'@prof'},action:{self:true,toggleCondition:true}})
+  expect(entry('Verdant Armor')?.action).toMatchObject({toggleCondition:true})
+  expect(entry('Chain Lightning')).toMatchObject({play:{bounces:{range:30,count:3}},action:{range:150,amount:'10d8'}})
+  expect(entry('Chain Lightning')?.action).not.toHaveProperty('area')
+  expect(entry('Fly')?.action).toMatchObject({condition:{modifiers:{flySpeed:60}}})
+  expect(entry('Thorn Whip')?.play).toMatchObject({push:{feet:10,pull:true,maxSize:2}})
+  expect(entry('Verdant Armor')?.action).toMatchObject({condition:{modifiers:{startHeal:'1d6'}}})
+  expect(entry('Tree Form')?.options).toHaveLength(2)
+})
+
+test('the remaining five paths export complete books with explicit manual entries', () => {
+  for (const [group, count] of Object.entries({undertow:32, mysteries:32, shadow:48, pestilence:42, love:24})) {
+    const entries = catalog.abilities.filter(item => item.group === group)
+    expect(entries).toHaveLength(count)
+    for (const item of entries) {
+      expect(item.icon).toBeTruthy()
+      expect(!!(item.action || item.passive)).toBe(!item.shell)
+      if (item.kind === 'spell') expect(item.payment).toBeTruthy()
+    }
+  }
+})
+
+test('the practice paths retain targeting, durations, choices and upgrade costs', () => {
+  const entry = (group:string, name:string) => catalog.abilities.find(item => item.group === group && item.name === name)
+  expect(entry('undertow', "Kraken's Grasp")).toMatchObject({play:{push:{pull:true,feet:15}},action:{range:120,amount:'6d10'}})
+  expect(entry('undertow', "Leviathan's Maw")?.action).toMatchObject({condition:{modifiers:{absent:true}}})
+  expect(entry('mysteries', 'Haste')?.action).toMatchObject({condition:{rounds:10,modifiers:{speedFactor:2,acBonus:2}}})
+  expect(entry('mysteries', 'Fishing the Moon from the Well')?.options).toHaveLength(3)
+  expect(entry('shadow', 'Armor of Darkness')?.action).toMatchObject({toggleCondition:true,condition:{modifiers:{acBonus:2,resistDamage:['necrotic','radiant']}}})
+  const fists = catalog.abilities.filter(item => item.series === 'netherdark_fist')
+  expect(fists.map(item => item.pool?.cost)).toEqual([1,2,3,4,5])
+  for (let cost = 1; cost <= 5; cost++) {
+    expect(fists.find(item => item.pool?.cost === cost)?.action).toMatchObject({amount:2 * cost + 'd10',save:'chaSave'})
+  }
+  expect(entry('pestilence','Venomous Touch')?.action).toMatchObject({condition:{modifiers:{startDamage:{dice:'1d6'},repeatSave:'end'}}})
+  expect(entry('pestilence','Lifesink')?.action).toMatchObject({area:{size:15},turnStartDamage:'4d6',followsUser:true})
+  expect(entry('love','Tide of Emotions')?.options).toHaveLength(3)
+  expect(entry('love','Vicious Mockery')?.action).toMatchObject({condition:{modifiers:{nextAttackDisadvantage:'*'}}})
+})
+
+test('the domain catalog carries the rules, pairings and ability overrides', () => {
+  expect(catalog.domains.paths).toHaveLength(19)
+  expect(catalog.domains.paths.find(p => p.path === 'alchemy')).toMatchObject({endures:true, expansion:'Dao Domain'})
+  expect(catalog.domains.levels.at(-1)).toMatchObject({level:20, bonus:7, die:'d10', stronger:'d12'})
+  expect(catalog.domains.pairs).toContainEqual(expect.objectContaining({a:'sky',b:'fire',kind:'coexist'}))
+  const entries = catalog.abilities.filter(a => a.domain)
+  expect(entries).toHaveLength(62)
+  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(9)
+  expect(entries.find(a => a.name === 'Grasping Tentacle')?.domain).toMatchObject({kind:'expansion',bonus:expect.any(Object)})
+})
+
+test('training, typed dice, practice summons and portal destinations are catalog rules', () => {
+  const entry = (name:string) => catalog.abilities.find(a=>a.name===name)!
+  expect(entry('Acidic Insight').options).toMatchObject([{advantage:true},{advantage:true}])
+  expect(entry('Acidic Precision').passive).toMatchObject({trainedWeapons:['thrown','improvised-thrown']})
+  expect(entry('Heavenstorm').play).toMatchObject({bounces:{count:9},secondDamage:{lastDice:10,type:'thunder',ignoreResistance:true}})
+  expect(entry('Ice Soldiers').play).toMatchObject({summonCount:2})
+  expect(entry("Mordenkainen's Magnificent Mansion").play).toMatchObject({interaction:{kind:'fixedPortal'}})
+  expect(entry('Shapechange').options).toHaveLength(3)
+  expect(entry('Gleaned Knowledge').options).toHaveLength(28)
+  expect(entry('Magic Mirror').shell).toBeTrue()
+  expect(entry('Ethereal Phase Barrier').shell).toBeTrue()
+})
+
+test('self forms, granted actions, detection and barriers are authored in the catalog', () => {
+  const entry = (name:string) => catalog.abilities.find(a=>a.name===name)!
+  for (const name of ['Shapechange','Alter Self','Polymorph','True Polymorph','Mass Polymorph']) {
+    expect(entry(name).options).toContainEqual(expect.objectContaining({preparedForm:true}))
+  }
+  for (const element of ['Flame','Ice','Stone','Wind','Venom','Shadow']) {
+    const spell = entry('Investiture of '+element)
+    expect(spell.concentration).toBeDefined()
+    expect(spell.play).toMatchObject({grants:[expect.objectContaining({id:expect.any(String)})]})
+  }
+  expect(entry('Wall of Force').play).toMatchObject({barrier:true})
+  expect(entry('Greater Invisibility').action).toMatchObject({condition:{modifiers:{invisible:'always'}}})
+  expect(entry('True Seeing').action).toMatchObject({condition:{modifiers:{detectInvisible:120}}})
+  expect(entry('Faerie Fire').action).toMatchObject({condition:{modifiers:{revealInvisible:true}}})
 })

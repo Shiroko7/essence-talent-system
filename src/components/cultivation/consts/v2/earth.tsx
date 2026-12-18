@@ -23,7 +23,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"mining","shell":true},
+    table: {"icon":"mining","use":"roll","toHit":"1d20 + @strMod + @prof","note":"Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.","options":[{"name":"Mason - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Mason - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Mason - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Mason - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Mason - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Mason - CHA","roll":"1d20 + @chaMod + @prof","advantage":false},{"name":"Miner - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Miner - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Miner - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Miner - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Miner - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Miner - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}],"passive":{"checkMinimum":{"MasonProf":1,"MinerProf":1}}},
   },
   {
     id: "earth_initiate_rock_whisperer",
@@ -49,7 +49,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"radar-sweep","shell":true},
+    table: {"icon":"radar-sweep","use":"roll","toHit":"1d20 + @survival","options":[{"name":"Survival","roll":"1d20 + @survival","advantage":true},{"name":"Perception","roll":"1d20 + @perception","advantage":true}]},
   },
   {
     id: "earth_initiate_pebble_barrage",
@@ -89,7 +89,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"stone-pile","shell":true},
+    table: {"icon":"stone-pile","use":"roll","toHit":"1d20 + @athletics + max(0, 2 * @prof - floor(@athleticsProf * @prof))"},
   },
   {
     id: "earth_adept_stone_camouflage",
@@ -102,7 +102,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"stone-wall","shell":true},
+    table: {"icon":"stone-wall","use":"roll","toHit":"1d20 + @stealth + max(0, 2 * @prof - floor(@stealthProf * @prof))"},
   },
   {
     id: "earth_adept_earthen_grasp",
@@ -171,7 +171,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Shadow Sect",
     location: "Sirius",
-    table: {"icon":"mountain-climbing","shell":true},
+    table: {"icon":"mountain-climbing","use":"effect","self":true,"condition":{"name":"Save DC bonus"},"play":{"interaction":{"kind":"counter"}},"options":[{"name":"Reset","modifiers":{"statDelta":{"spellDcBonus":0}}},{"name":"+1","modifiers":{"statDelta":{"spellDcBonus":1}}},{"name":"+2","modifiers":{"statDelta":{"spellDcBonus":2}}},{"name":"+3","modifiers":{"statDelta":{"spellDcBonus":3}}}]},
   },
   {
     id: "earth_active_earthen_ward",
@@ -198,7 +198,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"gem-pendant","shell":true},
+    table: {"icon":"gem-pendant","use":"roll","toHit":"1d20 + @perception + max(0, 2 * @prof - floor(@perceptionProf * @prof))","options":[{"name":"Find minerals","roll":"1d20 + @perception + max(0, 2 * @prof - floor(@perceptionProf * @prof))","advantage":false},{"name":"Appraise minerals","roll":"1d20 + @investigation","advantage":false}]},
   }
 ];
 
@@ -485,7 +485,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"rock-golem","use":"effect","self":true,"condition":{"name":"Investiture of Stone","rounds":100},"note":"Resist nonmagical weapons. Resolve the earth-crack and movement through stone by hand."},
+    table: {"icon":"rock-golem","use":"effect","self":true,"condition":{"name":"Investiture of Stone","rounds":100,"modifiers":{"resistOrdinaryWeapons":true}},"note":"Use Earthquake while active. The DM decides passage through stone and which creatures touch the ground.","play":{"grants":[{"icon":"rock-golem","id":"investiture_stone","name":"Earthquake","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"none","area":{"shape":"circle","size":15},"transientArea":true,"condition":{"name":"Prone"}}]}},
   },
   {
     id: "v2_earth_mighty_fortress",

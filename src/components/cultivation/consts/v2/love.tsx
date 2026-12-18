@@ -11,7 +11,7 @@ export const loveAbilities = [
     author: "Cyric (source technique; emotional manipulation)",
     location: "Leatrux",
     activation: "action",
-    table: {"use":"save","save":"chaSave","range":5,"condition":{"name":"Attraction or Disdain","rounds":600}},
+    table: {"icon":"charm","use":"save","save":"chaSave","range":5,"condition":{"name":"Attraction or Disdain","rounds":600},"note":"Adjust social interactions with the affected creature as described.","options":[{"name":"Attraction","condition":"Attraction"},{"name":"Disdain","condition":"Disdain"}]},
   },
   {
     id: "water_adept_tide_of_emotions",
@@ -25,7 +25,7 @@ export const loveAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"use":"save","save":"wisSave","area":{"shape":"circle","size":30},"condition":{"name":"Overwhelmed","rounds":600}},
+    table: {"icon":"heart-wings","use":"save","save":"wisSave","area":{"shape":"circle","size":30},"condition":{"name":"Overwhelmed","rounds":600},"transientArea":true,"options":[{"name":"Calm","condition":"Calm"},{"name":"Fear","condition":"Fear"},{"name":"Joy","condition":"Joy"}]},
   }
 ];
 
@@ -42,7 +42,7 @@ export const loveCantrips = [
     author: "Enchantment / Emotional influence",
     activation: "action",
     concentration: true,
-    table: {"use":"save","save":"wisSave","range":10,"condition":{"name":"Charmed","rounds":10}},
+    table: {"icon":"heart-inside","use":"save","save":"wisSave","range":10,"condition":{"name":"Charmed","rounds":10}},
   },
   {
     id: "torment_cantrip_vicious_mockery",
@@ -55,7 +55,7 @@ export const loveCantrips = [
     isCantrip: true,
     author: "Enchantment / Torment",
     activation: "action",
-    table: {"use":"save","save":"wisSave","damage":"1d6","damageType":"psychic","onSave":"none","range":60,"condition":{"name":"Disadvantage on next attack","rounds":1}},
+    table: {"icon":"screaming","use":"save","save":"wisSave","damage":"1d6","damageType":"psychic","onSave":"none","range":60,"condition":{"name":"Disadvantage on next attack","rounds":1,"modifiers":{"nextAttackDisadvantage":"*"},"endsOn":"targetEnd"},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"}},
   }
 ];
 
@@ -72,6 +72,7 @@ export const loveSpells = [
     author: "Cleric / Peace Domain",
     activation: "action",
     concentration: true,
+    table: {"icon":"heart-shield","use":"save","save":"chaSave","range":60,"area":{"shape":"circle","size":20},"condition":{"name":"Calmed","rounds":10},"note":"Only resolve saves for humanoids.","transientArea":true,"options":[{"name":"Resist charm and fear","condition":"Resist charm and fear","modifiers":{"blockConditions":["Charmed","Frightened"]}},{"name":"Indifferent","condition":"Indifferent"}]},
   },
   {
     id: "love_1st_charm_person",
@@ -84,6 +85,7 @@ export const loveSpells = [
     isCantrip: false,
     author: "Enchantment / Love and emotional influence",
     activation: "action",
+    table: {"icon":"charm","use":"save","save":"wisSave","range":30,"condition":{"name":"Charmed","rounds":600},"note":"Humanoid only. Give advantage if fighting."},
   },
   {
     id: "love_2nd_enthrall",
@@ -97,6 +99,7 @@ export const loveSpells = [
     author: "Enchantment / Love and emotional influence",
     activation: "action",
     concentration: true,
+    table: {"icon":"eye-target","use":"save","save":"wisSave","area":{"shape":"circle","size":60},"condition":{"name":"Enthralled","rounds":10},"note":"Apply disadvantage on Perception checks to notice anyone else.","transientArea":true,"chooseTargets":100},
   },
   {
     id: "love_2nd_suggestion",
@@ -110,6 +113,7 @@ export const loveSpells = [
     author: "Enchantment / Love and emotional influence",
     activation: "action",
     concentration: true,
+    table: {"icon":"conversation","use":"save","save":"wisSave","range":30,"condition":{"name":"Suggestion","rounds":4800}},
   },
   {
     id: "v2_love_fast_friends",
@@ -123,6 +127,7 @@ export const loveSpells = [
     author: "D&D 5e (Acquisitions Incorporated)",
     activation: "action",
     concentration: true,
+    table: {"icon":"shaking-hands","use":"save","save":"wisSave","range":30,"condition":{"name":"Charmed","rounds":600},"note":"Humanoid only."},
   },
   {
     id: "love_4th_charm_monster",
@@ -135,6 +140,7 @@ export const loveSpells = [
     isCantrip: false,
     author: "Enchantment / Love and emotional influence",
     activation: "action",
+    table: {"icon":"charm","use":"save","save":"wisSave","range":30,"condition":{"name":"Charmed","rounds":600},"note":"Give advantage if fighting."},
   },
   {
     id: "love_8th_antipathy_sympathy",
@@ -146,6 +152,7 @@ export const loveSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Enchantment / Love and emotional influence",
+    table: {"icon":"magnet","use":"save","save":"wisSave","condition":{"name":"Frightened"},"note":"Resolve for affected creatures of the chosen kind. Track the ten days manually.","options":[{"name":"Frightened","condition":"Frightened","modifiers":{"attackDisadvantage":"*"}},{"name":"Drawn","condition":"Drawn"}]},
   },
   {
     id: "v2_love_compulsion",
@@ -159,6 +166,7 @@ export const loveSpells = [
     author: "D&D 5e (PHB)",
     activation: "action",
     concentration: true,
+    table: {"icon":"footsteps","use":"save","save":"wisSave","area":{"shape":"circle","size":30},"condition":{"name":"Compelled","rounds":10,"modifiers":{"repeatSave":"end"}},"note":"Move affected creatures in your chosen direction on their turns.","transientArea":true,"chooseTargets":100},
   },
   {
     id: "v2_love_dominate_person",
@@ -172,6 +180,7 @@ export const loveSpells = [
     author: "D&D 5e (PHB)",
     activation: "action",
     concentration: true,
+    table: {"icon":"puppet","use":"save","save":"wisSave","range":60,"condition":{"name":"Charmed","rounds":10},"note":"Direct the target by hand. Repeat the save when damaged."},
   },
   {
     id: "v2_love_geas",
@@ -183,6 +192,7 @@ export const loveSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB)",
+    table: {"icon":"brain","use":"save","save":"wisSave","range":60,"condition":{"name":"Geas"},"note":"Apply 5d10 psychic damage for disobedience. Remove after 30 days."},
   },
   {
     id: "v2_love_mass_suggestion",
@@ -195,6 +205,7 @@ export const loveSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB)",
     activation: "action",
+    table: {"icon":"conversation","use":"save","save":"wisSave","area":{"shape":"circle","size":60},"condition":{"name":"Suggestion","rounds":14400},"transientArea":true,"chooseTargets":12},
   },
   {
     id: "wood_1st_level_animal_friendship",
@@ -207,6 +218,7 @@ export const loveSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"paw-heart","use":"save","save":"wisSave","range":30,"condition":{"name":"Charmed","rounds":14400},"note":"Beast only."},
   },
   {
     id: "wood_1st_level_speak_with_animals",
@@ -220,6 +232,7 @@ export const loveSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     ritual: true,
+    table: {"icon":"cat","use":"effect","self":true,"condition":{"name":"Speak with Animals","rounds":100}},
   },
   {
     id: "wood_4th_level_dominate_beast",
@@ -233,6 +246,7 @@ export const loveSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"paw","use":"save","save":"wisSave","range":60,"condition":{"name":"Charmed","rounds":10},"note":"Direct the target by hand. Repeat the save when damaged."},
   },
   {
     id: "v2_love_transfix",
@@ -246,6 +260,7 @@ export const loveSpells = [
     author: "D&D 5e (Arcana Unleashed)",
     activation: "action",
     concentration: true,
+    table: {"icon":"eye-target","use":"save","save":"chaSave","range":60,"condition":{"name":"Charmed and incapacitated","rounds":10},"note":"Walk the target toward you each turn."},
   },
   {
     id: "v2_love_tether_essence",
@@ -259,6 +274,7 @@ export const loveSpells = [
     author: "D&D 5e (EGW)",
     activation: "action",
     concentration: true,
+    table: {"icon":"linked-rings","use":"save","save":"conSave","area":{"shape":"circle","size":60},"condition":{"name":"Tether Essence","rounds":600},"note":"Choose two. If either saves, clear the tether. If both fail, mirror healing and damage manually.","transientArea":true,"includeSelf":true,"chooseTargets":2},
   },
   {
     id: "v2_love_dominate_monster",
@@ -272,6 +288,7 @@ export const loveSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"puppet","use":"save","save":"wisSave","range":60,"condition":{"name":"Charmed","rounds":600},"note":"Direct the target by hand. Repeat the save when damaged."},
   },
   {
     id: "v2_love_telepathy",
@@ -284,6 +301,7 @@ export const loveSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    table: {"icon":"telepathy","use":"effect","condition":{"name":"Telepathy","rounds":14400},"note":"Choose a willing creature on the same plane."},
   },
   {
     id: "v2_love_obsession",
@@ -295,6 +313,7 @@ export const loveSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Abi-Dalzim's Abhorrent Adventurers",
+    table: {"icon":"heart-inside","use":"save","save":"chaSave","condition":{"name":"Obsessed"},"note":"Repeat the save every seven days."},
   },
   {
     id: "v2_love_virus_charm",
@@ -307,6 +326,7 @@ export const loveSpells = [
     isCantrip: false,
     author: "Blackstaff's Book of 1000 Spells",
     activation: "action",
+    table: {"icon":"charm","use":"save","save":"wisSave","area":{"shape":"circle","size":120},"condition":{"name":"Charmed"},"note":"Resolve further spread through conversation by hand.","transientArea":true,"chooseTargets":5},
   }
 ];
 

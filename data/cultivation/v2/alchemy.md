@@ -19,6 +19,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: You choose which creatures in the area it affects.
+domainBonus: {"choose":100}
 use: save
 save: dexSave
 damage: 4d6
@@ -50,7 +51,9 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 icon: bubbling-flask
-shell: true
+use: roll
+toHit: 1d20 + @arcana
+options: [{"name":"Intelligence (Arcana)","roll":"1d20 + @arcana","advantage":true},{"name":"Wisdom (Nature)","roll":"1d20 + @nature - @intMod + @wisMod","advantage":true}]
 ```
 
 You have developed a keen understanding of acidic substances and their effects. You gain advantage on Intelligence (Arcana) and Wisdom (Nature) checks related to acids, alchemical reactions, and chemical processes. This knowledge allows you to identify and analyse unknown substances or toxins with ease.
@@ -70,7 +73,11 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 icon: test-tubes
-shell: true
+use: roll
+toHit: 1d20 + @strMod + @prof
+options: [{"name":"Alchemist - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Alchemist - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Alchemist - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Alchemist - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Alchemist - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Alchemist - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}]
+passive: {"checkMinimum":{"AlchemistProf":1}}
+note: Choose the ability called for by the DM. Tool and vehicle rolls include proficiency.
 ```
 
 Gain proficiency in Alchemist’s Supplies. You can craft basic alchemical substances, such as acid flasks, potions of healing, and other simple concoctions.
@@ -132,6 +139,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: Its radius is 20 feet.
+domainBonus: {"size":20}
 use: save
 save: conSave
 damage: 6d6
@@ -453,6 +461,9 @@ condition: True Polymorph 600
 modifiers: {"appearance":"goat"}
 icon: morph-ball
 traits: ["spell"]
+play: {"interaction":{"kind":"form"}}
+options: [{"name":"Choose targets","condition":"True Polymorph"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"True Polymorph","preparedForm":true}]
+note: Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.
 ```
 
 You turn a creature or nonmagical object within 30 feet into another creature or object (Wisdom save for an unwilling creature). After a full hour of concentration, the change is permanent.
@@ -553,7 +564,10 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB)
 icon: sewing-needle
-shell: true
+use: effect
+range: 5
+condition: Mending 1
+play: {"interaction":{"kind":"piece"}}
 ```
 
 You repair a single break or tear up to 1 foot across in an object you touch.
@@ -676,6 +690,7 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: Your speed increases by 20 feet instead.
+domainBonus: {"condition":"Quickened (+20 ft)","modifiers":{"speedDelta":20}}
 use: effect
 self: true
 condition: Quickened (+10 ft) 100
@@ -703,7 +718,11 @@ isCantrip: false
 author: Phudara's unknown inheritance
 location: Phudara / Isle of Whispers
 icon: vial
-shell: true
+use: effect
+range: 5
+condition: Distillation
+note: Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.
+play: {"interaction":{"kind":"extract","stage":1,"failure":[0,20,40,80,100],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}
 ```
 
 When you harvest the blood of a fallen creature, you can distill its essence into a single potion. You may either extract one of its abilities (action, bonus action, or reaction) and bottle it as a potion, or create a potion whose rarity depends on the creature’s level.
@@ -735,7 +754,10 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 icon: curled-leaf
-shell: true
+use: roll
+toHit: 1d20 + @medicine
+passive: {"checkMinimum":{"medicineProf":1}}
+play: {"rollAdvantage":true}
 ```
 
 You gain proficiency with the Medicine skill and advantage on checks to identify or use medicinal herbs and poisons.
@@ -759,7 +781,11 @@ isCantrip: false
 author: Phudara's unknown inheritance
 location: Phudara / Isle of Whispers
 icon: drop
-shell: true
+use: effect
+range: 5
+condition: Distillation
+note: Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.
+play: {"interaction":{"kind":"extract","stage":2,"failure":[0,0,20,60,80],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}
 ```
 
 Your distillation technique improves, reducing failure rates and expanding capacity:
@@ -790,7 +816,11 @@ isCantrip: false
 author: Phudara's unknown inheritance
 location: Phudara / Isle of Whispers
 icon: blood
-shell: true
+use: effect
+range: 5
+condition: Distillation
+note: Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.
+play: {"interaction":{"kind":"extract","stage":3,"failure":[0,0,0,40,60],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}
 ```
 
 Your mastery over distillation reaches its zenith:
@@ -836,7 +866,11 @@ isCantrip: false
 author: Phudara's unknown inheritance
 location: Phudara / Isle of Whispers
 icon: round-potion
-shell: true
+use: effect
+range: 5
+condition: Distillation
+note: Select the tier named by the DM and a potion or an action. Resolve special poison and seal rules manually.
+play: {"interaction":{"kind":"extract","stage":4,"failure":[0,0,0,0,50],"tiers":["Initiate","Adept","Master","Grandmaster","Great Grandmaster"],"rewards":["Common potion","Uncommon potion","Rare potion","Very rare potion","Legendary potion"]}}
 ```
 
 Your distillation becomes nearly flawless:
@@ -980,6 +1014,7 @@ location: Sirius
 activation: action
 domain: expansion
 domainText: It deals 8d8 acid damage instead of 6d8.
+domainBonus: {"amount":"8d8"}
 use: save
 save: conSave
 damage: 6d8
@@ -1013,7 +1048,7 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 icon: targeting
-shell: true
+passive: {"trainedWeapons":["thrown","improvised-thrown"]}
 ```
 
 Your expertise with corrosive substances has honed your skill in turning everyday objects into deadly weapons. You gain proficiency with all thrown weapons and improvised thrown weapons.
@@ -1091,6 +1126,7 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: The bonus is a d6 instead.
+domainBonus: {"condition":"Strength Booster (+1d6)","note":"Add 1d6 to the Strength checks described above."}
 use: effect
 self: true
 condition: Strength Booster (+1d4) 100
@@ -1116,6 +1152,7 @@ location: Phudara / Isle of Whispers
 activation: action
 domain: expansion
 domainText: One ally within 30 feet also gains the benefit.
+domainBonus: {"radius":30,"choose":2,"allies":true,"includeSelf":true}
 use: effect
 self: true
 condition: Enchanting Perfume (+1d4) 600
@@ -1253,6 +1290,7 @@ location: Phudara / Isle of Whispers
 activation: bonus action
 domain: expansion
 domainText: Its damage dice are d10s.
+domainBonus: {"modifiers":{"grantAttack":{"id":"claw-graft","name":"Claw Graft","range":5,"roll":"1d20 + @strMod + @prof","amount":"1d10 + @strMod","damageType":"slashing"}},"note":"Climb at full speed."}
 use: effect
 self: true
 condition: Claw Graft 10
@@ -1279,6 +1317,7 @@ author: Nilo
 location: Phudara / Isle of Whispers
 domain: expansion
 domainText: It lasts 1 hour instead.
+domainBonus: {"rounds":600,"flyAsWalk":true}
 activation: bonus action
 use: effect
 self: true
@@ -1306,6 +1345,7 @@ author: Nilo
 location: Phudara / Isle of Whispers
 domain: expansion
 domainText: It restores 4d8 + your essence ability modifier instead.
+domainBonus: {"amount":"4d8 + @castMod"}
 activation: action
 use: effect
 damage: 2d8 + @castMod
@@ -1338,7 +1378,11 @@ author: Lord Kai (Shadow Sect)
 location: Sirius
 activation: action
 icon: snake
-shell: true
+use: effect
+range: 30
+play: {"summonIcon":"snake","summonCount":1}
+note: Placeholder stats. Edit the summoned sheet and end it manually when appropriate.
+summon: {"op":"create","key":"snake","name":"Snake Horror","rounds":600,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Venomous bite","roll":"1d20 + 4","amount":"2d6 + 3","damageType":"poison","range":5}]}
 ```
 
 As an Action, through concentrated biochemical reagents and alchemical cultivation, you conjure a monstrous, hissing Snake Horror homunculus in an unoccupied space you can see within 30 feet. The creature is friendly to you and your companions, acts immediately after you in the initiative order, and remains for 1 hour, until it drops to 0 hit points, or until you dismiss it as an action.
@@ -1507,7 +1551,10 @@ isCantrip: false
 author: Cleric / Paladin
 activation: bonus action
 icon: healing
-shell: true
+use: effect
+range: 5
+condition: Restore
+play: {"interaction":{"kind":"restore","types":["blind","deaf","paraly","poison"]}}
 ```
 
 You touch a creature and end one condition on it: blinded, deafened, paralyzed or poisoned.
@@ -1529,7 +1576,10 @@ isCantrip: false
 author: Cleric / Abjuration
 activation: action
 icon: holy-water
-shell: true
+use: effect
+range: 5
+condition: Restore
+play: {"interaction":{"kind":"restore","types":["exhaust","charm","petrif","curse","reduc","drain"],"decrement":"exhaustion"}}
 ```
 
 You touch a creature and remove one level of exhaustion, charm or petrification, a curse, or a reduction to an ability score or hit point maximum.
@@ -1550,7 +1600,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (IDRotF)
 icon: armored-boomerang
-shell: true
+use: effect
+range: 5
+play: {"summonIcon":"golem-head","summonCount":1}
+note: Placeholder stats. Edit the summoned sheet and end it manually when appropriate.
+summon: {"op":"create","key":"golem-head","name":"Magen","rounds":10000,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Slam","roll":"1d20 + 4","amount":"1d6 + 2","damageType":"bludgeoning","range":5}]}
 ```
 
 You turn a prepared doll into a magen, a construct servant that obeys your commands.
@@ -1571,7 +1625,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 icon: twin-shell
-shell: true
+use: effect
+range: 5
+condition: Clone 1
+play: {"interaction":{"kind":"clone"}}
+note: Duplicate a controlled token in place. Handle maturation and soul transfer manually.
 ```
 
 You grow an inert duplicate of a creature over 120 days. If the original dies, its soul moves into the clone.
@@ -1634,6 +1692,9 @@ traits: ["spell"]
 areaColor: "#bae445"
 transientArea: true
 includeSelf: true
+play: {"interaction":{"kind":"form"}}
+options: [{"name":"Choose targets","condition":"Polymorphed"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"Polymorphed","preparedForm":true}]
+note: Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.
 ```
 
 Up to ten creatures within 120 feet turn into Beasts for up to 1 hour (Wisdom save if unwilling).
@@ -1687,6 +1748,10 @@ condition: Alter Self 600
 self: true
 icon: half-body-crawling
 traits: ["spell"]
+play: {"interaction":{"kind":"form"}}
+toggleCondition: true
+note: Choose a prepared form for a different appearance. The DM checks the limits of the form.
+options: [{"name":"Aquatic adaptation","modifiers":{"swimAsWalk":true}},{"name":"Natural weapons","modifiers":{"grantAttack":{"id":"alter_self_claw","name":"Claws","range":5,"roll":"1d20 + @prof + @strMod + 1","amount":"1d6 + @strMod + 1","damageType":"slashing"}}},{"name":"Change appearance","condition":"Alter Self","preparedForm":true},{"name":"Practice disguise","condition":"Disguised","modifiers":{"appearance":"hood"}}]
 ```
 
 You reshape your body for up to 1 hour: gills and a swim speed, a new appearance, or natural weapons. You can switch between them as an action.
@@ -1716,6 +1781,9 @@ condition: Polymorphed 600
 modifiers: {"appearance":"goat"}
 icon: werewolf
 traits: ["spell"]
+play: {"interaction":{"kind":"form"}}
+options: [{"name":"Choose targets","condition":"Polymorphed"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"Polymorphed","preparedForm":true}]
+note: Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.
 ```
 
 A creature within 60 feet turns into a Beast of your choice, with a CR no higher than its own, for up to 1 hour on a failed Wisdom save. It gains the Beast's hit points as temporary hit points, and the spell ends when they run out.
@@ -1820,7 +1888,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 icon: imp
-shell: true
+use: effect
+range: 5
+play: {"summonIcon":"imp","summonCount":1}
+note: Placeholder stats. Edit the summoned sheet and end it manually when appropriate.
+summon: {"op":"create","key":"imp","name":"Homunculus","rounds":10000,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Bite","roll":"1d20 + 4","amount":"1d4","damageType":"piercing","range":5}]}
 ```
 
 Over 1 hour, you bleed onto prepared components and turn them into a homunculus, a construct companion that dies if you die. After a long rest, you can give it some of your Hit Dice as hit points.

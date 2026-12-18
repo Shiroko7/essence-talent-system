@@ -19,7 +19,10 @@ use: save
 save: dexSave
 range: 30
 condition: Speed 0 1
-note: On a success its speed is halved instead.
+modifiers: {"speedCap":0}
+endsOn: targetEnd
+note: Halve speed manually on a success. On failure give disadvantage on the next Mysteries save before your next turn ends.
+icon: well
 ```
 
 As a bonus action, you open the mouth of a well beneath a creature you can see within 30 feet. For a moment the ground becomes still, dark water that holds the creature's reflection, and space folds inward around it. The target must make a Dexterity saving throw against your essence ability save DC:
@@ -44,6 +47,11 @@ isCantrip: false
 author: Shadow Sect
 location: Sirius
 activation: reaction
+use: effect
+self: true
+negateHit: true
+note: After the miss, move up to 15 feet to a visible empty space.
+icon: mirror-mirror
 ```
 
 As a reaction when an attack roll is made against you, you trade places with your own reflection. The attack targets the reflection instead and misses, and you teleport up to 15 feet to an unoccupied space you can see. For an instant, no one watching can tell which of the two was ever real.
@@ -65,6 +73,8 @@ isSpell: false
 isCantrip: false
 author: Shadow Sect
 location: Sirius
+passive: {"saveAdvantage":["charmed","frightened","illusion"]}
+icon: third-eye
 ```
 
 You believe in what you see so completely that what you see must agree with you.
@@ -96,7 +106,10 @@ damage: 8d10
 damageType: psychic
 onSave: half
 range: 120
-note: Pluck. Or Hold (paralyzed) or Drown on a failure. A success takes 4d10.
+condition: Soul plucked 10
+options: [{"name":"Pluck","condition":"Soul plucked"},{"name":"Hold","amount":"0","condition":"Paralyzed","modifiers":{"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}},{"name":"Drown","amount":"0","condition":"Trapped in reflection","modifiers":{"absent":true,"repeatSave":"end"}}]
+note: Choose a mode before rolling. On a success for Hold or Drown, deal 4d10 psychic manually. Track concentration for both. Apply only to creatures with souls.
+icon: moon
 ```
 
 A monkey sees the moon in a well and reaches for it, and every child knows the moon is not there. You reach anyway, and the moon comes up in your hand.
@@ -129,6 +142,12 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB 2024)
 activation: action
+icon: magic-palm
+use: effect
+self: true
+condition: Draw the effect 1
+play: {"interaction":{"kind":"draw"}}
+note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
 ```
 
 You make a minor magical trick within 10 feet: a sensory effect, a small flame, cleaning or soiling, a mark, or a trinket.
@@ -148,6 +167,11 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB)
 activation: action
+use: effect
+condition: Mage Hand 10
+self: true
+note: Manipulate objects up to 10 pounds within 30 feet.
+icon: magic-palm
 ```
 
 A spectral hand within 30 feet manipulates objects up to 10 pounds for 1 minute.
@@ -170,6 +194,11 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (EGW)
+use: effect
+condition: Gift of Alacrity 4800
+range: 5
+note: Add 1d8 when rolling initiative.
+icon: stopwatch
 ```
 
 A willing creature you touch adds 1d8 to its initiative rolls for 8 hours.
@@ -189,6 +218,15 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: effect
+condition: Rope Trick 600
+modifiers: {"absent":true}
+area: sphere 5
+includeSelf: true
+chooseTargets: 8
+transientArea: true
+note: Select the creatures climbing inside. Remove the condition when they leave.
+icon: rope-coil
 ```
 
 A rope you touch rises to an invisible extradimensional space where up to eight Medium creatures can hide for 1 hour.
@@ -207,6 +245,11 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (EGW)
+use: effect
+condition: Fortune favor 600
+range: 60
+note: Roll an extra d20 once and remove this effect.
+icon: perspective-dice-six-faces-random
 ```
 
 A willing creature within 60 feet can, once within 1 hour, roll an extra d20 for an attack, check or save, or against an attack on it.
@@ -228,6 +271,11 @@ author: D&D 5e (EGW)
 activation: action
 concentration: true
 ritual: true
+use: effect
+condition: Wristpocket 600
+self: true
+note: Track the stored object by hand.
+icon: magic-swirl
 ```
 
 An object of up to 5 pounds in your hand vanishes into an extradimensional pocket, and you can summon it back or send it away again for up to 1 hour.
@@ -247,6 +295,10 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: roll
+toHit: 1d20
+note: On 11 or higher disappear until your next turn. Repeat the roll at turn end for one minute.
+icon: invisible
 ```
 
 For 1 minute, at the end of each of your turns you have a 50% chance to vanish into the Ethereal Plane until your next turn.
@@ -267,6 +319,12 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: effect
+condition: Haste 10
+range: 30
+modifiers: {"speedFactor":2,"acBonus":2,"advantageStats":["dexSave"]}
+note: Grant one extra action each turn and stun for one turn when this ends.
+icon: sprint
 ```
 
 A willing creature within 30 feet has doubled speed, +2 AC, advantage on Dexterity saves and an extra action each turn for up to 1 minute. It's stunned for a turn when the spell ends.
@@ -287,6 +345,16 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: save
+save: wisSave
+range: 120
+area: cube 40
+condition: Slowed 10
+modifiers: {"speedFactor":0.5,"acBonus":-2,"statDelta":{"dexSave":-2},"repeatSave":"end"}
+chooseTargets: 6
+transientArea: true
+note: Allow an action or bonus action each turn.
+icon: snail
 ```
 
 Up to six creatures in a 40-foot cube within 120 feet that fail a Wisdom save have halved speed, -2 AC and Dexterity saves, and only an action or a bonus action each turn.
@@ -306,6 +374,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: effect
+range: 500
+teleport: true
+note: Move one willing passenger to the destination by hand.
+icon: doorway
 ```
 
 You teleport up to 500 feet to a spot you can see or describe, and can bring one willing creature with you.
@@ -326,6 +399,11 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: bonus action
 concentration: true
+use: effect
+range: 60
+teleport: true
+note: Move again by hand as a bonus action each turn for up to one minute.
+icon: teleport
 ```
 
 You teleport up to 60 feet, and can teleport again as a bonus action on each turn for up to 1 minute.
@@ -345,6 +423,13 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (EGW)
 activation: reaction
+use: save
+save: wisSave
+condition: Shunted 1
+modifiers: {"absent":true}
+endsOn: source
+note: Cancel the triggering attack or spell on failure.
+icon: time-trap
 ```
 
 As a reaction to a creature's attack or spell, it vanishes into the next round on a failed Wisdom save, wasting the attack or spell.
@@ -363,6 +448,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
+icon: circle
+use: effect
+range: 5
+area: sphere 5
+duration: 1
+play: {"interaction":{"kind":"portal"}}
+note: Place the entrance. The DM can link the destination using the portal tool.
 ```
 
 You draw a circle that opens a portal to a permanent teleportation circle you know, for one round.
@@ -383,6 +475,12 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: effect
+range: 500
+area: sphere 5
+duration: 100
+note: Place the far portal here. Mark its partner within 10 feet of you and move travelers by hand.
+icon: portal
 ```
 
 Two linked portals open, one within 500 feet and one within 10 feet of you, for up to 10 minutes.
@@ -402,6 +500,14 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 activation: action
+use: save
+save: wisSave
+area: sphere 30
+condition: Scattered 1
+chooseTargets: 5
+transientArea: true
+note: Fail willing targets by hand and move affected pieces to destinations within 120 feet.
+icon: teleport
 ```
 
 You teleport up to five creatures within 30 feet to spaces within 120 feet. Unwilling ones make a Wisdom save.
@@ -421,6 +527,10 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: roll
+toHit: 1d100
+note: Use destination familiarity to interpret the roll and move the party.
+icon: magic-gate
 ```
 
 You and up to eight willing creatures, or one object, teleport to a destination on the same plane. Familiarity sets the chance of arriving on target.
@@ -441,6 +551,14 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+use: effect
+condition: Reversed gravity 10
+range: 100
+area: sphere 50
+duration: 10
+chooseTargets: 100
+note: Choose unanchored creatures and raise them by hand.
+icon: falling
 ```
 
 Gravity reverses in a 50-foot-radius cylinder within 100 feet for up to 1 minute, flinging unanchored creatures and objects upward.
@@ -460,6 +578,17 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 0
+damageType: force
+range: 5
+save: chaSave
+condition: Banished
+modifiers: {"absent":true}
+traits: ["melee","spell"]
+note: For hostile targets. Handle willing travel separately.
+icon: magic-portal
 ```
 
 You and up to eight willing creatures travel to another plane, or you banish a creature there on a failed melee spell attack and Charisma save.
@@ -478,6 +607,13 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
+icon: castle
+use: effect
+range: 300
+area: sphere 5
+duration: 14400
+play: {"interaction":{"kind":"fixedPortal"}}
+note: Set the destination in the area panel. Future casts on this scene remember it.
 ```
 
 A door within 300 feet opens into an extradimensional mansion with servants and a feast for 24 hours.
@@ -497,6 +633,12 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: effect
+range: 60
+area: sphere 5
+duration: 600
+note: Entrance to a separate 30-foot room.
+icon: doorway
 ```
 
 A door within 60 feet opens onto a 30-foot empty room on its own demiplane for 1 hour.
@@ -517,6 +659,13 @@ isCantrip: false
 author: D&D 5e (EGW)
 activation: action
 concentration: true
+use: save
+save: wisSave
+range: 60
+condition: Reality Break 10
+modifiers: {"repeatSave":"end"}
+note: No reactions. Resolve a random effect each turn.
+icon: broken-skull
 ```
 
 A creature within 60 feet that fails a Wisdom save can't take reactions and suffers a random effect each turn, from psychic damage to being thrown elsewhere, for up to 1 minute.
@@ -537,6 +686,13 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+icon: magic-gate
+use: effect
+range: 60
+area: sphere 5
+duration: 10
+play: {"interaction":{"kind":"portal"}}
+note: Place the entrance. The DM can link the destination using the portal tool.
 ```
 
 A portal opens to a precise location on another plane for up to 1 minute. Speaking a creature's name pulls it through.
@@ -556,6 +712,10 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
+use: roll
+toHit: 1d4 + 1
+note: Take this many consecutive turns, ending early if you affect another creature.
+icon: stopwatch
 ```
 
 Time stops for everyone else while you take 1d4 + 1 turns in a row. It ends if you affect another creature.
@@ -575,6 +735,12 @@ isSpell: true
 isCantrip: false
 author: Valda's Spire of Secrets: Player Pack 1
 activation: action
+use: effect
+range: 60
+damage: 10d8
+damageType: force
+note: Undo the triggering action from the last round before dealing damage.
+icon: backward-time
 ```
 
 You undo one action taken within 60 feet in the last round. Its direct effects are reversed and the creature that took it takes 10d8 force damage.
@@ -594,6 +760,14 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (EGW)
 activation: action
+use: save
+save: conSave
+damage: 10d12
+damageType: necrotic
+range: 90
+onSave: half
+condition: Aged to 30 days from death
+icon: hourglass
 ```
 
 A creature within 90 feet takes 10d12 necrotic damage on a failed Constitution save, or half on a success. On a failure it also ages to 30 days from death.
@@ -613,6 +787,14 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 6d6
+damageType: force
+range: 60
+traits: ["ranged","spell"]
+note: Add a d6 for each 6 up to your casting modifier. Ignore partial cover.
+icon: magic-swirl
 ```
 
 You cut a rift in reality and send a bolt of cosmic matter at a creature within 60 feet, ignoring half and three-quarters cover. A ranged spell attack deals 6d6 force damage, and each 6 rolled lets you add another d6 (up to your spellcasting modifier extra dice).
@@ -632,6 +814,10 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: reaction
+use: roll
+toHit: 4d8
+note: Reduce damage within 60 feet by the roll. Pay that much back in 1d8 installments at turn end.
+icon: sands-of-time
 ```
 
 As a reaction when you or a creature within 60 feet takes damage, you reduce that damage by 4d8. The target then loses 1d8 hit points at the end of each of its turns until it has lost 4d8 hit points in total.
@@ -651,6 +837,11 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: bonus action
+use: effect
+range: 120
+teleport: true
+note: Move a willing creature within 60 feet of the origin to within 5 feet of your landing point.
+icon: teleport
 ```
 
 You teleport up to 120 feet to an unoccupied space you can see, and one willing creature within 60 feet of the space you left teleports to a space within 5 feet of your destination.
