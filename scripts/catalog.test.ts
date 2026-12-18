@@ -79,7 +79,10 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
 test('ranged layouts use real dimensions and apply the same cast to every affected creature', () => {
   const byName = (name: string) => catalog.abilities.find(entry => entry.name === name)!
   const layouts = catalog.abilities.filter(entry => entry.action?.layouts)
-  expect(layouts).toHaveLength(13)
+  expect(layouts).toHaveLength(16)
+  expect(byName('Bones of the Earth').action).toMatchObject({layouts:[{kind:'cubes',size:5,count:6}]})
+  expect(byName('Wall of Stone').action).toMatchObject({layouts:[{kind:'wall',size:100,step:10}]})
+  expect(byName('Wall of Sand').action).toMatchObject({layouts:[{kind:'wall',size:30,width:10}]})
   expect(byName('Field of Stars').action).toMatchObject({layouts:[{kind:'bursts',size:5,count:4}]})
   expect(byName('Sulfurous Squall').action).toMatchObject({layouts:[{kind:'cubes',size:10,count:10}]})
   expect(byName('Forcecage').action).toMatchObject({layouts:[{kind:'cube',size:20},{kind:'cube',size:10}]})
@@ -256,4 +259,23 @@ test('reject invalid learned upgrades, volleys and strike modifiers', () => {
     {passive:{strikeBonus:{trait:'weapon',damage:'0d3'}}},{passive:{statDelta:{focus:101}}}]) {
     expect(() => validateExtensions(table,fail)).toThrow()
   }
+})
+
+test('Earth, Wisdom and Heart have complete books and publish their play rules', () => {
+  for (const [group, count] of [['earth',41],['wisdom',39],['heart',33]] as const) {
+    const entries = catalog.abilities.filter(item => item.group === group)
+    expect(entries).toHaveLength(count)
+    for (const entry of entries) {
+      expect(entry.icon).toBeTruthy()
+      expect(!!(entry.action || entry.passive)).toBe(!entry.shell)
+    }
+  }
+  const entry = (name: string) => catalog.abilities.find(a => a.name === name)
+  expect(entry('Earthen Grasp')).toMatchObject({play:{repeatCheck:'strSave'},action:{condition:{modifiers:{repeatSave:'end'}}}})
+  expect(entry('Sandstorm')).toMatchObject({action:{turnStartDamage:'1d6',duration:10}})
+  expect(entry('Remember Yourself')).toMatchObject({play:{clear:['Charmed','Frightened']}})
+  expect(entry('Lost Thought')).toMatchObject({play:{breakFocus:true}})
+  expect(entry('Entangling Reach')).toMatchObject({action:{chooseTargets:5},pool:{cost:1},play:{costPerTarget:true}})
+  expect(entry('Heart Exchange')).toMatchObject({play:{shareVitals:true}})
+  expect(entry('Stone Fist V')).toMatchObject({action:{kind:'attack',amount:'1d12 + @strMod'}})
 })

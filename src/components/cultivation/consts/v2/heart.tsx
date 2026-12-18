@@ -14,6 +14,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 1,
     stages: "replace",
+    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d4 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
   },
   {
     id: "heart_initiate_radiant_vein_blade_form_1",
@@ -31,7 +32,7 @@ export const heartAbilities = [
     series: "radiant_vein_blade",
     stage: 1,
     stages: "add",
-    table: {"use":"effect","damage":"1d6","damageType":"radiant","note":"The extra damage of your weapon attack, made with advantage, when it hits."},
+    table: {"icon":"sword-brandish","use":"effect","damage":"1d6","damageType":"radiant","note":"The extra damage of your weapon attack, made with advantage, when it hits.","afterHit":{"trait":"weapon"}},
   },
   {
     id: "earth_adept_stone_fist_2",
@@ -48,6 +49,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 2,
     stages: "replace",
+    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d6 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
   },
   {
     id: "heart_adept_radiant_vein_blade_form_2",
@@ -65,7 +67,7 @@ export const heartAbilities = [
     series: "radiant_vein_blade",
     stage: 2,
     stages: "add",
-    table: {"use":"effect","damage":"2d6","damageType":"radiant","condition":{"name":"AC -2","rounds":1},"note":"The extra damage of your weapon attack when it hits."},
+    table: {"icon":"shield-bash","use":"effect","damage":"2d6","damageType":"radiant","condition":{"name":"AC -2","rounds":1,"modifiers":{"acBonus":-2},"endsOn":"sourceEnd"},"note":"The extra damage of your weapon attack when it hits.","afterHit":{"trait":"weapon"}},
   },
   {
     id: "earth_master_stone_fist_3",
@@ -82,6 +84,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 3,
     stages: "replace",
+    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d8 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
   },
   {
     id: "heart_master_radiant_vein_blade_form_3",
@@ -99,7 +102,7 @@ export const heartAbilities = [
     series: "radiant_vein_blade",
     stage: 3,
     stages: "add",
-    table: {"use":"save","save":"dexSave","damage":"3d8","damageType":"radiant","onSave":"half","area":{"shape":"cone","size":15},"note":"The primary target saves with disadvantage. On a failure each is pushed 10 feet."},
+    table: {"icon":"blade-drag","use":"save","save":"dexSave","damage":"3d8","damageType":"radiant","onSave":"half","area":{"shape":"cone","size":15},"note":"The primary target saves with disadvantage. On a failure each is pushed 10 feet.","transientArea":true},
   },
   {
     id: "wind_master_sky_piercing_execution",
@@ -114,7 +117,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "reaction",
     facets: ["spears"],
-    table: {"use":"effect","save":"strSave","damage":"4d10","damageType":"thunder","condition":{"name":"Prone"},"note":"After your weapon attack hits. On a failure it falls up to 60 feet."},
+    table: {"icon":"spear-hook","use":"effect","save":"strSave","damage":"4d10","damageType":"thunder","range":60,"condition":{"name":"Prone"},"note":"After your weapon attack hits. On a failure it falls up to 60 feet.","afterHit":{"trait":"weapon"}},
   },
   {
     id: "heart_grandmaster_stone_fist_4",
@@ -131,6 +134,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 4,
     stages: "replace",
+    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d10 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
   },
   {
     id: "heart_greatgrandmaster_stone_fist_5",
@@ -147,6 +151,7 @@ export const heartAbilities = [
     series: "stone_fist",
     stage: 5,
     stages: "replace",
+    table: {"icon":"fist","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d12 + @strMod","damageType":"bludgeoning","range":5,"traits":["melee","unarmed","magical"]},
   },
   {
     id: "water_initiate_frozen_insight",
@@ -161,7 +166,7 @@ export const heartAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["body-mind"],
-    table: {"use":"effect","self":true,"condition":{"name":"Frozen Insight","rounds":600}},
+    table: {"icon":"frozen-orb","use":"effect","self":true,"condition":{"name":"Frozen Insight","rounds":600},"toggleCondition":true},
   },
   {
     id: "vine_master_entangling_reach",
@@ -176,7 +181,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["unarmed"],
-    table: {"use":"save","save":"strSave","range":120,"condition":{"name":"Grappled"},"note":"Up to five creatures, 1 Essence each; use it once for each."},
+    table: {"icon":"interlaced-tentacles","use":"save","save":"strSave","area":{"shape":"circle","size":120},"condition":{"name":"Grappled","modifiers":{"speedCap":0}},"note":"Choose up to five creatures. A willing creature can accept a failed save.","transientArea":true,"essenceCost":1,"chooseTargets":5,"play":{"costPerTarget":true},"options":[{"name":"Strength","save":"strSave"},{"name":"Dexterity","save":"dexSave"}]},
   },
   {
     id: "vine_master_coiling_resilience",
@@ -190,6 +195,7 @@ export const heartAbilities = [
     author: "Bingsan Mun Sect",
     location: "Sirius",
     facets: ["unarmed"],
+    table: {"icon":"linked-rings","shell":true},
   },
   {
     id: "heart_initiate_rush_attack",
@@ -204,7 +210,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "attack",
     facets: ["spears"],
-    table: {"use":"attack","toHit":"1d20 + @meleeAttack","range":30,"note":"Move up to 30 feet first. On a hit, roll your weapon's damage."},
+    table: {"icon":"sprint","use":"attack","toHit":"1d20 + @meleeAttack","range":30,"note":"Move up to 30 feet first. On a hit, roll your weapon's damage."},
   },
   {
     id: "heart_initiate_pommel_strike",
@@ -219,7 +225,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "bonus action",
     facets: ["blades"],
-    table: {"use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d4 + @strMod","damageType":"bludgeoning","range":5},
+    table: {"icon":"sword-hilt","use":"attack","toHit":"1d20 + @meleeAttack","damage":"1d4 + @strMod","damageType":"bludgeoning","range":5,"options":[{"name":"Strength","roll":"1d20 + @meleeAttack","amount":"1d4 + @strMod"},{"name":"Dexterity","roll":"1d20 + @prof + @dexMod","amount":"1d4 + @dexMod"}],"traits":["weapon","melee"]},
   },
   {
     id: "heart_initiate_lacerating_edge",
@@ -234,7 +240,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "on hit",
     facets: ["blades"],
-    table: {"use":"save","save":"conSave","condition":{"name":"Bleeding","rounds":10},"note":"After your slashing hit. 1d4 necrotic at the start of each of its turns."},
+    table: {"icon":"dripping-blade","use":"save","save":"conSave","condition":{"name":"Bleeding","rounds":10,"modifiers":{"startDamage":{"dice":"1d4","damageType":"necrotic"},"repeatSave":"end"}},"note":"After your slashing hit. 1d4 necrotic at the start of each of its turns."},
   },
   {
     id: "wind_adept_cyclone_step",
@@ -249,7 +255,7 @@ export const heartAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "free",
     facets: ["body-mind"],
-    table: {"use":"save","save":"strSave","area":{"shape":"line","size":60,"width":20},"condition":{"name":"Prone"}},
+    table: {"icon":"tornado","use":"save","save":"strSave","area":{"shape":"circle","size":10},"duration":1,"condition":{"name":"Prone"},"zoneTrigger":"later","movementTrail":true},
   },
   {
     id: "wind_adept_gale_force_strike",
@@ -264,7 +270,7 @@ export const heartAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "on hit",
     facets: ["body-mind"],
-    table: {"use":"save","save":"strSave","note":"After your hit. On a failure it is pushed 10 feet."},
+    table: {"icon":"wind-slap","use":"save","save":"strSave","note":"After your hit. On a failure it is pushed 10 feet."},
   },
   {
     id: "wind_adept_ascending_dragon_gale",
@@ -280,7 +286,7 @@ export const heartAbilities = [
     activation: "attack",
     oncePerTurn: true,
     facets: ["spears"],
-    table: {"use":"save","save":"strSave","damage":"3d10","damageType":"thunder","onSave":"none","range":5,"condition":{"name":"Suspended (restrained)","rounds":1}},
+    table: {"icon":"dragon-spiral","use":"save","save":"strSave","damage":"3d10","damageType":"thunder","onSave":"none","range":5,"condition":{"name":"Suspended (restrained)","rounds":1,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]},"endsOn":"sourceEnd"}},
   },
   {
     id: "heart_adept_iron_stance",
@@ -295,7 +301,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "bonus action",
     facets: ["blades","spears","blunt","ranged"],
-    table: {"use":"effect","self":true,"condition":{"name":"Iron Stance","rounds":1}},
+    table: {"icon":"sword-hilt","use":"effect","self":true,"condition":{"name":"Iron Stance","rounds":1,"endsOn":"source"}},
   },
   {
     id: "heart_adept_concussive_smash",
@@ -310,7 +316,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "attack",
     facets: ["blunt"],
-    table: {"use":"effect","save":"conSave","damage":"1d8","damageType":"bludgeoning","condition":{"name":"Dazed","rounds":1},"note":"The extra damage of your weapon attack when it hits."},
+    table: {"icon":"hammer-drop","use":"effect","save":"conSave","damage":"1d8","damageType":"bludgeoning","condition":{"name":"Dazed","rounds":1,"modifiers":{"speedFactor":0.5}},"note":"The extra damage of your weapon attack when it hits.","afterHit":{"trait":"weapon"}},
   },
   {
     id: "heart_adept_disarming_feint",
@@ -325,7 +331,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "attack",
     facets: ["blades","spears"],
-    table: {"use":"roll","toHit":"1d20 + @finesseAttack"},
+    table: {"icon":"sword-clash","use":"roll","toHit":"1d20 + @finesseAttack"},
   },
   {
     id: "heart_adept_skirmishers_volley",
@@ -340,7 +346,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "bonus action",
     facets: ["ranged"],
-    table: {"use":"attack","toHit":"1d20 + @finesseAttack","note":"On a hit, roll your weapon's damage."},
+    table: {"icon":"arrow-flights","use":"attack","toHit":"1d20 + @finesseAttack","range":80,"note":"On a hit, roll your weapon's damage."},
   },
   {
     id: "wind_master_static_slipstream",
@@ -356,7 +362,7 @@ export const heartAbilities = [
     activation: "action",
     concentration: true,
     facets: ["body-mind"],
-    table: {"use":"save","save":"chaSave","range":60,"condition":{"name":"In the static dimension","rounds":10}},
+    table: {"icon":"portal","use":"save","save":"chaSave","range":60,"condition":{"name":"In the static dimension","rounds":10,"modifiers":{"absent":true}},"note":"Choose yourself to enter alone or a companion. Resolve willing companions as failed.","play":{"bringSelf":true}},
   },
   {
     id: "heart_master_tendon_sever",
@@ -371,7 +377,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "attack",
     facets: ["blades","spears"],
-    table: {"use":"effect","save":"conSave","damage":"2d8","condition":{"name":"Maimed","rounds":10},"note":"The extra damage of your weapon attack when it hits. On a success its speed is halved instead."},
+    table: {"icon":"leg-armor","use":"effect","save":"conSave","damage":"2d8","condition":{"name":"Maimed","rounds":10,"modifiers":{"speedCap":0,"disadvantageStats":["dexSave"],"repeatSave":"end"}},"note":"The extra damage of your weapon attack when it hits. On a success its speed is halved instead.","afterHit":{"trait":"weapon"}},
   },
   {
     id: "wood_master_heart_exchange",
@@ -386,7 +392,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["body-mind"],
-    table: {"use":"effect","range":60,"condition":{"name":"Heart Exchange","rounds":600},"note":"You share damage and healing with the target, and both have advantage on saves."},
+    table: {"icon":"heart-plus","use":"effect","range":60,"condition":{"name":"Heart Exchange","rounds":600,"modifiers":{"saveAdvantage":["*"]}},"note":"You share damage and healing with the target, and both have advantage on saves.","play":{"shareVitals":true}},
   },
   {
     id: "heart_grandmaster_heartstopper",
@@ -401,7 +407,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "attack",
     facets: ["blunt"],
-    table: {"use":"effect","save":"conSave","damage":"4d10","damageType":"bludgeoning","condition":{"name":"Chest Trauma","rounds":10},"note":"The extra damage of your weapon attack when it hits. On a success it takes half and is stunned until the end of your turn."},
+    table: {"icon":"heart-beats","use":"save","save":"conSave","damage":"4d10","damageType":"bludgeoning","onSave":"half","condition":{"name":"Chest Trauma","rounds":10,"modifiers":{"speedFactor":0.5,"repeatSave":"end"}},"note":"After a hit. Track the initial incapacity, success stun and later triggers separately."},
   },
   {
     id: "heart_grandmaster_unwavering_belief",
@@ -415,6 +421,7 @@ export const heartAbilities = [
     author: "Bingsan Mun Sect",
     location: "Sirius",
     facets: ["body-mind"],
+    table: {"icon":"shield-reflect","passive":{"statDelta":{"strSaveProf":1,"dexSaveProf":1,"conSaveProf":1,"intSaveProf":1,"wisSaveProf":1,"chaSaveProf":1}}},
   },
   {
     id: "heart_grandmaster_supreme_heart_reflection_sword",
@@ -429,6 +436,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "reaction",
     facets: ["blades"],
+    table: {"icon":"sword-break","use":"effect","self":true,"condition":{"name":"Heart-Reflection Sword","rounds":1},"note":"Roll the pending save with advantage. Reflect a success against its originator."},
   },
   {
     id: "heart_grandmaster_divine_ocean_splitting_record",
@@ -443,7 +451,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "attack",
     facets: ["blades","blunt"],
-    table: {"use":"save","save":"dexSave","damage":"8d10","damageType":"bludgeoning and cold","onSave":"half","area":{"shape":"line","size":60,"width":10},"condition":{"name":"Prone"},"note":"On a failure it is pushed 15 feet to the side."},
+    table: {"icon":"wave-crest","use":"save","save":"dexSave","damage":"8d10","damageType":"bludgeoning and cold","onSave":"half","area":{"shape":"line","size":60,"width":10},"duration":10,"condition":{"name":"Prone"},"note":"On a failure it is pushed 15 feet to the side."},
   },
   {
     id: "heart_grandmaster_azure_dragon_ascending_the_waves",
@@ -458,7 +466,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "bonus action",
     facets: ["unarmed"],
-    table: {"use":"save","save":"strSave","damage":"8d10","damageType":"cold and bludgeoning","onSave":"half","area":{"shape":"line","size":60,"width":20},"condition":{"name":"Prone"},"note":"Then one natural weapon attack with advantage dealing an extra 4d8."},
+    table: {"icon":"dragon-breath","use":"save","save":"strSave","damage":"8d10","damageType":"cold and bludgeoning","onSave":"half","area":{"shape":"circle","size":10},"duration":1,"condition":{"name":"Prone"},"note":"Then one natural weapon attack with advantage dealing an extra 4d8.","zoneTrigger":"later","movementTrail":true},
   },
   {
     id: "lightning_adept_thunderous_speed",
@@ -472,6 +480,7 @@ export const heartAbilities = [
     author: "Lei Zhen",
     location: "Phudara / Isle of Whispers",
     facets: ["body-mind"],
+    table: {"icon":"wingfoot","passive":{"speedDelta":10}},
   },
   {
     id: "poison_initiate_venomous_bite",
@@ -486,7 +495,7 @@ export const heartAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "attack",
     facets: ["unarmed"],
-    table: {"use":"attack","toHit":"1d20 + @meleeAttack","save":"conSave","damage":"1d12","damageType":"piercing","range":5,"condition":{"name":"Poisoned","rounds":10}},
+    table: {"icon":"fangs","use":"attack","toHit":"1d20 + @meleeAttack","save":"conSave","damage":"1d12","damageType":"piercing","range":5,"condition":{"name":"Poisoned","rounds":10},"traits":["melee","weapon","magical"]},
   }
 ];
 
@@ -503,7 +512,7 @@ export const heartCantrips = [
     author: "Divination / Assassination",
     activation: "action",
     facets: ["blades","spears","blunt","ranged"],
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","note":"On a hit, roll your weapon's damage (radiant if you like)."},
+    table: {"icon":"sword-brandish","use":"effect","damage":"1d6","damageType":"radiant","range":5,"note":"Use your casting modifier. Radiant damage increases at levels 5, 11 and 17.","weaponCast":{"trait":"weapon","reach":1000,"castingStat":"castMod","replaceStats":["strMod","dexMod"],"attackRoll":"1d20 + @spellAttack"},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"}},
   }
 ];
 

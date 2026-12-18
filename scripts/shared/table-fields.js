@@ -19,6 +19,8 @@ function validateModifiers(data, fail) {
     absent: value => value === true,
     appearance: value => text(value, 64) && /^[a-z0-9-]+$/.test(value),
     sizeFactor: value => Number.isFinite(value) && value >= 0.25 && value <= 4,
+    blockConditions: words,
+    startDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40),
     endDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) && (value.perRank === undefined || value.perRank === true),
     repeatSave: value => ['start', 'end'].includes(value),
     repeatDisadvantage: value => value === true,
@@ -118,6 +120,12 @@ export function validateExtensions(table, fail) {
   const play = table.play;
   if (play !== undefined) {
     if (!play || typeof play !== 'object') fail('play must describe an action.');
+    if (play.breakFocus && table.use !== 'save') fail('breaking concentration requires a save.');
+    if (play.clear && (!words(play.clear) || table.use !== 'effect' || !condition)) fail('check conditions to remove.');
+    if (play.repeatCheck && (!text(play.repeatDc) || !key(play.repeatCheck) || !condition?.modifiers?.repeatSave)) fail('check recurring save.');
+    if (play.costPerTarget && !table.chooseTargets) fail('a target cost needs target selection.');
+    if (play.shareVitals && (!condition || table.use !== 'effect' || table.self || table.area)) fail('choose one partner.');
+    if (play.bringSelf && (!condition?.modifiers?.absent || table.use !== 'save')) fail('check paired departure.');
     if (play.link && (!table.condition || !table.chooseTargets || !text(play.link.limit) || !count(play.link.reach) ||
       !list(play.link.upgrades) || play.link.upgrades.some(u => !key(u.learned) || !count(u.rounds) || !count(u.reach) || !['share','senses'].includes(u.grant)))) fail('invalid link.');
     if (play.linkedAction && !['share','senses'].includes(play.linkedAction)) fail('unknown linked action.');
@@ -143,17 +151,24 @@ export function validateExtensions(table, fail) {
     fail('turnStartDamage requires a timed area and a roll.');
   if (table.afterHit && (!text(table.afterHit.trait, 40) || table.use !== 'effect' || table.self || table.area)) fail('afterHit requires a trait and targeted effect.');
   if (table.options) {
-    if (!condition || !list(table.options) || table.options.length < 2) fail('options require a condition and at least two choices.');
+    if (!list(table.options) || table.options.length < 2) fail('provide at least two choices.');
     for (const option of table.options) {
       if (!text(option.name, 36)) fail('name each option.');
-      validateModifiers(option.modifiers, fail);
+      if ((option.modifiers || option.condition) && !condition) fail('a condition choice needs a condition.');
+      if (option.modifiers) validateModifiers(option.modifiers, fail);
+      if (option.condition && !text(option.condition,40)) fail('invalid condition label.');
+      if (option.save && (!key(option.save) || !table.save)) fail('check the saving throw choice.');
+      for (const [field,base] of [['amount','damage'],['roll','toHit']])
+        if (option[field] && (!table[base] || !text(option[field]))) fail('check the dice choice.');
+      if (!(option.modifiers || option.condition || option.save || option.amount || option.roll)) fail('empty choice.');
     }
   }
   if (table.areaColor !== undefined && (!table.area || !/^#[0-9a-f]{6}$/i.test(table.areaColor))) fail('areaColor needs an area and a hex colour.');
   if (table.movementTrail !== undefined && (table.movementTrail !== true || table.area?.shape !== 'circle' ||
     table.range || table.zoneTrigger !== 'later')) fail('movementTrail needs a delayed zone with a radius on its user.');
   if (table.weaponCast) {
-    const { trait, reach, reachTrait, excludeTrait } = table.weaponCast;
+    const { trait, reach, reachTrait, excludeTrait, castingStat, replaceStats, attackRoll } = table.weaponCast;
+    if ((castingStat || replaceStats || attackRoll) && !(key(castingStat) && text(attackRoll) && list(replaceStats) && replaceStats.every(k => key(k)))) fail('check casting stats.');
     if (table.use !== 'effect' || table.afterHit || !table.range || table.area || !text(trait, 40) || !count(reach, 1000)
       || [reachTrait, excludeTrait].some(t => t !== undefined && !text(t,40))) fail('check weaponCast attack and reach.');
   }

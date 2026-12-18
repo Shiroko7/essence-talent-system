@@ -19,6 +19,13 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: fist
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 1d4 + @strMod
+damageType: bludgeoning
+range: 5
+traits: ["melee","unarmed","magical"]
 ```
 
 Your unarmed strikes deal 1d4 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -44,6 +51,8 @@ use: effect
 damage: 1d6
 damageType: radiant
 note: The extra damage of your weapon attack, made with advantage, when it hits.
+icon: sword-brandish
+afterHit: {"trait":"weapon"}
 ```
 
 **Weapon Requirement:** Any weapon.
@@ -68,6 +77,13 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: fist
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 1d6 + @strMod
+damageType: bludgeoning
+range: 5
+traits: ["melee","unarmed","magical"]
 ```
 
 Your unarmed strikes deal 1d6 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -94,6 +110,10 @@ damage: 2d6
 damageType: radiant
 condition: AC -2 1
 note: The extra damage of your weapon attack when it hits.
+icon: shield-bash
+afterHit: {"trait":"weapon"}
+modifiers: {"acBonus":-2}
+endsOn: sourceEnd
 ```
 
 *Prerequisite: Radiant Vein Blade I*
@@ -120,6 +140,13 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: fist
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 1d8 + @strMod
+damageType: bludgeoning
+range: 5
+traits: ["melee","unarmed","magical"]
 ```
 
 Your unarmed strikes deal 1d8 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -148,6 +175,8 @@ damageType: radiant
 onSave: half
 area: cone 15
 note: The primary target saves with disadvantage. On a failure each is pushed 10 feet.
+icon: blade-drag
+transientArea: true
 ```
 
 *Prerequisite: Radiant Vein Blade II*
@@ -181,6 +210,9 @@ damage: 4d10
 damageType: thunder
 condition: Prone
 note: After your weapon attack hits. On a failure it falls up to 60 feet.
+icon: spear-hook
+range: 60
+afterHit: {"trait":"weapon"}
 ```
 
 As a reaction when a creature within 60 feet is airborne or suspended, teleport to an adjacent empty space in the air. Make one piercing melee weapon attack against it. On a hit, the target suffers the attack's normal damage plus an extra 4d10 thunder damage. The target must succeed on a Strength saving throw against your essence ability save DC or fall up to 60 feet, land prone, and take the normal falling damage. On a successful save, it remains airborne.
@@ -201,6 +233,13 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: fist
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 1d10 + @strMod
+damageType: bludgeoning
+range: 5
+traits: ["melee","unarmed","magical"]
 ```
 
 Your unarmed strikes deal 1d10 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -221,6 +260,13 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: fist
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 1d12 + @strMod
+damageType: bludgeoning
+range: 5
+traits: ["melee","unarmed","magical"]
 ```
 
 Your unarmed strikes deal 1d12 bludgeoning damage and count as magical for overcoming resistance and immunity.
@@ -239,9 +285,14 @@ isSpell: false
 isCantrip: true
 author: Divination / Assassination
 activation: action
-use: attack
-toHit: 1d20 + @spellAttack
-note: On a hit, roll your weapon's damage (radiant if you like).
+icon: sword-brandish
+use: effect
+damage: 1d6
+damageType: radiant
+range: 5
+weaponCast: {"trait":"weapon","reach":1000,"castingStat":"castMod","replaceStats":["strMod","dexMod"],"attackRoll":"1d20 + @spellAttack"}
+scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d6"}
+note: Use your casting modifier. Radiant damage increases at levels 5, 11 and 17.
 ```
 
 You make one weapon attack using your spellcasting ability for attack and damage, and it can deal radiant damage instead.
@@ -266,6 +317,8 @@ activation: action
 use: effect
 self: true
 condition: Frozen Insight 600
+icon: frozen-orb
+toggleCondition: true
 ```
 
 You can temporarily turn your thoughts into ice, allowing you to gain deep insight into a complex problem or puzzle. For 1 hour, you gain advantage on Intelligence checks related to solving mysteries or understanding arcane knowledge.
@@ -287,9 +340,16 @@ location: Sirius
 activation: action
 use: save
 save: strSave
-range: 120
 condition: Grappled
-note: Up to five creatures, 1 Essence each; use it once for each.
+icon: interlaced-tentacles
+area: sphere 120
+chooseTargets: 5
+transientArea: true
+essenceCost: 1
+play: {"costPerTarget":true}
+options: [{"name":"Strength","save":"strSave"},{"name":"Dexterity","save":"dexSave"}]
+modifiers: {"speedCap":0}
+note: Choose up to five creatures. A willing creature can accept a failed save.
 ```
 
 As an action, you can target up to five creatures you can see within 120 feet, expending 1 point of Essence for each creature targeted. An unwilling target must make a Strength or Dexterity saving throw (your choice, DC determined by your abilities). On a failed save, the creature is grappled. This grapple ignores the creature's weight, unless the creature is one size larger than you.
@@ -308,6 +368,8 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+icon: linked-rings
+shell: true
 ```
 
 You gain a +1 bonus to all saving throws for each creature you currently have grappled.
@@ -331,6 +393,7 @@ use: attack
 toHit: 1d20 + @meleeAttack
 range: 30
 note: Move up to 30 feet first. On a hit, roll your weapon's damage.
+icon: sprint
 ```
 
 **Weapon Requirement:** Any melee weapon that deals piercing damage (such as a spear, pike, rapier, shortsword, trident, or dagger).
@@ -357,6 +420,9 @@ toHit: 1d20 + @meleeAttack
 damage: 1d4 + @strMod
 damageType: bludgeoning
 range: 5
+icon: sword-hilt
+options: [{"name":"Strength","roll":"1d20 + @meleeAttack","amount":"1d4 + @strMod"},{"name":"Dexterity","roll":"1d20 + @prof + @dexMod","amount":"1d4 + @dexMod"}]
+traits: ["weapon","melee"]
 ```
 
 **Weapon Requirement:** Any sword (such as a greatsword, longsword, or shortsword) wielded with two hands or with your other hand empty.
@@ -382,6 +448,8 @@ use: save
 save: conSave
 condition: Bleeding 10
 note: After your slashing hit. 1d4 necrotic at the start of each of its turns.
+icon: dripping-blade
+modifiers: {"startDamage":{"dice":"1d4","damageType":"necrotic"},"repeatSave":"end"}
 ```
 
 **Weapon Requirement:** Any melee weapon that deals slashing damage (such as a battleaxe, greataxe, greatsword, scimitar, longsword, sickle, or handaxe).
@@ -407,8 +475,12 @@ location: Phudara / Isle of Whispers
 activation: free
 use: save
 save: strSave
-area: line 60x20
 condition: Prone
+icon: tornado
+area: sphere 10
+duration: 1
+movementTrail: true
+zoneTrigger: later
 ```
 
 When you use the Dash action, you can create a swirling vortex of wind around you. Creatures within 10 feet of your path must make a Strength saving throw or be knocked prone. The wind dissipates at the end of your movement.
@@ -431,6 +503,7 @@ activation: on hit
 use: save
 save: strSave
 note: After your hit. On a failure it is pushed 10 feet.
+icon: wind-slap
 ```
 
 When you hit a creature of your size or smaller, or any creature one size category larger than you, with an attack or spell, you can create a gust of wind that forces the creature to make a Strength saving throw. On a failed save, the creature is pushed 10 feet in any direction you choose.
@@ -458,6 +531,9 @@ damageType: thunder
 onSave: none
 range: 5
 condition: Suspended (restrained) 1
+icon: dragon-spiral
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}
+endsOn: sourceEnd
 ```
 
 When taking the Attack action with a piercing melee weapon, you can replace one attack to strike a creature within reach (usable once per turn).
@@ -482,6 +558,8 @@ activation: bonus action
 use: effect
 self: true
 condition: Iron Stance 1
+icon: sword-hilt
+endsOn: source
 ```
 
 **Weapon Requirement:** A melee weapon with the Heavy or Reach property (such as a pike, glaive, halberd, greatsword, or maul), or a two-handed ranged weapon (such as a heavy crossbow or longbow).
@@ -511,6 +589,9 @@ damage: 1d8
 damageType: bludgeoning
 condition: Dazed 1
 note: The extra damage of your weapon attack when it hits.
+icon: hammer-drop
+afterHit: {"trait":"weapon"}
+modifiers: {"speedFactor":0.5}
 ```
 
 **Weapon Requirement:** Any melee weapon that deals bludgeoning damage (such as a warhammer, maul, mace, flail, club, greatclub, or light hammer).
@@ -534,6 +615,7 @@ location: Sirius
 activation: attack
 use: roll
 toHit: 1d20 + @finesseAttack
+icon: sword-clash
 ```
 
 **Weapon Requirement:** Any melee weapon with the Finesse property (such as a rapier, scimitar, or shortsword) or a weapon with the Reach property (such as a trident, pike, or halberd).
@@ -558,6 +640,8 @@ activation: bonus action
 use: attack
 toHit: 1d20 + @finesseAttack
 note: On a hit, roll your weapon's damage.
+icon: arrow-flights
+range: 80
 ```
 
 **Weapon Requirement:** Any ranged weapon with the Light property (such as a hand crossbow) or a shortbow.
@@ -586,6 +670,10 @@ use: save
 save: chaSave
 range: 60
 condition: In the static dimension 10
+icon: portal
+modifiers: {"absent":true}
+play: {"bringSelf":true}
+note: Choose yourself to enter alone or a companion. Resolve willing companions as failed.
 ```
 
 As an action, you fold space around yourself to step into a static pocket dimension for up to 1 minute (requires concentration).
@@ -624,6 +712,9 @@ save: conSave
 damage: 2d8
 condition: Maimed 10
 note: The extra damage of your weapon attack when it hits. On a success its speed is halved instead.
+icon: leg-armor
+afterHit: {"trait":"weapon"}
+modifiers: {"speedCap":0,"disadvantageStats":["dexSave"],"repeatSave":"end"}
 ```
 
 **Weapon Requirement:** Any melee weapon that deals slashing or piercing damage (such as a battleaxe, war pick, longsword, rapier, or halberd).
@@ -653,6 +744,9 @@ use: effect
 range: 60
 condition: Heart Exchange 600
 note: You share damage and healing with the target, and both have advantage on saves.
+icon: heart-plus
+modifiers: {"saveAdvantage":["*"]}
+play: {"shareVitals":true}
 ```
 
 As an action, choose a willing creature within 60 feet. You exchange hearts—roots of life intertwining your essences in profound gratitude.
@@ -683,12 +777,15 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: attack
-use: effect
 save: conSave
 damage: 4d10
 damageType: bludgeoning
 condition: Chest Trauma 10
-note: The extra damage of your weapon attack when it hits. On a success it takes half and is stunned until the end of your turn.
+icon: heart-beats
+use: save
+onSave: half
+modifiers: {"speedFactor":0.5,"repeatSave":"end"}
+note: After a hit. Track the initial incapacity, success stun and later triggers separately.
 ```
 
 **Weapon Requirement:** A melee weapon that deals bludgeoning damage with the Heavy or Versatile property (such as a maul, warhammer, morningstar, or flail).
@@ -713,6 +810,8 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+icon: shield-reflect
+passive: {"statDelta":{"strSaveProf":1,"dexSaveProf":1,"conSaveProf":1,"intSaveProf":1,"wisSaveProf":1,"chaSaveProf":1}}
 ```
 
 You gain proficiency in all saving throws.
@@ -732,6 +831,11 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 activation: reaction
+icon: sword-break
+use: effect
+self: true
+condition: Heart-Reflection Sword 1
+note: Roll the pending save with advantage. Reflect a success against its originator.
 ```
 
 **Weapon Requirement:** Any sword (such as a greatsword, longsword, rapier, or scimitar).
@@ -761,6 +865,8 @@ onSave: half
 area: line 60x10
 condition: Prone
 note: On a failure it is pushed 15 feet to the side.
+icon: wave-crest
+duration: 10
 ```
 
 **Weapon Requirement:** Any melee weapon that deals slashing or bludgeoning damage with the Heavy or Versatile property (such as a greatsword, greataxe, maul, halberd, or glaive).
@@ -791,9 +897,13 @@ save: strSave
 damage: 8d10
 damageType: cold and bludgeoning
 onSave: half
-area: line 60x20
 condition: Prone
 note: Then one natural weapon attack with advantage dealing an extra 4d8.
+icon: dragon-breath
+area: sphere 10
+duration: 1
+movementTrail: true
+zoneTrigger: later
 ```
 
 **Prerequisite:** Must currently be in a Draconic Form (such as under a dragon transformation, *Dragon Form*, wild shape, or draconic avatar).
@@ -824,6 +934,8 @@ isSpell: false
 isCantrip: false
 author: Lei Zhen
 location: Phudara / Isle of Whispers
+icon: wingfoot
+passive: {"speedDelta":10}
 ```
 
 Your movement speed increases by 10 feet. Additionally, you can take the Dash action as a bonus action.
@@ -850,6 +962,8 @@ damage: 1d12
 damageType: piercing
 range: 5
 condition: Poisoned 10
+icon: fangs
+traits: ["melee","weapon","magical"]
 ```
 
 When you take the Attack action, you can replace one of your attacks with a bite attack, imbuing it with a potent venom. Make a melee weapon attack against a creature within your reach. On a hit, the target takes 1d12 piercing damage and must succeed on a Constitution saving throw against your essence ability save DC or become poisoned for 1 minute. The bite attack is considered magical for the purposes of overcoming resistance and immunity to nonmagical attacks.

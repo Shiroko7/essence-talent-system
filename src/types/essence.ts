@@ -141,6 +141,8 @@ export interface AbilityTable {
   turnStartDamage?: string;
   play?: {
     confirmArea?: boolean; protectSave?: string; mobileSave?: boolean; summonGroup?: boolean;
+    breakFocus?: boolean; clear?: string[]; costPerTarget?: boolean; repeatCheck?: string; repeatDc?: string;
+    shareVitals?: boolean; bringSelf?: boolean;
     linkedAction?: 'senses' | 'share';
     link?: { limit: string; reach: number; upgrades: { learned: string; rounds: number; reach: number; grant: string }[] };
     phases?: { name: string; icon: string; detail: string }[];
@@ -153,12 +155,12 @@ export interface AbilityTable {
   zoneTrigger?: 'later' | 'again' | 'detonate';
   focusRounds?: number;
   afterHit?: { trait: string; adjacent?: boolean };
-  options?: { name: string; modifiers: TableModifiers }[];
+  options?: { name: string; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
   attacks?: number;
   upgrades?: { learned: string; radius?: number; rangeFactor?: number; bonusDice?: string }[];
   sustain?: true;
   sustainStatus?: { uses?: number; rounds: number; activation: string; light?: [number, number] };
-  weaponCast?: { trait: string; reach: number; reachTrait?: string; excludeTrait?: string };
+  weaponCast?: { trait: string; reach: number; reachTrait?: string; excludeTrait?: string; castingStat?: string; replaceStats?: string[]; attackRoll?: string };
   movementTrail?: true;
   areaColor?: string;
   slotDice?: string;
@@ -187,6 +189,8 @@ export interface TableModifiers {
   absent?: boolean;
   appearance?: string;
   sizeFactor?: number;
+  blockConditions?: string[];
+  startDamage?: { dice: string; damageType: string };
   endDamage?: { dice: string; damageType: string; perRank?: boolean };
   repeatSave?: 'start' | 'end';
   repeatDisadvantage?: boolean;

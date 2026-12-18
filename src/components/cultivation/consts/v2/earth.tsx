@@ -10,6 +10,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"stone-tablet","passive":{"statDelta":{"historyProf":1}}},
   },
   {
     id: "earth_initiate_miners_touch",
@@ -22,6 +23,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"mining","shell":true},
   },
   {
     id: "earth_initiate_rock_whisperer",
@@ -34,6 +36,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"golem-head","shell":true},
   },
   {
     id: "earth_initiate_earth_sense",
@@ -46,6 +49,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"radar-sweep","shell":true},
   },
   {
     id: "earth_initiate_pebble_barrage",
@@ -59,7 +63,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"use":"save","save":"dexSave","damage":"4d4","damageType":"bludgeoning","onSave":"none","range":30,"condition":{"name":"Prone"}},
+    table: {"icon":"falling-rocks","use":"save","save":"dexSave","damage":"4d4","damageType":"bludgeoning","onSave":"none","range":30,"condition":{"name":"Prone"}},
   },
   {
     id: "earth_adept_earthen_resilience",
@@ -72,6 +76,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"muscle-up","passive":{"statDelta":{"conSaveProf":1}}},
   },
   {
     id: "earth_adept_terramancer",
@@ -84,6 +89,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"stone-pile","shell":true},
   },
   {
     id: "earth_adept_stone_camouflage",
@@ -96,6 +102,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"stone-wall","shell":true},
   },
   {
     id: "earth_adept_earthen_grasp",
@@ -109,7 +116,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
-    table: {"use":"effect","range":30,"condition":{"name":"Restrained","rounds":10},"note":"It makes a Strength save at the end of each of its turns, ending it on a success."},
+    table: {"icon":"grasping-claws","use":"effect","range":30,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"repeatSave":"end"}},"note":"It makes a Strength save at the end of each of its turns, ending it on a success.","play":{"repeatCheck":"strSave","repeatDc":"@spellDc"}},
   },
   {
     id: "earth_adept_stone_armor",
@@ -123,7 +130,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
-    table: {"use":"effect","self":true,"condition":{"name":"Stone Armor","rounds":10},"note":"Resistance to bludgeoning, piercing and slashing."},
+    table: {"icon":"shield-reflect","use":"effect","self":true,"condition":{"name":"Stone Armor","rounds":10,"modifiers":{"resistDamage":["bludgeoning","piercing","slashing"]}},"note":"Resistance to bludgeoning, piercing and slashing.","toggleCondition":true},
   },
   {
     id: "earth_adept_sandstorm",
@@ -137,7 +144,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"sandstorm","use":"save","save":"conSave","damage":"3d6","damageType":"slashing","onSave":"half","area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Blinded","rounds":1}},
+    table: {"icon":"sandstorm","use":"save","save":"conSave","damage":"3d6","damageType":"slashing","onSave":"half","area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Blinded","rounds":1,"modifiers":{"incomingAdvantage":"*"},"endsOn":"targetEnd"},"note":"Difficult terrain. Creatures starting their turn inside take 1d6 slashing.","turnStartDamage":"1d6","play":{"confirmArea":true}},
   },
   {
     id: "earth_essence_immovable_mountain",
@@ -151,7 +158,7 @@ export const earthAbilities = [
     author: "Shadow Sect",
     location: "Sirius",
     activation: "action",
-    table: {"use":"effect","self":true,"condition":{"name":"Immovable Mountain","rounds":10}},
+    table: {"icon":"mountaintop","use":"effect","self":true,"condition":{"name":"Immovable Mountain","rounds":10,"modifiers":{"blockConditions":["Prone","Grappled","Restrained","Paralyzed","Stunned"]}},"toggleCondition":true},
   },
   {
     id: "earth_master_essence_moves_mountains",
@@ -164,6 +171,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Shadow Sect",
     location: "Sirius",
+    table: {"icon":"mountain-climbing","shell":true},
   },
   {
     id: "earth_active_earthen_ward",
@@ -177,7 +185,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
-    table: {"use":"effect","damage":"1d10 + @conMod","tempHp":true,"self":true},
+    table: {"icon":"stone-sphere","use":"effect","damage":"1d10 + @conMod","tempHp":true,"self":true},
   },
   {
     id: "metal_adept_gemsight",
@@ -190,6 +198,7 @@ export const earthAbilities = [
     isCantrip: false,
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
+    table: {"icon":"gem-pendant","shell":true},
   }
 ];
 
@@ -204,7 +213,7 @@ export const earthCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "bonus action",
-    table: {"use":"attack","toHit":"1d20 + @spellAttack","damage":"1d6 + @castMod","damageType":"bludgeoning","range":60},
+    table: {"icon":"stone-crafting","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d6 + @castMod","damageType":"bludgeoning","range":60,"sustain":true,"sustainStatus":{"uses":3,"rounds":10,"activation":"action"},"traits":["spell"]},
   },
   {
     id: "earth_cantrip_mold_earth",
@@ -216,6 +225,7 @@ export const earthCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "action",
+    table: {"icon":"dig-hole","use":"effect","range":30,"area":{"shape":"cube","size":5},"note":"Shape loose earth. Mark difficult terrain by leaving this area on the map."},
   }
 ];
 
@@ -230,6 +240,8 @@ export const earthSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"dice":"1d6"},
+    table: {"icon":"earth-crack","use":"save","save":"dexSave","damage":"1d6","damageType":"bludgeoning","onSave":"none","area":{"shape":"circle","size":10},"condition":{"name":"Prone"},"transientArea":true,"play":{"confirmArea":true}},
   },
   {
     id: "earth_3rd_level_erupting_earth",
@@ -241,6 +253,8 @@ export const earthSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    upcast: {"dice":"1d12"},
+    table: {"icon":"volcano","use":"save","save":"dexSave","damage":"3d12","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"cube","size":20},"note":"The rubble is difficult terrain."},
   },
   {
     id: "earth_4th_level_stone_shape",
@@ -252,6 +266,7 @@ export const earthSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
+    table: {"icon":"stone-block","use":"effect","range":5,"area":{"shape":"cube","size":5},"note":"Reshape the stone in this cube by hand."},
   },
   {
     id: "earth_4th_level_stoneskin",
@@ -264,6 +279,7 @@ export const earthSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
+    table: {"icon":"stone-block","use":"effect","range":5,"condition":{"name":"Stoneskin","rounds":600,"modifiers":{"resistDamage":["bludgeoning","piercing","slashing"]}}},
   },
   {
     id: "earth_5th_level_wall_of_stone",
@@ -276,6 +292,7 @@ export const earthSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
+    table: {"icon":"stone-wall","use":"effect","range":120,"area":{"shape":"cube","size":10},"duration":100,"note":"Arrange ten panels by hand. Keep the wall if concentration lasts ten minutes.","includeSelf":true,"layouts":[{"label":"Stone panels","kind":"wall","size":100,"step":10,"width":1,"height":10}]},
   },
   {
     id: "earth_6th_level_move_earth",
@@ -288,6 +305,7 @@ export const earthSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
+    table: {"icon":"earth-crack","use":"effect","range":120,"area":{"shape":"cube","size":40},"duration":1200},
   },
   {
     id: "v2_earth_living_burial",
@@ -301,6 +319,7 @@ export const earthSpells = [
     author: "The Elements and Beyond",
     activation: "action",
     concentration: true,
+    table: {"icon":"tombstone","use":"save","save":"strSave","damage":"7d8","damageType":"bludgeoning","onSave":"half","range":30,"condition":{"name":"Buried","rounds":10,"modifiers":{"speedCap":0,"startDamage":{"dice":"4d8","damageType":"bludgeoning"}}},"note":"Remove Buried when the creature digs free."},
   },
   {
     id: "earth_8th_level_earthquake",
@@ -313,6 +332,7 @@ export const earthSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
+    table: {"icon":"earth-crack","use":"save","save":"dexSave","range":500,"area":{"shape":"circle","size":100},"duration":10,"condition":{"name":"Prone"},"note":"Check concentration, fissures and structures separately.","zoneTrigger":"again"},
   },
   {
     id: "earth_1st_level_tremor",
@@ -326,6 +346,7 @@ export const earthSpells = [
     author: "Grim Hollow Player's Guide",
     activation: "action",
     concentration: true,
+    table: {"icon":"quake-stomp","use":"save","save":"dexSave","damage":"1d6","damageType":"bludgeoning","onSave":"none","area":{"shape":"circle","size":15},"duration":10,"condition":{"name":"Prone"},"note":"Difficult terrain.","play":{"confirmArea":true}},
   },
   {
     id: "earth_2nd_level_earthbind",
@@ -339,6 +360,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
+    table: {"icon":"winged-scepter","use":"save","save":"strSave","range":300,"condition":{"name":"Earthbound","rounds":10},"note":"Set flight to zero and lower the target safely."},
   },
   {
     id: "earth_2nd_level_maximilians_earthen_grasp",
@@ -352,6 +374,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
+    table: {"icon":"grasping-claws","use":"save","save":"strSave","damage":"2d6","damageType":"bludgeoning","onSave":"none","range":30,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"note":"Crush again for 2d6 on a failed Strength save."},
   },
   {
     id: "earth_3rd_level_meld_into_stone",
@@ -365,6 +388,7 @@ export const earthSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     ritual: true,
+    table: {"icon":"mountain-cave","use":"effect","self":true,"condition":{"name":"Meld into Stone","rounds":4800},"toggleCondition":true},
   },
   {
     id: "earth_3rd_level_wall_of_sand",
@@ -378,6 +402,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
+    table: {"icon":"sandstorm","use":"effect","range":90,"area":{"shape":"cube","size":10},"duration":10,"note":"Sight is blocked. Slow movement through the sand.","includeSelf":true,"layouts":[{"label":"Sand wall","kind":"wall","size":30,"width":10,"height":10}]},
   },
   {
     id: "wood_5th_level_conjure_elemental",
@@ -390,7 +415,9 @@ export const earthSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
+    upcast: {"dice":"1d8"},
     concentration: true,
+    table: {"icon":"rock-golem","use":"save","save":"dexSave","damage":"8d8","damageType":"bludgeoning","onSave":"half","range":60,"area":{"shape":"circle","size":5},"duration":100,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"note":"Earth spirit. Trigger on entry or turn start.","zoneTrigger":"later"},
   },
   {
     id: "earth_5th_level_transmute_rock",
@@ -403,6 +430,7 @@ export const earthSpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     activation: "action",
+    table: {"icon":"stone-pile","use":"save","save":"dexSave","range":120,"area":{"shape":"cube","size":40},"condition":{"name":"Restrained","modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"options":[{"name":"Mud to rock","save":"dexSave"},{"name":"Rock to mud","save":"strSave"}]},
   },
   {
     id: "earth_6th_level_bones_of_the_earth",
@@ -415,6 +443,7 @@ export const earthSpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     activation: "action",
+    table: {"icon":"stone-tower","use":"save","save":"dexSave","damage":"6d6","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"cube","size":5},"note":"Only apply crushing damage where a ceiling obstructs the lift.","transientArea":true,"includeSelf":true,"layouts":[{"label":"Pillars","kind":"cubes","size":5,"count":6}]},
   },
   {
     id: "earth_6th_level_earth_worm",
@@ -428,6 +457,7 @@ export const earthSpells = [
     author: "Grim Hollow Player's Guide",
     activation: "action",
     concentration: true,
+    table: {"icon":"sand-snake","use":"attack","toHit":"1d20 + @spellAttack","damage":"3d8 + @castMod","damageType":"piercing","range":60,"note":"Bite as a bonus action. Handle swallowing separately.","focusRounds":10,"sustain":true},
   },
   {
     id: "earth_6th_level_flesh_to_stone",
@@ -441,6 +471,7 @@ export const earthSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
+    table: {"icon":"stone-block","use":"save","save":"conSave","range":60,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"note":"Track further saves. After three failures the creature becomes stone."},
   },
   {
     id: "earth_6th_level_investiture_of_stone",
@@ -454,6 +485,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
+    table: {"icon":"rock-golem","use":"effect","self":true,"condition":{"name":"Investiture of Stone","rounds":100},"note":"Resist nonmagical weapons. Resolve the earth-crack and movement through stone by hand."},
   },
   {
     id: "v2_earth_mighty_fortress",
@@ -465,6 +497,7 @@ export const earthSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (XGE)",
+    table: {"icon":"castle","use":"effect","range":5280,"area":{"shape":"cube","size":120},"note":"Mark the footprint. Place towers and servants separately."},
   },
   {
     id: "v2_earth_invulnerability",
@@ -478,6 +511,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
+    table: {"icon":"shield-reflect","use":"effect","self":true,"condition":{"name":"Invulnerability","rounds":100,"modifiers":{"immuneDamage":["*"]}}},
   },
   {
     id: "v2_earth_rocks_fall",
@@ -490,6 +524,7 @@ export const earthSpells = [
     isCantrip: false,
     author: "Valda's Spire of Secrets: Player Pack 2",
     activation: "action",
+    table: {"icon":"falling-rocks","use":"save","save":"dexSave","damage":"10d8","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"circle","size":60},"condition":{"name":"Buried","modifiers":{"speedCap":0}}},
   },
   {
     id: "v2_earth_jotun_form",
@@ -503,6 +538,7 @@ export const earthSpells = [
     author: "Kobold Press Northlands Worldbook",
     activation: "action",
     concentration: true,
+    table: {"icon":"giant","use":"effect","self":true,"condition":{"name":"Jotun Form"},"note":"Choose the giant and apply its sheet and temporary hit points."},
   },
   {
     id: "v2_earth_upheaval",
@@ -515,6 +551,7 @@ export const earthSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
+    table: {"icon":"volcano","use":"save","save":"dexSave","damage":"1d12 + 3d8","damageType":"bludgeoning and fire","onSave":"half","range":90,"area":{"shape":"circle","size":20},"duration":1,"note":"On failure lift 10 feet and apply falling damage separately."},
   }
 ];
 
