@@ -16,13 +16,13 @@ test('every Water entry has a stable catalog ID and one of the expected table ro
   const source = importCultivationData('v2')
   const ids = [...source.abilities.water, ...source.cantrips.water, ...source.spells.water].map(item => item.id)
   expect(water.map(item => item.id)).toEqual(ids)
-  expect(water.filter(item => item.action)).toHaveLength(37)
+  expect(water.filter(item => item.action)).toHaveLength(39)
   expect(water.filter(item => item.passive)).toEqual([expect.objectContaining({
     id: 'water_adept_aqua_agility', passive: { swimAsWalk: true },
   })])
   expect(water.filter(item => !item.action && !item.passive)).toEqual(water.filter(item => item.shell))
   expect(water.filter(item => item.shell).map(item => item.name)).toEqual([
-    'Shape Water', 'Create or Destroy Water', 'Wall of Water', 'Bubble Lift',
+    'Create or Destroy Water', 'Bubble Lift',
     'Ice Soldiers', 'Triumph of Ice', 'Great Wave', 'Grand Flood', 'Ice Mountain',
   ])
 })
@@ -62,11 +62,45 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
   expect(entry('Flame Blade')).toMatchObject({ sustain: true, concentration: { rounds: 100 }, action: { amount: '3d6 + @castMod' } })
   expect(entry('Flame Blade').text).toContain('spellcasting ability modifier')
   expect(entry('Scorched Ground').action).toMatchObject({ turnStartDamage: '4d6 + @castMod', duration: 10 })
-  expect(entry('Blazing Trail')).toMatchObject({ zoneTrigger: 'later', action: { amount: '@groupMax' } })
+  expect(entry('Blazing Trail')).toMatchObject({ movementTrail: true, zoneTrigger: 'later', action: { amount: '@groupMax', area:{ shape:'circle', size:5 } } })
+  expect(entry('Green-Flame Blade')).toMatchObject({ weaponCast:{ trait:'weapon',reach:5,excludeTrait:'ranged' } })
+  expect(entry('Green-Flame Blade').afterHit).toBeUndefined()
+  expect(entry('Produce Flame')).toMatchObject({ sustain:true, sustainStatus:{ rounds:100, activation:'action', light:[20,40] } })
+  expect(entry('Produce Flame').concentration).toBeUndefined()
+  expect(entry('Continual Flame')).toMatchObject({kind:'spell',payment:{minimum:2}})
+  expect(entry('Continual Flame').payment).not.toHaveProperty('levels')
   expect(entry('Burning Fury').passive).toMatchObject({ onDamage: { type: 'fire', attackAdvantage: '*' } })
   expect((entry('Scorching Ray').payment as { levels: unknown[] }).levels[2]).toMatchObject({ attacks: 5 })
   expect(entry('Fire Shield').options).toHaveLength(2)
+  expect(fire.filter(a=>a.action?.area).every(a => (a.areaColor ?? (a.art as { color:string }).color) === catalog.iconPalette.fire)).toBeTrue()
   expect(entry('Spellfire Storm').art).toMatchObject({ color: catalog.iconPalette.radiant })
+})
+
+test('ranged layouts use real dimensions and apply the same cast to every affected creature', () => {
+  const byName = (name: string) => catalog.abilities.find(entry => entry.name === name)!
+  const layouts = catalog.abilities.filter(entry => entry.action?.layouts)
+  expect(layouts).toHaveLength(6)
+  for (const entry of layouts) {
+    expect(entry.action).not.toHaveProperty('chooseTargets')
+    expect(entry.action).toMatchObject({ includeSelf: true })
+  }
+  expect(byName('Wall of Fire')).toMatchObject({ concentration: { rounds: 10 }, zoneTrigger: 'again',
+    action: { range: 120, duration: 10, onSave: 'half', layouts: [
+      { kind: 'wall', size: 60, width: 1, height: 20, side: 10 },
+      { kind: 'ring', size: 10, width: 1, height: 20, side: 10 },
+    ] } })
+  expect(byName('Wall of Water')).toMatchObject({ concentration: { rounds: 100 },
+    action: { range: 60, duration: 100, layouts: [
+      { kind: 'wall', size: 30, width: 1, height: 10 }, { kind: 'ring', size: 10, width: 1, height: 20 },
+    ] } })
+  expect(byName('Wall of Ice')).toMatchObject({ concentration: { rounds: 100 },
+    action: { range: 120, duration: 100, layouts: [
+      ...[[100, 10], [50, 20], [30, 30], [20, 40], [20, 50], [10, 100]].map(([size, height]) => ({ kind: 'wall', width: 1, size, height, step: 10 })),
+      { kind: 'dome', size: 10, width: 1 }, { kind: 'sphere', size: 10, width: 1 },
+    ] } })
+  expect(byName('Shape Water').action).toMatchObject({ range: 30, duration: 600, layouts: [{ kind: 'cube', size: 5 }] })
+  expect(byName('Fire Storm').action).toMatchObject({ transientArea: true, range: 150, layouts: [{ kind: 'cubes', size: 10, count: 10 }] })
+  expect(byName('Meteor Swarm').action).toMatchObject({ transientArea: true, range: 5280, layouts: [{ kind: 'bursts', size: 40, count: 4 }] })
 })
 
 test('activations publish statuses, instantaneous targeting and concentration rules separately', () => {
@@ -179,6 +213,10 @@ test('invalid nested fields fail generation', () => {
   for (const invalid of [
     { passive: { swimAsWalk: 'yes' } }, { traits: 'weapon' }, { condition: { modifiers: { speedCap: -1 } } },
     { self: true, resource: { label: 'Uses', stats: ['foo', 'foo'] } }, { summon: { op: 'create', key: 'copy' } },
+    { layouts: [] },
+    { area: { shape: 'cube' }, range: 60, layouts: [{ label: 'Wall', kind: 'wall', size: 30, height: 10, width: 1, step: 8 }] },
+    { area: { shape: 'cube' }, range: 60, layouts: [{ label: 'Ring', kind: 'ring', size: 10, height: 10, width: 1, side: 5 }] },
+    { area: { shape: 'cube' }, range: 60, layouts: [{ label: 'Targets', kind: 'bursts', size: 40, count: 4 }] },
     { durationFormula: '@groupMax' }, { area: {}, chooseTargets: 101 }, { tempHpRounds: 600 },
     { use: 'attack', damage: '1d6', distanceAmounts: [{ range: 20, amount: '2d6' }, { range: 10, amount: '3d6' }] },
   ]) expect(() => validateExtensions(invalid, fail)).toThrow()

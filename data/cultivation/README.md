@@ -122,6 +122,24 @@ See the [Fire test guide and source differences](../../docs/fire-table.md). Auth
 - `zoneTrigger: later` defers a timed area's first save until the player chooses occupants. Use `again` to save at placement too, or `detonate` to resolve once on demand. `turnStartDamage` is an automatic damage roll at turn entry. `@groupMax` reads the path maximum.
 - `attackAdvantage` and `nextAttackDisadvantage` accept a trait or `*`. Use `acBonus` for an additive bonus. A passive can specify `onDamage` with a type, condition name, duration and attack advantage.
 
+### Placed areas
+
+A ranged save or effect can offer up to 16 named `layouts` in `action.layouts`. Supply a basic `area` of type cube or sphere as a fallback. The caster chooses a layout and places it within `range`. Measurements use feet.
+
+```yaml
+use: effect
+range: 60
+area: cube 5
+duration: 100
+layouts:
+  - { label: Straight wall, kind: wall, size: 30, width: 1, height: 10, color: "#24bce7" }
+  - { label: Ring, kind: ring, size: 10, width: 1, height: 20, color: "#24bce7" }
+```
+
+- For a `wall`, `size` is maximum length. Add `step` for fixed panel lengths. For a `ring`, `dome` or `sphere` it is maximum radius. Use `width` for thickness and `height` for wall or ring height.
+- A timed wall or ring with `zoneTrigger: again` can define `side` as the distance a damaging side reaches. The initial save applies on the wall itself. Later damage on that side uses the same amount without another save.
+- For a `cube`, `size` is the edge length. Use `cubes` for a connected group or `bursts` for several spheres, each of radius `size`. Set `count` and `transientArea: true` for these multi-part layouts.
+
 ### Icon colours and shapes
 
 The tabletop uses the same palette for every path. In `scripts/catalog.ts`, `iconPalette` maps the first listed damage type to a colour. Keep the main hit first for mixed damage. The secondary hit does not add another colour. Healing is green, protection gold, movement teal, control violet, summons pink and utility silver. If a non-damaging ability needs an explicit category, add `iconRole: protection` or another role (`healing`, `movement`, `control`, `summon`, `utility`). This field has no rules effect.

@@ -72,6 +72,7 @@ function actionOf(ability: Ability) {
   if (table.damageType) out.damageType = table.damageType
   if (table.range) out.range = table.range
   if (table.area) out.area = table.area
+  if (table.layouts) out.layouts = table.layouts
   if (table.duration) out.duration = table.duration
   for (const key of ['traits', 'durationFormula', 'turnStartDamage', 'turnStartHeal', 'followsUser', 'toggleCondition', 'transientArea', 'alliesOnly', 'includeSelf', 'chooseTargets',
     'teleport', 'resource', 'negateHit', 'tempHpRounds', 'distanceAmounts', 'summon'] as const) {
@@ -156,7 +157,7 @@ export function buildCatalog(site: string) {
         out.payment = { label: 'Spell slot', stats: Array.from({ length: 9 }, (_, i) => 'slots' + (i + 1)), minimum: 1,
           levels: Array.from({ length: 9 }, (_, i) => ({ detail: (i + 1) + sides, ...(i && { bonusDice: i + sides }) })) }
       }
-      for (const key of ['afterHit', 'options', 'sustain', 'scaling', 'zoneTrigger'] as const) {
+      for (const key of ['afterHit', 'weaponCast', 'options', 'sustain', 'sustainStatus', 'movementTrail', 'areaColor', 'scaling', 'zoneTrigger'] as const) {
         if (ability.table?.[key]) out[key] = ability.table[key]
       }
       if (ability.series) out.series = ability.series

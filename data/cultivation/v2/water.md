@@ -468,10 +468,17 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
-shell: true
+use: effect
+range: 30
+area: cube 5
+layouts:
+  - { label: Water cube, kind: cube, size: 5, color: "#24bce7" }
+includeSelf: true
+duration: 600
+note: The cube marks the affected water. Remove it after instantaneous movement or when dismissing the effect. Track the two-effect limit by hand.
 ```
 
-You move, shape, color or freeze water in a 5-foot cube within 30 feet.
+Choose visible water within 30 feet that fits in a 5-foot cube. Move it up to 5 feet or redirect its flow instantly without dealing damage. Alternatively, animate it into simple shapes, change its color or opacity uniformly, or freeze it if no creatures are in it. These changes last 1 hour. You can maintain up to two lasting effects at once and dismiss one as an action.
 
 Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#shape%20water_xge).
 
@@ -633,10 +640,18 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
-shell: true
+use: effect
+range: 60
+area: cube 5
+layouts:
+  - { label: Straight wall, kind: wall, size: 30, height: 10, width: 1, color: "#24bce7" }
+  - { label: Ring, kind: ring, size: 10, height: 20, width: 1, color: "#24bce7" }
+includeSelf: true
+duration: 100
+note: Apply terrain, ranged attack and fire adjustments by hand. Track frozen sections and breaches separately.
 ```
 
-A wall of water up to 30 feet long within 60 feet blocks fire, hinders ranged attacks and is difficult terrain to cross.
+Choose visible ground within 60 feet. Raise a wall up to 30 feet long and 10 feet high, or a ring up to 20 feet in diameter and 20 feet high. Both are 1 foot thick and last up to 10 minutes with concentration. The water is difficult terrain. Ranged weapon attacks entering it have disadvantage, and fire effects passing through it deal half damage. Cold spells freeze the sections they cross, at least one 5-foot square. Each frozen square has AC 5 and 15 HP. Destroying one leaves a gap.
 
 Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#wall%20of%20water_xge).
 
@@ -1041,13 +1056,25 @@ save: dexSave
 damage: 10d6
 damageType: cold
 onSave: half
-transientArea: true
-area: sphere 120
-chooseTargets: 100
-note: The circle is your reach. Choose only creatures where the wall appears. Draw the wall or dome and track freezing air.
+range: 120
+area: cube 5
+layouts:
+  - { label: Wall up to 100 × 10 ft, kind: wall, size: 100, height: 10, width: 1, step: 10, color: "#5ecbff" }
+  - { label: Wall up to 50 × 20 ft, kind: wall, size: 50, height: 20, width: 1, step: 10, color: "#5ecbff" }
+  - { label: Wall up to 30 × 30 ft, kind: wall, size: 30, height: 30, width: 1, step: 10, color: "#5ecbff" }
+  - { label: Wall up to 20 × 40 ft, kind: wall, size: 20, height: 40, width: 1, step: 10, color: "#5ecbff" }
+  - { label: Wall up to 20 × 50 ft, kind: wall, size: 20, height: 50, width: 1, step: 10, color: "#5ecbff" }
+  - { label: Wall up to 10 × 100 ft, kind: wall, size: 10, height: 100, width: 1, step: 10, color: "#5ecbff" }
+  - { label: Dome, kind: dome, size: 10, width: 1, color: "#5ecbff" }
+  - { label: Globe, kind: sphere, size: 10, width: 1, color: "#5ecbff" }
+includeSelf: true
+duration: 100
+note: For a flat wall, pick a height and extend in 10-foot panels. Push creatures to one side and track breaches and freezing air by hand.
 ```
 
-A wall or dome of ice rises within 120 feet. Creatures it appears on take 10d6 cold damage on a failed Dexterity save, and breaking through leaves freezing air.
+On a solid surface within 120 feet, create a dome or globe of up to 10 feet in radius, or a flat wall of ten adjoining 10-foot-square panels. The ice is 1 foot thick and lasts up to 10 minutes with concentration. Push creatures cut by the wall to a side you choose. They take 10d6 cold damage on a failed Dexterity save, half on success.
+
+Each 10-foot section has AC 12 and 30 HP, immunity to cold, poison and psychic damage, and vulnerability to fire. A destroyed section leaves freezing air. Crossing it for the first time on a turn deals 5d6 cold damage on a failed Constitution save, half on success. Each slot level above 6th adds 2d6 to the wall damage and 1d6 to the air damage.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#wall%20of%20ice_xphb).
 

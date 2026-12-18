@@ -68,7 +68,31 @@ function validateSummon(table, fail) {
   }
 }
 
+function validateLayouts(table, fail) {
+  if (!['circle', 'cube'].includes(table.area?.shape) || !table.range || !list(table.layouts, 16))
+    fail('layouts need a ranged circle or cube area and one to sixteen choices.');
+  const dimension = value => Number.isFinite(value) && value > 0 && value <= 1000;
+  const labels = new Set();
+  for (const layout of table.layouts) {
+    if (!text(layout?.label, 50) || labels.has(layout.label)) fail('each layout needs a distinct label.');
+    labels.add(layout.label);
+    const { kind, size, width, height, step, side, color } = layout;
+    if (!['wall', 'ring', 'dome', 'sphere', 'cube', 'cubes', 'bursts'].includes(kind) || !dimension(size)) fail('check layout kind and size.');
+    if ([width, height, step, side].some(value => value !== undefined && !dimension(value))) fail('layout dimensions must be positive and at most 1000 feet.');
+    if (color !== undefined && !/^#[0-9a-f]{6}$/i.test(color)) fail('layout color must be #rrggbb.');
+    const wall = kind === 'wall' || kind === 'ring';
+    if (wall && (!height || !width)) fail('walls and rings need thickness and height.');
+    if (['dome', 'sphere'].includes(kind) && !width) fail('a shell needs a thickness.');
+    if (step !== undefined && (kind !== 'wall' || !Number.isInteger(size / step))) fail('wall length must be a multiple of its panel size.');
+    if (side !== undefined && (!wall || table.zoneTrigger !== 'again')) fail('a damaging side needs a wall or ring with a repeat trigger.');
+    if (kind === 'cubes' || kind === 'bursts') {
+      if (!count(layout.count, 20) || !table.transientArea) fail('multiple shapes need a count and an instantaneous area.');
+    } else if (layout.count !== undefined) fail('only cubes and bursts need a count.');
+  }
+}
+
 export function validateExtensions(table, fail) {
+  if (table.layouts !== undefined) validateLayouts(table, fail);
   const { condition, resource, distanceAmounts, durationFormula } = table;
   if (table.zoneTrigger && (!['later', 'again', 'detonate'].includes(table.zoneTrigger) || !table.area || !table.duration || table.use !== 'save')) fail('zoneTrigger requires a timed area save.');
   if (table.focusRounds !== undefined && !count(table.focusRounds, 14400)) fail('check concentration duration.');
@@ -81,6 +105,20 @@ export function validateExtensions(table, fail) {
       if (!text(option.name, 36)) fail('name each option.');
       validateModifiers(option.modifiers, fail);
     }
+  }
+  if (table.areaColor !== undefined && (!table.area || !/^#[0-9a-f]{6}$/i.test(table.areaColor))) fail('areaColor needs an area and a hex colour.');
+  if (table.movementTrail !== undefined && (table.movementTrail !== true || table.area?.shape !== 'circle' ||
+    table.range || table.zoneTrigger !== 'later')) fail('movementTrail needs a delayed zone with a radius on its user.');
+  if (table.weaponCast) {
+    const { trait, reach, reachTrait, excludeTrait } = table.weaponCast;
+    if (table.use !== 'effect' || table.afterHit || !table.range || table.area || !text(trait, 40) || !count(reach, 1000)
+      || [reachTrait, excludeTrait].some(t => t !== undefined && !text(t,40))) fail('check weaponCast attack and reach.');
+  }
+  if (table.sustainStatus) {
+    const { rounds, activation, light } = table.sustainStatus;
+    if (!table.sustain || !count(rounds,14400) || !text(activation,40) ||
+      (light && (!Array.isArray(light) || light.length !== 2 || !light.every(n => count(n,1000)) || light[0] > light[1])))
+      fail('check sustainStatus timing, duration and light radii.');
   }
   if (table.sustain && table.use !== 'attack') fail('sustain requires an attack.');
   if (table.slotDice && (table.damage !== table.slotDice || !/^1d(?:4|6|8|10|12|20)$/.test(table.slotDice))) fail('slotDice needs one matching damage die.');

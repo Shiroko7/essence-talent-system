@@ -171,11 +171,12 @@ icon: fire-tail
 use: save
 save: dexSave
 damageType: fire
-area: line 60x10
+area: sphere 5
+movementTrail: true
 duration: 10
 damage: @groupMax
 zoneTrigger: later
-note: After Dash, aim the trail along your movement. Select this again to apply an entry or end-of-turn save. The template is a straight 60-foot line. Adjust the actual route by hand.
+note: Activate when you Dash. Move to leave fire until your turn ends. Select this again to resolve saves on entry or at turn end. Delete the trail to end it early.
 ```
 
 When you take the Dash action, you can leave a trail of fire in your wake. For the duration of your movement, any creature that enters or ends its turn within the 10-foot-wide line of fire you create takes fire damage equal to your total fire essences. The creature must make a Dexterity saving throw, taking half damage on a success. This trail lasts for 1 minute or until you choose to end it.
@@ -323,12 +324,14 @@ use: effect
 damageType: fire
 damage: @castMod
 range: 5
-afterHit: {"trait":"weapon","adjacent":true}
+weaponCast: {"trait":"weapon","reach":5,"reachTrait":"melee","excludeTrait":"ranged"}
 scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
-note: Use after a melee weapon hit. Resolve the initial hit’s extra fire dice by hand from level 5.
+note: Choose a melee weapon and attack. On a hit, optionally target a different creature within 5 feet of the first.
 ```
 
-You make a melee weapon attack. On a hit, green fire leaps to a second creature within 5 feet for fire damage equal to your spellcasting modifier.
+Attack a creature within 5 feet using the melee weapon you cast with (worth at least 1 sp). On a hit it suffers the weapon’s normal effects. You may also send green fire to a different creature you can see within 5 feet of the first for fire damage equal to your spellcasting ability modifier.
+
+At level 5 the hit also deals 1d8 fire damage, and the leap deals 1d8 plus the modifier. Both fire amounts gain another 1d8 at levels 11 and 17.
 
 Source reference: [D&D 5e (TCE) on 5e.tools](https://5e.tools/spells.html#green-flame%20blade_tce).
 
@@ -352,11 +355,15 @@ traits: ["spell","explosion"]
 damage: 20d6
 range: 5280
 area: sphere 40
+layouts:
+  - { label: Four impacts, kind: bursts, size: 40, count: 4, color: "#ff7145" }
+includeSelf: true
 transientArea: true
-note: One impact here. Resolve the other three spheres and 20d6 bludgeoning manually. Count overlapping creatures once.
+onSave: half
+note: Place four different centers. Roll 20d6 bludgeoning separately using the same save. Count each creature only once.
 ```
 
-Four meteors strike points within 1 mile. Each hits a 40-foot-radius sphere for 20d6 fire and 20d6 bludgeoning damage on a failed Dexterity save, or half on a success.
+Choose four different points you can see within 1 mile. Each meteor strikes a 40-foot-radius sphere for 20d6 fire and 20d6 bludgeoning damage on a failed Dexterity save, or half on a success. Overlapping spheres affect a creature only once.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#meteor%20swarm_xphb).
 
@@ -491,16 +498,20 @@ save: dexSave
 damageType: fire
 traits: ["spell"]
 damage: 5d8
-area: sphere 120
-chooseTargets: 100
+range: 120
+area: cube 5
+layouts:
+  - { label: Straight wall, kind: wall, size: 60, height: 20, width: 1, side: 10, color: "#ff7145" }
+  - { label: Ring, kind: ring, size: 10, height: 20, width: 1, side: 10, color: "#ff7145" }
 includeSelf: true
-transientArea: true
-focusRounds: 10
+duration: 10
+onSave: half
+zoneTrigger: again
 upcast: {"dice":"1d8"}
-note: Choose only creatures touched by the wall in the reach circle. Draw the wall or ring and handle later crossings and the hot side manually.
+note: Choose the hot side when placing the wall. Trigger damage from the same button on a qualifying entry or turn end. Check line of sight by hand.
 ```
 
-A wall of fire up to 60 feet long rises within 120 feet. When it appears, creatures in the wall make a Dexterity save against 5d8 fire damage, halved on success. Choose the hot side. Entering the wall for the first time on a turn or ending a turn inside it or within 10 feet on that side deals the damage without a save. Add 1d8 per slot level above 4th.
+On a solid surface within 120 feet, raise an opaque wall up to 60 feet long or a ring up to 20 feet in diameter. Both are 20 feet high and 1 foot thick. Concentrate for up to 1 minute. When it appears, creatures in the wall make a Dexterity save against 5d8 fire damage, halved on success. Choose the hot side. Entering the wall for the first time on a turn or ending a turn inside it or within 10 feet on that side deals the damage without a save. Add 1d8 per slot level above 4th.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#wall%20of%20fire_xphb).
 
@@ -550,14 +561,17 @@ save: dexSave
 damageType: fire
 traits: ["spell"]
 damage: 7d10
-area: sphere 150
+range: 150
+area: cube 10
+layouts:
+  - { label: Connected cubes, kind: cubes, size: 10, count: 10, color: "#ff7145" }
 includeSelf: true
-chooseTargets: 100
 transientArea: true
-note: Lay out up to ten connected 10-foot cubes manually. Choose affected creatures once within the reach circle.
+onSave: half
+note: Arrange up to ten 10-foot cubes. Each cube must touch at least one other cube.
 ```
 
-Up to ten 10-foot cubes of fire within 150 feet deal 7d10 fire damage on a failed Dexterity save, or half on a success.
+Arrange up to ten 10-foot cubes of fire within 150 feet, each contiguous with at least one other. Creatures in the area take 7d10 fire damage on a failed Dexterity save, or half on a success.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#fire%20storm_xphb).
 
@@ -615,10 +629,14 @@ traits: ["spell"]
 range: 60
 damage: 1d8
 scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
-note: This is the attack. Track the light in hand manually.
+sustain: true
+sustainStatus: {"rounds":100,"activation":"action","light":[20,40]}
+note: Use a bonus action to create the flame. While it lasts, click again to hurl it as a Magic action. Remove the status to dismiss it.
 ```
 
-A flame in your hand sheds light, and you can hurl it as a ranged spell attack within 60 feet for 1d8 fire damage.
+As a bonus action, create a harmless flame in your hand for 10 minutes. It sheds bright light for 20 feet and dim light for another 20. Casting again ends the earlier flame.
+
+While the flame lasts, use a Magic action to hurl fire at a creature or object within 60 feet. A ranged spell attack deals 1d8 fire damage on a hit. The damage increases to 2d8 at level 5, 3d8 at level 11 and 4d8 at level 17.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#produce%20flame_xphb).
 
@@ -667,7 +685,7 @@ icon: candle-flame
 shell: true
 ```
 
-A flame that gives no heat burns on an object you touch, shedding bright light, until dispelled.
+This 2nd-level spell consumes 50 gp of ruby dust to create a heatless flame on an object you touch. It sheds bright light for 20 feet and dim light for another 20 feet until dispelled. A higher slot does not change its brightness or duration.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#continual%20flame_xphb).
 
@@ -726,7 +744,7 @@ damage: 2d6
 upcast: {"attacks":3}
 ```
 
-Three rays of fire, each a ranged spell attack within 120 feet, deal 2d6 fire damage on a hit.
+Direct three rays at one or more targets within 120 feet. Make a separate ranged spell attack for each ray. Each hit deals 2d6 fire damage. Add one ray for each slot level above 2nd.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#scorching%20ray_xphb).
 
@@ -816,6 +834,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#f
 
 ```yaml
 id: fire_4th_level_spellfire_storm
+areaColor: "#ff7145"
 tier: 4th
 isActive: false
 isPassive: false
