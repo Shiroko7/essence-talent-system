@@ -141,6 +141,10 @@ export interface AbilityTable {
   turnStartDamage?: string;
   play?: {
     confirmArea?: boolean; protectSave?: string; mobileSave?: boolean; summonGroup?: boolean;
+    training?: boolean;
+    strike?: { trait: string; advantage?: boolean; rush?: number; chain?: string[]; cone?: boolean };
+    push?: { feet: number; choose?: boolean };
+    travel?: { fallDice?: string; follow?: { trait: string; damage: string; types?: string[]; name: string } };
     breakFocus?: boolean; clear?: string[]; costPerTarget?: boolean; repeatCheck?: string; repeatDc?: string;
     shareVitals?: boolean; bringSelf?: boolean;
     linkedAction?: 'senses' | 'share';
@@ -196,6 +200,8 @@ export interface TableModifiers {
   repeatDisadvantage?: boolean;
   advantageStats?: string[];
   disadvantageStats?: string[];
+  strikeBase?: { trait: string; die: number; addTrait: string };
+  nextStrike?: { trait: string; damage: string; types?: string[] };
   strikeBonus?: { trait: string; penalty?: string; hit?: number; damage?: string };
   incomingAdvantage?: string;
   incomingDisadvantage?: string;

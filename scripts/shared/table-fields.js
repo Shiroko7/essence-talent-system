@@ -25,6 +25,8 @@ function validateModifiers(data, fail) {
     repeatSave: value => ['start', 'end'].includes(value),
     repeatDisadvantage: value => value === true,
     advantageStats: words, disadvantageStats: words,
+    strikeBase: v => text(v?.trait,40) && [4,6,8,10,12,20].includes(v.die) && text(v.addTrait,40),
+    nextStrike: v => text(v?.trait,40) && /^[1-9]d(4|6|8|10|12|20)$/.test(v.damage),
     strikeBonus: data => (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
       && (data.damage === undefined || (typeof data.damage === 'string' && /^[1-9]\d?(?:d(?:4|6|8|10|12|20))?$/.test(data.damage))),
     attackAdvantage: value => text(value, 40),
@@ -117,9 +119,19 @@ export function validateExtensions(table, fail) {
     || (upgrade.bonusDice !== undefined && (!table.damage || !/^[1-9]d(4|6|8|10|12|20)$/.test(upgrade.bonusDice)))))) fail('check learned upgrades.');
   if (table.layouts !== undefined) validateLayouts(table, fail);
   const { condition, resource, distanceAmounts, durationFormula } = table;
+  const damageDice = value => /^[1-9]d(4|6|8|10|12|20)$/.test(value);
   const play = table.play;
   if (play !== undefined) {
     if (!play || typeof play !== 'object') fail('play must describe an action.');
+    if (play.training && (!table.self || !table.options?.every(o => Object.keys(o.modifiers?.statDelta ?? {}).length === 1))) fail('training needs a self effect with skill choices.');
+    if (play.strike && (!key(play.strike.trait) || (play.strike.cone ? table.use !== 'save' || table.area?.shape !== 'cone' : table.use !== 'attack') ||
+        (play.strike.chain && !play.strike.chain.every(k => key(k))) || (play.strike.rush && !count(play.strike.rush)))) fail('check weapon and sequence.');
+    if (play.push && (!count(play.push.feet) || table.use !== 'save')) fail('a push needs a save and distance.');
+    if (play.travel && (!table.transientArea || table.area?.shape !== 'line' || table.use !== 'save' ||
+        (play.travel.follow && (!key(play.travel.follow.trait) || !text(play.travel.follow.name,40) || !damageDice(play.travel.follow.damage) ||
+          (play.travel.follow.types && (!Array.isArray(play.travel.follow.types) || !play.travel.follow.types.length ||
+            play.travel.follow.types.length > 8 || !play.travel.follow.types.every(t => text(t,40)))))) ||
+        (play.travel.fallDice && !damageDice(play.travel.fallDice)))) fail('check the travel path and follow-up.');
     if (play.breakFocus && table.use !== 'save') fail('breaking concentration requires a save.');
     if (play.clear && (!words(play.clear) || table.use !== 'effect' || !condition)) fail('check conditions to remove.');
     if (play.repeatCheck && (!text(play.repeatDc) || !key(play.repeatCheck) || !condition?.modifiers?.repeatSave)) fail('check recurring save.');
@@ -151,7 +163,7 @@ export function validateExtensions(table, fail) {
     fail('turnStartDamage requires a timed area and a roll.');
   if (table.afterHit && (!text(table.afterHit.trait, 40) || table.use !== 'effect' || table.self || table.area)) fail('afterHit requires a trait and targeted effect.');
   if (table.options) {
-    if (!list(table.options) || table.options.length < 2) fail('provide at least two choices.');
+    if (!list(table.options, 64) || table.options.length < 2) fail('provide at least two choices.');
     for (const option of table.options) {
       if (!text(option.name, 36)) fail('name each option.');
       if ((option.modifiers || option.condition) && !condition) fail('a condition choice needs a condition.');
