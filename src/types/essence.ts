@@ -147,7 +147,10 @@ export interface AbilityTable {
     woundedDie?: number; walkRange?: boolean; blink?: boolean; splitAmount?: boolean;
     firstDisadvantage?: boolean; rollAdvantage?: boolean;
     strike?: { trait: string; advantage?: boolean; rush?: number; chain?: string[]; cone?: boolean };
-    push?: { feet: number; choose?: boolean; pull?: boolean };
+    push?: { feet: number; choose?: boolean; pull?: boolean; maxSize?: number };
+    chainRange?: number;
+    conditionRounds?: string;
+    waiveWith?: string;
     travel?: { fixedRange?: boolean; fallDice?: string; follow?: { trait: string; damage: string; types?: string[]; name: string } };
     breakFocus?: boolean; clear?: string[]; costPerTarget?: boolean; repeatCheck?: string; repeatDc?: string;
     shareVitals?: boolean; bringSelf?: boolean;
@@ -237,9 +240,19 @@ export interface TableModifiers {
   speedCap?: number;
   swimAsWalk?: true;
   swimSpeed?: number;
+  flySpeed?: number;
+  startHeal?: string;
+  minAc?: number;
+  anchored?: boolean;
+  reflectTemp?: string;
+  rootDamage?: string;
+  grantAttack?: { id: string; name: string; roll: string; amount: string; damageType: string; range: number };
+  imbue?: { trait: string; ability: string; die: number; damageType?: string };
   ac?: number;
   aura?: number;
   saveAdvantage?: string[];
+  /** Save stats rolled with advantage, taking half damage on failure and none on success. */
+  evasion?: string[];
   nextAttackDisadvantage?: string;
   acBonus?: number;
   attackAdvantage?: string;

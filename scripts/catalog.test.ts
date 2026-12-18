@@ -79,7 +79,9 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
 test('ranged layouts use real dimensions and apply the same cast to every affected creature', () => {
   const byName = (name: string) => catalog.abilities.find(entry => entry.name === name)!
   const layouts = catalog.abilities.filter(entry => entry.action?.layouts)
-  expect(layouts).toHaveLength(17)
+  expect(layouts).toHaveLength(19)
+  expect(byName('Wind Wall').action).toMatchObject({layouts:[{kind:'wall',size:50,height:15,width:1}]})
+  expect(byName('Wall of Thorns').action).toMatchObject({layouts:[{kind:'wall',size:60,height:10,width:5}]})
   expect(byName('Tears of Selûne').action).toMatchObject({layouts:[{kind:'bursts',size:10,count:3}]})
   expect(byName('Bones of the Earth').action).toMatchObject({layouts:[{kind:'cubes',size:5,count:6}]})
   expect(byName('Wall of Stone').action).toMatchObject({layouts:[{kind:'wall',size:100,step:10}]})
@@ -320,4 +322,23 @@ test('the four divine paths publish complete books and preserve mechanical rules
   expect(named('Ride the Lightning')).toMatchObject({action:{range:60},play:{travel:{fixedRange:true}}})
   expect(named('Star Step')).toMatchObject({play:{blink:true},action:{range:150,area:{size:30}}})
   expect(named('Longstrider')?.action).toMatchObject({condition:{modifiers:{speedDelta:10}}})
+})
+
+test('Sky and Wood publish complete books and their movement and turn effects', () => {
+  for (const [group, count] of [['sky',50],['wood',45]] as const) {
+    const entries = catalog.abilities.filter(item => item.group === group)
+    expect(entries).toHaveLength(count)
+    for (const item of entries) {
+      expect(item.icon).toBeTruthy()
+      expect(!!(item.action || item.passive)).toBe(!item.shell)
+      if (item.kind === 'spell') expect(item.payment).toBeTruthy()
+    }
+  }
+  const entry = (name:string) => catalog.abilities.find(item => ['sky','wood'].includes(item.group) && item.name === name)
+  expect(entry('Arc Chain')?.play).toMatchObject({chainRange:30})
+  expect(entry('Wind Sprint')?.play).toMatchObject({conditionRounds:'@prof'})
+  expect(entry('Fly')?.action).toMatchObject({condition:{modifiers:{flySpeed:60}}})
+  expect(entry('Thorn Whip')?.play).toMatchObject({push:{feet:10,pull:true,maxSize:2}})
+  expect(entry('Verdant Armor')?.action).toMatchObject({condition:{modifiers:{startHeal:'1d6'}}})
+  expect(entry('Tree Form')?.options).toHaveLength(2)
 })
