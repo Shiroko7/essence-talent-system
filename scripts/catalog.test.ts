@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { expect, test } from 'bun:test'
 import { buildCatalog } from './catalog'
 import { validateExtensions } from './shared/table-fields.js'
@@ -9,6 +11,29 @@ test('path groups carry the same accent colours as the talent system', () => {
   for (const {id,accentColor} of importCultivationData('v2').paths) {
     expect(catalog.groups.find(group => group.id === id)).toMatchObject({accentColor})
   }
+})
+
+// Read the Markdown independently. Comparing only the generated arrays misses dropped sections.
+test('each V2 source section reaches the board as an action, passive or explicit card', () => {
+  const dir = join(import.meta.dir, '../data/cultivation/v2')
+  const exported = new Map(catalog.abilities.map(entry => [entry.id, entry]))
+  expect(exported.size).toBe(catalog.abilities.length)
+  for (const file of readdirSync(dir).filter(file => file.endsWith('.md'))) {
+    const path = file.slice(0, -3)
+    const sections = readFileSync(join(dir, file), 'utf8').replaceAll('\r', '').split(/^### +/m).slice(1)
+    expect(sections.length).toBeGreaterThan(0)
+    for (const section of sections) {
+      const id = section.match(/^id: *(\S+)/m)?.[1]
+      const entry = exported.get(id)
+      if (!entry) throw new Error(file + ' missing or duplicate entry: ' + section.split('\n')[0])
+      expect(entry.group).toBe(path)
+      expect(entry.name).toBe(section.split('\n')[0].trim())
+      expect(entry.text).toBeTruthy()
+      expect([entry.action, entry.passive, entry.shell].filter(Boolean)).toHaveLength(1)
+      exported.delete(id)
+    }
+  }
+  expect([...exported.keys()]).toEqual([])
 })
 
 const water = catalog.abilities.filter(item => item.group === 'water')
