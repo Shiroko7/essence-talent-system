@@ -141,7 +141,7 @@ export const lunarAbilities = [
     activation: "bonus action",
     concentration: true,
     facets: ["moonlight"],
-    table: {"icon":"concentric-crescents","use":"effect","self":true,"condition":{"name":"Phases of the Moon","rounds":4,"endsOn":"targetEnd"},"play":{"phases":[{"name":"New Moon","icon":"moon","detail":"Become invisible at turn start until attacking, dealing damage or casting a spell."},{"name":"Crescent Moon","icon":"moon","detail":"Fly at walking speed, hover, and Dash, Disengage or Dodge as a bonus action."},{"name":"Half Moon","icon":"moon","detail":"On your turn, regain HP equal to half the damage you deal."},{"name":"Full Moon","icon":"moon","detail":"Take one extra action. The effect ends after this turn."}]}},
+    table: {"icon":"concentric-crescents","use":"effect","self":true,"condition":{"name":"Phases of the Moon","rounds":4,"modifiers":{"invisible":"turn"},"endsOn":"targetEnd"},"play":{"phases":[{"name":"New Moon","icon":"moon","detail":"Become invisible at turn start until attacking, dealing damage or casting a spell."},{"name":"Crescent Moon","icon":"moon","detail":"Fly at walking speed, hover, and Dash, Disengage or Dodge as a bonus action."},{"name":"Half Moon","icon":"moon","detail":"On your turn, regain HP equal to half the damage you deal."},{"name":"Full Moon","icon":"moon","detail":"Take one extra action. The effect ends after this turn."}]}},
   },
   {
     id: "lunar_master_moonburst",
@@ -339,7 +339,7 @@ export const lunarSpells = [
     activation: "action",
     concentration: true,
     facets: ["moonlight"],
-    table: {"icon":"fairy-wand","iconRole":"control","use":"save","save":"dexSave","onSave":"none","range":60,"area":{"shape":"cube","size":20},"condition":{"name":"Faerie Fire","rounds":10,"modifiers":{"incomingAdvantage":"*"}},"transientArea":true,"includeSelf":true,"areaColor":"#c9bdff","traits":["spell"]},
+    table: {"icon":"fairy-wand","iconRole":"control","use":"save","save":"dexSave","onSave":"none","range":60,"area":{"shape":"cube","size":20},"condition":{"name":"Faerie Fire","rounds":10,"modifiers":{"incomingAdvantage":"*","revealInvisible":true}},"transientArea":true,"includeSelf":true,"areaColor":"#c9bdff","traits":["spell"]},
   },
   {
     id: "moon_2nd_moonbeam",
@@ -369,7 +369,7 @@ export const lunarSpells = [
     author: "Cleric (Twilight Domain) / Divination",
     activation: "action",
     facets: ["visions"],
-    table: {"icon":"light-bulb","use":"effect","self":true,"condition":{"name":"See Invisibility","rounds":600},"traits":["spell"]},
+    table: {"icon":"light-bulb","use":"effect","self":true,"condition":{"name":"See Invisibility","rounds":600,"modifiers":{"detectInvisible":10000}},"traits":["spell"]},
   },
   {
     id: "v2_lunar_clairvoyance",
@@ -412,7 +412,7 @@ export const lunarSpells = [
     author: "Cleric / Divination",
     activation: "action",
     facets: ["visions"],
-    table: {"icon":"eye-target","use":"effect","range":5,"condition":{"name":"Truesight","rounds":600},"traits":["spell"]},
+    table: {"icon":"eye-target","use":"effect","range":5,"condition":{"name":"Truesight","rounds":600,"modifiers":{"detectInvisible":120}},"traits":["spell"]},
   },
   {
     id: "moon_9th_foresight",
@@ -664,7 +664,7 @@ export const lunarSpells = [
     activation: "bonus action",
     upcast: {"dice":"1d8"},
     facets: ["moonlight"],
-    table: {"icon":"lunar-wand","use":"save","save":"dexSave","damage":"2d8","damageType":"radiant","onSave":"half","range":60,"condition":{"name":"Moonfire","rounds":1,"endsOn":"targetEnd"},"traits":["spell"]},
+    table: {"icon":"lunar-wand","use":"save","save":"dexSave","damage":"2d8","damageType":"radiant","onSave":"half","range":60,"condition":{"name":"Moonfire","rounds":1,"modifiers":{"revealInvisible":true},"endsOn":"targetEnd"},"traits":["spell"]},
   }
 ];
 

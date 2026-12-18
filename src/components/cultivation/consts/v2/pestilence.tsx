@@ -475,7 +475,7 @@ export const pestilenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["venom"],
-    table: {"icon":"poison-bottle","use":"effect","self":true,"condition":{"name":"Investiture of Venom","rounds":100,"modifiers":{"immuneDamage":["poison"],"blockConditions":["Poisoned"]}},"note":"Handle the bonus-action poison within 30 feet separately."},
+    table: {"icon":"poison-bottle","use":"effect","self":true,"condition":{"name":"Investiture of Venom","rounds":100,"modifiers":{"immuneDamage":["poison"],"blockConditions":["Poisoned"]}},"note":"Use Venom within 30 feet. Confirm poison resistance and duration with the DM.","play":{"grants":[{"icon":"poison-bottle","id":"investiture_venom","name":"Venom (bonus action)","kind":"save","save":"conSave","dc":"@spellDc","onSave":"none","range":30,"condition":{"name":"Poisoned","rounds":1}}]}},
   },
   {
     id: "v2_pestilence_contagious_touch",

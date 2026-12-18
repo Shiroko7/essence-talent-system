@@ -1000,10 +1000,9 @@ concentration: true
 use: effect
 self: true
 condition: Investiture of Ice 100
-modifiers:
-  immuneDamage: [cold]
-  resistDamage: [fire]
-note: Track frozen ground and the 15-foot cone of cold for 4d6 damage.
+play: {"grants":[{"icon":"icicles-aura","id":"investiture_ice","name":"Cone of cold","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"4d6","damageType":"cold","area":{"shape":"cone","size":15},"transientArea":true,"condition":{"name":"Chilled","rounds":1,"modifiers":{"speedFactor":0.5}}}]}
+note: Use Cone of cold while active. Treat the 10-foot ring as difficult terrain by hand.
+modifiers: {"immuneDamage":["cold"],"resistDamage":["fire"],"aura":10}
 ```
 
 For up to 10 minutes you're immune to cold and resist fire, the ground around you freezes, and you can blast a 15-foot cone of cold for 4d6 damage.

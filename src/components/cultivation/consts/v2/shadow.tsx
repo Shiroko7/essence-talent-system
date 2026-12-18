@@ -58,7 +58,7 @@ export const shadowAbilities = [
     author: "Kwon Jae-Hwan",
     location: "Sirius",
     activation: "bonus action",
-    table: {"icon":"hood","use":"effect","self":true,"condition":{"name":"Umbral Form","rounds":100},"note":"Handle shadow leaps and visibility by hand. End on attacking or casting.","toggleCondition":true},
+    table: {"icon":"hood","use":"effect","self":true,"condition":{"name":"Umbral Form","rounds":100,"modifiers":{"invisible":"untilAction"}},"note":"Use in shadow. The DM adjudicates bright light and shadow leaps.","toggleCondition":true},
   },
   {
     id: "void_adept_armor_of_darkness",
@@ -322,7 +322,7 @@ export const shadowSpells = [
     author: "Cleric (Twilight/Trickery) / Illusion",
     activation: "action",
     concentration: true,
-    table: {"icon":"invisible","use":"effect","range":5,"condition":{"name":"Invisible","rounds":10,"modifiers":{"attackAdvantage":"*","incomingDisadvantage":"*"}}},
+    table: {"icon":"invisible","use":"effect","range":5,"condition":{"name":"Invisible","rounds":10,"modifiers":{"invisible":"always"}}},
   },
   {
     id: "void_4th_shadow_of_moil",
@@ -456,7 +456,7 @@ export const shadowSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     activation: "action",
-    table: {"icon":"invisible","use":"effect","range":5,"condition":{"name":"Sequestered","modifiers":{"absent":true}},"note":"Remove when the specified condition is met."},
+    table: {"icon":"invisible","use":"effect","range":5,"condition":{"name":"Sequestered","modifiers":{"invisible":"always","speedCap":0}},"note":"Remove when the specified condition is met."},
   },
   {
     id: "v2_shadow_dark_star",
@@ -618,7 +618,8 @@ export const shadowSpells = [
     isCantrip: false,
     author: "Dark Arts Player's Companion",
     activation: "action",
-    table: {"icon":"invisible","use":"effect","self":true,"condition":{"name":"Investiture of Shadow","rounds":100,"modifiers":{"attackAdvantage":"*","incomingDisadvantage":"*"}},"note":"Restore invisibility each turn. Resolve sight through darkness and new darkness manually."},
+    concentration: true,
+    table: {"icon":"invisible","use":"effect","self":true,"condition":{"name":"Investiture of Shadow","rounds":100,"modifiers":{"invisible":"turn","sightFeet":120}},"note":"Invisibility returns at turn start. Magical darkness marks an area for the DM to adjudicate.","play":{"grants":[{"icon":"invisible","id":"investiture_shadow","name":"Magical darkness","kind":"effect","area":{"shape":"circle","size":15},"range":60,"duration":10}]}},
   },
   {
     id: "v2_shadow_entropic_embrace",

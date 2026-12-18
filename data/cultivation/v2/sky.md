@@ -1122,8 +1122,9 @@ use: effect
 condition: Investiture of Wind 100
 modifiers: {"flySpeed":60,"incomingDisadvantage":"ranged"}
 self: true
-note: Resolve the 15-foot wind cube separately.
 icon: winged-shield
+play: {"grants":[{"icon":"winged-shield","id":"investiture_wind","name":"Cube of wind","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"2d10","damageType":"bludgeoning","area":{"shape":"cube","size":15},"transientArea":true,"range":60}]}
+note: Use Cube of wind while active. Move affected creatures by hand.
 ```
 
 For up to 10 minutes you fly at 60 feet, ranged attacks against you have disadvantage, and you can hurl a 15-foot cube of wind for 2d10 bludgeoning damage.

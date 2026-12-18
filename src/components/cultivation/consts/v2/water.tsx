@@ -492,7 +492,7 @@ export const waterSpells = [
     activation: "action",
     concentration: true,
     facets: ["ice"],
-    table: {"icon":"icicles-aura","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Investiture of Ice","rounds":100,"modifiers":{"immuneDamage":["cold"],"resistDamage":["fire"]}},"note":"Track frozen ground and the 15-foot cone of cold for 4d6 damage."},
+    table: {"icon":"icicles-aura","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Investiture of Ice","rounds":100,"modifiers":{"immuneDamage":["cold"],"resistDamage":["fire"],"aura":10}},"note":"Use Cone of cold while active. Treat the 10-foot ring as difficult terrain by hand.","play":{"grants":[{"icon":"icicles-aura","id":"investiture_ice","name":"Cone of cold","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"4d6","damageType":"cold","area":{"shape":"cone","size":15},"transientArea":true,"condition":{"name":"Chilled","rounds":1,"modifiers":{"speedFactor":0.5}}}]}},
   },
   {
     id: "wind_6th_level_otilukes_freezing_sphere",

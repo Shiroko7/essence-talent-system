@@ -461,6 +461,9 @@ condition: True Polymorph 600
 modifiers: {"appearance":"goat"}
 icon: morph-ball
 traits: ["spell"]
+play: {"interaction":{"kind":"form"}}
+options: [{"name":"Choose targets","condition":"True Polymorph"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"True Polymorph","preparedForm":true}]
+note: Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.
 ```
 
 You turn a creature or nonmagical object within 30 feet into another creature or object (Wisdom save for an unwilling creature). After a full hour of concentration, the change is permanent.
@@ -1689,6 +1692,9 @@ traits: ["spell"]
 areaColor: "#bae445"
 transientArea: true
 includeSelf: true
+play: {"interaction":{"kind":"form"}}
+options: [{"name":"Choose targets","condition":"Polymorphed"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"Polymorphed","preparedForm":true}]
+note: Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.
 ```
 
 Up to ten creatures within 120 feet turn into Beasts for up to 1 hour (Wisdom save if unwilling).
@@ -1742,6 +1748,10 @@ condition: Alter Self 600
 self: true
 icon: half-body-crawling
 traits: ["spell"]
+play: {"interaction":{"kind":"form"}}
+toggleCondition: true
+note: Choose a prepared form for a different appearance. The DM checks the limits of the form.
+options: [{"name":"Aquatic adaptation","modifiers":{"swimAsWalk":true}},{"name":"Natural weapons","modifiers":{"grantAttack":{"id":"alter_self_claw","name":"Claws","range":5,"roll":"1d20 + @prof + @strMod + 1","amount":"1d6 + @strMod + 1","damageType":"slashing"}}},{"name":"Change appearance","condition":"Alter Self","preparedForm":true},{"name":"Practice disguise","condition":"Disguised","modifiers":{"appearance":"hood"}}]
 ```
 
 You reshape your body for up to 1 hour: gills and a swim speed, a new appearance, or natural weapons. You can switch between them as an action.
@@ -1771,6 +1781,9 @@ condition: Polymorphed 600
 modifiers: {"appearance":"goat"}
 icon: werewolf
 traits: ["spell"]
+play: {"interaction":{"kind":"form"}}
+options: [{"name":"Choose targets","condition":"Polymorphed"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"Polymorphed","preparedForm":true}]
+note: Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.
 ```
 
 A creature within 60 feet turns into a Beast of your choice, with a CR no higher than its own, for up to 1 hour on a failed Wisdom save. It gains the Beast's hit points as temporary hit points, and the spell ends when they run out.

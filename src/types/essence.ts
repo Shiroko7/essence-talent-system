@@ -143,6 +143,9 @@ export interface AbilityTable {
   turnStartDamage?: string;
   play?: {
     interaction?: Record<string,unknown>;
+    grants?: Record<string,unknown>[];
+    barrier?: boolean;
+    burningAura?: {radius:number; dice:string; type:string};
     secondDamage?: { lastDice:number; type:string; ignoreResistance?:boolean };
     summonCount?: number;
     summonIcon?: string;
@@ -174,7 +177,7 @@ export interface AbilityTable {
   zoneTrigger?: 'later' | 'again' | 'detonate';
   focusRounds?: number;
   afterHit?: { trait: string; adjacent?: boolean };
-  options?: { name: string; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
+  options?: { name: string; preparedForm?: boolean; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
   attacks?: number;
   upgrades?: { learned: string; radius?: number; rangeFactor?: number; bonusDice?: string }[];
   sustain?: true;
@@ -204,6 +207,10 @@ export interface AbilityTable {
 export interface TableModifiers {
   statSet?: Record<string, number>;
   walkSpeed?: number;
+  invisible?: 'always' | 'turn' | 'untilAction';
+  detectInvisible?: number;
+  revealInvisible?: boolean;
+  resistOrdinaryWeapons?: boolean;
   sightFeet?: number;
   extendSightFeet?: number;
   onRankSpend?: { label:string; count:number };

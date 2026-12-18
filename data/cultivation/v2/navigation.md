@@ -492,6 +492,7 @@ condition: Glowing 1
 scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
 endsOn: sourceEnd
 icon: beveled-star
+modifiers: {"revealInvisible":true}
 ```
 
 A ranged spell attack within 60 feet deals 1d8 radiant damage. Until the end of your next turn, the target glows and can't benefit from the Invisible condition.

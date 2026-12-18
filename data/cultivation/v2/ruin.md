@@ -640,9 +640,9 @@ activation: action
 concentration: true
 use: effect
 condition: Invisible 600
-modifiers: {"incomingDisadvantage":"*","attackAdvantage":"*"}
 self: true
 icon: domino-mask
+modifiers: {"invisible":"untilAction"}
 ```
 
 You turn invisible while an illusory double appears in your place for up to 1 hour. You can move it and see and hear through it.

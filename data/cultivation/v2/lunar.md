@@ -202,13 +202,13 @@ range: 60
 onSave: none
 condition: Faerie Fire 10
 area: cube 20
-modifiers: {"incomingAdvantage":"*"}
 icon: fairy-wand
 traits: ["spell"]
 areaColor: "#c9bdff"
 transientArea: true
 includeSelf: true
 iconRole: control
+modifiers: {"incomingAdvantage":"*","revealInvisible":true}
 ```
 
 Creatures in a 20-foot cube within 60 feet that fail a Dexterity save glow for up to 1 minute. Attacks against them have advantage and they can't be invisible.
@@ -269,6 +269,7 @@ condition: See Invisibility 600
 self: true
 icon: light-bulb
 traits: ["spell"]
+modifiers: {"detectInvisible":10000}
 ```
 
 For 1 hour you see invisible creatures and objects, and into the Ethereal Plane.
@@ -347,6 +348,7 @@ condition: Truesight 600
 range: 5
 icon: eye-target
 traits: ["spell"]
+modifiers: {"detectInvisible":120}
 ```
 
 A willing creature you touch has truesight out to 120 feet for 1 hour.
@@ -729,6 +731,7 @@ self: true
 condition: Phases of the Moon 4
 endsOn: targetEnd
 play: {"phases":[{"name":"New Moon","icon":"moon","detail":"Become invisible at turn start until attacking, dealing damage or casting a spell."},{"name":"Crescent Moon","icon":"moon","detail":"Fly at walking speed, hover, and Dash, Disengage or Dodge as a bonus action."},{"name":"Half Moon","icon":"moon","detail":"On your turn, regain HP equal to half the damage you deal."},{"name":"Full Moon","icon":"moon","detail":"Take one extra action. The effect ends after this turn."}]}
+modifiers: {"invisible":"turn"}
 ```
 
 As a bonus action, you mark yourself with the rising moon for up to 1 minute. You start at New Moon and move to the next phase at the end of each of your turns, other than the turn you mark yourself. You keep what each earlier phase gave you. The technique ends at the end of your Full Moon turn.
@@ -1306,6 +1309,7 @@ endsOn: targetEnd
 upcast: {"dice":"1d8"}
 icon: lunar-wand
 traits: ["spell"]
+modifiers: {"revealInvisible":true}
 ```
 
 A beam of lunar light strikes a creature within 60 feet. On a failed Dexterity save, it takes 2d8 radiant damage, sheds dim light, can't benefit from invisibility until the end of its next turn, and takes 1d8 more radiant damage then (half the initial damage on a success).

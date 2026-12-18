@@ -937,7 +937,9 @@ icon: rock-golem
 use: effect
 self: true
 condition: Investiture of Stone 100
-note: Resist nonmagical weapons. Resolve the earth-crack and movement through stone by hand.
+play: {"grants":[{"icon":"rock-golem","id":"investiture_stone","name":"Earthquake","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"none","area":{"shape":"circle","size":15},"transientArea":true,"condition":{"name":"Prone"}}]}
+note: Use Earthquake while active. The DM decides passage through stone and which creatures touch the ground.
+modifiers: {"resistOrdinaryWeapons":true}
 ```
 
 Rock covers you for up to 10 minutes: resistance to nonmagical weapon damage, an earthquake action, and movement through earth and stone.

@@ -485,7 +485,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"rock-golem","use":"effect","self":true,"condition":{"name":"Investiture of Stone","rounds":100},"note":"Resist nonmagical weapons. Resolve the earth-crack and movement through stone by hand."},
+    table: {"icon":"rock-golem","use":"effect","self":true,"condition":{"name":"Investiture of Stone","rounds":100,"modifiers":{"resistOrdinaryWeapons":true}},"note":"Use Earthquake while active. The DM decides passage through stone and which creatures touch the ground.","play":{"grants":[{"icon":"rock-golem","id":"investiture_stone","name":"Earthquake","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"none","area":{"shape":"circle","size":15},"transientArea":true,"condition":{"name":"Prone"}}]}},
   },
   {
     id: "v2_earth_mighty_fortress",

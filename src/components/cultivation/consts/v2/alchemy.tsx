@@ -660,7 +660,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
-    table: {"icon":"morph-ball","use":"save","save":"wisSave","onSave":"none","range":30,"condition":{"name":"True Polymorph","rounds":600,"modifiers":{"appearance":"goat"}},"traits":["spell"]},
+    table: {"icon":"morph-ball","use":"save","save":"wisSave","onSave":"none","range":30,"condition":{"name":"True Polymorph","rounds":600,"modifiers":{"appearance":"goat"}},"note":"Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.","play":{"interaction":{"kind":"form"}},"options":[{"name":"Choose targets","condition":"True Polymorph"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"True Polymorph","preparedForm":true}],"traits":["spell"]},
   },
   {
     id: "metal_4th_level_fabricate",
@@ -887,7 +887,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
-    table: {"icon":"drink-me","use":"save","save":"wisSave","onSave":"none","range":120,"area":{"shape":"circle","size":120},"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"transientArea":true,"includeSelf":true,"chooseTargets":10,"areaColor":"#bae445","traits":["spell"]},
+    table: {"icon":"drink-me","use":"save","save":"wisSave","onSave":"none","range":120,"area":{"shape":"circle","size":120},"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"note":"Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.","transientArea":true,"includeSelf":true,"chooseTargets":10,"play":{"interaction":{"kind":"form"}},"areaColor":"#bae445","options":[{"name":"Choose targets","condition":"Polymorphed"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"Polymorphed","preparedForm":true}],"traits":["spell"]},
   },
   {
     id: "v2_alchemy_steal_immortality",
@@ -916,7 +916,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
-    table: {"icon":"half-body-crawling","use":"effect","self":true,"condition":{"name":"Alter Self","rounds":600},"traits":["spell"]},
+    table: {"icon":"half-body-crawling","use":"effect","self":true,"condition":{"name":"Alter Self","rounds":600},"note":"Choose a prepared form for a different appearance. The DM checks the limits of the form.","toggleCondition":true,"play":{"interaction":{"kind":"form"}},"options":[{"name":"Aquatic adaptation","modifiers":{"swimAsWalk":true}},{"name":"Natural weapons","modifiers":{"grantAttack":{"id":"alter_self_claw","name":"Claws","range":5,"roll":"1d20 + @prof + @strMod + 1","amount":"1d6 + @strMod + 1","damageType":"slashing"}}},{"name":"Change appearance","condition":"Alter Self","preparedForm":true},{"name":"Practice disguise","condition":"Disguised","modifiers":{"appearance":"hood"}}],"traits":["spell"]},
   },
   {
     id: "v2_alchemy_polymorph",
@@ -931,7 +931,7 @@ export const alchemySpells = [
     activation: "action",
     concentration: true,
     facets: ["transmutation"],
-    table: {"icon":"werewolf","use":"save","save":"wisSave","onSave":"none","range":60,"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"traits":["spell"]},
+    table: {"icon":"werewolf","use":"save","save":"wisSave","onSave":"none","range":60,"condition":{"name":"Polymorphed","rounds":600,"modifiers":{"appearance":"goat"}},"note":"Self forms use your own sheet or a practice beast. Other targets use a goat placeholder.","play":{"interaction":{"kind":"form"}},"options":[{"name":"Choose targets","condition":"Polymorphed"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"Polymorphed","preparedForm":true}],"traits":["spell"]},
   },
   {
     id: "v2_alchemy_water_to_poison",

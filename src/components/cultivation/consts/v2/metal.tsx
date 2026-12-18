@@ -401,7 +401,7 @@ export const metalSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
-    table: {"icon":"defensive-wall","use":"effect","range":120,"area":{"shape":"circle","size":10},"duration":100,"includeSelf":true,"layouts":[{"label":"Wall","kind":"wall","size":100,"height":10,"width":1,"step":10},{"label":"Dome","kind":"dome","size":10,"width":1},{"label":"Sphere","kind":"sphere","size":10,"width":1}],"areaColor":"#8bb7ce","traits":["spell"]},
+    table: {"icon":"defensive-wall","use":"effect","range":120,"area":{"shape":"circle","size":10},"duration":100,"note":"Blocks direct targeting across the surface. The DM handles movement and passage through the wall.","includeSelf":true,"play":{"barrier":true},"layouts":[{"label":"Wall","kind":"wall","size":100,"height":10,"width":1,"step":10},{"label":"Dome","kind":"dome","size":10,"width":1},{"label":"Sphere","kind":"sphere","size":10,"width":1}],"areaColor":"#8bb7ce","traits":["spell"]},
   },
   {
     id: "acid_9th_level_blade_of_disaster",

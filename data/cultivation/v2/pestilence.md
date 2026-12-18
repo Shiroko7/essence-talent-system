@@ -895,8 +895,9 @@ use: effect
 condition: Investiture of Venom 100
 modifiers: {"immuneDamage":["poison"],"blockConditions":["Poisoned"]}
 self: true
-note: Handle the bonus-action poison within 30 feet separately.
 icon: poison-bottle
+play: {"grants":[{"icon":"poison-bottle","id":"investiture_venom","name":"Venom (bonus action)","kind":"save","save":"conSave","dc":"@spellDc","onSave":"none","range":30,"condition":{"name":"Poisoned","rounds":1}}]}
+note: Use Venom within 30 feet. Confirm poison resistance and duration with the DM.
 ```
 
 For up to 10 minutes you're immune to poison, see who resists it, and poison a creature within 30 feet as a bonus action.

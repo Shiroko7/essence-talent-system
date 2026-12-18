@@ -787,6 +787,8 @@ icon: defensive-wall
 traits: ["spell"]
 areaColor: "#8bb7ce"
 includeSelf: true
+play: {"barrier":true}
+note: Blocks direct targeting across the surface. The DM handles movement and passage through the wall.
 ```
 
 An invisible, indestructible wall of force appears within 120 feet for up to 10 minutes.

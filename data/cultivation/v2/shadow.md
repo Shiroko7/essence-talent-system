@@ -116,8 +116,9 @@ use: effect
 self: true
 condition: Umbral Form 100
 toggleCondition: true
-note: Handle shadow leaps and visibility by hand. End on attacking or casting.
 icon: hood
+modifiers: {"invisible":"untilAction"}
+note: Use in shadow. The DM adjudicates bright light and shadow leaps.
 ```
 
 As a bonus action, you flatten and dissolve your physical form into a living shadow for up to 10 minutes. You can dismiss this effect at any time at will (no action required). The effect ends immediately if you make an attack roll or cast a spell.
@@ -611,8 +612,8 @@ concentration: true
 use: effect
 condition: Invisible 10
 range: 5
-modifiers: {"attackAdvantage":"*","incomingDisadvantage":"*"}
 icon: invisible
+modifiers: {"invisible":"always"}
 ```
 
 A creature you touch is invisible for up to 1 minute, even while it attacks or casts spells.
@@ -895,9 +896,9 @@ activation: action
 use: effect
 condition: Sequestered
 range: 5
-modifiers: {"absent":true}
 note: Remove when the specified condition is met.
 icon: invisible
+modifiers: {"invisible":"always","speedCap":0}
 ```
 
 A creature or object you touch is invisible and hidden from divination until a condition you set is met. A creature sleeps in suspended animation.
@@ -1225,10 +1226,12 @@ author: Dark Arts Player's Companion
 activation: action
 use: effect
 condition: Investiture of Shadow 100
-modifiers: {"attackAdvantage":"*","incomingDisadvantage":"*"}
 self: true
-note: Restore invisibility each turn. Resolve sight through darkness and new darkness manually.
 icon: invisible
+play: {"grants":[{"icon":"invisible","id":"investiture_shadow","name":"Magical darkness","kind":"effect","area":{"shape":"circle","size":15},"range":60,"duration":10}]}
+note: Invisibility returns at turn start. Magical darkness marks an area for the DM to adjudicate.
+modifiers: {"invisible":"turn","sightFeet":120}
+concentration: true
 ```
 
 For up to 10 minutes you turn invisible at the start of each turn, see through darkness out to 120 feet, and can create magical darkness.

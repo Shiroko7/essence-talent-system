@@ -24,6 +24,8 @@ function validateModifiers(data, fail) {
     acBonus: value => Number.isInteger(value) && Math.abs(value) <= 100,
     incomingAdvantage: value => text(value, 40),
     incomingDisadvantage: value => text(value, 40),
+    invisible:v=>['always','turn','untilAction'].includes(v), detectInvisible:n=>count(n),
+    revealInvisible:flag, resistOrdinaryWeapons:flag,
     sightFeet: n=>count(n), extendSightFeet:n=>count(n), onRankSpend:v=>text(v?.label,40) && count(v.count,10),
     checkMinimum: statChanges, statDelta: statChanges, statSet: statChanges,
     walkSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
@@ -139,6 +141,9 @@ export function validateExtensions(table, fail) {
   const play = table.play;
   if (play !== undefined) {
     if (!play || typeof play !== 'object') fail('play must describe an action.');
+    if (play.grants && (!table.self || !condition || !list(play.grants) || !play.grants.every(g => key(g.id) && text(g.name) && ['effect','attack','save','roll'].includes(g.kind)))) fail('invalid granted actions.');
+    if (play.barrier && !table.layouts) fail('a barrier needs a wall layout.');
+    if (play.burningAura && (!table.self || !condition || !count(play.burningAura.radius) || !damageDice(play.burningAura.dice) || !key(play.burningAura.type))) fail('invalid burning aura.');
     const interaction = play.interaction;
     if (interaction) {
       const kinds = ['piece','pull','draw','counter','clone','reroll','portal','fixedPortal','form','copy','restore','extract'];
@@ -208,7 +213,8 @@ export function validateExtensions(table, fail) {
     if (!list(table.options, 64) || table.options.length < 2) fail('provide at least two choices.');
     for (const option of table.options) {
       if (option.advantage !== undefined && (typeof option.advantage !== 'boolean' || table.use !== 'roll')) fail('advantage needs a check.');
-      if (option.form && (!table.self || !table.toggleCondition || !condition || !list(option.form.actions))) fail('a form needs actions and a switch.');
+      if ((option.form || option.preparedForm) && (table.play?.interaction?.kind !== 'form' || !condition ||
+        (option.form && (!list(option.form.actions) || option.preparedForm)))) fail('invalid form choice.');
       if (!text(option.name, 36)) fail('name each option.');
       if ((option.modifiers || option.condition) && !condition) fail('a condition choice needs a condition.');
       if (option.modifiers) validateModifiers(option.modifiers, fail);

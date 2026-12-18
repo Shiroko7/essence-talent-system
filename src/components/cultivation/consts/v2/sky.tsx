@@ -586,7 +586,7 @@ export const skySpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"winged-shield","use":"effect","self":true,"condition":{"name":"Investiture of Wind","rounds":100,"modifiers":{"flySpeed":60,"incomingDisadvantage":"ranged"}},"note":"Resolve the 15-foot wind cube separately."},
+    table: {"icon":"winged-shield","use":"effect","self":true,"condition":{"name":"Investiture of Wind","rounds":100,"modifiers":{"flySpeed":60,"incomingDisadvantage":"ranged"}},"note":"Use Cube of wind while active. Move affected creatures by hand.","play":{"grants":[{"icon":"winged-shield","id":"investiture_wind","name":"Cube of wind","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"2d10","damageType":"bludgeoning","area":{"shape":"cube","size":15},"transientArea":true,"range":60}]}},
   },
   {
     id: "v2_sky_aura_of_evasion",

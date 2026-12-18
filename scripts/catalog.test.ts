@@ -427,3 +427,19 @@ test('training, typed dice, practice summons and portal destinations are catalog
   expect(entry('Magic Mirror').shell).toBeTrue()
   expect(entry('Ethereal Phase Barrier').shell).toBeTrue()
 })
+
+test('self forms, granted actions, detection and barriers are authored in the catalog', () => {
+  const entry = (name:string) => catalog.abilities.find(a=>a.name===name)!
+  for (const name of ['Shapechange','Alter Self','Polymorph','True Polymorph','Mass Polymorph']) {
+    expect(entry(name).options).toContainEqual(expect.objectContaining({preparedForm:true}))
+  }
+  for (const element of ['Flame','Ice','Stone','Wind','Venom','Shadow']) {
+    const spell = entry('Investiture of '+element)
+    expect(spell.concentration).toBeDefined()
+    expect(spell.play).toMatchObject({grants:[expect.objectContaining({id:expect.any(String)})]})
+  }
+  expect(entry('Wall of Force').play).toMatchObject({barrier:true})
+  expect(entry('Greater Invisibility').action).toMatchObject({condition:{modifiers:{invisible:'always'}}})
+  expect(entry('True Seeing').action).toMatchObject({condition:{modifiers:{detectInvisible:120}}})
+  expect(entry('Faerie Fire').action).toMatchObject({condition:{modifiers:{revealInvisible:true}}})
+})

@@ -297,7 +297,7 @@ export const navigationCantrips = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["starlight"],
-    table: {"icon":"beveled-star","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"radiant","range":60,"condition":{"name":"Glowing","rounds":1,"endsOn":"sourceEnd"},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"}},
+    table: {"icon":"beveled-star","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d8","damageType":"radiant","range":60,"condition":{"name":"Glowing","rounds":1,"modifiers":{"revealInvisible":true},"endsOn":"sourceEnd"},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"}},
   }
 ];
 

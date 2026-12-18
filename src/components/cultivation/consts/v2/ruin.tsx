@@ -426,7 +426,7 @@ export const ruinSpells = [
     activation: "action",
     concentration: true,
     facets: ["strife"],
-    table: {"icon":"domino-mask","use":"effect","self":true,"condition":{"name":"Invisible","rounds":600,"modifiers":{"incomingDisadvantage":"*","attackAdvantage":"*"}}},
+    table: {"icon":"domino-mask","use":"effect","self":true,"condition":{"name":"Invisible","rounds":600,"modifiers":{"invisible":"untilAction"}}},
   },
   {
     id: "v2_moon_seeming",
