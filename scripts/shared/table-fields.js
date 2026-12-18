@@ -115,6 +115,20 @@ export function validateExtensions(table, fail) {
     || (upgrade.bonusDice !== undefined && (!table.damage || !/^[1-9]d(4|6|8|10|12|20)$/.test(upgrade.bonusDice)))))) fail('check learned upgrades.');
   if (table.layouts !== undefined) validateLayouts(table, fail);
   const { condition, resource, distanceAmounts, durationFormula } = table;
+  const play = table.play;
+  if (play !== undefined) {
+    if (!play || typeof play !== 'object') fail('play must describe an action.');
+    if (play.link && (!table.condition || !table.chooseTargets || !text(play.link.limit) || !count(play.link.reach) ||
+      !list(play.link.upgrades) || play.link.upgrades.some(u => !key(u.learned) || !count(u.rounds) || !count(u.reach) || !['share','senses'].includes(u.grant)))) fail('invalid link.');
+    if (play.linkedAction && !['share','senses'].includes(play.linkedAction)) fail('unknown linked action.');
+    if (play.mobileSave && (table.use !== 'save' || !table.duration || !table.area)) fail('a moving save zone needs a timed area save.');
+    if (play.confirmArea && !table.area) fail('confirmation requires an area.');
+    if (play.protectSave && (!key(play.protectSave) || !table.damage || !play.confirmArea)) fail('protectSave needs an amount and a confirmed area.');
+    if (play.summonGroup && table.summon?.op !== 'create') fail('group summons need a creation rule.');
+    if (play.phases && (!list(play.phases) || !play.phases.every(p => text(p.name,40) && key(p.icon) && text(p.detail)))) fail('invalid phases.');
+    if (play.form && (!table.self || !table.condition || !text(play.form.ac) || !text(play.form.maxHp) ||
+      !list(play.form.actions) || !play.form.actions.every(a => key(a.id) && text(a.name)))) fail('invalid action form.');
+  }
   if (table.menu !== undefined && !text(table.menu, 40)) fail('provide a menu label.');
   if (table.halfOnMiss !== undefined && (table.halfOnMiss !== true || table.use !== 'attack' || !table.damage)) fail('halfOnMiss requires a damaging attack.');
   const die = value => /^d(4|6|8|10|12|20)$/.test(value);

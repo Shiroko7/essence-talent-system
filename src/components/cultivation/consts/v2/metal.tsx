@@ -96,7 +96,7 @@ export const metalAbilities = [
     series: "loom_of_the_bronze_conduit",
     stage: 1,
     stages: "add",
-    table: {"icon":"linked-rings","use":"effect","self":true,"condition":{"name":"Loom of the Bronze Conduit","rounds":100},"note":"Linked creatures speak telepathically."},
+    table: {"icon":"linked-rings","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Bronze Thread","rounds":100},"note":"Choose willing creatures whose names you know. Each can remove its own thread.","transientArea":true,"chooseTargets":20,"play":{"link":{"limit":"@prof","reach":60,"upgrades":[{"learned":"metal_adept_loom_of_the_bronze_conduit_ii","reach":120,"rounds":600,"grant":"senses"},{"learned":"metal_master_loom_of_the_bronze_conduit_iii","reach":300,"rounds":4800,"grant":"share"}]}}},
   },
   {
     id: "metal_adept_enhanced_armor",
@@ -167,7 +167,7 @@ export const metalAbilities = [
     series: "loom_of_the_bronze_conduit",
     stage: 2,
     stages: "add",
-    table: {"icon":"sound-waves","use":"effect","self":true,"condition":{"name":"Shared Senses","rounds":1}},
+    table: {"icon":"sound-waves","use":"effect","condition":{"name":"Shared Senses","rounds":1},"play":{"linkedAction":"senses"}},
   },
   {
     id: "metal_master_weight_of_lives",
@@ -210,7 +210,7 @@ export const metalAbilities = [
     series: "loom_of_the_bronze_conduit",
     stage: 3,
     stages: "add",
-    table: {"icon":"breaking-chain","shell":true},
+    table: {"icon":"breaking-chain","use":"effect","condition":{"name":"Shared Burden","rounds":1},"play":{"linkedAction":"share"}},
   }
 ];
 
@@ -307,7 +307,7 @@ export const metalSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
-    table: {"icon":"robot-golem","use":"effect","area":{"shape":"circle","size":120},"condition":{"name":"Animated","rounds":10},"transientArea":true,"chooseTargets":10,"areaColor":"#8bb7ce","traits":["spell"]},
+    table: {"icon":"robot-golem","use":"effect","range":120,"note":"Choose a count and a free space. Animated objects appear together and act under your control.","focusRounds":10,"play":{"summonGroup":true},"traits":["spell"],"summon":{"op":"create","key":"animated-object","name":"Animated Object","rounds":10,"max":10,"ac":"15","maxHp":"10","speed":"30","attacks":[{"id":"slam","name":"Slam","range":5,"roll":"1d20 + @spellAttack","amount":"1d4 + 3","damageType":"force"}]}},
   },
   {
     id: "metal_6th_level_blade_barrier",

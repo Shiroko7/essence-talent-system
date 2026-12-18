@@ -49,9 +49,14 @@ isCantrip: false
 author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Leatrux
 activation: reaction
-use: roll
-toHit: 2d8 + @castMod
 icon: wave-crest
+use: effect
+area: sphere 30
+damage: 2d8 + @castMod
+transientArea: true
+includeSelf: true
+note: Choose a pending Dexterity save. The wave reduces damage after the save.
+play: {"confirmArea":true,"protectSave":"dexSave"}
 ```
 
 As a reaction when you or creatures within 30 feet are subjected to a Dexterity saving throw against an ability that deals damage, you summon a protective wave of water guided by lunar force. All affected creatures reduce the damage taken by 2d8 + your spellcasting modifier. The water then dissipates harmlessly.
@@ -707,10 +712,12 @@ author: Selûne
 location: Leatrux
 activation: bonus action
 concentration: true
+icon: concentric-crescents
 use: effect
 self: true
 condition: Phases of the Moon 4
-icon: concentric-crescents
+endsOn: targetEnd
+play: {"phases":[{"name":"New Moon","icon":"moon","detail":"Become invisible at turn start until attacking, dealing damage or casting a spell."},{"name":"Crescent Moon","icon":"moon","detail":"Fly at walking speed, hover, and Dash, Disengage or Dodge as a bonus action."},{"name":"Half Moon","icon":"moon","detail":"On your turn, regain HP equal to half the damage you deal."},{"name":"Full Moon","icon":"moon","detail":"Take one extra action. The effect ends after this turn."}]}
 ```
 
 As a bonus action, you mark yourself with the rising moon for up to 1 minute. You start at New Moon and move to the next phase at the end of each of your turns, other than the turn you mark yourself. You keep what each earlier phase gave you. The technique ends at the end of your Full Moon turn.
@@ -790,15 +797,14 @@ isCantrip: false
 author: Selûne
 location: Leatrux
 activation: action
-use: effect
-damage: 10 * @level
-tempHp: true
-self: true
-condition: Great Wolf of Selune 600
-note: The wolf's hit points; when they run out, you revert.
-tempHpRounds: 600
 icon: wolf-head
-modifiers: {"walkSpeed":60,"statSet":{"str":28,"dex":16,"con":24}}
+use: effect
+self: true
+toggleCondition: true
+condition: Great Wolf of Selune 600
+modifiers: {"appearance":"wolf-head"}
+note: Use again to revert. Only your wolf actions and Lunar abilities and passives remain available.
+play: {"form":{"ac":"13 + @prof","maxHp":"10 * @level","size":3,"speed":60,"strength":28,"values":{"str":28,"dex":16,"con":24},"actions":[{"id":"wolf-bite","name":"Bite","kind":"attack","range":10,"roll":"1d20 + @prof + max(@strMod, @castMod)","amount":"2d10 + 2d6 + max(@strMod, @castMod)","damageType":"piercing + radiant","condition":{"name":"Grappled"},"note":"The 2d6 are radiant. Escape against your essence save DC.","traits":["weapon"],"icon":"fangs"},{"id":"wolf-claw","name":"Claw","kind":"attack","range":10,"roll":"1d20 + @prof + max(@strMod, @castMod)","amount":"2d6 + max(@strMod, @castMod)","damageType":"slashing","note":"You may push the target up to 10 feet. Multiattack is one Bite and two Claws.","traits":["weapon"],"icon":"claw-slashes"},{"id":"wolf-howl","name":"Howl of the Hunted Moon","kind":"save","dc":"@spellDc","save":"wisSave","amount":"6d8","damageType":"psychic","onSave":"half","area":{"shape":"circle","size":120},"condition":{"name":"Frightened","rounds":1,"endsOn":"sourceEnd"},"transientArea":true,"chooseTargets":100,"icon":"wolf-howl","note":"Bonus action. Recharge 5-6."}]}}
 ```
 
 As an action, you transform into the Great Wolf of Selûne, a Huge celestial wolf, for 1 hour, or until you revert as a bonus action. You use the statistics below, but you keep your Intelligence, Wisdom, and Charisma scores, your personality, and your memories.
@@ -1182,18 +1188,19 @@ location: Leatrux
 domain: expansion
 domainText: The range is 300 feet.
 activation: bonus action
-use: effect
-condition: Selune's Pack 1
-note: You and allies within 120 feet have advantage on saves.
 alliesOnly: true
-area: sphere 120
-modifiers: {"saveAdvantage":["*"]}
 endsOn: source
 icon: wolf-howl
 areaColor: "#c9bdff"
-transientArea: true
 includeSelf: true
 iconRole: protection
+use: effect
+area: sphere 120
+condition: Selune's Pack 1
+note: You and allies within 120 feet have advantage on saves.
+transientArea: true
+modifiers: {"saveAdvantage":["*"]}
+play: {"confirmArea":true}
 ```
 
 As a bonus action, you howl. You and each ally within 120 feet of you who can hear you have advantage on saving throws until the start of your next turn.

@@ -140,14 +140,14 @@ onSave: none
 area: sphere 10
 duration: 10
 condition: Blinded 1
-note: The cloud stays where you cast it. Use again to trigger saves for creatures starting their turns inside.
-zoneTrigger: later
+note: The cloud follows you. Creatures starting their turns inside owe a Constitution save.
+play: {"mobileSave":true}
 endsOn: targetEnd
 icon: poison-gas
 areaColor: "#bae445"
 ```
 
-You can create a cloud of acidic mist in a 10-foot radius around you. Any creature that starts its turn within the cloud must make a Constitution saving throw or take 6d6 acid damage and be blinded until the end of its next turn.
+You can create a cloud of acidic mist in a 10-foot radius around you. The cloud moves with you, remaining centered on you. Any creature that starts its turn within the cloud must make a Constitution saving throw or take 6d6 acid damage and be blinded until the end of its next turn.
 
 ---
 

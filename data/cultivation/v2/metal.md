@@ -152,11 +152,14 @@ isSpell: false
 isCantrip: false
 activation: action
 concentration: true
-use: effect
-self: true
-condition: Loom of the Bronze Conduit 100
-note: Linked creatures speak telepathically.
 icon: linked-rings
+use: effect
+area: sphere 30
+chooseTargets: 20
+transientArea: true
+condition: Bronze Thread 100
+note: Choose willing creatures whose names you know. Each can remove its own thread.
+play: {"link":{"limit":"@prof","reach":60,"upgrades":[{"learned":"metal_adept_loom_of_the_bronze_conduit_ii","reach":120,"rounds":600,"grant":"senses"},{"learned":"metal_master_loom_of_the_bronze_conduit_iii","reach":300,"rounds":4800,"grant":"share"}]}}
 ```
 
 As an action, you weave a Loom: bronze threads that tie you to willing creatures within 30 feet whose names you know, up to a number equal to your proficiency bonus. You and they are the linked creatures. For up to 10 minutes, every linked creature can speak telepathically with any other linked creature. A creature that understands no language can't use the telepathy.
@@ -280,10 +283,10 @@ isPassive: false
 isSpell: false
 isCantrip: false
 activation: bonus action
-use: effect
-self: true
-condition: Shared Senses 1
 icon: sound-waves
+use: effect
+condition: Shared Senses 1
+play: {"linkedAction":"senses"}
 ```
 
 Any linked creature can use a bonus action to see and hear through another linked creature's senses until the start of its next turn, and it gains any special senses that creature has.
@@ -360,7 +363,10 @@ isSpell: false
 isCantrip: false
 activation: reaction
 icon: breaking-chain
-shell: true
+use: effect
+condition: Shared Burden 1
+icon: breaking-chain
+play: {"linkedAction":"share"}
 ```
 
 When a linked creature takes damage, any linked creature can use its reaction to share the burden. Every other linked creature chooses whether to join, and the damage is divided equally between the creature that took it and every creature that joined, rounded down.
@@ -553,14 +559,29 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
-use: effect
-condition: Animated 10
-chooseTargets: 10
-area: sphere 120
 icon: robot-golem
 traits: ["spell"]
-areaColor: "#8bb7ce"
-transientArea: true
+use: effect
+range: 120
+focusRounds: 10
+note: Choose a count and a free space. Animated objects appear together and act under your control.
+summon:
+  op: create
+  key: animated-object
+  name: Animated Object
+  rounds: 10
+  max: 10
+  ac: "15"
+  maxHp: "10"
+  speed: "30"
+  attacks:
+    - id: slam
+      name: Slam
+      range: 5
+      roll: 1d20 + @spellAttack
+      amount: 1d4 + 3
+      damageType: force
+play: {"summonGroup":true}
 ```
 
 Up to ten nonmagical objects within 120 feet come to life and fight for you for up to 1 minute.

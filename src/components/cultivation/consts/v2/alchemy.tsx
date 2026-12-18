@@ -75,7 +75,7 @@ export const alchemyAbilities = [
   {
     id: "acid_adept_miasmic_cloud",
     name: "Miasmic Cloud",
-    description: "You can create a cloud of acidic mist in a 10-foot radius around you. Any creature that starts its turn within the cloud must make a Constitution saving throw or take 6d6 acid damage and be blinded until the end of its next turn.",
+    description: "You can create a cloud of acidic mist in a 10-foot radius around you. The cloud moves with you, remaining centered on you. Any creature that starts its turn within the cloud must make a Constitution saving throw or take 6d6 acid damage and be blinded until the end of its next turn.",
     tier: "adept",
     isActive: true,
     isPassive: false,
@@ -87,7 +87,7 @@ export const alchemyAbilities = [
     domain: "expansion",
     domainText: "Its radius is 20 feet.",
     facets: ["acid"],
-    table: {"icon":"poison-gas","use":"save","save":"conSave","damage":"6d6","damageType":"acid","onSave":"none","area":{"shape":"circle","size":10},"duration":10,"condition":{"name":"Blinded","rounds":1,"endsOn":"targetEnd"},"note":"The cloud stays where you cast it. Use again to trigger saves for creatures starting their turns inside.","zoneTrigger":"later","areaColor":"#bae445"},
+    table: {"icon":"poison-gas","use":"save","save":"conSave","damage":"6d6","damageType":"acid","onSave":"none","area":{"shape":"circle","size":10},"duration":10,"condition":{"name":"Blinded","rounds":1,"endsOn":"targetEnd"},"note":"The cloud follows you. Creatures starting their turns inside owe a Constitution save.","play":{"mobileSave":true},"areaColor":"#bae445"},
   },
   {
     id: "acid_adept_acidic_embrace",

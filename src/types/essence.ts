@@ -139,6 +139,13 @@ export interface AbilityTable {
   durationFormula?: string;
   turnStartHeal?: number;
   turnStartDamage?: string;
+  play?: {
+    confirmArea?: boolean; protectSave?: string; mobileSave?: boolean; summonGroup?: boolean;
+    linkedAction?: 'senses' | 'share';
+    link?: { limit: string; reach: number; upgrades: { learned: string; rounds: number; reach: number; grant: string }[] };
+    phases?: { name: string; icon: string; detail: string }[];
+    form?: { ac: string; maxHp: string; size: number; speed: number; strength: number; values: Record<string, number>; actions: Record<string, unknown>[] };
+  };
   menu?: string;
   halfOnMiss?: true;
   growthDie?: string;
