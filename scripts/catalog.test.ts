@@ -5,6 +5,12 @@ import { importCultivationData } from '../src/utils/cultivationData'
 import { calculatePathEssenceStatus } from '../src/utils/cultivationUtils'
 
 const catalog = buildCatalog('https://example.test')
+test('path groups carry the same accent colours as the talent system', () => {
+  for (const {id,accentColor} of importCultivationData('v2').paths) {
+    expect(catalog.groups.find(group => group.id === id)).toMatchObject({accentColor})
+  }
+})
+
 const water = catalog.abilities.filter(item => item.group === 'water')
 const find = (id: string) => {
   const entry = water.find(item => item.id === id)

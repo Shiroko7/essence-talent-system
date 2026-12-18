@@ -115,7 +115,7 @@ export function buildCatalog(site: string) {
   const data = importCultivationData('v2')
   const groups = [
     ...data.groups.map(group => ({ id: group.id, name: group.label })),
-    ...data.paths.map(path => ({ id: path.id, name: path.name, parent: path.tradition, description: `${path.concept}. ${path.description}` })),
+    ...data.paths.map(path => ({ id: path.id, name: path.name, parent: path.tradition, accentColor: path.accentColor, description: `${path.concept}. ${path.description}` })),
   ]
   const abilities = data.paths.flatMap(path => {
     const inPath = [...data.abilities[path.id], ...data.cantrips[path.id], ...data.spells[path.id]]
