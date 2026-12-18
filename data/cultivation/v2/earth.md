@@ -14,6 +14,8 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: stone-tablet
+passive: {"statDelta":{"historyProf":1}}
 ```
 
 Gain proficiency in History. If already proficient, you gain expertise.
@@ -31,6 +33,8 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: mining
+shell: true
 ```
 
 Gain proficiency with mason’s tools and miner’s tools.
@@ -48,6 +52,8 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: golem-head
+shell: true
 ```
 
 You can communicate simple ideas with earth elementals and creatures of stone.
@@ -65,6 +71,8 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: radar-sweep
+shell: true
 ```
 
 You have advantage on Survival and Perception checks to navigate underground or in rocky terrain.
@@ -89,9 +97,10 @@ use: save
 save: dexSave
 damage: 4d4
 damageType: bludgeoning
-onSave: none
 range: 30
 condition: Prone
+icon: falling-rocks
+onSave: none
 ```
 
 As an action, you hurl a barrage of pebbles at a creature within 30 feet. The target must make a Dexterity saving throw. On a failed save, the creature takes 4d4 bludgeoning damage and is knocked prone.
@@ -111,6 +120,8 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: muscle-up
+passive: {"statDelta":{"conSaveProf":1}}
 ```
 
 Gain proficiency in Constitution saving throws.
@@ -128,6 +139,8 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: stone-pile
+shell: true
 ```
 
 Gain expertise in Athletics when performing tasks involving lifting, pushing, or pulling heavy objects made of stone or earth.
@@ -145,6 +158,8 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: stone-wall
+shell: true
 ```
 
 You have expertise on Stealth checks to hide in rocky terrain or against stone surfaces.
@@ -167,6 +182,9 @@ use: effect
 range: 30
 condition: Restrained 10
 note: It makes a Strength save at the end of each of its turns, ending it on a success.
+icon: grasping-claws
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"repeatSave":"end"}
+play: {"repeatCheck":"strSave","repeatDc":"@spellDc"}
 ```
 
 As a bonus action, you cause hands of compacted earth to grasp a creature within 30 feet, restraining it for 1 minute. The restrained creature can make a Strength saving throw at the end of each of its turns, ending the effect on a success.
@@ -189,6 +207,9 @@ use: effect
 self: true
 condition: Stone Armor 10
 note: Resistance to bludgeoning, piercing and slashing.
+icon: shield-reflect
+modifiers: {"resistDamage":["bludgeoning","piercing","slashing"]}
+toggleCondition: true
 ```
 
 As a bonus action, you can encase yourself in a layer of stone, granting you resistance to bludgeoning, piercing, and slashing damage for 1 minute.
@@ -209,7 +230,6 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 activation: action
-icon: sandstorm
 use: save
 save: conSave
 damage: 3d6
@@ -218,6 +238,12 @@ onSave: half
 area: sphere 20
 duration: 10
 condition: Blinded 1
+icon: sandstorm
+turnStartDamage: 1d6
+endsOn: targetEnd
+play: {"confirmArea":true}
+modifiers: {"incomingAdvantage":"*"}
+note: Difficult terrain. Creatures starting their turn inside take 1d6 slashing.
 ```
 
 As an action, you create a swirling storm of sand in a 20-foot radius centered on you that lasts for 1 minute.
@@ -245,6 +271,9 @@ activation: action
 use: effect
 self: true
 condition: Immovable Mountain 10
+icon: mountaintop
+toggleCondition: true
+modifiers: {"blockConditions":["Prone","Grappled","Restrained","Paralyzed","Stunned"]}
 ```
 
 For 1 minute, you become an unyielding force:
@@ -267,6 +296,8 @@ isSpell: false
 isCantrip: false
 author: Shadow Sect
 location: Sirius
+icon: mountain-climbing
+shell: true
 ```
 
 Each time you fail a saving throw against a hostile creature’s effect, your essence ability save DC increases by 1 until you complete a long rest. This increase can stack up to a maximum of +3.
@@ -291,6 +322,7 @@ use: effect
 damage: 1d10 + @conMod
 tempHp: true
 self: true
+icon: stone-sphere
 ```
 
 As a reaction, a surge of earth magic momentarily hardens your form. You gain temporary hit points equal to 1d10 + your Constitution modifier.
@@ -314,6 +346,10 @@ toHit: 1d20 + @spellAttack
 damage: 1d6 + @castMod
 damageType: bludgeoning
 range: 60
+icon: stone-crafting
+sustain: true
+sustainStatus: {"uses":3,"rounds":10,"activation":"action"}
+traits: ["spell"]
 ```
 
 Up to three pebbles you touch become weapons for ranged spell attacks, each dealing 1d6 + your spellcasting modifier bludgeoning damage.
@@ -332,6 +368,11 @@ isPassive: false
 isSpell: false
 isCantrip: true
 activation: action
+icon: dig-hole
+use: effect
+range: 30
+area: cube 5
+note: Shape loose earth. Mark difficult terrain by leaving this area on the map.
 ```
 
 You dig, move or shape loose earth in a 5-foot cube within 30 feet, or make it difficult terrain.
@@ -352,6 +393,17 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: earth-crack
+use: save
+save: dexSave
+damage: 1d6
+damageType: bludgeoning
+onSave: none
+area: sphere 10
+condition: Prone
+transientArea: true
+play: {"confirmArea":true}
+upcast: {"dice":"1d6"}
 ```
 
 A tremor around you deals 1d6 bludgeoning damage and knocks creatures within 10 feet prone on a failed Dexterity save.
@@ -370,6 +422,16 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: volcano
+use: save
+save: dexSave
+damage: 3d12
+damageType: bludgeoning
+onSave: half
+range: 120
+area: cube 20
+note: The rubble is difficult terrain.
+upcast: {"dice":"1d12"}
 ```
 
 Earth erupts in a 20-foot cube within 120 feet for 3d12 bludgeoning damage on a failed Dexterity save, or half on a success, leaving difficult terrain.
@@ -388,6 +450,11 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
+icon: stone-block
+use: effect
+range: 5
+area: cube 5
+note: Reshape the stone in this cube by hand.
 ```
 
 You reshape a piece of stone you touch, up to 5 feet in any dimension, into any form you like.
@@ -407,6 +474,11 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+icon: stone-block
+use: effect
+condition: Stoneskin 600
+range: 5
+modifiers: {"resistDamage":["bludgeoning","piercing","slashing"]}
 ```
 
 A willing creature you touch has resistance to bludgeoning, piercing and slashing damage for up to 1 hour.
@@ -426,6 +498,14 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+icon: stone-wall
+use: effect
+range: 120
+area: cube 10
+duration: 100
+includeSelf: true
+layouts: [{"label":"Stone panels","kind":"wall","size":100,"step":10,"width":1,"height":10}]
+note: Arrange ten panels by hand. Keep the wall if concentration lasts ten minutes.
 ```
 
 A wall of stone made of ten 10-by-10-foot panels rises within 120 feet. It can trap creatures, and it becomes permanent if you hold it for 10 minutes.
@@ -445,6 +525,11 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+icon: earth-crack
+use: effect
+range: 120
+area: cube 40
+duration: 1200
 ```
 
 You reshape dirt, sand or clay in an area up to 40 feet on a side within 120 feet, over up to 2 hours.
@@ -465,6 +550,16 @@ isCantrip: false
 author: The Elements and Beyond
 activation: action
 concentration: true
+icon: tombstone
+use: save
+save: strSave
+damage: 7d8
+damageType: bludgeoning
+onSave: half
+range: 30
+condition: Buried 10
+modifiers: {"speedCap":0,"startDamage":{"dice":"4d8","damageType":"bludgeoning"}}
+note: Remove Buried when the creature digs free.
 ```
 
 The ground swallows a creature within 30 feet: 7d8 bludgeoning damage and buried 10 feet down on a failed Strength save, or half damage on a success. A buried creature takes 4d8 each turn until it digs free.
@@ -484,6 +579,15 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
+icon: earth-crack
+use: save
+save: dexSave
+range: 500
+area: sphere 100
+condition: Prone
+duration: 10
+zoneTrigger: again
+note: Check concentration, fissures and structures separately.
 ```
 
 A 100-foot-radius earthquake within 500 feet knocks creatures prone, breaks concentration, opens fissures and damages structures.
@@ -503,6 +607,8 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+icon: gem-pendant
+shell: true
 ```
 
 You gain expertise in Perception checks to locate hidden gemstones or precious minerals. When you find such items, you can appraise their value with a successful Intelligence (Investigation) check.
@@ -525,6 +631,17 @@ isCantrip: false
 author: Grim Hollow Player's Guide
 activation: action
 concentration: true
+icon: quake-stomp
+use: save
+save: dexSave
+damage: 1d6
+damageType: bludgeoning
+onSave: none
+area: sphere 15
+condition: Prone
+duration: 10
+play: {"confirmArea":true}
+note: Difficult terrain.
 ```
 
 The ground in a 15-foot emanation around you becomes difficult terrain. Creatures there take 1d6 bludgeoning damage and fall prone on a failed Dexterity save.
@@ -545,6 +662,12 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+icon: winged-scepter
+use: save
+save: strSave
+range: 300
+condition: Earthbound 10
+note: Set flight to zero and lower the target safely.
 ```
 
 A creature within 300 feet that fails a Strength save has its flying speed reduced to 0 and descends safely.
@@ -565,6 +688,16 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+icon: grasping-claws
+use: save
+save: strSave
+damage: 2d6
+damageType: bludgeoning
+onSave: none
+range: 30
+condition: Restrained 10
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}
+note: Crush again for 2d6 on a failed Strength save.
 ```
 
 An earthen hand rises within 30 feet. It deals 2d6 bludgeoning damage and restrains a creature on a failed Strength save, and you can crush it again.
@@ -585,6 +718,11 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 ritual: true
+icon: mountain-cave
+use: effect
+self: true
+condition: Meld into Stone 4800
+toggleCondition: true
 ```
 
 You merge with a stone surface for up to 8 hours, hidden from nonmagical senses.
@@ -605,6 +743,14 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+icon: sandstorm
+use: effect
+range: 90
+area: cube 10
+duration: 10
+includeSelf: true
+layouts: [{"label":"Sand wall","kind":"wall","size":30,"width":10,"height":10}]
+note: Sight is blocked. Slow movement through the sand.
 ```
 
 A wall of swirling sand, up to 30 feet long and 10 feet high, blocks sight and slows movement through it.
@@ -625,6 +771,20 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+icon: rock-golem
+use: save
+save: dexSave
+damage: 8d8
+damageType: bludgeoning
+onSave: half
+range: 60
+area: sphere 5
+duration: 100
+zoneTrigger: later
+condition: Restrained 10
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}
+upcast: {"dice":"1d8"}
+note: Earth spirit. Trigger on entry or turn start.
 ```
 
 A Large elemental spirit appears within 60 feet. It restrains creatures that enter or start their turn near it and deals 8d8 damage of its element.
@@ -644,6 +804,14 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 activation: action
+icon: stone-pile
+use: save
+save: dexSave
+range: 120
+area: cube 40
+condition: Restrained
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}
+options: [{"name":"Mud to rock","save":"dexSave"},{"name":"Rock to mud","save":"strSave"}]
 ```
 
 Stone or mud in a 40-foot cube within 120 feet turns to mud or rock, miring or encasing creatures there.
@@ -663,6 +831,18 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 activation: action
+icon: stone-tower
+use: save
+save: dexSave
+damage: 6d6
+damageType: bludgeoning
+onSave: half
+range: 120
+area: cube 5
+includeSelf: true
+layouts: [{"label":"Pillars","kind":"cubes","size":5,"count":6}]
+transientArea: true
+note: Only apply crushing damage where a ceiling obstructs the lift.
 ```
 
 Up to six stone pillars burst from the ground within 120 feet, lifting creatures or crushing them against the ceiling for 6d6 bludgeoning damage.
@@ -683,6 +863,15 @@ isCantrip: false
 author: Grim Hollow Player's Guide
 activation: action
 concentration: true
+icon: sand-snake
+use: attack
+toHit: 1d20 + @spellAttack
+damage: 3d8 + @castMod
+damageType: piercing
+range: 60
+sustain: true
+focusRounds: 10
+note: Bite as a bonus action. Handle swallowing separately.
 ```
 
 An earthen maw within 60 feet bites as a bonus action for 3d8 + your spellcasting modifier piercing damage and can swallow Large or smaller creatures.
@@ -703,6 +892,13 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
+icon: stone-block
+use: save
+save: conSave
+range: 60
+condition: Restrained 10
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}
+note: Track further saves. After three failures the creature becomes stone.
 ```
 
 A creature within 60 feet is restrained on a failed Constitution save and turns to stone after three failed saves.
@@ -723,6 +919,11 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+icon: rock-golem
+use: effect
+self: true
+condition: Investiture of Stone 100
+note: Resist nonmagical weapons. Resolve the earth-crack and movement through stone by hand.
 ```
 
 Rock covers you for up to 10 minutes: resistance to nonmagical weapon damage, an earthquake action, and movement through earth and stone.
@@ -741,6 +942,11 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
+icon: castle
+use: effect
+range: 5280
+area: cube 120
+note: Mark the footprint. Place towers and servants separately.
 ```
 
 A stone fortress 120 feet on a side rises within 1 mile, complete with towers and servants. It becomes permanent if cast every 7 days for a year.
@@ -761,6 +967,11 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
+icon: shield-reflect
+use: effect
+self: true
+condition: Invulnerability 100
+modifiers: {"immuneDamage":["*"]}
 ```
 
 You are immune to all damage for up to 10 minutes.
@@ -780,6 +991,16 @@ isSpell: true
 isCantrip: false
 author: Valda's Spire of Secrets: Player Pack 2
 activation: action
+icon: falling-rocks
+use: save
+save: dexSave
+damage: 10d8
+damageType: bludgeoning
+onSave: half
+range: 120
+area: sphere 60
+condition: Buried
+modifiers: {"speedCap":0}
 ```
 
 Boulders fall in a 60-foot-radius cylinder within 120 feet for 10d8 bludgeoning damage, burying creatures that fail a Dexterity save, or half on a success.
@@ -800,6 +1021,11 @@ isCantrip: false
 author: Kobold Press Northlands Worldbook
 activation: action
 concentration: true
+icon: giant
+use: effect
+self: true
+condition: Jotun Form
+note: Choose the giant and apply its sheet and temporary hit points.
 ```
 
 You shape-shift into a Giant of your level or lower, gaining its statistics and its hit points as temporary hit points.
@@ -819,6 +1045,16 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
+icon: volcano
+use: save
+save: dexSave
+damage: 1d12 + 3d8
+damageType: bludgeoning and fire
+onSave: half
+range: 90
+area: sphere 20
+duration: 1
+note: On failure lift 10 feet and apply falling damage separately.
 ```
 
 Fiery stones erupt in a 20-foot-radius, 10-foot-high cylinder within 90 feet. Creatures there take 1d12 bludgeoning and 3d8 fire damage and are hurled to the top of the cylinder to fall on a failed Dexterity save (or half damage on a success), leaving difficult terrain until your next turn.

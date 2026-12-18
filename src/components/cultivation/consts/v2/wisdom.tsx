@@ -14,7 +14,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "Its damage dice are d12s.",
     facets: ["names"],
-    table: {"use":"save","save":"wisSave","damage":"2d10","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Can't hide from you","rounds":1}},
+    table: {"icon":"shouting","use":"save","save":"wisSave","damage":"2d10","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Can't hide from you","rounds":1,"endsOn":"sourceEnd"}},
   },
   {
     id: "wisdom_initiate_gleaned_knowledge",
@@ -28,6 +28,7 @@ export const wisdomAbilities = [
     author: "Harphonia \"Harpy\"",
     location: "Sirius",
     facets: ["knowledge"],
+    table: {"icon":"open-book","shell":true},
   },
   {
     id: "wisdom_initiate_lost_thought",
@@ -44,7 +45,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "The target has disadvantage on the saving throw.",
     facets: ["memory"],
-    table: {"use":"save","save":"intSave","damage":"2d8","damageType":"psychic","onSave":"half","range":60,"note":"On a failure it loses concentration."},
+    table: {"icon":"brain-freeze","use":"save","save":"intSave","damage":"2d8","damageType":"psychic","onSave":"half","range":60,"note":"On a failure it loses concentration.","play":{"breakFocus":true}},
   },
   {
     id: "wisdom_initiate_remember_yourself",
@@ -61,6 +62,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "You can target one more ally.",
     facets: ["memory"],
+    table: {"icon":"broken-heart","use":"effect","range":30,"condition":{"name":"Remember Yourself"},"play":{"clear":["Charmed","Frightened"]}},
   },
   {
     id: "wisdom_adept_foreseen_retreat",
@@ -77,7 +79,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "You can read one more creature.",
     facets: ["thoughts-deduction"],
-    table: {"use":"effect","range":60,"condition":{"name":"Foreseen","rounds":1}},
+    table: {"icon":"running-ninja","use":"effect","range":60,"condition":{"name":"Foreseen","rounds":1,"endsOn":"source"}},
   },
   {
     id: "wisdom_adept_name_the_habit",
@@ -94,7 +96,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "It lasts up to 1 minute instead, and the target repeats the saving throw at the end of each of its turns, ending the effect on a success.",
     facets: ["names"],
-    table: {"use":"save","save":"wisSave","range":60,"condition":{"name":"Habit named","rounds":1}},
+    table: {"icon":"padlock","use":"save","save":"wisSave","range":60,"condition":{"name":"Habit named","rounds":1,"endsOn":"targetEnd"}},
   },
   {
     id: "wisdom_adept_sworn_oath",
@@ -110,6 +112,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "A creature that breaks it takes 6d12 force damage instead.",
     facets: ["names"],
+    table: {"icon":"scroll-unfurled","use":"effect","area":{"shape":"circle","size":60},"condition":{"name":"Sworn Oath"},"note":"Choose willing participants within earshot. Record the oath and apply 6d10 force for a knowing breach.","transientArea":true,"includeSelf":true,"chooseTargets":8},
   },
   {
     id: "wisdom_adept_drowned_in_memory",
@@ -126,7 +129,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "Its damage dice are d12s.",
     facets: ["memory"],
-    table: {"use":"save","save":"wisSave","damage":"4d8","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"No reactions","rounds":1}},
+    table: {"icon":"brain-tentacle","use":"save","save":"wisSave","damage":"4d8","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"No reactions","rounds":1}},
   },
   {
     id: "wisdom_master_litany_of_names",
@@ -141,7 +144,7 @@ export const wisdomAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["names"],
-    table: {"use":"save","save":"wisSave","damage":"6d8","damageType":"force","onSave":"half","area":{"shape":"circle","size":30},"note":"6d12 instead if you name someone it wronged."},
+    table: {"icon":"screaming","use":"save","save":"wisSave","damage":"6d8","damageType":"force","onSave":"half","area":{"shape":"circle","size":30},"note":"Select only affected enemies. Resolve different dice groups separately.","transientArea":true,"chooseTargets":100,"options":[{"name":"Grievance","amount":"6d8"},{"name":"Name a victim","amount":"6d12"}]},
   },
   {
     id: "wisdom_master_locked_archive",
@@ -155,6 +158,7 @@ export const wisdomAbilities = [
     author: "Harphonia \"Harpy\"",
     location: "Sirius",
     facets: ["thoughts-deduction"],
+    table: {"icon":"padlock","passive":{"resistDamage":["psychic"]}},
   },
   {
     id: "wisdom_master_imposed_oath",
@@ -171,7 +175,7 @@ export const wisdomAbilities = [
     domain: "expansion",
     domainText: "The target has disadvantage on the saving throw.",
     facets: ["names"],
-    table: {"use":"save","save":"chaSave","range":60,"condition":{"name":"Oath-bound","rounds":10},"note":"4d10 force each time it knowingly breaks it."},
+    table: {"icon":"contract","use":"save","save":"chaSave","range":60,"condition":{"name":"Oath-bound","rounds":10},"note":"4d10 force each time it knowingly breaks it."},
   },
   {
     id: "wisdom_master_learned_at_a_glance",
@@ -185,6 +189,7 @@ export const wisdomAbilities = [
     author: "Harphonia \"Harpy\"",
     location: "Sirius",
     facets: ["knowledge"],
+    table: {"icon":"scroll-quill","shell":true},
   },
   {
     id: "wisdom_adept_never_twice",
@@ -198,6 +203,7 @@ export const wisdomAbilities = [
     author: "Harphonia \"Harpy\"",
     location: "Sirius",
     facets: ["memory"],
+    table: {"icon":"mirror-mirror","shell":true},
   },
   {
     id: "wisdom_grandmaster_bestow_title",
@@ -212,7 +218,7 @@ export const wisdomAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["names"],
-    table: {"use":"save","save":"chaSave","range":60,"condition":{"name":"Titled","rounds":4800}},
+    table: {"icon":"crown-of-thorns","use":"save","save":"chaSave","range":60,"condition":{"name":"Titled","rounds":4800},"note":"Accept a title by resolving as failed. Record any named trait with the DM.","options":[{"name":"Swift","modifiers":{"speedDelta":30}},{"name":"Fettered","modifiers":{"speedFactor":0.5}},{"name":"Steadfast","modifiers":{"blockConditions":["Charmed","Frightened"]}},{"name":"Of Another Kind","condition":"Of Another Kind"},{"name":"Warded","condition":"Warded"},{"name":"Unwarded","condition":"Unwarded"},{"name":"Unguarded","condition":"Unguarded"},{"name":"Grounded","condition":"Grounded"},{"name":"Learned","condition":"Learned"},{"name":"Unlearned","condition":"Unlearned"},{"name":"Another Title","condition":"Another Title"}]},
   },
   {
     id: "wisdom_grandmaster_ten_thousand_lives_unlived",
@@ -227,7 +233,7 @@ export const wisdomAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["thoughts-deduction"],
-    table: {"use":"save","save":"intSave","damage":"10d10","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Incapacitated","rounds":1}},
+    table: {"icon":"brainstorm","use":"save","save":"intSave","damage":"10d10","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Incapacitated","rounds":1,"endsOn":"targetEnd"}},
   }
 ];
 
@@ -244,6 +250,7 @@ export const wisdomCantrips = [
     author: "D&D 5e (GGR)",
     activation: "action",
     facets: ["memory"],
+    table: {"icon":"thought-bubble","shell":true},
   },
   {
     id: "v2_wisdom_transfer_lore",
@@ -256,6 +263,7 @@ export const wisdomCantrips = [
     isCantrip: true,
     author: "Orana's Expanded Spellbook",
     facets: ["knowledge"],
+    table: {"icon":"quill-ink","shell":true},
   },
   {
     id: "v2_wisdom_psychic_shock",
@@ -269,7 +277,7 @@ export const wisdomCantrips = [
     author: "Blackstaff's Book of 1000 Spells",
     activation: "action",
     facets: ["memory"],
-    table: {"use":"save","save":"intSave","damage":"1d6","damageType":"psychic","onSave":"none","condition":{"name":"Disadvantage on Wis checks","rounds":1}},
+    table: {"icon":"brain-leak","use":"save","save":"intSave","damage":"1d6","damageType":"psychic","onSave":"none","condition":{"name":"Disadvantage on Wis checks","rounds":1},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"}},
   }
 ];
 
@@ -286,6 +294,7 @@ export const wisdomSpells = [
     author: "D&D 5e (PHB 2024)",
     ritual: true,
     facets: ["knowledge"],
+    table: {"icon":"magnifying-glass","shell":true},
   },
   {
     id: "v2_wisdom_comprehend_languages",
@@ -300,6 +309,7 @@ export const wisdomSpells = [
     activation: "action",
     ritual: true,
     facets: ["knowledge"],
+    table: {"icon":"talk","use":"effect","self":true,"condition":{"name":"Comprehend Languages","rounds":600}},
   },
   {
     id: "v2_wisdom_faultfinder",
@@ -314,6 +324,7 @@ export const wisdomSpells = [
     activation: "action",
     ritual: true,
     facets: ["knowledge"],
+    table: {"icon":"eye-target","shell":true},
   },
   {
     id: "v2_wisdom_perfect_recollection",
@@ -328,6 +339,7 @@ export const wisdomSpells = [
     activation: "action",
     ritual: true,
     facets: ["memory"],
+    table: {"icon":"time-trap","shell":true},
   },
   {
     id: "v2_wisdom_borrowed_knowledge",
@@ -341,6 +353,7 @@ export const wisdomSpells = [
     author: "D&D 5e (SCC)",
     activation: "action",
     facets: ["knowledge"],
+    table: {"icon":"bookmark","use":"effect","self":true,"condition":{"name":"Borrowed Knowledge","rounds":600},"note":"Choose one skill."},
   },
   {
     id: "v2_wisdom_detect_thoughts",
@@ -355,6 +368,7 @@ export const wisdomSpells = [
     activation: "action",
     concentration: true,
     facets: ["thoughts-deduction"],
+    table: {"icon":"telepathy","use":"save","save":"wisSave","range":30,"condition":{"name":"Deep probe","rounds":10},"note":"Only probe deeper with this save. Read surface thoughts without a save."},
   },
   {
     id: "v2_wisdom_read_object",
@@ -369,6 +383,7 @@ export const wisdomSpells = [
     concentration: true,
     ritual: true,
     facets: ["knowledge"],
+    table: {"icon":"hand-bag","shell":true},
   },
   {
     id: "v2_wisdom_tongues",
@@ -382,6 +397,7 @@ export const wisdomSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["knowledge"],
+    table: {"icon":"talk","use":"effect","range":5,"condition":{"name":"Tongues","rounds":600}},
   },
   {
     id: "v2_wisdom_intellect_fortress",
@@ -396,6 +412,7 @@ export const wisdomSpells = [
     activation: "action",
     concentration: true,
     facets: ["thoughts-deduction"],
+    table: {"icon":"overmind","use":"effect","range":60,"condition":{"name":"Intellect Fortress","rounds":600,"modifiers":{"resistDamage":["psychic"],"advantageStats":["wisSave","chaSave","intSave"]}}},
   },
   {
     id: "v2_wisdom_raulothims_psychic_lance",
@@ -408,7 +425,9 @@ export const wisdomSpells = [
     isCantrip: false,
     author: "D&D 5e (FTD)",
     activation: "action",
+    upcast: {"dice":"1d6"},
     facets: ["names"],
+    table: {"icon":"psychic-waves","use":"save","save":"intSave","damage":"7d6","damageType":"psychic","onSave":"half","range":120,"condition":{"name":"Incapacitated","rounds":1,"endsOn":"source"}},
   },
   {
     id: "v2_wisdom_know_vulnerabilities",
@@ -422,6 +441,7 @@ export const wisdomSpells = [
     author: "Blackstaff's Book of 1000 Spells",
     activation: "action",
     facets: ["knowledge"],
+    table: {"icon":"eye-shield","use":"save","save":"wisSave","note":"On failure the DM reveals specific weaknesses."},
   },
   {
     id: "v2_wisdom_legend_lore",
@@ -434,6 +454,7 @@ export const wisdomSpells = [
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
     facets: ["knowledge"],
+    table: {"icon":"book-cover","shell":true},
   },
   {
     id: "v2_wisdom_modify_memory",
@@ -448,6 +469,7 @@ export const wisdomSpells = [
     activation: "action",
     concentration: true,
     facets: ["memory"],
+    table: {"icon":"brain-leak","use":"save","save":"wisSave","range":30,"condition":{"name":"Charmed","rounds":10},"note":"Incapacitated while the memory is rewritten."},
   },
   {
     id: "v2_wisdom_eidetic_memory",
@@ -462,6 +484,7 @@ export const wisdomSpells = [
     activation: "action",
     concentration: true,
     facets: ["memory"],
+    table: {"icon":"brain","use":"effect","self":true,"condition":{"name":"Eidetic Memory"},"note":"Add 10 to Intelligence checks."},
   },
   {
     id: "v2_wisdom_probe_thoughts",
@@ -477,6 +500,7 @@ export const wisdomSpells = [
     concentration: true,
     ritual: true,
     facets: ["thoughts-deduction"],
+    table: {"icon":"lightning-tear","use":"save","save":"wisSave","condition":{"name":"Open memories"},"note":"Ask one question per round."},
   },
   {
     id: "v2_wisdom_echoes_of_the_departed",
@@ -490,6 +514,7 @@ export const wisdomSpells = [
     author: "Fragments of the Forbidden Tome",
     ritual: true,
     facets: ["memory"],
+    table: {"icon":"ghost-ally","shell":true},
   },
   {
     id: "v2_wisdom_name_the_unseen",
@@ -503,6 +528,7 @@ export const wisdomSpells = [
     author: "Fragments of the Forbidden Tome",
     ritual: true,
     facets: ["names"],
+    table: {"icon":"hidden","use":"effect","self":true,"condition":{"name":"Name the Unseen"},"toggleCondition":true},
   },
   {
     id: "v2_wisdom_mind_blank",
@@ -516,6 +542,7 @@ export const wisdomSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["thoughts-deduction"],
+    table: {"icon":"overmind","use":"effect","range":5,"condition":{"name":"Mind Blank","rounds":14400,"modifiers":{"immuneDamage":["psychic"],"blockConditions":["Charmed"]}}},
   },
   {
     id: "v2_pestilence_befuddlement",
@@ -529,6 +556,7 @@ export const wisdomSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["thoughts-deduction"],
+    table: {"icon":"brain-dump","use":"save","save":"intSave","damage":"10d12","damageType":"psychic","onSave":"half","range":150,"condition":{"name":"Cannot cast spells"}},
   },
   {
     id: "v2_wisdom_hindsight",
@@ -542,6 +570,7 @@ export const wisdomSpells = [
     author: "D&D 5e (Arcana Unleashed)",
     concentration: true,
     facets: ["memory"],
+    table: {"icon":"backward-time","shell":true},
   },
   {
     id: "v2_wisdom_mass_modify_memory",
@@ -555,6 +584,7 @@ export const wisdomSpells = [
     author: "Orana's Expanded Spellbook",
     activation: "action",
     facets: ["memory"],
+    table: {"icon":"brainstorm","use":"save","save":"wisSave","area":{"shape":"circle","size":60},"condition":{"name":"Charmed"},"note":"Choose those within range. They are also incapacitated on failure.","transientArea":true,"chooseTargets":100},
   }
 ];
 
