@@ -210,6 +210,9 @@ export function validateExtensions(table, fail) {
   if (table.focusRounds !== undefined && !count(table.focusRounds, 14400)) fail('check concentration duration.');
   if (table.turnStartDamage !== undefined && (!text(table.turnStartDamage) || !table.area || !table.duration || table.turnStartHeal))
     fail('turnStartDamage requires a timed area and a roll.');
+  if (table.afterHit?.enchantment !== undefined && (!text(table.afterHit.enchantment, 60) || !table.damage ||
+      !table.damageType || table.heal || table.tempHp || table.condition || table.afterHit.adjacent))
+    fail('Weapon enchantments need a tag and a damage effect.');
   if (table.afterHit && (!text(table.afterHit.trait, 40) || table.use !== 'effect' || table.self || table.area)) fail('afterHit requires a trait and targeted effect.');
   if (table.options) {
     if (!list(table.options, 64) || table.options.length < 2) fail('provide at least two choices.');
@@ -224,6 +227,7 @@ export function validateExtensions(table, fail) {
       if (option.save && (!key(option.save) || !table.save)) fail('check the saving throw choice.');
       for (const [field,base] of [['amount','damage'],['roll','toHit']])
         if (option[field] && (!table[base] || !text(option[field]))) fail('check the dice choice.');
+      if (option.criticalDiceIncluded !== undefined && (option.criticalDiceIncluded !== true || table.use !== 'attack' || !option.amount)) fail('Precomputed critical dice need an attack damage option.');
       if (!(option.modifiers || option.condition || option.save || option.amount || option.roll)) fail('empty choice.');
     }
   }

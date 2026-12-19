@@ -214,10 +214,10 @@ location: Sirius
 icon: frostbrand
 activation: on hit
 use: effect
-afterHit: {"trait":"weapon"}
+afterHit: {"trait":"weapon","enchantment":"Frostbrand"}
 damage: 1d8
 damageType: cold
-note: Apply only to the enchanted weapon. A weapon can carry only one of Flametongue and Frostbrand.
+note: Tag the weapon Frostbrand to include the damage on a hit. Only one enchantment per weapon.
 ```
 
 Enchant one weapon. Each hit with it deals an extra 1d8 cold damage. This damage comes from the Water path. A weapon can carry either Flametongue or Frostbrand, never both.

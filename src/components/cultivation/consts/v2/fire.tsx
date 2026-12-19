@@ -148,7 +148,7 @@ export const fireAbilities = [
     author: "Halgrim Ironhand",
     location: "Sirius",
     activation: "on hit",
-    table: {"icon":"flametongue","use":"effect","damage":"1d8","damageType":"fire","note":"Apply only to the enchanted weapon. A weapon can carry only one of Flametongue and Frostbrand.","afterHit":{"trait":"weapon"}},
+    table: {"icon":"flametongue","use":"effect","damage":"1d8","damageType":"fire","note":"Tag the weapon Flametongue to include the damage on a hit. Only one enchantment per weapon.","afterHit":{"trait":"weapon","enchantment":"Flametongue"}},
   },
   {
     id: "fire_adept_searing_totem",
@@ -196,7 +196,7 @@ export const fireAbilities = [
     author: "Halgrim Ironhand",
     location: "Sirius",
     activation: "action",
-    table: {"icon":"lava-burst","use":"attack","toHit":"1d20 + @spellAttack","damage":"8d10 + @castMod","damageType":"fire","range":150,"note":"Against a Burning target, use the Burning roll on a hit and clear all stacks. Critical dice are already included.","options":[{"name":"Normal","amount":"8d10 + @castMod"},{"name":"Burning","amount":"16d10 + @castMod"}],"traits":["spell"]},
+    table: {"icon":"lava-burst","use":"attack","toHit":"1d20 + @spellAttack","damage":"8d10 + @castMod","damageType":"fire","range":150,"note":"Against a Burning target, use the Burning roll on a hit and clear all stacks. Critical dice are already included.","options":[{"name":"Normal","amount":"8d10 + @castMod"},{"name":"Burning","amount":"16d10 + @castMod","criticalDiceIncluded":true}],"traits":["spell"]},
   },
   {
     id: "fire_greatgrandmaster_supremacy_of_fire",

@@ -176,8 +176,8 @@ export interface AbilityTable {
   zeroBurst?: { save: string; dc: string; blastSave: string; stats: string[]; die: string; damageType: string; radii: number[]; step: number };
   zoneTrigger?: 'later' | 'again' | 'detonate';
   focusRounds?: number;
-  afterHit?: { trait: string; adjacent?: boolean };
-  options?: { name: string; preparedForm?: boolean; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
+  afterHit?: { trait: string; adjacent?: boolean; enchantment?: string };
+  options?: { name: string; criticalDiceIncluded?: boolean; preparedForm?: boolean; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
   attacks?: number;
   upgrades?: { learned: string; radius?: number; rangeFactor?: number; bonusDice?: string }[];
   sustain?: true;

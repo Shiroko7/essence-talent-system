@@ -89,7 +89,7 @@ export const waterAbilities = [
     location: "Sirius",
     activation: "on hit",
     facets: ["ice"],
-    table: {"icon":"frostbrand","use":"effect","damage":"1d8","damageType":"cold","note":"Apply only to the enchanted weapon. A weapon can carry only one of Flametongue and Frostbrand.","afterHit":{"trait":"weapon"}},
+    table: {"icon":"frostbrand","use":"effect","damage":"1d8","damageType":"cold","note":"Tag the weapon Frostbrand to include the damage on a hit. Only one enchantment per weapon.","afterHit":{"trait":"weapon","enchantment":"Frostbrand"}},
   },
   {
     id: "water_adept_aqua_agility",

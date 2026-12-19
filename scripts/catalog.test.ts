@@ -512,3 +512,11 @@ test('Supremacy boosts path damage and leaves healing alone', () => {
   }
   expect(catalog.abilities.find(a => a.name === 'Tidal Surge')?.upgrades).toBeUndefined()
 })
+
+test('weapon enchantments bind distinct tags to passive damage and receive the matching Supremacy', () => {
+  for (const [name, type] of [['Flametongue','fire'], ['Frostbrand','cold']]) {
+    const entry = catalog.abilities.find(a => a.name === name)
+    expect(entry).toMatchObject({ kind:'passive', afterHit:{trait:'weapon',enchantment:name},
+      action:{kind:'effect',amount:'1d8',damageType:type}, upgrades:[{bonusStat:'level'}] })
+  }
+})

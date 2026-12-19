@@ -277,10 +277,10 @@ location: Sirius
 icon: flametongue
 activation: on hit
 use: effect
-afterHit: {"trait":"weapon"}
+afterHit: {"trait":"weapon","enchantment":"Flametongue"}
 damage: 1d8
 damageType: fire
-note: Apply only to the enchanted weapon. A weapon can carry only one of Flametongue and Frostbrand.
+note: Tag the weapon Flametongue to include the damage on a hit. Only one enchantment per weapon.
 ```
 
 Enchant one weapon. Each hit with it deals an extra 1d8 fire damage. This damage comes from the Fire path. A weapon can carry either Flametongue or Frostbrand, never both.
@@ -380,7 +380,7 @@ traits: ["spell"]
 damage: 8d10 + @castMod
 damageType: fire
 range: 150
-options: [{"name":"Normal","amount":"8d10 + @castMod"},{"name":"Burning","amount":"16d10 + @castMod"}]
+options: [{"name":"Normal","amount":"8d10 + @castMod"},{"name":"Burning","amount":"16d10 + @castMod","criticalDiceIncluded":true}]
 note: Against a Burning target, use the Burning roll on a hit and clear all stacks. Critical dice are already included.
 ```
 
