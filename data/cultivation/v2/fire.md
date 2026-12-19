@@ -307,7 +307,7 @@ activation: bonus action
 icon: searing-totem
 use: effect
 range: 20
-summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Searing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Searing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Searing · Pulse","radius":"10 * @level","mode":"attack","icon":"fire-ray","activation":"initiative 20","note":"One enemy. A hit adds one Burning stack.","roll":"1d20 + @spellAttack","amount":"2d8 + @castMod","damageType":"fire","condition":{"name":"Burning","stackable":true}}}
 note: On initiative count 20, make a ranged spell attack using your Essence attack bonus against one enemy in range. On a hit, the target takes 2d8 + your Essence ability modifier in fire damage and gains one stack of Burning.
 ```
 
@@ -344,7 +344,7 @@ activation: bonus action
 icon: magma-totem
 use: effect
 range: 20
-summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Magma Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Magma Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Magma · Pulse","radius":"10 * @level","mode":"save","icon":"eruption","activation":"initiative 20","note":"Choose enemies. A failed Dexterity save adds one Burning stack.","save":"dexSave","dc":"@spellDc","amount":"2d6 + @castMod","damageType":"fire","condition":{"name":"Burning","stackable":true}}}
 note: On initiative count 20, each enemy in range makes a Dexterity saving throw against your Essence save DC. Roll 2d6 + your Essence ability modifier once. On a failure, the enemy takes that much fire damage and gains one stack of Burning. On a success, it takes half damage only.
 ```
 

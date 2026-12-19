@@ -235,6 +235,7 @@ export interface TableModifiers {
   strikeBase?: { trait: string; die: number; addTrait: string };
   mark?: { advantage?: boolean; damage?: string; sourceOnly?: boolean; once?: boolean };
   markSource?: string;
+  hitResponse?: { charges: number; dice: string; damageType?: string; meleeOnly?: boolean };
   retaliate?: { dice: string; damageType: string; cap?: boolean };
   nextHit?: { trait: string; damage: string };
   bloodiedBonus?: { trait: string; damage: string };
@@ -302,6 +303,10 @@ export type TableSummon =
       resist?: string[];
       vulnerable?: string[];
       attacks: { id: string; name: string; range: number; roll: string; amount: string; damageType?: string }[];
+      pulse?: { id: string; name: string; radius: string; icon: string; activation: string; note: string;
+        mode: 'attack'|'save'|'heal'|'tempHp'|'equalize'|'cleanse'|'grant'|'absorb';
+        amount?: string; roll?: string; damageType?: string; save?: string; dc?: string;
+        condition?: NonNullable<AbilityTable['condition']>; harmful?: string[] };
       utilities?: { id: string; name: string; condition: NonNullable<AbilityTable['condition']> }[];
       upgrades?: { learned: string; max?: number; paired?: true; rounds?: number; dim?: number }[];
     };

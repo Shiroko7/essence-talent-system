@@ -218,7 +218,10 @@ export function buildCatalog(site: string) {
       // Keep the bonus on each damage roll, including alternative rolls and recurring effects.
       const supremacy = path.id === 'fire' ? 'fire_greatgrandmaster_supremacy_of_fire'
         : path.id === 'water' ? 'water_greatgrandmaster_supremacy_of_cold' : undefined
-      if (supremacy && action?.damageType && !action.heal && !action.tempHp && (action.amount || action.turnStartDamage)) {
+      const summon = ability.table?.summon
+      const pulse = summon?.op === 'create' && summon.pulse
+      if (supremacy && ((action?.damageType && !action.heal && !action.tempHp && (action.amount || action.turnStartDamage)) ||
+          (pulse && pulse.damageType && pulse.amount))) {
         out.upgrades = [...(ability.table?.upgrades ?? []), { learned: supremacy, bonusStat: 'level' }]
       }
       if (action) out.action = action

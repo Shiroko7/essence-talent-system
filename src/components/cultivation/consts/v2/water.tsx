@@ -232,7 +232,7 @@ export const waterAbilities = [
     series: "water_totems",
     stage: 1,
     stages: "add",
-    table: {"icon":"cleansing-totem","use":"effect","range":20,"note":"On initiative count 20, end one random harmful condition on each ally in range. Determine the condition separately for each ally.","summon":{"op":"create","key":"totem-water","replaceExisting":true,"name":"Cleansing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}},
+    table: {"icon":"cleansing-totem","use":"effect","range":20,"note":"On initiative count 20, end one random harmful condition on each ally in range. Determine the condition separately for each ally.","summon":{"op":"create","key":"totem-water","replaceExisting":true,"name":"Cleansing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Cleansing · Pulse","radius":"10 * @level","mode":"cleanse","icon":"healing-shield","activation":"initiative 20","note":"Remove one random harmful condition from each chosen ally.","harmful":["Blinded","Burning","Charmed","Deafened","Frightened","Grappled","Incapacitated","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Slowed","Silenced","Bleeding","Confused","Weakened","Dazed","Exhaustion","Cursed","Diseased","Chilled","Frozen"]}}},
   },
   {
     id: "water_master_healing_stream_totem",
@@ -250,7 +250,7 @@ export const waterAbilities = [
     series: "water_totems",
     stage: 2,
     stages: "add",
-    table: {"icon":"healing-stream-totem","use":"effect","range":20,"note":"On initiative count 20, roll 1d6 + your Essence ability modifier. Each ally in range regains that many hit points.","summon":{"op":"create","key":"totem-water","replaceExisting":true,"name":"Healing Stream Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}},
+    table: {"icon":"healing-stream-totem","use":"effect","range":20,"note":"On initiative count 20, roll 1d6 + your Essence ability modifier. Each ally in range regains that many hit points.","summon":{"op":"create","key":"totem-water","replaceExisting":true,"name":"Healing Stream Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Healing Stream · Pulse","radius":"10 * @level","mode":"heal","icon":"splashy-stream","activation":"initiative 20","note":"Choose allies to heal.","amount":"1d6 + @castMod"}}},
   },
   {
     id: "water_grandmaster_spirit_link_totem",
@@ -268,7 +268,7 @@ export const waterAbilities = [
     series: "water_totems",
     stage: 3,
     stages: "add",
-    table: {"icon":"spirit-link-totem","use":"effect","range":20,"note":"On initiative count 20, choose two willing allies in range. Divide their combined current hit points equally between them. The ally with fewer hit points receives any odd point. If either share exceeds an ally’s maximum, give the excess to the other ally.","summon":{"op":"create","key":"totem-water","replaceExisting":true,"name":"Spirit Link Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}},
+    table: {"icon":"spirit-link-totem","use":"effect","range":20,"note":"On initiative count 20, choose two willing allies in range. Divide their combined current hit points equally between them. The ally with fewer hit points receives any odd point. If either share exceeds an ally’s maximum, give the excess to the other ally.","summon":{"op":"create","key":"totem-water","replaceExisting":true,"name":"Spirit Link Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Spirit Link · Pulse","radius":"10 * @level","mode":"equalize","icon":"linked-rings","activation":"initiative 20","note":"Choose two willing allies to divide their current hit points equally."}}},
   },
   {
     id: "water_greatgrandmaster_supremacy_of_cold",

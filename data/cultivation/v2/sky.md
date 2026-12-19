@@ -84,7 +84,8 @@ activation: bonus action
 use: effect
 self: true
 condition: Lightning Shield 100
-note: When a melee attack hits you, one orb discharges and deals 3d8 lightning damage to the attacker. Track six orbs. Remove the shield after the last one.
+modifiers: {"hitResponse":{"charges":6,"dice":"3d8","meleeOnly":true,"damageType":"lightning"}}
+note: Six orbs. Each melee hit automatically deals 3d8 lightning damage to the attacker.
 ```
 
 As a bonus action, surround yourself with six lightning orbs. When a melee attack hits you, one orb discharges and deals 3d8 lightning damage to the attacker. The shield lasts for 10 minutes or until spent. Casting it again on the same creature replaces the previous shield.
@@ -251,7 +252,7 @@ alternateActivation: reaction
 icon: lightning-trio
 use: effect
 range: 20
-summon: {"op":"create","key":"totem-sky","replaceExisting":true,"name":"Grounding Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+summon: {"op":"create","key":"totem-sky","replaceExisting":true,"name":"Grounding Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Grounding · Absorb","radius":"10 * @level","mode":"absorb","icon":"lightning-shield","activation":"reaction","note":"Automatically absorbs the first hostile single-target spell or Essence ability aimed at an ally in range, then breaks."}}
 note: The totem absorbs the first hostile spell or Essence ability that targets only one ally in range. The effect fails against that ally and the totem breaks.
 ```
 
@@ -288,7 +289,7 @@ activation: bonus action
 icon: wind-slap
 use: effect
 range: 20
-summon: {"op":"create","key":"totem-sky","replaceExisting":true,"name":"Windfury Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+summon: {"op":"create","key":"totem-sky","replaceExisting":true,"name":"Windfury Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Windfury · Extra attack","radius":"10 * @level","mode":"grant","icon":"wingfoot","activation":"reaction","note":"Once per round, grant one ally an extra weapon attack during Attack or Multiattack. Use the ally’s weapon to roll it.","condition":{"name":"Windfury","rounds":1,"endsOn":"targetEnd"}}}
 note: Once per round, when an ally in range takes the Attack action or uses Multiattack, you can grant that ally one extra weapon attack as part of that action.
 ```
 

@@ -143,7 +143,8 @@ activation: bonus action
 use: effect
 range: 60
 condition: Earth Shield 100
-note: When an attack hits the protected creature, one charge is spent and the creature regains 3d8 hit points. Track six charges. Remove the shield after the last one.
+modifiers: {"hitResponse":{"charges":6,"dice":"3d8"}}
+note: Six charges. Each attack that hits automatically restores 3d8 hit points to the bearer.
 ```
 
 As a bonus action, place a shield with six charges on yourself or an ally within 60 feet. When an attack hits the protected creature, one charge is spent and the creature regains 3d8 hit points. The shield lasts for 10 minutes or until spent. Casting it again on the same creature replaces the previous shield.
@@ -407,7 +408,7 @@ activation: bonus action
 icon: metal-hand
 use: effect
 range: 20
-summon: {"op":"create","key":"totem-earth","replaceExisting":true,"name":"Earthgrab Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+summon: {"op":"create","key":"totem-earth","replaceExisting":true,"name":"Earthgrab Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Earthgrab · Placement","radius":"10 * @level","mode":"save","icon":"spikes-init","activation":"on placement","note":"Choose enemies. The ground is difficult terrain for them while the totem lasts.","save":"strSave","dc":"@spellDc","condition":{"name":"Restrained","rounds":1,"modifiers":{"speedCap":0},"endsOn":"targetEnd"}}}
 note: Each enemy in range when the totem appears must succeed on a Strength saving throw against your Essence save DC or be restrained until the end of its next turn. The ground within range is difficult terrain for enemies while the totem lasts.
 ```
 
@@ -444,7 +445,7 @@ activation: bonus action
 icon: totem-head
 use: effect
 range: 20
-summon: {"op":"create","key":"totem-earth","replaceExisting":true,"name":"Stoneskin Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+summon: {"op":"create","key":"totem-earth","replaceExisting":true,"name":"Stoneskin Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Stoneskin · Pulse","radius":"10 * @level","mode":"tempHp","icon":"stone-wall","activation":"initiative 20","note":"Choose allies. Resistance to all damage while these temporary hit points remain. They end with the totem.","amount":"1d10 + @castMod"}}
 note: On initiative count 20, roll 1d10 + your Essence ability modifier. Each ally in range gains that many temporary hit points. While an ally has these temporary hit points, it has resistance to all damage. The temporary hit points disappear when the totem ends.
 ```
 

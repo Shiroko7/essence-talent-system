@@ -489,6 +489,7 @@ test('totems share a summon limit within each path and use the summoner’s leve
     expect(a.action).toMatchObject({kind:'effect',range:20,summon:{
       key:'totem-' + a.group,replaceExisting:true,max:1,rounds:10,ac:'10 + @prof',maxHp:'3 * @level',speed:'0',
     }})
+    expect(a.action).toMatchObject({summon:{pulse:{id:'pulse', radius:'10 * @level'}}})
     expect(a.text).toContain('10 ft. × your level')
     expect(a.concentration).toBeUndefined()
   }
@@ -568,4 +569,11 @@ test('timing, ritual and concentration remain independently discoverable', () =>
     if (entry.activation) expect(entry.tags).toContain(entry.activation)
   }
   expect(catalog.abilities.find(a => a.name === 'Grounding Totem')?.tags).toEqual(['bonus action','reaction'])
+})
+
+test('shields are charged responses and damaging pulses use learned bonuses', () => {
+  const find = (name:string) => catalog.abilities.find(a => a.name === name)!
+  expect(find('Earth Shield').action).toMatchObject({condition:{modifiers:{hitResponse:{charges:6,dice:'3d8'}}}})
+  expect(find('Lightning Shield').action).toMatchObject({condition:{modifiers:{hitResponse:{charges:6,meleeOnly:true,damageType:'lightning'}}}})
+  for (const name of ['Magma Totem','Searing Totem']) expect(find(name).upgrades).toContainEqual({learned:'fire_greatgrandmaster_supremacy_of_fire',bonusStat:'level'})
 })

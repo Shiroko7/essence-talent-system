@@ -88,7 +88,7 @@ export const earthAbilities = [
     author: "Halgrim Ironhand",
     location: "Sirius",
     activation: "bonus action",
-    table: {"icon":"healing-shield","iconRole":"protection","use":"effect","range":60,"condition":{"name":"Earth Shield","rounds":100},"note":"When an attack hits the protected creature, one charge is spent and the creature regains 3d8 hit points. Track six charges. Remove the shield after the last one."},
+    table: {"icon":"healing-shield","iconRole":"protection","use":"effect","range":60,"condition":{"name":"Earth Shield","rounds":100,"modifiers":{"hitResponse":{"charges":6,"dice":"3d8"}}},"note":"Six charges. Each attack that hits automatically restores 3d8 hit points to the bearer."},
   },
   {
     id: "earth_adept_earthen_resilience",
@@ -239,7 +239,7 @@ export const earthAbilities = [
     series: "earth_totems",
     stage: 1,
     stages: "add",
-    table: {"icon":"metal-hand","use":"effect","range":20,"note":"Each enemy in range when the totem appears must succeed on a Strength saving throw against your Essence save DC or be restrained until the end of its next turn. The ground within range is difficult terrain for enemies while the totem lasts.","summon":{"op":"create","key":"totem-earth","replaceExisting":true,"name":"Earthgrab Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}},
+    table: {"icon":"metal-hand","use":"effect","range":20,"note":"Each enemy in range when the totem appears must succeed on a Strength saving throw against your Essence save DC or be restrained until the end of its next turn. The ground within range is difficult terrain for enemies while the totem lasts.","summon":{"op":"create","key":"totem-earth","replaceExisting":true,"name":"Earthgrab Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Earthgrab · Placement","radius":"10 * @level","mode":"save","icon":"spikes-init","activation":"on placement","note":"Choose enemies. The ground is difficult terrain for them while the totem lasts.","save":"strSave","dc":"@spellDc","condition":{"name":"Restrained","rounds":1,"modifiers":{"speedCap":0},"endsOn":"targetEnd"}}}},
   },
   {
     id: "earth_master_stoneskin_totem",
@@ -256,7 +256,7 @@ export const earthAbilities = [
     series: "earth_totems",
     stage: 2,
     stages: "add",
-    table: {"icon":"totem-head","use":"effect","range":20,"note":"On initiative count 20, roll 1d10 + your Essence ability modifier. Each ally in range gains that many temporary hit points. While an ally has these temporary hit points, it has resistance to all damage. The temporary hit points disappear when the totem ends.","summon":{"op":"create","key":"totem-earth","replaceExisting":true,"name":"Stoneskin Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}},
+    table: {"icon":"totem-head","use":"effect","range":20,"note":"On initiative count 20, roll 1d10 + your Essence ability modifier. Each ally in range gains that many temporary hit points. While an ally has these temporary hit points, it has resistance to all damage. The temporary hit points disappear when the totem ends.","summon":{"op":"create","key":"totem-earth","replaceExisting":true,"name":"Stoneskin Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Stoneskin · Pulse","radius":"10 * @level","mode":"tempHp","icon":"stone-wall","activation":"initiative 20","note":"Choose allies. Resistance to all damage while these temporary hit points remain. They end with the totem.","amount":"1d10 + @castMod"}}},
   },
   {
     id: "earth_grandmaster_middle_mountain",

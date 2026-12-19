@@ -14,6 +14,7 @@ function validateModifiers(data, fail) {
   const flag = v => v === true;
   const valid = {
     mark: v => (v?.advantage === true || dice(v?.damage)) && (!v.damage || dice(v.damage)),
+    hitResponse: v => count(v?.charges,100) && dice(v.dice) && (!v.damageType || text(v.damageType,24)) && (v.meleeOnly === undefined || typeof v.meleeOnly === 'boolean'),
     retaliate: v => dice(v?.dice) && text(v.damageType,24),
     nextHit: bonus, bloodiedBonus: bonus, advantageAgainst: v => text(v,40),
     damageWard: v => count(v?.range) && text(v.amount),
@@ -91,6 +92,11 @@ function validateSummon(table, fail) {
         || !text(attack.name, 50) || !count(attack.range) || !text(attack.roll) || !text(attack.amount)
         || (attack.damageType !== undefined && !text(attack.damageType, 24))) fail('check summon attack IDs, names, ranges, rolls and damage.');
     seen.add(attack.id);
+  }
+  if (summon.pulse) {
+    const p = summon.pulse
+    if (!key(p.id) || !text(p.name,50) || !text(p.radius) || !text(p.note,500) || !key(p.icon)
+      || !['attack','save','heal','tempHp','equalize','cleanse','grant','absorb'].includes(p.mode)) fail('check the summon action.')
   }
   if (summon.utilities !== undefined && !list(summon.utilities, 12)) fail('provide up to 12 summon utilities.');
   for (const utility of summon.utilities ?? []) {
