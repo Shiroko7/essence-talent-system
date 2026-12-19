@@ -215,6 +215,12 @@ export function buildCatalog(site: string) {
       if (ability.table?.passive) out.passive = ability.table.passive
       const action = actionOf(ability)
       if (action && ability.table?.use === 'roll') delete action.resource
+      // Keep the bonus on each damage roll, including alternative rolls and recurring effects.
+      const supremacy = path.id === 'fire' ? 'fire_greatgrandmaster_supremacy_of_fire'
+        : path.id === 'water' ? 'water_greatgrandmaster_supremacy_of_cold' : undefined
+      if (supremacy && action?.damageType && !action.heal && !action.tempHp && (action.amount || action.turnStartDamage)) {
+        out.upgrades = [...(ability.table?.upgrades ?? []), { learned: supremacy, bonusStat: 'level' }]
+      }
       if (action) out.action = action
       return out
     })

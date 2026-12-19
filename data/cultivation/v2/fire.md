@@ -3,6 +3,35 @@
 Tradition: Primordial
 Concept: Flame, heat, combustion, and the release of energy.
 
+### Flame Shock
+
+```yaml
+id: fire_initiate_flame_shock
+tier: initiate
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+icon: flame-shock
+activation: bonus action
+use: save
+save: dexSave
+damage: 2d6
+damageType: fire
+onSave: half
+range: 60
+condition: Burning
+note: Add one stack on a failed save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks. You can use only one Shock per turn.
+```
+
+As a bonus action, choose a creature within 60 feet. It takes 2d6 fire damage and gains one stack of Burning on a failed Dexterity save. On a success, it takes half damage and gains no stacks. You can use only one Shock per turn.
+
+**Burning.** Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks.
+
+---
+
 ### Flame Ward
 
 ```yaml
@@ -173,13 +202,14 @@ save: dexSave
 damageType: fire
 area: sphere 5
 movementTrail: true
+condition: Burning
 duration: 10
 damage: @groupMax
 zoneTrigger: later
-note: Activate when you Dash. Move to leave fire until your turn ends. Select this again to resolve saves on entry or at turn end. Delete the trail to end it early.
+note: Activate when you Dash. Move to leave fire until your turn ends. Select this again to resolve saves on entry or at turn end. On a failed save add one Burning stack per creature at most once per turn.
 ```
 
-When you take the Dash action, you can leave a trail of fire in your wake. For the duration of your movement, any creature that enters or ends its turn within the 10-foot-wide line of fire you create takes fire damage equal to your total fire essences. The creature must make a Dexterity saving throw, taking half damage on a success. This trail lasts for 1 minute or until you choose to end it.
+When you take the Dash action, you can leave a trail of fire in your wake. For the duration of your movement, any creature that enters or ends its turn within the 10-foot-wide line of fire you create takes fire damage equal to your total fire essences. The creature must make a Dexterity saving throw, taking half damage on a success. A failed save also adds one stack of Burning, at most once per creature per turn. This trail lasts for 1 minute or until you choose to end it.
 
 ---
 
@@ -226,6 +256,160 @@ iconRole: utility
 ```
 
 Immediately after you take fire damage, you gain advantage on attack rolls made before the end of your next turn.
+
+---
+
+## Adept Tier
+
+---
+
+### Flametongue
+
+```yaml
+id: fire_adept_flametongue
+tier: adept
+isActive: false
+isPassive: true
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+icon: flametongue
+activation: on hit
+use: effect
+afterHit: {"trait":"weapon"}
+damage: 1d8
+damageType: fire
+note: Apply only to the enchanted weapon. A weapon can carry only one of Flametongue and Frostbrand.
+```
+
+Enchant one weapon. Each hit with it deals an extra 1d8 fire damage. This damage comes from the Fire path. A weapon can carry either Flametongue or Frostbrand, never both.
+
+---
+
+### Searing Totem
+
+```yaml
+id: fire_adept_searing_totem
+tier: adept
+series: fire_totems
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+activation: bonus action
+icon: searing-totem
+use: effect
+range: 20
+summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Searing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+note: On initiative count 20, make a ranged spell attack using your Essence attack bonus against one enemy in range. On a hit, the target takes 2d8 + your Essence ability modifier in fire damage and gains one stack of Burning.
+```
+
+As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Fire totem and lasts for 1 minute, until destroyed, or until you die.
+
+**Searing Totem** · Small object
+
+| AC | Hit points | Speed | Effect radius |
+| --- | --- | --- | --- |
+| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |
+
+The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws.
+
+**Pulse.** On initiative count 20, make a ranged spell attack using your Essence attack bonus against one enemy in range. On a hit, the target takes 2d8 + your Essence ability modifier in fire damage and gains one stack of Burning.
+
+## Master Tier
+
+---
+
+### Magma Totem
+
+```yaml
+id: fire_master_magma_totem
+tier: master
+series: fire_totems
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+activation: bonus action
+icon: magma-totem
+use: effect
+range: 20
+summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Magma Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+note: On initiative count 20, each enemy in range makes a Dexterity saving throw against your Essence save DC. Roll 2d6 + your Essence ability modifier once. On a failure, the enemy takes that much fire damage and gains one stack of Burning. On a success, it takes half damage only.
+```
+
+As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Fire totem and lasts for 1 minute, until destroyed, or until you die.
+
+**Magma Totem** · Small object
+
+| AC | Hit points | Speed | Effect radius |
+| --- | --- | --- | --- |
+| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |
+
+The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws.
+
+**Pulse.** On initiative count 20, each enemy in range makes a Dexterity saving throw against your Essence save DC. Roll 2d6 + your Essence ability modifier once. On a failure, the enemy takes that much fire damage and gains one stack of Burning. On a success, it takes half damage only.
+
+## Grandmaster Tier
+
+---
+
+### Lava Burst
+
+```yaml
+id: fire_grandmaster_lava_burst
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+icon: lava-burst
+activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+traits: ["spell"]
+damage: 8d10 + @castMod
+damageType: fire
+range: 150
+options: [{"name":"Normal","amount":"8d10 + @castMod"},{"name":"Burning","amount":"16d10 + @castMod"}]
+note: Against a Burning target, use the Burning roll on a hit and clear all stacks. Critical dice are already included.
+```
+
+Make a ranged Essence attack against a creature within 150 feet. A hit deals 8d10 fire damage plus your Essence ability modifier. If the target is Burning, the hit is a critical hit and consumes all its Burning stacks. A miss leaves the stacks intact.
+
+---
+
+## Great Grandmaster Tier
+
+---
+
+### Supremacy of Fire
+
+```yaml
+id: fire_greatgrandmaster_supremacy_of_fire
+tier: greatgrandmaster
+isActive: false
+isPassive: true
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+icon: supremacy-of-fire
+shell: true
+```
+
+Add your level to each damage roll you make with a Fire Essence ability, including recurring damage. Apply the bonus once per roll before saving throws, even when several creatures share the roll.
+
+## Cantrips
 
 ---
 
@@ -1107,10 +1291,10 @@ transientArea: true
 upcast: {"dice":"1d8"}
 condition: Burning
 evenOnSave: true
-note: Handle 1d8 fire at turn start, extinguishing and unattended objects by hand.
+note: Each creature gains one stack of Burning even on a successful save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks.
 ```
 
-White-hot embers fill a 20-foot-radius sphere within 60 feet for 6d8 fire damage on a failed Constitution save, or half on a success, and set creatures and unattended flammable objects there burning for 1d8 fire damage each turn.
+White-hot embers fill a 20-foot-radius sphere within 60 feet for 6d8 fire damage on a failed Constitution save, or half on a success, and ignite unattended flammable objects. Every creature in the sphere gains one stack of Burning even on a successful save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks.
 
 Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#emberstorm_wow).
 

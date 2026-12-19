@@ -34,6 +34,9 @@ isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
 icon: mining
+domain: expansion
+domainText: You have advantage on ability checks using these tools.
+domainBonus: {"advantage":true}
 use: roll
 toHit: 1d20 + @strMod + @prof
 options: [{"name":"Mason - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Mason - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Mason - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Mason - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Mason - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Mason - CHA","roll":"1d20 + @chaMod + @prof","advantage":false},{"name":"Miner - STR","roll":"1d20 + @strMod + @prof","advantage":false},{"name":"Miner - DEX","roll":"1d20 + @dexMod + @prof","advantage":false},{"name":"Miner - CON","roll":"1d20 + @conMod + @prof","advantage":false},{"name":"Miner - INT","roll":"1d20 + @intMod + @prof","advantage":false},{"name":"Miner - WIS","roll":"1d20 + @wisMod + @prof","advantage":false},{"name":"Miner - CHA","roll":"1d20 + @chaMod + @prof","advantage":false}]
@@ -49,6 +52,8 @@ Gain proficiency with mason’s tools and miner’s tools.
 
 ```yaml
 id: earth_initiate_rock_whisperer
+domain: expansion
+domainText: You can speak through the earth with these creatures anywhere in your Favored Domain.
 tier: initiate
 isActive: false
 isPassive: true
@@ -68,6 +73,9 @@ You can communicate simple ideas with earth elementals and creatures of stone.
 
 ```yaml
 id: earth_initiate_earth_sense
+domain: expansion
+domainText: You have tremorsense out to 120 feet while touching the ground.
+domainBonus: {"note":"Tremorsense 120 feet while grounded."}
 tier: initiate
 isActive: false
 isPassive: true
@@ -91,6 +99,9 @@ You have advantage on Survival and Perception checks to navigate underground or 
 
 ```yaml
 id: earth_initiate_pebble_barrage
+domain: expansion
+domainText: The pebbles deal 4d8 bludgeoning damage.
+domainBonus: {"amount":"4d8"}
 tier: initiate
 isActive: true
 isPassive: false
@@ -112,6 +123,29 @@ onSave: none
 As an action, you hurl a barrage of pebbles at a creature within 30 feet. The target must make a Dexterity saving throw. On a failed save, the creature takes 4d4 bludgeoning damage and is knocked prone.
 
 ## Adept Tier
+
+---
+
+### Earth Shield
+
+```yaml
+id: earth_adept_earth_shield
+tier: adept
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+icon: earth-shield
+activation: bonus action
+use: effect
+range: 60
+condition: Earth Shield 100
+note: When an attack hits the protected creature, one charge is spent and the creature regains 3d8 hit points. Track six charges. Remove the shield after the last one.
+```
+
+As a bonus action, place a shield with six charges on yourself or an ally within 60 feet. When an attack hits the protected creature, one charge is spent and the creature regains 3d8 hit points. The shield lasts for 10 minutes or until spent. Casting it again on the same creature replaces the previous shield.
 
 ---
 
@@ -138,6 +172,9 @@ Gain proficiency in Constitution saving throws.
 
 ```yaml
 id: earth_adept_terramancer
+domain: expansion
+domainText: When moving earth or stone, multiply your carrying capacity and the weight you can push, drag or lift by four.
+domainBonus: {"note":"You can carry, push, drag or lift four times your usual weight in earth or stone."}
 tier: adept
 isActive: false
 isPassive: true
@@ -150,7 +187,7 @@ use: roll
 toHit: 1d20 + @athletics + max(0, 2 * @prof - floor(@athleticsProf * @prof))
 ```
 
-Gain expertise in Athletics when performing tasks involving lifting, pushing, or pulling heavy objects made of stone or earth.
+You have expertise on Athletics checks to carry, push, drag or lift earth or stone.
 
 ---
 
@@ -158,6 +195,9 @@ Gain expertise in Athletics when performing tasks involving lifting, pushing, or
 
 ```yaml
 id: earth_adept_stone_camouflage
+domain: expansion
+domainText: When you take the Hide action in rocky terrain or against a stone surface, you become invisible for up to 1 hour. The invisibility ends when you leave your Favored Domain or immediately after you make an attack roll, deal damage or cast a spell.
+domainBonus: {"note":"Hide against stone for invisibility. End it on an attack roll, damage dealt, a spell or leaving your domain."}
 tier: adept
 isActive: false
 isPassive: true
@@ -178,6 +218,9 @@ You have expertise on Stealth checks to hide in rocky terrain or against stone s
 
 ```yaml
 id: earth_adept_earthen_grasp
+domain: expansion
+domainText: The hands can reach a creature within 120 feet.
+domainBonus: {"range":120}
 tier: adept
 isActive: true
 isPassive: false
@@ -322,6 +365,9 @@ Each time you fail a saving throw against a hostile creature’s effect, your es
 
 ```yaml
 id: earth_active_earthen_ward
+domain: expansion
+domainText: You gain 1d10 + your Constitution modifier + your proficiency bonus in temporary hit points.
+domainBonus: {"amount":"1d10 + @conMod + @prof"}
 tier: adept
 isActive: true
 isPassive: false
@@ -338,6 +384,204 @@ icon: stone-sphere
 ```
 
 As a reaction, a surge of earth magic momentarily hardens your form. You gain temporary hit points equal to 1d10 + your Constitution modifier.
+
+## Adept Tier
+
+---
+
+### Earthgrab Totem
+
+```yaml
+id: earth_adept_earthgrab_totem
+tier: adept
+series: earth_totems
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+activation: bonus action
+icon: grasping-claws
+use: effect
+range: 20
+summon: {"op":"create","key":"totem-earth","replaceExisting":true,"name":"Earthgrab Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+note: Each enemy in range when the totem appears must succeed on a Strength saving throw against your Essence save DC or be restrained until the end of its next turn. The ground within range is difficult terrain for enemies while the totem lasts.
+```
+
+As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Earth totem and lasts for 1 minute, until destroyed, or until you die.
+
+**Earthgrab Totem** · Small object
+
+| AC | Hit points | Speed | Effect radius |
+| --- | --- | --- | --- |
+| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |
+
+The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws.
+
+**Effect.** Each enemy in range when the totem appears must succeed on a Strength saving throw against your Essence save DC or be restrained until the end of its next turn. The ground within range is difficult terrain for enemies while the totem lasts.
+
+## Master Tier
+
+---
+
+### Stoneskin Totem
+
+```yaml
+id: earth_master_stoneskin_totem
+tier: master
+series: earth_totems
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+activation: bonus action
+icon: stone-shield
+use: effect
+range: 20
+summon: {"op":"create","key":"totem-earth","replaceExisting":true,"name":"Stoneskin Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+note: On initiative count 20, roll 1d10 + your Essence ability modifier. Each ally in range gains that many temporary hit points. While an ally has these temporary hit points, it has resistance to all damage. The temporary hit points disappear when the totem ends.
+```
+
+As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Earth totem and lasts for 1 minute, until destroyed, or until you die.
+
+**Stoneskin Totem** · Small object
+
+| AC | Hit points | Speed | Effect radius |
+| --- | --- | --- | --- |
+| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |
+
+The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws. You count as an ally.
+
+**Pulse.** On initiative count 20, roll 1d10 + your Essence ability modifier. Each ally in range gains that many temporary hit points. While an ally has these temporary hit points, it has resistance to all damage. The temporary hit points disappear when the totem ends.
+
+## Grandmaster Tier
+
+---
+
+### Middle Mountain
+
+```yaml
+id: earth_grandmaster_middle_mountain
+domain: bound
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Go Geon
+location: Sirius / Paju
+activation: action
+icon: falling-rocks
+use: save
+save: strSave
+damage: 10d10
+damageType: bludgeoning
+onSave: half
+range: 150
+area: sphere 40
+transientArea: true
+condition: Prone 1
+endsOn: targetEnd
+modifiers: {"speedCap":0}
+note: Choose a point on a mountain in your Favored Domain. Only grounded creatures are affected. A failed save reduces speed to 0 until the end of the target’s next turn.
+```
+
+As an action, choose a point you can see within 150 feet on a mountain in your Favored Domain. A mountain raised by Endless Mountains Beyond Mountains qualifies.
+
+Stamp your foot to shake the mountain. Each creature on the ground within 40 feet of that point makes a Strength saving throw. On a failure, it takes 10d10 bludgeoning damage, falls prone and has its speed reduced to 0 until the end of its next turn. On a success, it takes half damage and suffers no other effect.
+
+---
+
+### Severing Mountain
+
+```yaml
+id: earth_grandmaster_severing_mountain
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Go Geon
+location: Sirius / Paju
+activation: action
+icon: stone-axe
+use: save
+save: dexSave
+damage: 15d10
+damageType: slashing and force
+play: {"secondDamage":{"lastDice":5,"type":"force"}}
+onSave: half
+area: line 90x15
+chooseTargets: 100
+transientArea: true
+```
+
+**Weapon Requirement:** Any weapon.
+
+As an action, sweep your weapon to raise a blade of rock salt in a line 90 feet long and 15 feet wide extending from you. Each creature you choose in the line makes a Dexterity saving throw, taking 10d10 slashing damage plus 5d10 force damage on a failure or half as much on a success. The salt recedes immediately, leaving the ground intact.
+
+---
+
+### Endless Mountains Beyond Mountains
+
+```yaml
+id: earth_grandmaster_endless_mountains_beyond_mountains
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Go Geon
+location: Sirius / Paju
+activation: action
+domain: bound
+icon: mountaintop
+use: effect
+self: true
+condition: Endless Mountains Beyond Mountains 600
+note: Mark the ridges and passes across your Favored Domain. The land returns to its original height after 1 hour.
+```
+
+As an action, raise a mountain range across your entire Favored Domain for 1 hour. Trace its ridges and passes on the map. You determine how high the ground rises at each point, up to 1,000 feet above its original elevation. You can leave valleys and roads at their original height.
+
+The rising ground carries creatures, objects and structures on it safely upward. Where a ceiling blocks the ascent, the ground stops before crushing anything. The ridges are solid stone and provide total cover across any line they block.
+
+When the hour ends or you dismiss the technique, the ground settles back safely, carrying everything on it. The mountains neither create nor extend your Favored Domain.
+
+---
+
+### Avatar of the Mountain
+
+```yaml
+id: earth_grandmaster_avatar_of_the_mountain
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Go Geon
+location: Sirius / Paju
+activation: bonus action
+domain: bound
+concentration: true
+icon: giant
+use: effect
+self: true
+condition: Avatar of the Mountain 10
+modifiers: {"sizeFactor":4,"reach":30,"advantageStats":["str","strMod","strSave","athletics"],"strikeBonus":{"trait":"weapon","damage":"2d10"}}
+note: You are 100 feet tall and Gargantuan. Your equipment grows with you. Keep your own statistics and abilities.
+```
+
+As a bonus action, draw stone from your Favored Domain into your body. You grow to 100 feet tall and become Gargantuan for up to 1 minute, requiring concentration. Your equipment grows with you. You retain your own statistics and abilities.
+
+- Your melee reach increases by 30 feet.
+- Your weapon attacks deal an extra 2d10 damage of the weapon’s type on a hit.
+- You have advantage on Strength checks and Strength saving throws.
 
 ## Cantrips
 

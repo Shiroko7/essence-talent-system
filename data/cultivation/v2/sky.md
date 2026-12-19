@@ -68,6 +68,29 @@ The Misty Step spell does not consume a spell slot if you begin or end your move
 
 ---
 
+### Lightning Shield
+
+```yaml
+id: sky_adept_lightning_shield
+tier: adept
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+icon: lightning-shield
+activation: bonus action
+use: effect
+self: true
+condition: Lightning Shield 100
+note: When a melee attack hits you, one orb discharges and deals 3d8 lightning damage to the attacker. Track six orbs. Remove the shield after the last one.
+```
+
+As a bonus action, surround yourself with six lightning orbs. When a melee attack hits you, one orb discharges and deals 3d8 lightning damage to the attacker. The shield lasts for 10 minutes or until spent. Casting it again on the same creature replaces the previous shield.
+
+---
+
 ### Lightning Javelin
 
 ```yaml
@@ -205,6 +228,80 @@ icon: focused-lightning
 A melee spell attack deals 1d8 lightning damage, and the target can't make opportunity attacks until its next turn.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#shocking%20grasp_xphb).
+
+## Adept Tier
+
+---
+
+### Grounding Totem
+
+```yaml
+id: sky_adept_grounding_totem
+tier: adept
+series: sky_totems
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+activation: bonus action
+icon: lightning-trio
+use: effect
+range: 20
+summon: {"op":"create","key":"totem-sky","replaceExisting":true,"name":"Grounding Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+note: The totem absorbs the first hostile spell or Essence ability that targets only one ally in range. The effect fails against that ally and the totem breaks.
+```
+
+As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Sky totem and lasts for 1 minute, until destroyed, or until you die. You can also place it as a reaction when a hostile spell or Essence ability targets only one ally, before the attack roll or saving throw. The ally must be within the new totem’s range.
+
+**Grounding Totem** · Small object
+
+| AC | Hit points | Speed | Effect radius |
+| --- | --- | --- | --- |
+| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |
+
+The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws. You count as an ally.
+
+**Effect.** The totem absorbs the first hostile spell or Essence ability that targets only one ally in range. The effect fails against that ally and the totem breaks.
+
+## Master Tier
+
+---
+
+### Windfury Totem
+
+```yaml
+id: sky_master_windfury_totem
+tier: master
+series: sky_totems
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+activation: bonus action
+icon: wind-slap
+use: effect
+range: 20
+summon: {"op":"create","key":"totem-sky","replaceExisting":true,"name":"Windfury Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
+note: Once per round, when an ally in range takes the Attack action or uses Multiattack, you can grant that ally one extra weapon attack as part of that action.
+```
+
+As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Sky totem and lasts for 1 minute, until destroyed, or until you die.
+
+**Windfury Totem** · Small object
+
+| AC | Hit points | Speed | Effect radius |
+| --- | --- | --- | --- |
+| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |
+
+The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws. You count as an ally.
+
+**Effect.** Once per round, when an ally in range takes the Attack action or uses Multiattack, you can grant that ally one extra weapon attack as part of that action.
 
 ## Spells
 

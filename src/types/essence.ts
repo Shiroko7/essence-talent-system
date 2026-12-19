@@ -219,6 +219,7 @@ export interface TableModifiers {
   absent?: boolean;
   appearance?: string;
   sizeFactor?: number;
+  reach?: number;
   blockConditions?: string[];
   startDamage?: { dice: string; damageType: string };
   endDamage?: { dice: string; damageType: string; perRank?: boolean };
@@ -288,6 +289,7 @@ export type TableSummon =
       name: string;
       rounds: number;
       max: number;
+      replaceExisting?: true;
       ac: string;
       maxHp: string;
       speed: string;

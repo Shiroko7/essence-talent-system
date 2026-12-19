@@ -47,12 +47,12 @@ test('every Water entry has a stable catalog ID and one of the expected table ro
   const source = importCultivationData('v2')
   const ids = [...source.abilities.water, ...source.cantrips.water, ...source.spells.water].map(item => item.id)
   expect(water.map(item => item.id)).toEqual(ids)
-  expect(water.filter(item => item.action)).toHaveLength(46)
+  expect(water.filter(item => item.action)).toHaveLength(51)
   expect(water.filter(item => item.passive)).toEqual([expect.objectContaining({
     id: 'water_adept_aqua_agility', passive: { swimAsWalk: true },
   })])
   expect(water.filter(item => !item.action && !item.passive)).toEqual(water.filter(item => item.shell))
-  expect(water.filter(item => item.shell)).toEqual([])
+  expect(water.filter(item => item.shell).map(item => item.name)).toEqual(['Supremacy of Cold'])
 })
 
 test('damage and effect colours are independent of path, shape and secondary damage', () => {
@@ -80,11 +80,11 @@ test('damage and effect colours are independent of path, shape and secondary dam
 test('Fire uses generic catalog effects, main damage colors, typed triggers and ranked slot attacks', () => {
   const fire = catalog.abilities.filter(item => item.group === 'fire')
   const entry = (name: string) => fire.find(item => item.name === name)!
-  expect(fire).toHaveLength(41)
-  expect(fire.filter(item => item.shell).map(item => item.name)).toEqual([])
-  expect(fire.filter(item => item.action || item.passive || item.shell)).toHaveLength(41)
+  expect(fire).toHaveLength(47)
+  expect(fire.filter(item => item.shell).map(item => item.name)).toEqual(['Supremacy of Fire'])
+  expect(fire.filter(item => item.action || item.passive || item.shell)).toHaveLength(47)
   expect(fire.every(item => item.art)).toBeTrue()
-  expect(new Set(fire.map(item => JSON.stringify(item.art))).size).toBe(41)
+  expect(new Set(fire.map(item => JSON.stringify(item.art))).size).toBe(47)
   expect(entry('Ember Strike')).toMatchObject({ kind: 'passive', afterHit: { trait: 'weapon' }, pool: { cost: 0 }, payment: { minimum: 1 } })
   expect((entry('Ember Strike').payment as { levels: unknown[] }).levels[8]).toEqual({ detail: '9d12', bonusDice: '8d12' })
   expect(entry('Flame Blade')).toMatchObject({ sustain: true, concentration: { rounds: 100 }, action: { amount: '3d6 + @castMod' } })
@@ -201,7 +201,7 @@ test('timed modifiers ride on conditions and preserve zero values', () => {
 
 test('pool contributions match the planner across all families, independent of activation and payment', () => {
   const data = importCultivationData('v2')
-  expect(new Set(water.map(item => JSON.stringify(item.art))).size).toBe(47)
+  expect(new Set(water.map(item => JSON.stringify(item.art))).size).toBe(53)
   for (const item of water) expect(item.art).toBeDefined()
   for (const path of data.paths) {
     const entries = catalog.abilities.filter(item => item.group === path.id)
@@ -293,7 +293,7 @@ test('reject invalid learned upgrades, volleys and strike modifiers', () => {
 })
 
 test('Earth, Wisdom and Heart have complete books and publish their play rules', () => {
-  for (const [group, count] of [['earth',41],['wisdom',39],['heart',33]] as const) {
+  for (const [group, count] of [['earth',48],['wisdom',39],['heart',33]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const entry of entries) {
@@ -353,7 +353,7 @@ test('the four divine paths publish complete books and preserve mechanical rules
 })
 
 test('Sky and Wood publish complete books and their movement and turn effects', () => {
-  for (const [group, count] of [['sky',50],['wood',45]] as const) {
+  for (const [group, count] of [['sky',53],['wood',45]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const item of entries) {
@@ -410,8 +410,8 @@ test('the domain catalog carries the rules, pairings and ability overrides', () 
   expect(catalog.domains.levels.at(-1)).toMatchObject({level:20, bonus:7, die:'d10', stronger:'d12'})
   expect(catalog.domains.pairs).toContainEqual(expect.objectContaining({a:'sky',b:'fire',kind:'coexist'}))
   const entries = catalog.abilities.filter(a => a.domain)
-  expect(entries).toHaveLength(62)
-  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(9)
+  expect(entries).toHaveLength(73)
+  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(12)
   expect(entries.find(a => a.name === 'Grasping Tentacle')?.domain).toMatchObject({kind:'expansion',bonus:expect.any(Object)})
 })
 
@@ -442,4 +442,73 @@ test('self forms, granted actions, detection and barriers are authored in the ca
   expect(entry('Greater Invisibility').action).toMatchObject({condition:{modifiers:{invisible:'always'}}})
   expect(entry('True Seeing').action).toMatchObject({condition:{modifiers:{detectInvisible:120}}})
   expect(entry('Faerie Fire').action).toMatchObject({condition:{modifiers:{revealInvisible:true}}})
+})
+
+test('Earth expands at least 40% of its lower techniques and gates the three mountain techniques', () => {
+  const earth = catalog.abilities.filter(a => a.group === 'earth')
+  const lower = earth.filter(a => ['active', 'passive'].includes(String(a.kind)) && Number(a.cost) < 4)
+  const lines = lower.filter(a => a.domain)
+  expect(lines.length).toBeGreaterThanOrEqual(Math.ceil(lower.length * 0.4))
+  for (const a of lines) {
+    expect(a.domain).toMatchObject({kind:'expansion'})
+    expect(typeof (a.domain as {text:string}).text).toBe('string')
+  }
+  const bound = earth.filter(a => a.domain && !lower.includes(a))
+  expect(bound.map(a => a.name).sort()).toEqual(['Avatar of the Mountain','Endless Mountains Beyond Mountains','Middle Mountain'])
+  for (const a of bound) expect(a).toMatchObject({cost:4,minLevel:13,domain:{kind:'bound'}})
+  const get = (name:string) => earth.find(a => a.name === name)!
+  expect(get('Rock Whisperer').domain).toMatchObject({text:expect.stringContaining('anywhere in your Favored Domain')})
+  expect(get('Earth Sense').domain).toMatchObject({text:expect.stringContaining('120 feet')})
+  expect(get('Terramancer').domain).toMatchObject({text:expect.stringContaining('by four')})
+  expect(get('Stone Camouflage').domain).toMatchObject({text:expect.stringContaining('become invisible')})
+  expect(get('Pebble Barrage')).toMatchObject({action:{amount:'4d4'},domain:{bonus:{amount:'4d8'}}})
+  expect(get('Earthen Ward')).toMatchObject({action:{amount:'1d10 + @conMod'},domain:{bonus:{amount:'1d10 + @conMod + @prof'}}})
+  expect(get('Avatar of the Mountain')).toMatchObject({
+    activation:'bonus action',concentration:{rounds:10},action:{condition:{modifiers:{
+      sizeFactor:4,reach:30,strikeBonus:{trait:'weapon',damage:'2d10'},
+    }}},
+  })
+  expect(get('Earthen Grasp')).toMatchObject({
+    action:{range:30},domain:{text:'The hands can reach a creature within 120 feet.',bonus:{range:120}},
+  })
+  expect(earth.find(a => a.name === 'Severing Mountain')).toMatchObject({
+    action:{amount:'15d10',area:{shape:'line',size:90,width:15}},play:{secondDamage:{lastDice:5,type:'force'}},
+  })
+  const signatures = catalog.abilities.filter(a => String(a.source).startsWith('Go Geon,'))
+  expect(signatures.map(a => a.name).sort()).toEqual([
+    'Avatar of the Mountain', 'Endless Mountains Beyond Mountains', 'Middle Mountain', 'Severing Mountain',
+  ])
+  expect(signatures.every(a => a.group === 'earth')).toBeTrue()
+})
+
+test('totems share a summon limit within each path and use the summoner’s level and proficiency', () => {
+  const totems = catalog.abilities.filter(a => String(a.name).endsWith(' Totem'))
+  expect(totems).toHaveLength(9)
+  expect(new Set(totems.map(a => a.group))).toEqual(new Set(['earth','fire','sky','water']))
+  for (const a of totems) {
+    expect(a.action).toMatchObject({kind:'effect',range:20,summon:{
+      key:'totem-' + a.group,replaceExisting:true,max:1,rounds:10,ac:'10 + @prof',maxHp:'3 * @level',speed:'0',
+    }})
+    expect(a.text).toContain('10 ft. × your level')
+    expect(a.concentration).toBeUndefined()
+  }
+})
+
+test('totem progressions stay separate and keep their lower stages available', () => {
+  for (const path of ['fire','water','earth','sky']) {
+    const stages = catalog.abilities.filter(a => a.series === path + '_totems')
+    expect(stages).toHaveLength(path === 'water' ? 3 : 2)
+    for (const [i, ability] of stages.entries()) {
+      expect(ability.freeWith ?? []).toEqual(stages.slice(i + 1).map(a => a.id))
+      if (i) expect(ability.requires).toContainEqual([stages[i - 1]!.id])
+    }
+  }
+})
+
+test('Supremacy boosts path damage and leaves healing alone', () => {
+  for (const [name, learned] of [['Flametongue','fire_greatgrandmaster_supremacy_of_fire'],
+    ['Frostbrand','water_greatgrandmaster_supremacy_of_cold'],['Lava Burst','fire_greatgrandmaster_supremacy_of_fire']]) {
+    expect(catalog.abilities.find(a => a.name === name)?.upgrades).toContainEqual({learned,bonusStat:'level'})
+  }
+  expect(catalog.abilities.find(a => a.name === 'Tidal Surge')?.upgrades).toBeUndefined()
 })

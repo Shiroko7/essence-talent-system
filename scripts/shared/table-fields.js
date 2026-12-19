@@ -31,6 +31,7 @@ function validateModifiers(data, fail) {
     walkSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
     absent: value => value === true,
     appearance: value => text(value, 64) && /^[a-z0-9-]+$/.test(value),
+    reach: value => count(value, 1000),
     sizeFactor: value => Number.isFinite(value) && value >= 0.25 && value <= 4,
     blockConditions: words,
     startDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40),
@@ -75,6 +76,7 @@ function validateSummon(table, fail) {
   if (table.use !== 'effect' || table.area || table.self) fail('create and swap are targeted effects.');
   if (summon.op === 'swap') return;
   if (!table.range || !text(summon.name, 40) || !count(summon.rounds) || !count(summon.max, 20)
+      || (summon.replaceExisting !== undefined && (summon.replaceExisting !== true || summon.max !== 1))
       || ![summon.ac, summon.maxHp, summon.speed].every(value => text(value))) fail('check summon range, name, rounds, max and stat formulas.');
   for (const field of ['immune', 'resist', 'vulnerable']) {
     if (summon[field] !== undefined && !words(summon[field], 24)) fail(`invalid summon ${field} damage types.`);

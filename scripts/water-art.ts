@@ -8,6 +8,18 @@ const twins = dot(9, 11, 4.5) + dot(23, 11, 4.5)
   + 'M2 24Q2 17 9 17Q15 17 15 24ZM17 24Q17 17 23 17Q30 17 30 24Z';
 const currents = 'M3 25Q6 22 10 25T17 25T24 25T29 25';
 export const waterArt: Record<string, string[]> = {
+  'cleansing-totem': glyph(
+    'M16 2L23 13H26L22 20V26L26 30H6L10 26V20L6 13H9Z',
+    'M10 16H22M12 20L16 24L20 20', 'M3 22L6 25M29 22L26 25', glint(16, 10)),
+  'healing-stream-totem': glyph(
+    'M9 3H23L26 10L22 18V26L26 30H6L10 26V18L6 10Z',
+    'M16 6V15M11.5 10.5H20.5M12 17H20', currents),
+  'spirit-link-totem': glyph(
+    dot(7, 8, 5) + dot(25, 8, 5) + 'M5 15H27L21 21V27L25 30H7L11 27V21Z',
+    'M10 17L16 21L22 17M16 21V27', 'M8 8H24'),
+  'supremacy-of-cold': glyph(
+    'M16 1L21 12L30 7L27 22L16 31L5 22L2 7L11 12Z',
+    'M16 9V26M8 14L16 19L24 14M10 22L16 19L22 22'),
   // Techniques
   'circling-fish': glyph(
     'M2 19Q11 6 23 15L30 10L28 19L30 28L23 23Q11 32 2 19Z' + dot(10, 19, 2),
@@ -83,6 +95,8 @@ export const waterArt: Record<string, string[]> = {
     'M4 9L16 14L28 9M16 14V28M5 16L12 19M20 21L26 18'),
   'bubble-field': glyph(
     dot(16, 15, 13), 'M10 15L16 9L22 15M16 9V22M6 11L9 7', 'M10 30H22'),
+  'frost-shock': glyph('M18 1L21 10L30 8L25 16L30 24L20 22L15 31L12 21L2 24L7 15L2 7L12 10Z', 'M16 6V26M7 10L25 21M7 21L25 10'),
+  frostbrand: glyph('M3 28L9 19L8 14L21 3L30 2L28 10L18 23L13 22L7 30Z', 'M12 19L26 6M4 15L17 28', 'M15 6H26V17M20 12L26 13'),
   frostfire: glyph(
     'M6 27L2 18Q1 13 5 15L9 19L6 8Q6 4 9 6L13 15L12 4Q13 0 16 3L17 14L19 5Q20 2 23 5L21 15L25 9Q28 6 29 10L25 22L21 30H11Z',
     'M16 16V26M11 18L21 24M11 24L21 18'),
