@@ -35,7 +35,9 @@ function validateModifiers(data, fail) {
     reach: value => count(value, 1000),
     sizeFactor: value => Number.isFinite(value) && value >= 0.25 && value <= 4,
     blockConditions: words,
-    startDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40),
+    startDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) &&
+      (value.perStack === undefined || flag(value.perStack)) && (value.bonus === undefined || text(value.bonus)),
+    repeatCheck: value => key(value?.save) && text(value.dc),
     endDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) && (value.perRank === undefined || value.perRank === true),
     repeatSave: value => ['start', 'end'].includes(value),
     repeatDisadvantage: value => value === true,

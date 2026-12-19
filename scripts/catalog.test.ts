@@ -526,7 +526,7 @@ test('weapon enchantments are timed bonus actions, paid once, with matching Supr
 
 test('Earth Shield and Stoneskin Totem use distinct tabletop icons', () => {
   const earth = catalog.abilities.filter(item => item.group === 'earth')
-  expect(earth.find(a => a.name === 'Earth Shield')).toMatchObject({icon:'healing-shield',iconColor:catalog.iconPalette.protection})
+  expect(earth.find(a => a.name === 'Earth Shield')).toMatchObject({icon:'healing-shield',iconColor:catalog.iconPalette.healing})
   expect(earth.find(a => a.name === 'Stoneskin Totem')).toMatchObject({icon:'totem-head',iconColor:catalog.iconPalette.summon})
 })
 
@@ -558,7 +558,7 @@ test('Burning stacks on application and Lava Burst reads its target without a da
   expect(burst?.options).toBeUndefined()
   expect(burst?.action).toMatchObject({targetCondition:{name:'Burning',critical:true,consume:true}})
   for (const name of ['Flame Shock','Blazing Trail','Emberstorm']) {
-    expect(catalog.abilities.find(a=>a.name===name)?.action).toMatchObject({condition:{name:'Burning',stackable:true}})
+    expect(catalog.abilities.find(a=>a.name===name)?.action).toMatchObject({condition:{name:'Burning',stackable:true,modifiers:{startDamage:{perStack:true,dice:'1d6'},repeatSave:'end',repeatCheck:{save:'conSave',dc:'@spellDc'}}}})
   }
 })
 
@@ -574,6 +574,7 @@ test('timing, ritual and concentration remain independently discoverable', () =>
 test('shields are charged responses and damaging pulses use learned bonuses', () => {
   const find = (name:string) => catalog.abilities.find(a => a.name === name)!
   expect(find('Earth Shield').action).toMatchObject({condition:{modifiers:{hitResponse:{charges:6,dice:'3d8'}}}})
+  expect(find('Lightning Shield').iconColor).toBe(catalog.iconPalette.lightning)
   expect(find('Lightning Shield').action).toMatchObject({condition:{modifiers:{hitResponse:{charges:6,meleeOnly:true,damageType:'lightning'}}}})
   for (const name of ['Magma Totem','Searing Totem']) expect(find(name).upgrades).toContainEqual({learned:'fire_greatgrandmaster_supremacy_of_fire',bonusStat:'level'})
 })

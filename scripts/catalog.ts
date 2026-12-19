@@ -30,6 +30,12 @@ export const iconPalette = {
 }
 
 function artColor(table: NonNullable<Ability['table']>) {
+  const response = table.condition?.modifiers?.hitResponse
+  if (response) {
+    const type = response.damageType?.trim().toLowerCase()
+    if (!type) return iconPalette.healing
+    return Object.hasOwn(iconPalette, type) ? iconPalette[type as keyof typeof iconPalette] : iconPalette.damage
+  }
   if (table.heal || table.turnStartHeal) return iconPalette.healing
   if (table.tempHp || table.negateHit) return iconPalette.protection
   if (table.damageType) {

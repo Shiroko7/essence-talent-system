@@ -88,7 +88,7 @@ export const earthAbilities = [
     author: "Halgrim Ironhand",
     location: "Sirius",
     activation: "bonus action",
-    table: {"icon":"healing-shield","iconRole":"protection","use":"effect","range":60,"condition":{"name":"Earth Shield","rounds":100,"modifiers":{"hitResponse":{"charges":6,"dice":"3d8"}}},"note":"Six charges. Each attack that hits automatically restores 3d8 hit points to the bearer."},
+    table: {"icon":"healing-shield","use":"effect","range":60,"condition":{"name":"Earth Shield","rounds":100,"modifiers":{"hitResponse":{"charges":6,"dice":"3d8"}}},"note":"Six charges. Each attack that hits automatically restores 3d8 hit points to the bearer."},
   },
   {
     id: "earth_adept_earthen_resilience",

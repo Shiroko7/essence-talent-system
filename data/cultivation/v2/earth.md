@@ -138,7 +138,6 @@ isCantrip: false
 author: Halgrim Ironhand
 location: Sirius
 icon: healing-shield
-iconRole: protection
 activation: bonus action
 use: effect
 range: 60

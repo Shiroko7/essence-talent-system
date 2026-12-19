@@ -225,7 +225,8 @@ export interface TableModifiers {
   sizeFactor?: number;
   reach?: number;
   blockConditions?: string[];
-  startDamage?: { dice: string; damageType: string };
+  startDamage?: { dice: string; damageType: string; perStack?: boolean; bonus?: string };
+  repeatCheck?: { save: string; dc: string };
   endDamage?: { dice: string; damageType: string; perRank?: boolean };
   repeatSave?: 'start' | 'end';
   repeatDisadvantage?: boolean;
