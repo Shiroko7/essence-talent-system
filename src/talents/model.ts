@@ -173,9 +173,25 @@ export const sortAbilities = (abilities: Ability[]) =>
     Number(!a.series) - Number(!b.series) || (a.series ?? '').localeCompare(b.series ?? '')
     || abilitySortKey(a) - abilitySortKey(b) || a.name.localeCompare(b.name));
 
-/** A path's series, in the order their first stage appears. */
-export const seriesOf = (abilities: Ability[]) =>
-  [...new Set(sortAbilities(abilities).filter(a => a.series).map(a => a.series!))];
+/** Longer series lead so their last stages don't sit below an already finished series. */
+export function seriesOf(abilities: Ability[]) {
+  const counts = new Map<string, number>();
+  for (const { series } of abilities) {
+    if (series) counts.set(series, (counts.get(series) ?? 0) + 1);
+  }
+  return [...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)! || a.localeCompare(b));
+}
+
+/** Align stages across tiers without leaving holes where a regular ability can fit. */
+export function tierRows(abilities: Ability[], series: string[]) {
+  const remaining = [...abilities];
+  const aligned = series.map(id => {
+    const stage = remaining.findIndex(a => a.series === id);
+    const index = stage >= 0 ? stage : remaining.findIndex(a => !a.series);
+    return index >= 0 ? remaining.splice(index, 1)[0] : undefined;
+  });
+  return { aligned, remaining };
+}
 
 /**
  * Abilities bucketed by tier. Vertical layouts use 'ascending' so the tree grows

@@ -4,7 +4,7 @@ export const PATCH = {
   name: 'Mountains of Paju',
   date: '2026-12-19',
   title: 'Raise the Mountains of Paju',
-  summary: 'Shape a mountain range across your Favored Domain, grow to 100 feet tall and summon nine elemental totems. Enchant weapons, stack Burning and ward allies with six-charge shields. All 19 paths now have tabletop entries.',
+  summary: '22 new techniques, eight Earth Favored Domain bonuses and stacking Burning.',
   image: '/og/patch-notes-v2-2-4.png'
 };
 
@@ -13,9 +13,9 @@ export const EXPANSIONS = [
   'Stone Camouflage', 'Earthen Grasp', 'Earthen Ward'
 ];
 
-export const TOTEMS = [
-  { path: 'fire', names: ['Searing Totem', 'Magma Totem'] },
-  { path: 'earth', names: ['Earthgrab Totem', 'Stoneskin Totem'] },
-  { path: 'water', names: ['Cleansing Totem', 'Healing Stream Totem', 'Spirit Link Totem'] },
-  { path: 'sky', names: ['Grounding Totem', 'Windfury Totem'] }
+export const HALGRIM = [
+  { path: 'fire', names: ['Flame Shock', 'Flametongue', 'Searing Totem', 'Magma Totem', 'Lava Burst', 'Supremacy of Fire'] },
+  { path: 'water', names: ['Frost Shock', 'Frostbrand', 'Cleansing Totem', 'Healing Stream Totem', 'Spirit Link Totem', 'Supremacy of Cold'] },
+  { path: 'earth', names: ['Earth Shield', 'Earthgrab Totem', 'Stoneskin Totem'] },
+  { path: 'sky', names: ['Lightning Shield', 'Grounding Totem', 'Windfury Totem'] }
 ];
