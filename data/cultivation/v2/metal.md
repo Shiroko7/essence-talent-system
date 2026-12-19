@@ -65,7 +65,7 @@ activation: action
 use: effect
 area: sphere 30
 duration: 1
-icon: radar-sweep
+icon: metal-detector
 areaColor: "#8bb7ce"
 ```
 
@@ -89,7 +89,7 @@ use: effect
 self: true
 condition: Keen Edge (+1) 600
 modifiers: {"strikeBonus":{"trait":"weapon","hit":1,"damage":"1"}}
-icon: sword-brandish
+icon: pointy-sword
 iconRole: utility
 ```
 
@@ -196,7 +196,7 @@ self: true
 condition: Enhanced Armor 600
 note: Resistance to the damage type you chose while you wear armor.
 options: [{"name":"Acid","modifiers":{"resistDamage":["acid"]}},{"name":"Bludgeoning","modifiers":{"resistDamage":["bludgeoning"]}},{"name":"Cold","modifiers":{"resistDamage":["cold"]}},{"name":"Fire","modifiers":{"resistDamage":["fire"]}},{"name":"Force","modifiers":{"resistDamage":["force"]}},{"name":"Lightning","modifiers":{"resistDamage":["lightning"]}},{"name":"Necrotic","modifiers":{"resistDamage":["necrotic"]}},{"name":"Piercing","modifiers":{"resistDamage":["piercing"]}},{"name":"Poison","modifiers":{"resistDamage":["poison"]}},{"name":"Psychic","modifiers":{"resistDamage":["psychic"]}},{"name":"Radiant","modifiers":{"resistDamage":["radiant"]}},{"name":"Slashing","modifiers":{"resistDamage":["slashing"]}},{"name":"Thunder","modifiers":{"resistDamage":["thunder"]}}]
-icon: shield-reflect
+icon: armor-upgrade
 ```
 
 You can spend 10 minutes to reinforce any armor. For the next hour, you gain resistance to one type of damage (chosen when you use this ability) while wearing armor.
@@ -242,7 +242,7 @@ damage: 7d6
 damageType: slashing
 onSave: half
 area: sphere 30
-icon: whirlwind
+icon: dervish-swords
 areaColor: "#8bb7ce"
 transientArea: true
 ```
@@ -542,7 +542,7 @@ onSave: half
 condition: Impaled 1
 modifiers: {"speedCap":0}
 area: sphere 20
-icon: spikes
+icon: spikeball
 traits: ["spell"]
 areaColor: "#8bb7ce"
 transientArea: true
@@ -648,7 +648,7 @@ damageType: force
 range: 90
 sustain: true
 focusRounds: 10
-icon: broadsword
+icon: relic-blade
 traits: ["spell"]
 ```
 
@@ -756,7 +756,7 @@ toHit: 1d20 + @spellAttack
 damage: 2d12
 damageType: bludgeoning
 range: 30
-icon: stone-pile
+icon: djed-pillar
 traits: ["spell"]
 ```
 
@@ -817,7 +817,7 @@ range: 60
 attacks: 2
 sustain: true
 focusRounds: 10
-icon: sword-break
+icon: shard-sword
 traits: ["spell"]
 ```
 

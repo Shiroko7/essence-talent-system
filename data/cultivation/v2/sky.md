@@ -57,7 +57,7 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 shell: true
-icon: fog
+icon: footprint
 ```
 
 The Misty Step spell does not consume a spell slot if you begin or end your movement in a heavily obscured area.
@@ -372,7 +372,7 @@ duration: 10
 condition: Caged 10
 modifiers: {"speedFactor":0.5}
 note: Speed halved and no reactions. Resolve contact with the bars and escape attempts separately.
-icon: cage
+icon: lightning-dome
 ```
 
 You conjure a crackling triangular cage of lightning in a 30-foot area centered on a point within 90 feet, lasting for 1 minute:
@@ -405,7 +405,7 @@ sustain: true
 focusRounds: 10
 traits: ["ranged","spell"]
 note: Activate once. Use again for the attack. Apply repeat damage to the same target manually.
-icon: lightning-arc
+icon: bolt-drop
 ```
 
 A ranged spell attack within 30 feet deals 1d12 lightning damage. While you concentrate, you can deal 1d12 more each turn as a bonus action.
@@ -487,7 +487,7 @@ condition: Calm Breeze 100
 modifiers: {"saveAdvantage":["frightened","charmed"]}
 includeSelf: true
 transientArea: true
-icon: windy-stripes
+icon: windchimes
 ```
 
 You can use a bonus action to create a soothing breeze that relaxes and calms creatures within a 30-foot radius, providing them with advantage on saving throws against being frightened or charmed. This effect lasts for 10 minutes.
@@ -513,7 +513,7 @@ save: conSave
 area: sphere 30
 condition: Stunned 1
 transientArea: true
-icon: sonic-boom
+icon: lightning-slashes
 ```
 
 You can use an action to make a sudden, loud noise, creating a brief but intense thunderclap that can be heard up to 300 feet away. Creatures within 30 feet of you must make a Constitution saving throw or be stunned until the end of your next turn.
@@ -536,7 +536,7 @@ use: effect
 self: true
 condition: Wind Barrier 1
 modifiers: {"acBonus":2,"incomingDisadvantage":"*","statDelta":{"strSave":2,"dexSave":2,"conSave":2,"intSave":2,"wisSave":2,"chaSave":2}}
-icon: wind-slap
+icon: vibrating-shield
 ```
 
 As a reaction to being targeted by an attack or harmful spell, you can summon a barrier of wind around you. You gain a +2 bonus to AC and saving throws until the start of your next turn. Additionally, attacks against you have disadvantage.
@@ -555,7 +555,7 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 activation: action
-icon: whirlwind
+icon: swan-breeze
 use: effect
 range: 5280
 condition: Whispering Winds 1
@@ -605,7 +605,7 @@ save: strSave
 range: 30
 play: {"push":{"feet":5,"maxSize":1}}
 note: Choose a Medium or smaller creature.
-icon: wind-slap
+icon: fluffy-swirl
 ```
 
 You push a Medium or smaller creature 5 feet on a failed Strength save, push a small object 10 feet, or make a harmless gust within 30 feet.
@@ -713,7 +713,7 @@ includeSelf: true
 layouts: [{"label":"Wall","kind":"wall","size":50,"height":15,"width":1}]
 duration: 10
 note: Block projectiles, gas and small flyers at the table.
-icon: windy-stripes
+icon: sail
 ```
 
 A wall of wind up to 50 feet long rises within 120 feet. It deals 4d8 bludgeoning damage on a failed Strength save and blocks arrows, gas and small flyers.
@@ -819,7 +819,7 @@ onSave: none
 area: sphere 5
 scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d6"}
 transientArea: true
-icon: thunder-skull
+icon: blast
 ```
 
 Each creature within 5 feet of you takes 1d6 thunder damage on a failed Constitution save.
@@ -977,7 +977,7 @@ condition: Warding Wind 100
 modifiers: {"aura":10,"incomingDisadvantage":"ranged"}
 self: true
 note: Deafening wind blocks gases and flames. Apply disadvantage on shots through it.
-icon: whirlwind
+icon: crossed-air-flows
 ```
 
 A 10-foot wind around you deafens, blows out flames, hedges out gas, and imposes disadvantage on ranged attacks through it for up to 10 minutes.
@@ -1000,7 +1000,7 @@ activation: action
 use: effect
 condition: Air Bubble 14400
 range: 60
-icon: bubbles
+icon: glass-ball
 ```
 
 A globe of fresh air surrounds a willing creature's head within 60 feet for 24 hours, so it can't suffocate.
@@ -1059,7 +1059,7 @@ area: line 60x10
 duration: 10
 zoneTrigger: again
 play: {"push":{"feet":15}}
-icon: wind-slap
+icon: air-zigzag
 ```
 
 A 60-foot line of wind pushes creatures 15 feet on a failed Strength save, and costs extra movement to walk into, for up to 1 minute.
@@ -1140,7 +1140,7 @@ condition: Freedom of the Winds 100
 modifiers: {"flySpeed":60}
 self: true
 note: When targeted you can also move up to 60 feet as a reaction.
-icon: wingfoot
+icon: liberty-wing
 ```
 
 You gain a 60-foot fly speed and can teleport 60 feet as a reaction when you're targeted, for up to 10 minutes.
@@ -1194,7 +1194,7 @@ condition: Levitating 100
 chooseTargets: 6
 transientArea: true
 note: Fail willing creatures by hand. Raise the affected pieces 20 feet.
-icon: angel-wings
+icon: flying-target
 ```
 
 Up to six creatures or objects within 60 feet, each up to 500 pounds, rise 20 feet and hang there. Unwilling ones make a Constitution save.
@@ -1220,7 +1220,7 @@ condition: Investiture of Wind 100
 modifiers: {"flySpeed":60,"incomingDisadvantage":"ranged"}
 self: true
 icon: winged-shield
-play: {"grants":[{"icon":"winged-shield","id":"investiture_wind","name":"Cube of wind","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"2d10","damageType":"bludgeoning","area":{"shape":"cube","size":15},"transientArea":true,"range":60}]}
+play: {"grants":[{"icon":"tornado-discs","id":"investiture_wind","name":"Cube of wind","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"2d10","damageType":"bludgeoning","area":{"shape":"cube","size":15},"transientArea":true,"range":60}]}
 note: Use Cube of wind while active. Move affected creatures by hand.
 ```
 
@@ -1389,7 +1389,7 @@ range: 150
 area: cube 10
 duration: 10
 note: Place a storm cube. Mark additional cubes and adjudicate lightning damage with the DM.
-icon: magnet-blast
+icon: lightning-electron
 ```
 
 A storm of up to ten 10-foot cubes within 150 feet deals lightning damage to creatures inside. You can move one cube each turn.
@@ -1416,7 +1416,7 @@ range: 150
 area: cube 10
 duration: 10
 note: Mark additional cubes and resolve the chaotic damage with the DM.
-icon: whirlwind
+icon: sonic-screech
 ```
 
 A chaotic windstorm of twelve 10-foot cubes within 150 feet deafens creatures inside and batters them with damage.

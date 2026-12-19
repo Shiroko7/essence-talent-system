@@ -206,7 +206,7 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
-icon: stone-wall
+icon: rock
 use: roll
 toHit: 1d20 + @stealth + max(0, 2 * @prof - floor(@stealthProf * @prof))
 ```
@@ -259,7 +259,7 @@ use: effect
 self: true
 condition: Stone Armor 10
 note: Resistance to bludgeoning, piercing and slashing.
-icon: shield-reflect
+icon: crenulated-shield
 modifiers: {"resistDamage":["bludgeoning","piercing","slashing"]}
 toggleCondition: true
 ```
@@ -323,7 +323,7 @@ activation: action
 use: effect
 self: true
 condition: Immovable Mountain 10
-icon: mountaintop
+icon: stone-stack
 toggleCondition: true
 modifiers: {"blockConditions":["Prone","Grappled","Restrained","Paralyzed","Stunned"]}
 ```
@@ -404,7 +404,7 @@ isCantrip: false
 author: Halgrim Ironhand
 location: Sirius
 activation: bonus action
-icon: grasping-claws
+icon: metal-hand
 use: effect
 range: 20
 summon: {"op":"create","key":"totem-earth","replaceExisting":true,"name":"Earthgrab Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}
@@ -477,7 +477,7 @@ isCantrip: false
 author: Go Geon
 location: Sirius / Paju
 activation: action
-icon: falling-rocks
+icon: mountains
 use: save
 save: strSave
 damage: 10d10
@@ -731,7 +731,7 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
-icon: stone-block
+icon: abdominal-armor
 use: effect
 condition: Stoneskin 600
 range: 5
@@ -755,7 +755,7 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
-icon: stone-wall
+icon: brick-wall
 use: effect
 range: 120
 area: cube 10
@@ -782,7 +782,7 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
-icon: earth-crack
+icon: ground-sprout
 use: effect
 range: 120
 area: cube 40
@@ -836,7 +836,7 @@ isSpell: true
 isCantrip: false
 activation: action
 concentration: true
-icon: earth-crack
+icon: edge-crack
 use: save
 save: dexSave
 range: 500
@@ -947,7 +947,7 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
-icon: grasping-claws
+icon: hand-grip
 use: save
 save: strSave
 damage: 2d6
@@ -1002,7 +1002,7 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
-icon: sandstorm
+icon: desert
 use: effect
 range: 90
 area: cube 10
@@ -1063,7 +1063,7 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (XGE)
 activation: action
-icon: stone-pile
+icon: stone-wheel
 use: save
 save: dexSave
 range: 120
@@ -1151,7 +1151,7 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
-icon: stone-block
+icon: stone-bust
 use: save
 save: conSave
 range: 60
@@ -1178,11 +1178,11 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
-icon: rock-golem
+icon: stone-throne
 use: effect
 self: true
 condition: Investiture of Stone 100
-play: {"grants":[{"icon":"rock-golem","id":"investiture_stone","name":"Earthquake","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"none","area":{"shape":"circle","size":15},"transientArea":true,"condition":{"name":"Prone"}}]}
+play: {"grants":[{"icon":"stone-bridge","id":"investiture_stone","name":"Earthquake","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"none","area":{"shape":"circle","size":15},"transientArea":true,"condition":{"name":"Prone"}}]}
 note: Use Earthquake while active. The DM decides passage through stone and which creatures touch the ground.
 modifiers: {"resistOrdinaryWeapons":true}
 ```
@@ -1228,7 +1228,7 @@ isCantrip: false
 author: D&D 5e (XGE)
 activation: action
 concentration: true
-icon: shield-reflect
+icon: griffin-shield
 use: effect
 self: true
 condition: Invulnerability 100
@@ -1252,7 +1252,7 @@ isSpell: true
 isCantrip: false
 author: Valda's Spire of Secrets: Player Pack 2
 activation: action
-icon: falling-rocks
+icon: boulder-dash
 use: save
 save: dexSave
 damage: 10d8
@@ -1282,7 +1282,7 @@ isCantrip: false
 author: Kobold Press Northlands Worldbook
 activation: action
 concentration: true
-icon: giant
+icon: body-height
 use: effect
 self: true
 condition: Jotun Form
@@ -1306,7 +1306,7 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (World of Warcraft)
 activation: action
-icon: volcano
+icon: ascending-block
 use: save
 save: dexSave
 damage: 1d12 + 3d8

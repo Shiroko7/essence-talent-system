@@ -27,7 +27,7 @@ damageType: psychic
 onSave: half
 range: 60
 condition: Can't hide from you 1
-icon: shouting
+icon: discussion
 endsOn: sourceEnd
 ```
 
@@ -82,7 +82,7 @@ damageType: psychic
 onSave: half
 range: 60
 note: On a failure it loses concentration.
-icon: brain-freeze
+icon: burning-book
 play: {"breakFocus":true}
 ```
 
@@ -166,7 +166,7 @@ use: save
 save: wisSave
 range: 60
 condition: Habit named 1
-icon: padlock
+icon: key
 endsOn: targetEnd
 ```
 
@@ -253,7 +253,7 @@ damage: 6d8
 damageType: force
 onSave: half
 area: sphere 30
-icon: screaming
+icon: tied-scroll
 chooseTargets: 100
 transientArea: true
 options: [{"name":"Grievance","amount":"6d8"},{"name":"Name a victim","amount":"6d12"}]
@@ -276,7 +276,7 @@ isSpell: false
 isCantrip: false
 author: Harphonia "Harpy"
 location: Sirius
-icon: padlock
+icon: locked-chest
 passive: {"resistDamage":["psychic"]}
 ```
 
@@ -348,7 +348,7 @@ isSpell: false
 isCantrip: false
 author: Harphonia "Harpy"
 location: Sirius
-icon: mirror-mirror
+icon: doubled
 use: effect
 self: true
 condition: Never Twice
@@ -543,7 +543,7 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 ritual: true
-icon: talk
+icon: read
 use: effect
 self: true
 condition: Comprehend Languages 600
@@ -594,7 +594,7 @@ isCantrip: false
 author: Fragments of the Forbidden Tome
 activation: action
 ritual: true
-icon: time-trap
+icon: time-synchronization
 shell: true
 ```
 
@@ -644,7 +644,7 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
-icon: telepathy
+icon: human-ear
 use: save
 save: wisSave
 range: 30
@@ -822,7 +822,7 @@ isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
 concentration: true
-icon: brain-leak
+icon: broken-tablet
 use: save
 save: wisSave
 range: 30
@@ -849,7 +849,7 @@ isCantrip: false
 author: Kobold Press Deep Magic
 activation: action
 concentration: true
-icon: brain
+icon: book-aura
 use: effect
 self: true
 condition: Eidetic Memory
@@ -948,7 +948,7 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
 activation: action
-icon: overmind
+icon: blindfold
 use: effect
 condition: Mind Blank 14400
 range: 5
@@ -1001,7 +1001,7 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 concentration: true
-icon: backward-time
+icon: anticlockwise-rotation
 shell: true
 ```
 
@@ -1023,7 +1023,7 @@ isSpell: true
 isCantrip: false
 author: Orana's Expanded Spellbook
 activation: action
-icon: brainstorm
+icon: book-storm
 use: save
 save: wisSave
 condition: Charmed

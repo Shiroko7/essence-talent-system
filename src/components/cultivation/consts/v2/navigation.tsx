@@ -92,7 +92,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "You also know where aboard the creature is.",
     facets: ["vehicles"],
-    table: {"icon":"eye-target","use":"effect","self":true,"condition":{"name":"Watch Star","rounds":4800},"note":"Name the crew and watch for intruders aboard the vessel."},
+    table: {"icon":"polar-star","use":"effect","self":true,"condition":{"name":"Watch Star","rounds":4800},"note":"Name the crew and watch for intruders aboard the vessel."},
   },
   {
     id: "navigation_adept_thread_the_passage",
@@ -233,7 +233,7 @@ export const navigationAbilities = [
     activation: "bonus action",
     domain: "bound",
     facets: ["starlight"],
-    table: {"icon":"falling-star","use":"save","save":"dexSave","damage":"5d8","damageType":"radiant","onSave":"half","range":300,"area":{"shape":"circle","size":10},"note":"Choose three points. Overlap counts only once. Repeat at count 20.","transientArea":true,"includeSelf":true,"layouts":[{"label":"Three tears","kind":"bursts","size":10,"count":3}]},
+    table: {"icon":"tear-tracks","use":"save","save":"dexSave","damage":"5d8","damageType":"radiant","onSave":"half","range":300,"area":{"shape":"circle","size":10},"note":"Choose three points. Overlap counts only once. Repeat at count 20.","transientArea":true,"includeSelf":true,"layouts":[{"label":"Three tears","kind":"bursts","size":10,"count":3}]},
   },
   {
     id: "navigation_grandmaster_voyage_among_the_stars",
@@ -265,7 +265,7 @@ export const navigationAbilities = [
     domain: "expansion",
     domainText: "While the vehicle is on your Consecrated Ground, creatures of that type automatically fail the saving throw.",
     facets: ["vehicles"],
-    table: {"icon":"moon-claws","use":"effect","self":true,"condition":{"name":"Silver Lady's Ward","rounds":14400},"note":"Choose the creature type. Resolve Charisma saves when boarding."},
+    table: {"icon":"bordered-shield","use":"effect","self":true,"condition":{"name":"Silver Lady's Ward","rounds":14400},"note":"Choose the creature type. Resolve Charisma saves when boarding."},
   },
   {
     id: "navigation_greatgrandmaster_road_beyond_the_stars",
@@ -280,7 +280,7 @@ export const navigationAbilities = [
     location: "Leatrux",
     ritual: true,
     facets: ["vehicles"],
-    table: {"icon":"star-swirl","use":"effect","self":true,"condition":{"name":"Road Beyond the Stars","rounds":14400}},
+    table: {"icon":"comet-spark","use":"effect","self":true,"condition":{"name":"Road Beyond the Stars","rounds":14400}},
   }
 ];
 
@@ -358,7 +358,7 @@ export const navigationSpells = [
     activation: "bonus action",
     concentration: true,
     facets: ["starlight"],
-    table: {"icon":"bow-arrow","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d8","damageType":"radiant","range":150,"note":"In dim light or darkness, resolve the additional Dexterity save for 1d4 radiant.","focusRounds":10,"sustain":true},
+    table: {"icon":"bow-string","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d8","damageType":"radiant","range":150,"note":"In dim light or darkness, resolve the additional Dexterity save for 1d4 radiant.","focusRounds":10,"sustain":true},
   },
   {
     id: "v2_navigation_compelling_fate",
@@ -387,7 +387,7 @@ export const navigationSpells = [
     activation: "action",
     concentration: true,
     facets: ["starlight"],
-    table: {"icon":"stars-stack","use":"effect","self":true,"condition":{"name":"Lucky Stars","rounds":10},"note":"Three rerolls. Track the remaining stars and choose which roll to use."},
+    table: {"icon":"clover","use":"effect","self":true,"condition":{"name":"Lucky Stars","rounds":10},"note":"Three rerolls. Track the remaining stars and choose which roll to use."},
   },
   {
     id: "wood_4th_level_locate_creature",
@@ -402,7 +402,7 @@ export const navigationSpells = [
     activation: "action",
     concentration: true,
     facets: ["wayfinding"],
-    table: {"icon":"target-shot","use":"effect","self":true,"condition":{"name":"Locate Creature","rounds":600}},
+    table: {"icon":"crosshair","use":"effect","self":true,"condition":{"name":"Locate Creature","rounds":600}},
   },
   {
     id: "v2_navigation_ghostly_crew",

@@ -526,3 +526,26 @@ test('Earth Shield and Stoneskin Totem use distinct tabletop icons', () => {
   expect(earth.find(a => a.name === 'Earth Shield')).toMatchObject({icon:'healing-shield',iconColor:catalog.iconPalette.protection})
   expect(earth.find(a => a.name === 'Stoneskin Totem')).toMatchObject({icon:'totem-head',iconColor:catalog.iconPalette.summon})
 })
+
+test('only stages of the same technique may share tabletop artwork', () => {
+  // The game-icons set exposes alternate names for the same masks.
+  const aliases = new Map([['star-sattelites', 'star-satellites'], ['sattelite', 'satellite'], ['eskimo', 'person-in-blizzard']])
+  const owners = new Map<string, string>()
+  function check(shape: string, family: string, name: string) {
+    const key = aliases.get(shape) ?? shape
+    expect(owners.get(key) ?? family, name + ' shares ' + key).toBe(family)
+    owners.set(key, family)
+  }
+  type Action = { icon?: string, name: string }
+  type Form = { actions?: Action[] }
+  for (const item of catalog.abilities) {
+    const art = item.art as { paths: string[] } | undefined
+    check(art ? JSON.stringify(art.paths) : String(item.icon), String(item.series ?? item.id), item.name)
+    const play = item.play as { grants?: Action[], form?: Form } | undefined
+    const options = item.options as { form?: Form }[] | undefined
+    const forms = [play?.form, ...(options ?? []).map(option => option.form)]
+    for (const action of [...(play?.grants ?? []), ...forms.flatMap(form => form?.actions ?? [])]) {
+      if (action.icon) check(action.icon, action.name, action.name)
+    }
+  }
+})

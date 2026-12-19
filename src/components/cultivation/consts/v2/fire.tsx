@@ -522,7 +522,7 @@ export const fireSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"pyromaniac","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Investiture of Flame","rounds":100,"modifiers":{"immuneDamage":["fire"],"resistDamage":["cold"],"aura":5}},"note":"Use Line of fire while active. The aura burns at turn start. Resolve light and entry damage with the DM.","play":{"grants":[{"icon":"pyromaniac","id":"investiture_flame","name":"Line of fire","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"half","amount":"4d6","damageType":"fire","area":{"shape":"line","size":15},"transientArea":true}],"burningAura":{"radius":5,"dice":"1d10","type":"fire"}}},
+    table: {"icon":"pyromaniac","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Investiture of Flame","rounds":100,"modifiers":{"immuneDamage":["fire"],"resistDamage":["cold"],"aura":5}},"note":"Use Line of fire while active. The aura burns at turn start. Resolve light and entry damage with the DM.","play":{"grants":[{"icon":"flame-tunnel","id":"investiture_flame","name":"Line of fire","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"half","amount":"4d6","damageType":"fire","area":{"shape":"line","size":15},"transientArea":true}],"burningAura":{"radius":5,"dice":"1d10","type":"fire"}}},
   },
   {
     id: "fire_7th_level_delayed_blast_fireball",

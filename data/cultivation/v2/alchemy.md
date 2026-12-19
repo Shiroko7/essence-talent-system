@@ -28,7 +28,7 @@ onSave: half
 range: 30
 area: sphere 10
 upgrades: [{"learned":"acid_adept_expanded_explosion","radius":10},{"learned":"acid_adept_extended_reach","rangeFactor":2},{"learned":"acid_adept_explosive_savant","bonusDice":"1d6"}]
-icon: acid
+icon: goo-explosion
 areaColor: "#bae445"
 transientArea: true
 includeSelf: true
@@ -207,7 +207,7 @@ menu: Mutagen Formula
 toggleCondition: true
 condition: Mutagen (+2 Str, -2 Int) 100
 modifiers: {"statDelta":{"str":2,"int":-2}}
-icon: muscle-up
+icon: strong
 iconRole: utility
 ```
 
@@ -234,7 +234,7 @@ menu: Mutagen Formula
 toggleCondition: true
 condition: Mutagen (+2 Dex, -2 Wis) 100
 modifiers: {"statDelta":{"dex":2,"wis":-2}}
-icon: dodging
+icon: acrobatic
 iconRole: utility
 ```
 
@@ -288,7 +288,7 @@ menu: Mutagen Formula
 toggleCondition: true
 condition: Mutagen (+2 Int, -2 Str) 100
 modifiers: {"statDelta":{"int":2,"str":-2}}
-icon: brain
+icon: brain-stem
 iconRole: utility
 ```
 
@@ -342,7 +342,7 @@ menu: Mutagen Formula
 toggleCondition: true
 condition: Mutagen (+2 Cha, -2 Con) 100
 modifiers: {"statDelta":{"cha":2,"con":-2}}
-icon: charm
+icon: carnival-mask
 iconRole: utility
 ```
 
@@ -428,7 +428,7 @@ damageType: acid
 onSave: half
 area: sphere 15
 duration: 10
-icon: cloud-ring
+icon: boiling-bubbles
 traits: ["spell"]
 areaColor: "#bae445"
 includeSelf: true
@@ -540,7 +540,7 @@ damage: 1d10
 damageType: acid
 range: 5
 scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d10"}
-icon: claw-slashes
+icon: triple-claws
 traits: ["spell"]
 ```
 
@@ -696,7 +696,7 @@ self: true
 condition: Quickened (+10 ft) 100
 modifiers: {"speedDelta":10}
 iconRole: movement
-icon: sprint
+icon: fizzing-flask
 ```
 
 As a bonus action, by drinking a specially prepared potion, you gain an additional 10 feet of movement speed for 10 minutes.
@@ -1237,7 +1237,7 @@ range: 60
 area: sphere 15
 condition: Can't concentrate 1
 endsOn: targetEnd
-icon: brain-freeze
+icon: tired-eye
 areaColor: "#bae445"
 transientArea: true
 includeSelf: true
@@ -1440,7 +1440,7 @@ toHit: 1d20 + @spellAttack
 damage: 3d8
 range: 90
 upcast: {"dice":"1d8"}
-icon: crystal-ball
+icon: triorb
 traits: ["spell"]
 ```
 
@@ -1550,7 +1550,7 @@ isSpell: true
 isCantrip: false
 author: Cleric / Paladin
 activation: bonus action
-icon: healing
+icon: health-normal
 use: effect
 range: 5
 condition: Restore
@@ -1624,7 +1624,7 @@ isPassive: false
 isSpell: true
 isCantrip: false
 author: D&D 5e (PHB 2024)
-icon: twin-shell
+icon: double-ringed-orb
 use: effect
 range: 5
 condition: Clone 1
@@ -1779,7 +1779,7 @@ range: 60
 onSave: none
 condition: Polymorphed 600
 modifiers: {"appearance":"goat"}
-icon: werewolf
+icon: split-body
 traits: ["spell"]
 play: {"interaction":{"kind":"form"}}
 options: [{"name":"Choose targets","condition":"Polymorphed"},{"name":"Self - Brown bear","condition":"Brown bear","modifiers":{"appearance":"bear-head"},"form":{"ac":"11","maxHp":"34","size":2,"speed":40,"strength":19,"values":{"str":19,"dex":10,"con":16},"actions":[{"id":"natural-attack","name":"Claws","kind":"attack","range":5,"roll":"1d20 + 6","amount":"2d6 + 4","damageType":"slashing","traits":["melee","natural"]}]}},{"name":"Self - Wolf","condition":"Wolf","modifiers":{"appearance":"wolf-head"},"form":{"ac":"13","maxHp":"11","size":1,"speed":40,"strength":12,"values":{"str":12,"dex":15,"con":12},"actions":[{"id":"natural-attack","name":"Bite","kind":"attack","range":5,"roll":"1d20 + 4","amount":"2d4 + 2","damageType":"piercing","traits":["melee","natural"]}]}},{"name":"Self - Prepared actor form","condition":"Polymorphed","preparedForm":true}]
@@ -1812,7 +1812,7 @@ damageType: poison
 onSave: none
 condition: Poisoned 1
 endsOn: source
-icon: poison
+icon: water-flask
 traits: ["spell"]
 ```
 
@@ -2125,7 +2125,7 @@ use: save
 save: conSave
 onSave: none
 area: sphere 10
-icon: snake-bite
+icon: snake-totem
 traits: ["spell"]
 areaColor: "#bae445"
 transientArea: true
@@ -2157,7 +2157,7 @@ damageType: piercing and poison
 onSave: half
 area: sphere 20
 duration: 1
-icon: raining
+icon: triple-needle
 traits: ["spell"]
 areaColor: "#bae445"
 includeSelf: true
@@ -2218,7 +2218,7 @@ use: effect
 condition: Poison and disease immunity 14400
 range: 5
 modifiers: {"immuneDamage":["poison"]}
-icon: heart-shield
+icon: acid-shield
 traits: ["spell"]
 iconRole: protection
 ```
@@ -2275,7 +2275,7 @@ onSave: half
 area: cube 10
 layouts: [{"label":"Connected cubes","kind":"cubes","size":10,"count":10}]
 transientArea: true
-icon: flower-pot
+icon: pollen-dust
 traits: ["spell"]
 areaColor: "#bae445"
 includeSelf: true

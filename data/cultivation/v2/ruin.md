@@ -22,7 +22,7 @@ toHit: 1d20 + @spellAttack
 range: 5
 condition: Decaying
 note: For a worn item, attack the wearer. Resolve object aging and the magic item save at the table.
-icon: broken-shield
+icon: carrion
 ```
 
 As an action, you touch nonliving material up to 1 cubic foot per character level and accelerate its aging process. For every hour that passes, the affected material ages 1 day. Additionally, any stress or strain on the material is magnified twentyfold.
@@ -573,7 +573,7 @@ damageType: fire
 onSave: half
 range: 15
 note: Only on a bloodied creature. At 0 hit points from it, it dies.
-icon: broken-heart
+icon: heart-stake
 ```
 
 As an action, you can target one bloodied creature you can see within 15 feet of you. The target must make a Constitution saving throw, taking 6d6 fire damage on a failed save, or half as much damage on a successful one. If this damage reduces the target to 0 hit points, its heart is crushed and it dies instantly.
@@ -616,7 +616,7 @@ domain: restore
 domainText: You gain temporary hit points equal to your character level instead.
 domainBonus: {"passive":{"damageWard":{"range":30,"amount":"@level"}}}
 passive: {"damageWard":{"range":30,"amount":"@prof"}}
-icon: blood
+icon: heart-minus
 ```
 
 Whenever a creature within 30 feet takes damage from your attacks or spells, you convert their agony into physical resilience, gaining temporary hit points equal to your proficiency bonus.
@@ -726,7 +726,7 @@ range: 60
 condition: -1d4 on next save 1
 modifiers: {"nextSavePenalty":"1d4"}
 scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d6"}
-icon: brain-leak
+icon: sewing-string
 ```
 
 A creature within 60 feet takes 1d6 psychic damage on a failed Intelligence save and subtracts 1d4 from its next saving throw.
@@ -950,7 +950,7 @@ onSave: half
 modifiers: {"strikeBonus":{"trait":"*","penalty":"1d6"},"repeatSave":"end"}
 area: sphere 20
 transientArea: true
-icon: brainstorm
+icon: static-waves
 ```
 
 Psychic energy bursts in a 20-foot-radius sphere within 120 feet for 8d6 psychic damage on a failed Intelligence save, or half on a success. Those who fail subtract 1d6 from attacks and checks.
@@ -976,7 +976,7 @@ condition: Stunned
 range: 60
 modifiers: {"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}
 play: {"hpLimit":150,"otherwiseSlow":"Immobilized","repeatCheck":"conSave","repeatDc":"@spellDc"}
-icon: thunder-skull
+icon: knocked-out-stars
 ```
 
 A creature within 60 feet with 150 hit points or fewer is stunned until it succeeds on a Constitution save. Otherwise its speed is 0 for a turn.
@@ -1203,7 +1203,7 @@ onSave: none
 area: cone 30
 transientArea: true
 play: {"executeBloodied":true}
-icon: dust-cloud
+icon: shatter
 ```
 
 Each bloodied creature in a 30-foot cone that fails a Constitution save dies and turns to dust.
@@ -1232,7 +1232,7 @@ range: 60
 onSave: half
 play: {"drain":"tempHp"}
 upcast: {"dice":"1d4"}
-icon: ghost
+icon: soul
 ```
 
 You drain the essence from a creature within 60 feet. On a failed Constitution save, it takes 4d4 force damage and you gain temporary hit points equal to half the damage dealt (half damage only on a success).
@@ -1288,7 +1288,7 @@ range: 60
 condition: Pain 10
 onSave: half
 modifiers: {"startDamage":{"dice":"1d10","damageType":"psychic"},"repeatSave":"end"}
-icon: brain-tentacle
+icon: dread
 ```
 
 A word of Void power wracks a creature within 60 feet for 1d10 + your spellcasting modifier psychic damage on a failed Wisdom save (half on a success) and curses it for 1 minute to take 1d10 psychic damage each turn until it succeeds on the save.

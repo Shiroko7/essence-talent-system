@@ -25,7 +25,7 @@ range: 5
 condition: Attraction or Disdain 600
 options: [{"name":"Attraction","condition":"Attraction"},{"name":"Disdain","condition":"Disdain"}]
 note: Adjust social interactions with the affected creature as described.
-icon: charm
+icon: love-mystery
 ```
 
 As an action, choose attraction or disdain. The effect lasts 1 hour.
@@ -87,7 +87,7 @@ condition: Calmed 10
 options: [{"name":"Resist charm and fear","condition":"Resist charm and fear","modifiers":{"blockConditions":["Charmed","Frightened"]}},{"name":"Indifferent","condition":"Indifferent"}]
 transientArea: true
 note: Only resolve saves for humanoids.
-icon: heart-shield
+icon: nested-hearts
 ```
 
 Humanoids in a 20-foot-radius sphere within 60 feet that fail a Charisma save become immune to charm and fear, or lose hostility toward chosen creatures.
@@ -140,7 +140,7 @@ condition: Enthralled 10
 chooseTargets: 100
 transientArea: true
 note: Apply disadvantage on Perception checks to notice anyone else.
-icon: eye-target
+icon: surrounded-eye
 ```
 
 Creatures of your choice within 60 feet that fail a Wisdom save have disadvantage on Perception checks to notice anyone but you for 1 minute.
@@ -165,7 +165,7 @@ use: save
 save: wisSave
 range: 30
 condition: Suggestion 4800
-icon: conversation
+icon: chat-bubble
 ```
 
 A creature within 30 feet that fails a Wisdom save follows a reasonable suggestion of 25 words or fewer for up to 8 hours.
@@ -191,7 +191,7 @@ save: wisSave
 range: 30
 condition: Charmed 600
 note: Humanoid only.
-icon: shaking-hands
+icon: three-friends
 ```
 
 A humanoid within 30 feet that fails a Wisdom save is charmed for up to 1 hour and gladly performs any services you ask of it.
@@ -216,7 +216,7 @@ save: wisSave
 range: 30
 condition: Charmed 600
 note: Give advantage if fighting.
-icon: charm
+icon: monster-grasp
 ```
 
 A creature within 30 feet is charmed by you for 1 hour on a failed Wisdom save, made with advantage if you're fighting it.
@@ -240,7 +240,7 @@ save: wisSave
 condition: Frightened
 options: [{"name":"Frightened","condition":"Frightened","modifiers":{"attackDisadvantage":"*"}},{"name":"Drawn","condition":"Drawn"}]
 note: Resolve for affected creatures of the chosen kind. Track the ten days manually.
-icon: magnet
+icon: magnet-man
 ```
 
 A creature or object repels or attracts a kind of creature you name for 10 days. Those creatures make a Wisdom save or are frightened of it or drawn to it.
@@ -269,7 +269,7 @@ modifiers: {"repeatSave":"end"}
 chooseTargets: 100
 transientArea: true
 note: Move affected creatures in your chosen direction on their turns.
-icon: footsteps
+icon: walk
 ```
 
 Creatures of your choice within 30 feet that fail a Wisdom save must move in a direction you choose on each of their turns for up to 1 minute.
@@ -319,7 +319,7 @@ save: wisSave
 range: 60
 condition: Geas
 note: Apply 5d10 psychic damage for disobedience. Remove after 30 days.
-icon: brain
+icon: handcuffs
 ```
 
 A creature within 60 feet that fails a Wisdom save must obey a command for 30 days, taking 5d10 psychic damage when it acts against it.
@@ -345,7 +345,7 @@ area: sphere 60
 condition: Suggestion 14400
 chooseTargets: 12
 transientArea: true
-icon: conversation
+icon: human-pyramid
 ```
 
 Up to twelve creatures within 60 feet that fail a Wisdom save follow a reasonable suggestion for 24 hours.
@@ -375,7 +375,7 @@ condition: Disadvantage on next attack 1
 scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d6"}
 modifiers: {"nextAttackDisadvantage":"*"}
 endsOn: targetEnd
-icon: screaming
+icon: tongue
 ```
 
 A creature within 60 feet takes 1d6 psychic damage on a failed Wisdom save and has disadvantage on its next attack roll.
@@ -402,7 +402,7 @@ area: sphere 30
 condition: Overwhelmed 600
 options: [{"name":"Calm","condition":"Calm"},{"name":"Fear","condition":"Fear"},{"name":"Joy","condition":"Joy"}]
 transientArea: true
-icon: heart-wings
+icon: opposite-hearts
 ```
 
 By channelling the ebb and flow of water, you can influence the emotions of others within a 30-foot radius. Choose one emotion (calm, fear, or joy); affected creatures must succeed on a Wisdom saving throw or be overwhelmed by that emotion for 1 hour.
@@ -505,7 +505,7 @@ save: chaSave
 range: 60
 condition: Charmed and incapacitated 10
 note: Walk the target toward you each turn.
-icon: eye-target
+icon: evil-eyes
 ```
 
 A creature within 60 feet that fails a Charisma save is charmed and incapacitated for up to 1 minute, walking toward you each turn.
@@ -534,7 +534,7 @@ condition: Tether Essence 600
 chooseTargets: 2
 transientArea: true
 note: Choose two. If either saves, clear the tether. If both fail, mirror healing and damage manually.
-icon: linked-rings
+icon: andromeda-chain
 ```
 
 Two creatures within 60 feet that both fail a Constitution save share all damage and healing for up to 1 hour.
@@ -560,7 +560,7 @@ save: wisSave
 range: 60
 condition: Charmed 600
 note: Direct the target by hand. Repeat the save when damaged.
-icon: puppet
+icon: devil-mask
 ```
 
 A creature within 60 feet that fails a Wisdom save is charmed and obeys your telepathic commands for up to 1 hour. It repeats the save when it takes damage.
@@ -606,7 +606,7 @@ use: save
 save: chaSave
 condition: Obsessed
 note: Repeat the save every seven days.
-icon: heart-inside
+icon: locked-heart
 ```
 
 A creature whose true name you know fails a Charisma save and becomes obsessed with a person you choose. The obsession deepens every 7 days it fails again.
@@ -633,7 +633,7 @@ condition: Charmed
 chooseTargets: 5
 transientArea: true
 note: Resolve further spread through conversation by hand.
-icon: charm
+icon: evil-love
 ```
 
 Up to five creatures within 120 feet that fail a Wisdom save are charmed by you and spread the charm to others they talk to.

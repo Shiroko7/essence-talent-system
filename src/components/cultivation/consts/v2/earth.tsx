@@ -133,7 +133,7 @@ export const earthAbilities = [
     domain: "expansion",
     domainBonus: {"note":"Hide against stone for invisibility. End it on an attack roll, damage dealt, a spell or leaving your domain."},
     domainText: "When you take the Hide action in rocky terrain or against a stone surface, you become invisible for up to 1 hour. The invisibility ends when you leave your Favored Domain or immediately after you make an attack roll, deal damage or cast a spell.",
-    table: {"icon":"stone-wall","use":"roll","toHit":"1d20 + @stealth + max(0, 2 * @prof - floor(@stealthProf * @prof))"},
+    table: {"icon":"rock","use":"roll","toHit":"1d20 + @stealth + max(0, 2 * @prof - floor(@stealthProf * @prof))"},
   },
   {
     id: "earth_adept_earthen_grasp",
@@ -164,7 +164,7 @@ export const earthAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
-    table: {"icon":"shield-reflect","use":"effect","self":true,"condition":{"name":"Stone Armor","rounds":10,"modifiers":{"resistDamage":["bludgeoning","piercing","slashing"]}},"note":"Resistance to bludgeoning, piercing and slashing.","toggleCondition":true},
+    table: {"icon":"crenulated-shield","use":"effect","self":true,"condition":{"name":"Stone Armor","rounds":10,"modifiers":{"resistDamage":["bludgeoning","piercing","slashing"]}},"note":"Resistance to bludgeoning, piercing and slashing.","toggleCondition":true},
   },
   {
     id: "earth_adept_sandstorm",
@@ -192,7 +192,7 @@ export const earthAbilities = [
     author: "Shadow Sect",
     location: "Sirius",
     activation: "action",
-    table: {"icon":"mountaintop","use":"effect","self":true,"condition":{"name":"Immovable Mountain","rounds":10,"modifiers":{"blockConditions":["Prone","Grappled","Restrained","Paralyzed","Stunned"]}},"toggleCondition":true},
+    table: {"icon":"stone-stack","use":"effect","self":true,"condition":{"name":"Immovable Mountain","rounds":10,"modifiers":{"blockConditions":["Prone","Grappled","Restrained","Paralyzed","Stunned"]}},"toggleCondition":true},
   },
   {
     id: "earth_master_essence_moves_mountains",
@@ -239,7 +239,7 @@ export const earthAbilities = [
     series: "earth_totems",
     stage: 1,
     stages: "add",
-    table: {"icon":"grasping-claws","use":"effect","range":20,"note":"Each enemy in range when the totem appears must succeed on a Strength saving throw against your Essence save DC or be restrained until the end of its next turn. The ground within range is difficult terrain for enemies while the totem lasts.","summon":{"op":"create","key":"totem-earth","replaceExisting":true,"name":"Earthgrab Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}},
+    table: {"icon":"metal-hand","use":"effect","range":20,"note":"Each enemy in range when the totem appears must succeed on a Strength saving throw against your Essence save DC or be restrained until the end of its next turn. The ground within range is difficult terrain for enemies while the totem lasts.","summon":{"op":"create","key":"totem-earth","replaceExisting":true,"name":"Earthgrab Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}},
   },
   {
     id: "earth_master_stoneskin_totem",
@@ -271,7 +271,7 @@ export const earthAbilities = [
     location: "Sirius / Paju",
     activation: "action",
     domain: "bound",
-    table: {"icon":"falling-rocks","use":"save","save":"strSave","damage":"10d10","damageType":"bludgeoning","onSave":"half","range":150,"area":{"shape":"circle","size":40},"condition":{"name":"Prone","rounds":1,"modifiers":{"speedCap":0},"endsOn":"targetEnd"},"note":"Choose a point on a mountain in your Favored Domain. Only grounded creatures are affected. A failed save reduces speed to 0 until the end of the target’s next turn.","transientArea":true},
+    table: {"icon":"mountains","use":"save","save":"strSave","damage":"10d10","damageType":"bludgeoning","onSave":"half","range":150,"area":{"shape":"circle","size":40},"condition":{"name":"Prone","rounds":1,"modifiers":{"speedCap":0},"endsOn":"targetEnd"},"note":"Choose a point on a mountain in your Favored Domain. Only grounded creatures are affected. A failed save reduces speed to 0 until the end of the target’s next turn.","transientArea":true},
   },
   {
     id: "earth_grandmaster_severing_mountain",
@@ -410,7 +410,7 @@ export const earthSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
-    table: {"icon":"stone-block","use":"effect","range":5,"condition":{"name":"Stoneskin","rounds":600,"modifiers":{"resistDamage":["bludgeoning","piercing","slashing"]}}},
+    table: {"icon":"abdominal-armor","use":"effect","range":5,"condition":{"name":"Stoneskin","rounds":600,"modifiers":{"resistDamage":["bludgeoning","piercing","slashing"]}}},
   },
   {
     id: "earth_5th_level_wall_of_stone",
@@ -423,7 +423,7 @@ export const earthSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
-    table: {"icon":"stone-wall","use":"effect","range":120,"area":{"shape":"cube","size":10},"duration":100,"note":"Arrange ten panels by hand. Keep the wall if concentration lasts ten minutes.","includeSelf":true,"layouts":[{"label":"Stone panels","kind":"wall","size":100,"step":10,"width":1,"height":10}]},
+    table: {"icon":"brick-wall","use":"effect","range":120,"area":{"shape":"cube","size":10},"duration":100,"note":"Arrange ten panels by hand. Keep the wall if concentration lasts ten minutes.","includeSelf":true,"layouts":[{"label":"Stone panels","kind":"wall","size":100,"step":10,"width":1,"height":10}]},
   },
   {
     id: "earth_6th_level_move_earth",
@@ -436,7 +436,7 @@ export const earthSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
-    table: {"icon":"earth-crack","use":"effect","range":120,"area":{"shape":"cube","size":40},"duration":1200},
+    table: {"icon":"ground-sprout","use":"effect","range":120,"area":{"shape":"cube","size":40},"duration":1200},
   },
   {
     id: "v2_earth_living_burial",
@@ -463,7 +463,7 @@ export const earthSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
-    table: {"icon":"earth-crack","use":"save","save":"dexSave","range":500,"area":{"shape":"circle","size":100},"duration":10,"condition":{"name":"Prone"},"note":"Check concentration, fissures and structures separately.","zoneTrigger":"again"},
+    table: {"icon":"edge-crack","use":"save","save":"dexSave","range":500,"area":{"shape":"circle","size":100},"duration":10,"condition":{"name":"Prone"},"note":"Check concentration, fissures and structures separately.","zoneTrigger":"again"},
   },
   {
     id: "earth_1st_level_tremor",
@@ -505,7 +505,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"grasping-claws","use":"save","save":"strSave","damage":"2d6","damageType":"bludgeoning","onSave":"none","range":30,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"note":"Crush again for 2d6 on a failed Strength save."},
+    table: {"icon":"hand-grip","use":"save","save":"strSave","damage":"2d6","damageType":"bludgeoning","onSave":"none","range":30,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"note":"Crush again for 2d6 on a failed Strength save."},
   },
   {
     id: "earth_3rd_level_meld_into_stone",
@@ -533,7 +533,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"sandstorm","use":"effect","range":90,"area":{"shape":"cube","size":10},"duration":10,"note":"Sight is blocked. Slow movement through the sand.","includeSelf":true,"layouts":[{"label":"Sand wall","kind":"wall","size":30,"width":10,"height":10}]},
+    table: {"icon":"desert","use":"effect","range":90,"area":{"shape":"cube","size":10},"duration":10,"note":"Sight is blocked. Slow movement through the sand.","includeSelf":true,"layouts":[{"label":"Sand wall","kind":"wall","size":30,"width":10,"height":10}]},
   },
   {
     id: "wood_5th_level_conjure_elemental",
@@ -561,7 +561,7 @@ export const earthSpells = [
     isCantrip: false,
     author: "D&D 5e (XGE)",
     activation: "action",
-    table: {"icon":"stone-pile","use":"save","save":"dexSave","range":120,"area":{"shape":"cube","size":40},"condition":{"name":"Restrained","modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"options":[{"name":"Mud to rock","save":"dexSave"},{"name":"Rock to mud","save":"strSave"}]},
+    table: {"icon":"stone-wheel","use":"save","save":"dexSave","range":120,"area":{"shape":"cube","size":40},"condition":{"name":"Restrained","modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"options":[{"name":"Mud to rock","save":"dexSave"},{"name":"Rock to mud","save":"strSave"}]},
   },
   {
     id: "earth_6th_level_bones_of_the_earth",
@@ -602,7 +602,7 @@ export const earthSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
-    table: {"icon":"stone-block","use":"save","save":"conSave","range":60,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"note":"Track further saves. After three failures the creature becomes stone."},
+    table: {"icon":"stone-bust","use":"save","save":"conSave","range":60,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"]}},"note":"Track further saves. After three failures the creature becomes stone."},
   },
   {
     id: "earth_6th_level_investiture_of_stone",
@@ -616,7 +616,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"rock-golem","use":"effect","self":true,"condition":{"name":"Investiture of Stone","rounds":100,"modifiers":{"resistOrdinaryWeapons":true}},"note":"Use Earthquake while active. The DM decides passage through stone and which creatures touch the ground.","play":{"grants":[{"icon":"rock-golem","id":"investiture_stone","name":"Earthquake","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"none","area":{"shape":"circle","size":15},"transientArea":true,"condition":{"name":"Prone"}}]}},
+    table: {"icon":"stone-throne","use":"effect","self":true,"condition":{"name":"Investiture of Stone","rounds":100,"modifiers":{"resistOrdinaryWeapons":true}},"note":"Use Earthquake while active. The DM decides passage through stone and which creatures touch the ground.","play":{"grants":[{"icon":"stone-bridge","id":"investiture_stone","name":"Earthquake","kind":"save","save":"dexSave","dc":"@spellDc","onSave":"none","area":{"shape":"circle","size":15},"transientArea":true,"condition":{"name":"Prone"}}]}},
   },
   {
     id: "v2_earth_mighty_fortress",
@@ -642,7 +642,7 @@ export const earthSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"shield-reflect","use":"effect","self":true,"condition":{"name":"Invulnerability","rounds":100,"modifiers":{"immuneDamage":["*"]}}},
+    table: {"icon":"griffin-shield","use":"effect","self":true,"condition":{"name":"Invulnerability","rounds":100,"modifiers":{"immuneDamage":["*"]}}},
   },
   {
     id: "v2_earth_rocks_fall",
@@ -655,7 +655,7 @@ export const earthSpells = [
     isCantrip: false,
     author: "Valda's Spire of Secrets: Player Pack 2",
     activation: "action",
-    table: {"icon":"falling-rocks","use":"save","save":"dexSave","damage":"10d8","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"circle","size":60},"condition":{"name":"Buried","modifiers":{"speedCap":0}}},
+    table: {"icon":"boulder-dash","use":"save","save":"dexSave","damage":"10d8","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"circle","size":60},"condition":{"name":"Buried","modifiers":{"speedCap":0}}},
   },
   {
     id: "v2_earth_jotun_form",
@@ -669,7 +669,7 @@ export const earthSpells = [
     author: "Kobold Press Northlands Worldbook",
     activation: "action",
     concentration: true,
-    table: {"icon":"giant","use":"effect","self":true,"condition":{"name":"Jotun Form"},"note":"Choose the giant and apply its sheet and temporary hit points."},
+    table: {"icon":"body-height","use":"effect","self":true,"condition":{"name":"Jotun Form"},"note":"Choose the giant and apply its sheet and temporary hit points."},
   },
   {
     id: "v2_earth_upheaval",
@@ -682,7 +682,7 @@ export const earthSpells = [
     isCantrip: false,
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
-    table: {"icon":"volcano","use":"save","save":"dexSave","damage":"1d12 + 3d8","damageType":"bludgeoning and fire","onSave":"half","range":90,"area":{"shape":"circle","size":20},"duration":1,"note":"On failure lift 10 feet and apply falling damage separately."},
+    table: {"icon":"ascending-block","use":"save","save":"dexSave","damage":"1d12 + 3d8","damageType":"bludgeoning and fire","onSave":"half","range":90,"area":{"shape":"circle","size":20},"duration":1,"note":"On failure lift 10 feet and apply falling damage separately."},
   }
 ];
 

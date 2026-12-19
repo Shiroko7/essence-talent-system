@@ -99,7 +99,7 @@ activation: attack
 damage: 2d6
 damageType: radiant
 condition: AC -2 1
-icon: shield-bash
+icon: cross-shield
 modifiers: {"acBonus":-2}
 endsOn: sourceEnd
 use: attack
@@ -161,7 +161,7 @@ damage: 3d8
 damageType: radiant
 onSave: half
 area: cone 15
-icon: blade-drag
+icon: sword-wound
 transientArea: true
 play: {"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"],"cone":true},"push":{"feet":10}}
 note: Strike with your weapon. Hit or miss, the cone follows the target. It saves with disadvantage.
@@ -263,7 +263,7 @@ isSpell: false
 isCantrip: true
 author: Divination / Assassination
 activation: action
-icon: sword-brandish
+icon: sword-spin
 use: effect
 damage: 1d6
 damageType: radiant
@@ -346,7 +346,7 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
-icon: linked-rings
+icon: spiral-shell
 use: effect
 self: true
 condition: Grapple bonus
@@ -373,7 +373,7 @@ location: Sirius
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack
-icon: sprint
+icon: quick-man
 play: {"strike":{"trait":"piercing","rush":30}}
 range: 35
 note: Choose a piercing weapon and a target. Rush up to 30 feet into reach and strike.
@@ -431,7 +431,7 @@ use: save
 save: conSave
 condition: Bleeding 10
 note: After your slashing hit. 1d4 necrotic at the start of each of its turns.
-icon: dripping-blade
+icon: serrated-slash
 modifiers: {"startDamage":{"dice":"1d4","damageType":"necrotic"},"repeatSave":"end"}
 ```
 
@@ -459,7 +459,7 @@ activation: free
 use: save
 save: strSave
 condition: Prone
-icon: tornado
+icon: spiral-thrust
 area: sphere 10
 duration: 1
 movementTrail: true
@@ -485,7 +485,7 @@ location: Phudara / Isle of Whispers
 activation: on hit
 use: save
 save: strSave
-icon: wind-slap
+icon: boot-kick
 play: {"push":{"feet":10,"choose":true}}
 note: After your hit, pick the target and click in the push direction. A failed save moves it 10 feet.
 ```
@@ -542,7 +542,7 @@ activation: bonus action
 use: effect
 self: true
 condition: Iron Stance 1
-icon: sword-hilt
+icon: sword-in-stone
 endsOn: source
 ```
 
@@ -623,7 +623,7 @@ location: Sirius
 activation: bonus action
 use: attack
 toHit: 1d20 + @finesseAttack
-icon: arrow-flights
+icon: arrow-cluster
 range: 80
 play: {"strike":{"trait":"ranged"}}
 note: Choose a ranged weapon after Dash or Disengage.
@@ -729,7 +729,7 @@ use: effect
 range: 60
 condition: Heart Exchange 600
 note: You share damage and healing with the target, and both have advantage on saves.
-icon: heart-plus
+icon: heart-organ
 modifiers: {"saveAdvantage":["*"]}
 play: {"shareVitals":true}
 ```
@@ -850,7 +850,7 @@ onSave: half
 area: line 60x10
 condition: Prone
 note: On a failure it is pushed 15 feet to the side.
-icon: wave-crest
+icon: slicing-arrow
 duration: 10
 ```
 
@@ -918,7 +918,7 @@ isSpell: false
 isCantrip: false
 author: Lei Zhen
 location: Phudara / Isle of Whispers
-icon: wingfoot
+icon: sonic-shoes
 passive: {"speedDelta":10}
 ```
 
@@ -946,7 +946,7 @@ damage: 1d12
 damageType: piercing
 range: 5
 condition: Poisoned 10
-icon: fangs
+icon: snake-tongue
 traits: ["melee","weapon","magical"]
 ```
 

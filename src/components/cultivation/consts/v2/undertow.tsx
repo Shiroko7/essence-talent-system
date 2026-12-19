@@ -26,7 +26,7 @@ export const undertowAbilities = [
     location: "Sirius / Forbidden Sea",
     domain: "expansion",
     domainText: "It works out of water too.",
-    table: {"icon":"water-splash","use":"effect","self":true,"condition":{"name":"Dash","rounds":1,"modifiers":{"speedFactor":2}}},
+    table: {"icon":"pouring-chalice","use":"effect","self":true,"condition":{"name":"Dash","rounds":1,"modifiers":{"speedFactor":2}}},
   },
   {
     id: "undertow_initiate_pressure_sense",
@@ -41,7 +41,7 @@ export const undertowAbilities = [
     location: "Sirius / Forbidden Sea",
     domain: "expansion",
     domainText: "Both ranges double.",
-    table: {"icon":"awareness","use":"effect","self":true,"condition":{"name":"Pressure Sense","modifiers":{"sightFeet":10}},"note":"Choose the environment. The DM identifies hidden movement.","options":[{"name":"In air","modifiers":{"sightFeet":10}},{"name":"In water or ink","modifiers":{"sightFeet":30}}]},
+    table: {"icon":"vibrating-ball","use":"effect","self":true,"condition":{"name":"Pressure Sense","modifiers":{"sightFeet":10}},"note":"Choose the environment. The DM identifies hidden movement.","options":[{"name":"In air","modifiers":{"sightFeet":10}},{"name":"In water or ink","modifiers":{"sightFeet":30}}]},
   },
   {
     id: "undertow_initiate_grasping_tentacle",
@@ -58,7 +58,7 @@ export const undertowAbilities = [
     domain: "expansion",
     domainBonus: {"amount":"3d12"},
     domainText: "Its damage dice are d12s.",
-    table: {"icon":"tentacle-strike","use":"save","save":"strSave","damage":"3d8","damageType":"bludgeoning","onSave":"half","range":30,"condition":{"name":"Grappled","rounds":10,"modifiers":{"speedCap":0}},"note":"Release your previous grapple when creating a new tentacle.","options":[{"name":"Strength","save":"strSave"},{"name":"Dexterity","save":"dexSave"}]},
+    table: {"icon":"suckered-tentacle","use":"save","save":"strSave","damage":"3d8","damageType":"bludgeoning","onSave":"half","range":30,"condition":{"name":"Grappled","rounds":10,"modifiers":{"speedCap":0}},"note":"Release your previous grapple when creating a new tentacle.","options":[{"name":"Strength","save":"strSave"},{"name":"Dexterity","save":"dexSave"}]},
   },
   {
     id: "undertow_adept_ink_jet",
@@ -88,7 +88,7 @@ export const undertowAbilities = [
     author: "Yhal'etsu",
     location: "Sirius / Forbidden Sea",
     activation: "action",
-    table: {"icon":"drowning","use":"save","save":"strSave","damage":"4d10","damageType":"bludgeoning","onSave":"half","range":15,"condition":{"name":"Can't breathe","rounds":1,"endsOn":"source"},"note":"Choose a restrained or grappled target. Adjust the pull straight down underwater.","play":{"push":{"feet":20,"pull":true}}},
+    table: {"icon":"sinking-trap","use":"save","save":"strSave","damage":"4d10","damageType":"bludgeoning","onSave":"half","range":15,"condition":{"name":"Can't breathe","rounds":1,"endsOn":"source"},"note":"Choose a restrained or grappled target. Adjust the pull straight down underwater.","play":{"push":{"feet":20,"pull":true}}},
   },
   {
     id: "undertow_adept_anglers_lure",
@@ -175,7 +175,7 @@ export const undertowCantrips = [
     isCantrip: true,
     author: "Heliana's Guide to Monster Hunting",
     activation: "action",
-    table: {"icon":"water-bolt","use":"attack","toHit":"1d20 + @spellAttack","save":"strSave","damage":"1d6","damageType":"slashing","range":60,"condition":{"name":"Pulled","rounds":1},"note":"Adjust the pull toward the water source if it is elsewhere.","play":{"push":{"feet":10,"pull":true}},"traits":["melee","spell"]},
+    table: {"icon":"rope-dart","use":"attack","toHit":"1d20 + @spellAttack","save":"strSave","damage":"1d6","damageType":"slashing","range":60,"condition":{"name":"Pulled","rounds":1},"note":"Adjust the pull toward the water source if it is elsewhere.","play":{"push":{"feet":10,"pull":true}},"traits":["melee","spell"]},
   }
 ];
 
@@ -191,7 +191,7 @@ export const undertowSpells = [
     isCantrip: false,
     author: "All Beneath the Yonder Seas and Streams",
     activation: "action",
-    table: {"icon":"squid","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d12","damageType":"piercing","range":60,"condition":{"name":"Blinded","rounds":1,"modifiers":{"attackDisadvantage":"*","incomingAdvantage":"*"},"endsOn":"sourceEnd"},"traits":["ranged","spell"]},
+    table: {"icon":"giant-squid","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d12","damageType":"piercing","range":60,"condition":{"name":"Blinded","rounds":1,"modifiers":{"attackDisadvantage":"*","incomingAdvantage":"*"},"endsOn":"sourceEnd"},"traits":["ranged","spell"]},
   },
   {
     id: "v2_undertow_create_mist_of_rlyeh",
@@ -205,7 +205,7 @@ export const undertowSpells = [
     author: "Cthulhu by Torchlight",
     activation: "action",
     concentration: true,
-    table: {"icon":"fog","use":"effect","range":120,"area":{"shape":"circle","size":20},"duration":10,"note":"Lightly obscured. Apply 1d4 psychic damage at the end of each turn inside."},
+    table: {"icon":"smoking-orb","use":"effect","range":120,"area":{"shape":"circle","size":20},"duration":10,"note":"Lightly obscured. Apply 1d4 psychic damage at the end of each turn inside."},
   },
   {
     id: "v2_undertow_breath_of_the_deep",
@@ -219,7 +219,7 @@ export const undertowSpells = [
     author: "Cthulhu by Torchlight",
     activation: "action",
     concentration: true,
-    table: {"icon":"drowning","use":"effect","damage":"3d6","damageType":"bludgeoning","range":120,"condition":{"name":"Unable to speak","rounds":10}},
+    table: {"icon":"snorkel","use":"effect","damage":"3d6","damageType":"bludgeoning","range":120,"condition":{"name":"Unable to speak","rounds":10}},
   },
   {
     id: "v2_undertow_vomit_tentacles",
@@ -232,7 +232,7 @@ export const undertowSpells = [
     isCantrip: false,
     author: "Kobold Press Deep Magic",
     activation: "action",
-    table: {"icon":"tentacle-strike","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d6 + @strMod","damageType":"bludgeoning","range":15,"condition":{"name":"Grappled and restrained","modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}},"note":"Resolve crushing damage each turn while held.","traits":["melee","spell"]},
+    table: {"icon":"vomiting","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d6 + @strMod","damageType":"bludgeoning","range":15,"condition":{"name":"Grappled and restrained","modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}},"note":"Resolve crushing damage each turn while held.","traits":["melee","spell"]},
   },
   {
     id: "v2_undertow_watery_grave",
@@ -246,7 +246,7 @@ export const undertowSpells = [
     author: "Yorviing's Arcane Grimoire",
     activation: "action",
     concentration: true,
-    table: {"icon":"whirlpool-shuriken","use":"save","save":"dexSave","damageType":"bludgeoning","range":120,"area":{"shape":"circle","size":10},"duration":10,"condition":{"name":"Grappled","modifiers":{"speedCap":0}},"note":"One die is cold. Adjust for mixed resistance.","turnStartDamage":"2d6","zoneTrigger":"later"},
+    table: {"icon":"hasty-grave","use":"save","save":"dexSave","damageType":"bludgeoning","range":120,"area":{"shape":"circle","size":10},"duration":10,"condition":{"name":"Grappled","modifiers":{"speedCap":0}},"note":"One die is cold. Adjust for mixed resistance.","turnStartDamage":"2d6","zoneTrigger":"later"},
   },
   {
     id: "v2_undertow_sink",
@@ -274,7 +274,7 @@ export const undertowSpells = [
     author: "Kobold Press Deep Magic 17 Mythos Magic",
     activation: "action",
     ritual: true,
-    table: {"icon":"night-sleep","use":"save","save":"wisSave","range":60,"condition":{"name":"Exhausted"},"note":"Choose a sleeping creature. Deny rest benefits and resolve short-term madness on waking."},
+    table: {"icon":"person-in-bed","use":"save","save":"wisSave","range":60,"condition":{"name":"Exhausted"},"note":"Choose a sleeping creature. Deny rest benefits and resolve short-term madness on waking."},
   },
   {
     id: "v2_undertow_evards_black_tentacles",
@@ -316,7 +316,7 @@ export const undertowSpells = [
     author: "All Beneath the Yonder Seas and Streams",
     activation: "action",
     concentration: true,
-    table: {"icon":"water-drop","use":"save","save":"strSave","range":30,"area":{"shape":"cube","size":20},"duration":10,"condition":{"name":"Blinded and restrained","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","startDamage":{"dice":"1d6","damageType":"bludgeoning"}}}},
+    table: {"icon":"weight-crush","use":"save","save":"strSave","range":30,"area":{"shape":"cube","size":20},"duration":10,"condition":{"name":"Blinded and restrained","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","startDamage":{"dice":"1d6","damageType":"bludgeoning"}}}},
   },
   {
     id: "v2_undertow_drown",
@@ -330,7 +330,7 @@ export const undertowSpells = [
     author: "All Beneath the Yonder Seas and Streams",
     activation: "action",
     concentration: true,
-    table: {"icon":"drowning","use":"roll","toHit":"12d8","note":"Compare with current HP. If covered, mark suffocation until a successful Constitution save."},
+    table: {"icon":"at-sea","use":"roll","toHit":"12d8","note":"Compare with current HP. If covered, mark suffocation until a successful Constitution save."},
   },
   {
     id: "v2_undertow_tentacle_lash",
@@ -372,7 +372,7 @@ export const undertowSpells = [
     author: "All Beneath the Yonder Seas and Streams",
     activation: "action",
     concentration: true,
-    table: {"icon":"vortex","use":"save","save":"conSave","damage":"4d6","damageType":"cold","onSave":"half","range":30,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Stunned","rounds":1,"modifiers":{"speedCap":0,"incomingAdvantage":"*"}},"note":"Resolve only for creatures falling through. Lower each by 50 feet."},
+    table: {"icon":"octopus","use":"save","save":"conSave","damage":"4d6","damageType":"cold","onSave":"half","range":30,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Stunned","rounds":1,"modifiers":{"speedCap":0,"incomingAdvantage":"*"}},"note":"Resolve only for creatures falling through. Lower each by 50 feet."},
   },
   {
     id: "v2_undertow_eyebite",
@@ -386,7 +386,7 @@ export const undertowSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
-    table: {"icon":"eyeball","use":"save","save":"wisSave","range":60,"condition":{"name":"Asleep","rounds":10},"note":"Resolve further targets by hand during the same minute.","options":[{"name":"Asleep","condition":"Asleep","modifiers":{"speedCap":0,"incomingAdvantage":"*"}},{"name":"Panicked","condition":"Panicked","modifiers":{"attackDisadvantage":"*"}},{"name":"Sickened","condition":"Sickened","modifiers":{"attackDisadvantage":"*"}}]},
+    table: {"icon":"bleeding-eye","use":"save","save":"wisSave","range":60,"condition":{"name":"Asleep","rounds":10},"note":"Resolve further targets by hand during the same minute.","options":[{"name":"Asleep","condition":"Asleep","modifiers":{"speedCap":0,"incomingAdvantage":"*"}},{"name":"Panicked","condition":"Panicked","modifiers":{"attackDisadvantage":"*"}},{"name":"Sickened","condition":"Sickened","modifiers":{"attackDisadvantage":"*"}}]},
   },
   {
     id: "v2_undertow_pressure_sphere",
@@ -400,7 +400,7 @@ export const undertowSpells = [
     author: "Belzor's Magical Manifesto",
     activation: "action",
     concentration: true,
-    table: {"icon":"water-drop","use":"effect","save":"dexSave","damage":"6d10","damageType":"bludgeoning","range":120,"condition":{"name":"Holding breath","rounds":10,"modifiers":{"repeatSave":"end"}},"note":"Repeat the damage by hand on subsequent bonus actions."},
+    table: {"icon":"weight","use":"effect","save":"dexSave","damage":"6d10","damageType":"bludgeoning","range":120,"condition":{"name":"Holding breath","rounds":10,"modifiers":{"repeatSave":"end"}},"note":"Repeat the damage by hand on subsequent bonus actions."},
   },
   {
     id: "v2_undertow_summon_leviathan_avatar",
@@ -428,7 +428,7 @@ export const undertowSpells = [
     author: "The Compendium of Forgotten Secrets Awakening",
     activation: "action",
     concentration: true,
-    table: {"icon":"drowning","use":"save","save":"dexSave","range":120,"condition":{"name":"Drowning"},"note":"Lower the target 60 feet. Add exhaustion each turn until it surfaces."},
+    table: {"icon":"black-sea","use":"save","save":"dexSave","range":120,"condition":{"name":"Drowning"},"note":"Lower the target 60 feet. Add exhaustion each turn until it surfaces."},
   },
   {
     id: "v2_undertow_leviathans_maw",
@@ -456,7 +456,7 @@ export const undertowSpells = [
     author: "All Beneath the Yonder Seas and Streams",
     activation: "action",
     concentration: true,
-    table: {"icon":"sound-waves","use":"effect","area":{"shape":"circle","size":60},"condition":{"name":"Blinded, deafened and suffocating","rounds":10,"modifiers":{"attackDisadvantage":"*","incomingAdvantage":"*","startDamage":{"dice":"6d6","damageType":"psychic"}}},"note":"Remove from creatures that see through the illusion.","transientArea":true,"chooseTargets":10},
+    table: {"icon":"echo-ripples","use":"effect","area":{"shape":"circle","size":60},"condition":{"name":"Blinded, deafened and suffocating","rounds":10,"modifiers":{"attackDisadvantage":"*","incomingAdvantage":"*","startDamage":{"dice":"6d6","damageType":"psychic"}}},"note":"Remove from creatures that see through the illusion.","transientArea":true,"chooseTargets":10},
   }
 ];
 

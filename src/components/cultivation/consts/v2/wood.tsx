@@ -24,7 +24,7 @@ export const woodAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"vine-whip","use":"save","save":"strSave","range":30,"condition":{"name":"Restrained"},"note":"Alternatively draw a 10-foot square of difficult terrain for 1 minute.","options":[{"name":"Restrain","condition":"Restrained","modifiers":{"speedCap":0,"incomingAdvantage":"*","attackDisadvantage":"*"}},{"name":"Grapple","condition":"Grappled","modifiers":{"speedCap":0}}]},
+    table: {"icon":"curling-vines","use":"save","save":"strSave","range":30,"condition":{"name":"Restrained"},"note":"Alternatively draw a 10-foot square of difficult terrain for 1 minute.","options":[{"name":"Restrain","condition":"Restrained","modifiers":{"speedCap":0,"incomingAdvantage":"*","attackDisadvantage":"*"}},{"name":"Grapple","condition":"Grappled","modifiers":{"speedCap":0}}]},
   },
   {
     id: "wood_initiate_fertile_ground_resilience",
@@ -90,7 +90,7 @@ export const woodAbilities = [
     isCantrip: false,
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"footsteps","use":"effect","self":true,"condition":{"name":"Woodland Stride"},"note":"Optional reminder. This passive applies even without the marker."},
+    table: {"icon":"boot-prints","use":"effect","self":true,"condition":{"name":"Woodland Stride"},"note":"Optional reminder. This passive applies even without the marker."},
   },
   {
     id: "wood_adept_verdant_armor",
@@ -104,7 +104,7 @@ export const woodAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
-    table: {"icon":"tree-face","use":"effect","self":true,"condition":{"name":"Verdant Armor","rounds":10,"modifiers":{"startHeal":"1d6"}}},
+    table: {"icon":"solid-leaf","use":"effect","self":true,"condition":{"name":"Verdant Armor","rounds":10,"modifiers":{"startHeal":"1d6"}}},
   },
   {
     id: "wood_adept_needle_barrage",
@@ -171,7 +171,7 @@ export const woodCantrips = [
     isSpell: false,
     isCantrip: true,
     activation: "reaction",
-    table: {"icon":"root-tip","use":"effect","range":5,"condition":{"name":"Speed -10 ft","rounds":1,"modifiers":{"speedDelta":-10},"endsOn":"source"}},
+    table: {"icon":"tree-roots","use":"effect","range":5,"condition":{"name":"Speed -10 ft","rounds":1,"modifiers":{"speedDelta":-10},"endsOn":"source"}},
   },
   {
     id: "v2_wood_druidcraft",
@@ -184,7 +184,7 @@ export const woodCantrips = [
     isCantrip: true,
     author: "D&D 5e (PHB)",
     activation: "action",
-    table: {"icon":"plant-seed","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
+    table: {"icon":"sprout","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   }
 ];
 
@@ -225,7 +225,7 @@ export const woodSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
-    table: {"icon":"vine-leaf","use":"save","save":"strSave","range":90,"area":{"shape":"cube","size":20},"duration":10,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}},"note":"Difficult terrain. Remove restraint on a successful escape check."},
+    table: {"icon":"spider-web","use":"save","save":"strSave","range":90,"area":{"shape":"cube","size":20},"duration":10,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}},"note":"Difficult terrain. Remove restraint on a successful escape check."},
   },
   {
     id: "wood_3rd_level_plant_growth",
@@ -249,7 +249,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
-    table: {"icon":"talk","use":"effect","self":true,"condition":{"name":"Speak with Plants","rounds":100,"modifiers":{"aura":30}}},
+    table: {"icon":"willow-tree","use":"effect","self":true,"condition":{"name":"Speak with Plants","rounds":100,"modifiers":{"aura":30}}},
   },
   {
     id: "wood_4th_level_grasping_vine",
@@ -262,7 +262,7 @@ export const woodSpells = [
     isCantrip: false,
     activation: "bonus action",
     concentration: true,
-    table: {"icon":"vine-whip","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d8","damageType":"bludgeoning","range":60,"focusRounds":10,"sustain":true,"play":{"push":{"feet":30,"pull":true}},"traits":["spell","melee"]},
+    table: {"icon":"vines","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d8","damageType":"bludgeoning","range":60,"focusRounds":10,"sustain":true,"play":{"push":{"feet":30,"pull":true}},"traits":["spell","melee"]},
   },
   {
     id: "wood_5th_level_tree_stride",
@@ -289,7 +289,7 @@ export const woodSpells = [
     activation: "action",
     upcast: {"dice":"1d8"},
     concentration: true,
-    table: {"icon":"thorn-helix","use":"save","save":"dexSave","damage":"7d8","damageType":"piercing","onSave":"half","range":120,"area":{"shape":"cube","size":60},"duration":100,"zoneTrigger":"again","includeSelf":true,"layouts":[{"label":"Wall","kind":"wall","size":60,"height":10,"width":5}]},
+    table: {"icon":"spiked-wall","use":"save","save":"dexSave","damage":"7d8","damageType":"piercing","onSave":"half","range":120,"area":{"shape":"cube","size":60},"duration":100,"zoneTrigger":"again","includeSelf":true,"layouts":[{"label":"Wall","kind":"wall","size":60,"height":10,"width":5}]},
   },
   {
     id: "wood_6th_level_transport_via_plants",
@@ -301,7 +301,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     activation: "action",
-    table: {"icon":"tree-door","use":"effect","range":10,"area":{"shape":"circle","size":5},"duration":1,"note":"Place the entrance. The DM can link the destination using the portal tool.","play":{"interaction":{"kind":"portal"}}},
+    table: {"icon":"wooden-door","use":"effect","range":10,"area":{"shape":"circle","size":5},"duration":1,"note":"Place the entrance. The DM can link the destination using the portal tool.","play":{"interaction":{"kind":"portal"}}},
   },
   {
     id: "wood_1st_level_ensnaring_strike",
@@ -315,7 +315,7 @@ export const woodSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "bonus action",
     concentration: true,
-    table: {"icon":"vine-whip","use":"effect","save":"strSave","range":10000,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","startDamage":{"dice":"1d6","damageType":"piercing"}}},"note":"On a hit. Remove the vines after a successful escape.","afterHit":{"trait":"weapon"}},
+    table: {"icon":"thorny-tentacle","use":"effect","save":"strSave","range":10000,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","startDamage":{"dice":"1d6","damageType":"piercing"}}},"note":"On a hit. Remove the vines after a successful escape.","afterHit":{"trait":"weapon"}},
   },
   {
     id: "wood_1st_level_find_familiar",
@@ -354,7 +354,7 @@ export const woodSpells = [
     isCantrip: false,
     author: "Obojima: Tales from the Tall Grass",
     activation: "action",
-    table: {"icon":"vine-leaf","use":"effect","self":true,"condition":{"name":"Sprout Foliage"},"note":"While still and prone, you resemble a bush.","toggleCondition":true},
+    table: {"icon":"leaf-swirl","use":"effect","self":true,"condition":{"name":"Sprout Foliage"},"note":"While still and prone, you resemble a bush.","toggleCondition":true},
   },
   {
     id: "wood_2nd_level_barkskin",
@@ -381,7 +381,7 @@ export const woodSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     ritual: true,
-    table: {"icon":"animal-skull","shell":true},
+    table: {"icon":"plants-and-animals","shell":true},
   },
   {
     id: "wood_3rd_level_thorn_armor",
@@ -423,7 +423,7 @@ export const woodSpells = [
     author: "Grim Hollow Player's Guide",
     activation: "action",
     concentration: true,
-    table: {"icon":"plant-roots","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"plant-roots"},"summon":{"op":"create","key":"plant-spirit","name":"Plant Spirit","rounds":600,"max":1,"ac":"14","maxHp":"30","speed":"30","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d8 + 7","damageType":"bludgeoning"}]}},
+    table: {"icon":"plant-watering","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"plant-roots"},"summon":{"op":"create","key":"plant-spirit","name":"Plant Spirit","rounds":600,"max":1,"ac":"14","maxHp":"30","speed":"30","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d8 + 7","damageType":"bludgeoning"}]}},
   },
   {
     id: "wood_5th_level_awaken",
@@ -462,7 +462,7 @@ export const woodSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"forest","use":"save","save":"strSave","range":120,"area":{"shape":"cube","size":60},"duration":10,"condition":{"name":"Restrained","rounds":1,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}},"note":"Trigger grasping roots. Handle terrain and branch damage separately.","zoneTrigger":"again","play":{"enemiesOnly":true}},
+    table: {"icon":"evil-tree","use":"save","save":"strSave","range":120,"area":{"shape":"cube","size":60},"duration":10,"condition":{"name":"Restrained","rounds":1,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}},"note":"Trigger grasping roots. Handle terrain and branch damage separately.","zoneTrigger":"again","play":{"enemiesOnly":true}},
   },
   {
     id: "v2_wood_druid_grove",
@@ -474,7 +474,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (XGE)",
-    table: {"icon":"forest","use":"effect","range":5,"area":{"shape":"cube","size":90},"duration":10000,"note":"Mark the protected grove. Refresh the template if it is needed beyond 10000 rounds."},
+    table: {"icon":"forest-camp","use":"effect","range":5,"area":{"shape":"cube","size":90},"duration":10000,"note":"Mark the protected grove. Refresh the template if it is needed beyond 10000 rounds."},
   },
   {
     id: "v2_wood_summon_dinosaur",
@@ -512,7 +512,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Kobold Press Deep Magic",
-    table: {"icon":"forest","use":"effect","range":300,"area":{"shape":"cube","size":200},"duration":600,"note":"Mark the protected area. Adjudicate weather and plant growth."},
+    table: {"icon":"treehouse","use":"effect","range":300,"area":{"shape":"cube","size":200},"duration":600,"note":"Mark the protected area. Adjudicate weather and plant growth."},
   },
   {
     id: "v2_wood_world_tree",
@@ -525,7 +525,7 @@ export const woodSpells = [
     isCantrip: false,
     author: "Fragments of the Forbidden Tome",
     ritual: true,
-    table: {"icon":"oak","shell":true},
+    table: {"icon":"deku-tree","shell":true},
   },
   {
     id: "v2_wood_primordial_rainforest",
@@ -538,7 +538,7 @@ export const woodSpells = [
     isCantrip: false,
     author: "Orana's Expanded Spellbook",
     activation: "action",
-    table: {"icon":"forest","use":"effect","range":150,"area":{"shape":"cube","size":150},"duration":100,"note":"Mark overgrowth and resolve attacks from the forest at the table."},
+    table: {"icon":"jungle","use":"effect","range":150,"area":{"shape":"cube","size":150},"duration":100,"note":"Mark overgrowth and resolve attacks from the forest at the table."},
   },
   {
     id: "v2_wood_arboreal_curse",
@@ -592,7 +592,7 @@ export const woodSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "bonus action",
     concentration: true,
-    table: {"icon":"flower-pot","use":"effect","range":60,"area":{"shape":"circle","size":10},"duration":10,"note":"Heals allies at turn start. End the zone manually after 20 total healing.","turnStartHeal":5,"alliesOnly":true},
+    table: {"icon":"flower-twirl","use":"effect","range":60,"area":{"shape":"circle","size":10},"duration":10,"note":"Heals allies at turn start. End the zone manually after 20 total healing.","turnStartHeal":5,"alliesOnly":true},
   }
 ];
 
