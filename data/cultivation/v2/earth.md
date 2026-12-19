@@ -574,11 +574,11 @@ icon: giant
 use: effect
 self: true
 condition: Avatar of the Mountain 10
-modifiers: {"sizeFactor":4,"reach":30,"advantageStats":["str","strMod","strSave","athletics"],"strikeBonus":{"trait":"weapon","damage":"2d10"}}
-note: You are 100 feet tall and Gargantuan. Your equipment grows with you. Keep your own statistics and abilities.
+modifiers: {"minimumSizeFeet":100,"reach":30,"advantageStats":["str","strMod","strSave","athletics"],"strikeBonus":{"trait":"weapon","damage":"2d10"}}
+note: Grow to 100 feet tall if smaller. Gain 30 feet of melee reach, 2d10 extra weapon damage, and advantage on Strength checks and saves.
 ```
 
-As a bonus action, draw stone from your Favored Domain into your body. You grow to 100 feet tall and become Gargantuan for up to 1 minute, requiring concentration. Your equipment grows with you. You retain your own statistics and abilities.
+As a bonus action, draw stone from your Favored Domain into your body. For up to 1 minute, you become Gargantuan and grow to 100 feet tall if you are shorter. Your equipment grows with you. You retain your own statistics and abilities. This requires concentration.
 
 - Your melee reach increases by 30 feet.
 - Your weapon attacks deal an extra 2d10 damage of the weapon’s type on a hit.

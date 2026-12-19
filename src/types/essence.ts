@@ -223,6 +223,7 @@ export interface TableModifiers {
   absent?: boolean;
   appearance?: string;
   sizeFactor?: number;
+  minimumSizeFeet?: number;
   reach?: number;
   blockConditions?: string[];
   startDamage?: { dice: string; damageType: string; perStack?: boolean; bonus?: string };

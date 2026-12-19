@@ -465,7 +465,7 @@ test('Earth expands at least 40% of its lower techniques and gates the three mou
   expect(get('Earthen Ward')).toMatchObject({action:{amount:'1d10 + @conMod'},domain:{bonus:{amount:'1d10 + @conMod + @prof'}}})
   expect(get('Avatar of the Mountain')).toMatchObject({
     activation:'bonus action',concentration:{rounds:10},action:{condition:{modifiers:{
-      sizeFactor:4,reach:30,strikeBonus:{trait:'weapon',damage:'2d10'},
+      minimumSizeFeet:100,reach:30,strikeBonus:{trait:'weapon',damage:'2d10'},
     }}},
   })
   expect(get('Earthen Grasp')).toMatchObject({

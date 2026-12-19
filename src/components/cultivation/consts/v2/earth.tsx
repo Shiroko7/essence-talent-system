@@ -305,7 +305,7 @@ export const earthAbilities = [
   {
     id: "earth_grandmaster_avatar_of_the_mountain",
     name: "Avatar of the Mountain",
-    description: "As a bonus action, draw stone from your Favored Domain into your body. You grow to 100 feet tall and become Gargantuan for up to 1 minute, requiring concentration. Your equipment grows with you. You retain your own statistics and abilities.\n\n- Your melee reach increases by 30 feet.\n- Your weapon attacks deal an extra 2d10 damage of the weapon’s type on a hit.\n- You have advantage on Strength checks and Strength saving throws.",
+    description: "As a bonus action, draw stone from your Favored Domain into your body. For up to 1 minute, you become Gargantuan and grow to 100 feet tall if you are shorter. Your equipment grows with you. You retain your own statistics and abilities. This requires concentration.\n\n- Your melee reach increases by 30 feet.\n- Your weapon attacks deal an extra 2d10 damage of the weapon’s type on a hit.\n- You have advantage on Strength checks and Strength saving throws.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
@@ -316,7 +316,7 @@ export const earthAbilities = [
     activation: "bonus action",
     concentration: true,
     domain: "bound",
-    table: {"icon":"giant","use":"effect","self":true,"condition":{"name":"Avatar of the Mountain","rounds":10,"modifiers":{"sizeFactor":4,"reach":30,"advantageStats":["str","strMod","strSave","athletics"],"strikeBonus":{"trait":"weapon","damage":"2d10"}}},"note":"You are 100 feet tall and Gargantuan. Your equipment grows with you. Keep your own statistics and abilities."},
+    table: {"icon":"giant","use":"effect","self":true,"condition":{"name":"Avatar of the Mountain","rounds":10,"modifiers":{"minimumSizeFeet":100,"reach":30,"advantageStats":["str","strMod","strSave","athletics"],"strikeBonus":{"trait":"weapon","damage":"2d10"}}},"note":"Grow to 100 feet tall if smaller. Gain 30 feet of melee reach, 2d10 extra weapon damage, and advantage on Strength checks and saves."},
   },
   {
     id: "metal_adept_gemsight",

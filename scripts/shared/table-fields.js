@@ -33,6 +33,7 @@ function validateModifiers(data, fail) {
     absent: value => value === true,
     appearance: value => text(value, 64) && /^[a-z0-9-]+$/.test(value),
     reach: value => count(value, 1000),
+    minimumSizeFeet: value => count(value),
     sizeFactor: value => Number.isFinite(value) && value >= 0.25 && value <= 4,
     blockConditions: words,
     startDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) &&
