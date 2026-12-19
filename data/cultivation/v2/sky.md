@@ -247,6 +247,7 @@ isCantrip: false
 author: Halgrim Ironhand
 location: Sirius
 activation: bonus action
+alternateActivation: reaction
 icon: lightning-trio
 use: effect
 range: 20
@@ -731,6 +732,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 use: effect
 condition: Wind Walk 4800
 modifiers: {"flySpeed":300}

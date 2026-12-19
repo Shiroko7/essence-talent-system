@@ -288,6 +288,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB)
 concentration: true
 use: effect
@@ -396,6 +397,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: Cleric / Divination
 use: effect
 condition: Foresight 4800
@@ -445,6 +447,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: Cleric (Twilight Domain) / Illusion
 use: save
 save: wisSave
@@ -605,6 +608,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (TCE)
 use: effect
 condition: Dream of the Blue Veil 3600

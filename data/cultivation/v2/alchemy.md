@@ -482,6 +482,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 icon: hammer-nails
 shell: true
 ```
@@ -562,6 +563,7 @@ isActive: false
 isPassive: false
 isSpell: false
 isCantrip: true
+activation: extended
 author: D&D 5e (PHB)
 icon: sewing-needle
 use: effect
@@ -1598,6 +1600,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (IDRotF)
 icon: armored-boomerang
 use: effect
@@ -1623,6 +1626,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 icon: double-ringed-orb
 use: effect
@@ -1886,6 +1890,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (XGE)
 icon: imp
 use: effect

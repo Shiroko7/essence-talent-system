@@ -52,13 +52,14 @@ const ACTIVATION_LABELS: Record<NonNullable<Ability['activation']>, string> = {
   reaction: 'Reaction',
   free: 'Free action',
   attack: 'Attack replacement',
-  'on hit': 'On hit'
+  'on hit': 'On hit', extended: 'Extended casting', special: 'Special', ritual: 'Ritual'
 };
 
 /** How an ability is used, and whether it needs concentration, is a ritual or works only once per turn. */
 export const ActivationTags: React.FC<{ ability: Ability; compact?: boolean }> = ({ ability, compact }) => {
   const tags = [
-    ability.activation && ACTIVATION_LABELS[ability.activation],
+    ability.activation && ability.activation !== 'ritual' && ACTIVATION_LABELS[ability.activation],
+    ability.alternateActivation && ACTIVATION_LABELS[ability.alternateActivation],
     ability.concentration && 'Concentration',
     ability.oncePerTurn && 'Once per turn',
     ability.ritual && 'Ritual'

@@ -71,6 +71,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: ritual
 author: Bhaal / Portfolio (Murder)
 location: Leatrux
 ritual: true

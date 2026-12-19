@@ -96,6 +96,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (EGW)",
+    activation: "extended",
     table: {"icon":"stopwatch","use":"effect","range":5,"condition":{"name":"Gift of Alacrity","rounds":4800},"note":"Add 1d8 when rolling initiative."},
   },
   {
@@ -121,6 +122,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (EGW)",
+    activation: "extended",
     table: {"icon":"perspective-dice-six-faces-random","use":"effect","range":60,"condition":{"name":"Fortune favor","rounds":600},"note":"Roll an extra d20 once and remove this effect."},
   },
   {
@@ -229,6 +231,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "extended",
     table: {"icon":"circle","use":"effect","range":5,"area":{"shape":"circle","size":5},"duration":1,"note":"Place the entrance. The DM can link the destination using the portal tool.","play":{"interaction":{"kind":"portal"}}},
   },
   {
@@ -308,6 +311,7 @@ export const mysteriesSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "extended",
     table: {"icon":"elven-castle","use":"effect","range":300,"area":{"shape":"circle","size":5},"duration":14400,"note":"Set the destination in the area panel. Future casts on this scene remember it.","play":{"interaction":{"kind":"fixedPortal"}}},
   },
   {

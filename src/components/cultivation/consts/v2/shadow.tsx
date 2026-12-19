@@ -430,6 +430,7 @@ export const shadowSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "ritual",
     ritual: true,
     table: {"icon":"horse-head","use":"effect","range":30,"note":"Practice horse. Set to Large and move its rider by hand.","play":{"summonIcon":"horse-head"},"summon":{"op":"create","key":"phantom-steed","name":"Phantom Steed","ac":"10","maxHp":"13","speed":"100","rounds":600,"max":1,"attacks":[]}},
   },
@@ -443,6 +444,7 @@ export const shadowSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "extended",
     table: {"icon":"cube","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
   },
   {
@@ -509,6 +511,7 @@ export const shadowSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Kobold Press Tales from the Shadows",
+    activation: "special",
     concentration: true,
     table: {"icon":"shadow-grasp","use":"effect","range":90,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"giant"},"summon":{"op":"create","key":"shadow-titan","name":"Shadow Titan","rounds":600,"max":1,"ac":"17","maxHp":"100","speed":"40","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"3d10 + 6","damageType":"bludgeoning"}]}},
   },

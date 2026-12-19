@@ -234,6 +234,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: Enchantment / Love and emotional influence
 use: save
 save: wisSave
@@ -313,6 +314,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB)
 use: save
 save: wisSave
@@ -601,6 +603,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Abi-Dalzim's Abhorrent Adventurers
 use: save
 save: chaSave

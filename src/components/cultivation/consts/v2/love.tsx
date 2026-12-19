@@ -152,6 +152,7 @@ export const loveSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Enchantment / Love and emotional influence",
+    activation: "extended",
     table: {"icon":"magnet-man","use":"save","save":"wisSave","condition":{"name":"Frightened"},"note":"Resolve for affected creatures of the chosen kind. Track the ten days manually.","options":[{"name":"Frightened","condition":"Frightened","modifiers":{"attackDisadvantage":"*"}},{"name":"Drawn","condition":"Drawn"}]},
   },
   {
@@ -192,6 +193,7 @@ export const loveSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB)",
+    activation: "extended",
     table: {"icon":"handcuffs","use":"save","save":"wisSave","range":60,"condition":{"name":"Geas"},"note":"Apply 5d10 psychic damage for disobedience. Remove after 30 days."},
   },
   {
@@ -313,6 +315,7 @@ export const loveSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Abi-Dalzim's Abhorrent Adventurers",
+    activation: "special",
     table: {"icon":"locked-heart","use":"save","save":"chaSave","condition":{"name":"Obsessed"},"note":"Repeat the save every seven days."},
   },
   {

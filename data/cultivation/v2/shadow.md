@@ -842,6 +842,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: D&D 5e (PHB 2024)
 ritual: true
 use: effect
@@ -867,6 +868,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 icon: cube
 use: effect
@@ -1005,6 +1007,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Kobold Press Tales from the Shadows
 concentration: true
 use: effect

@@ -948,6 +948,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 icon: rune-stone
 use: save
@@ -1123,6 +1124,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: Deep Magic (01-20)
 ritual: true
 use: save

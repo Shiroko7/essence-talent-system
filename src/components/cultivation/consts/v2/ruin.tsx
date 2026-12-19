@@ -42,6 +42,7 @@ export const ruinAbilities = [
     isCantrip: false,
     author: "Bhaal / Portfolio (Murder)",
     location: "Leatrux",
+    activation: "ritual",
     ritual: true,
     facets: ["murder"],
     table: {"icon":"bloody-stash","use":"save","save":"wisSave","onSave":"none","range":5,"area":{"shape":"circle","size":30},"condition":{"name":"Hazy memory"},"transientArea":true},

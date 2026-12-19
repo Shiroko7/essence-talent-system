@@ -210,6 +210,12 @@ export function validateExtensions(table, fail) {
   if (table.focusRounds !== undefined && !count(table.focusRounds, 14400)) fail('check concentration duration.');
   if (table.turnStartDamage !== undefined && (!text(table.turnStartDamage) || !table.area || !table.duration || table.turnStartHeal))
     fail('turnStartDamage requires a timed area and a roll.');
+  if (condition?.stackable !== undefined && condition.stackable !== true) fail('stackable must be true.');
+  if (table.enchantRounds !== undefined && (!count(table.enchantRounds, 14400) || table.use !== 'effect' ||
+      !table.self || !table.damage || !table.damageType || table.heal || table.tempHp || condition || table.area))
+    fail('Weapon enchantments need a duration and typed damage on a self effect.');
+  if (table.targetCondition && (!text(table.targetCondition.name,40) || table.use !== 'attack' ||
+      !table.targetCondition.critical || !table.targetCondition.consume)) fail('Check the condition for critical hits.');
   if (table.afterHit?.enchantment !== undefined && (!text(table.afterHit.enchantment, 60) || !table.damage ||
       !table.damageType || table.heal || table.tempHp || table.condition || table.afterHit.adjacent))
     fail('Weapon enchantments need a tag and a damage effect.');

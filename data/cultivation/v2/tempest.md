@@ -356,6 +356,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: Cleric (Tempest Domain) / Transmutation
 concentration: true
 use: effect
@@ -379,6 +380,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: Cleric / Conjuration
 concentration: true
 use: save
@@ -848,6 +850,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Grim Hollow Player's Guide
 concentration: true
 use: effect

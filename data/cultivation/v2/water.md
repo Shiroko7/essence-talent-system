@@ -205,22 +205,23 @@ As an action, you create a 20-foot radius of gentle rain centered on you that la
 id: water_adept_frostbrand
 tier: adept
 facets: ice
-isActive: false
-isPassive: true
+isActive: true
+isPassive: false
 isSpell: false
 isCantrip: false
 author: Halgrim Ironhand
 location: Sirius
 icon: frostbrand
-activation: on hit
+activation: bonus action
 use: effect
-afterHit: {"trait":"weapon","enchantment":"Frostbrand"}
+self: true
+enchantRounds: 300
 damage: 1d8
 damageType: cold
-note: Tag the weapon Frostbrand to include the damage on a hit. Only one enchantment per weapon.
+note: Choose an equipped weapon. Replaces its previous enchantment.
 ```
 
-Enchant one weapon. Each hit with it deals an extra 1d8 cold damage. This damage comes from the Water path. A weapon can carry either Flametongue or Frostbrand, never both.
+As a bonus action, enchant one equipped weapon for 30 minutes. Every hit with that weapon deals an extra 1d8 cold damage. This damage comes from the Water path. A new enchantment replaces the previous one on that weapon.
 
 ---
 

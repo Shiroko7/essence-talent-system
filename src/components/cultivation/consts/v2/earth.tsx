@@ -628,6 +628,7 @@ export const earthSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (XGE)",
+    activation: "extended",
     table: {"icon":"castle","use":"effect","range":5280,"area":{"shape":"cube","size":120},"note":"Mark the footprint. Place towers and servants separately."},
   },
   {

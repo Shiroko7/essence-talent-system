@@ -56,6 +56,7 @@ function parseMarkdownFile(content, pathName) {
       author: metadata.author || metadata.source || undefined,
       location: metadata.location || undefined,
       activation: metadata.activation || undefined,
+      alternateActivation: metadata.alternateActivation || undefined,
       concentration: metadata.concentration || undefined,
       upcast: metadata.upcast,
       oncePerTurn: metadata.oncePerTurn || undefined,
@@ -81,9 +82,9 @@ const splitList = value => (value ? value.split(',').map(item => item.trim()).fi
  * How a virtual tabletop resolves the ability (Puzzle Slop reads them from the catalog, scripts/catalog.ts): optional
  * fields beside the tags, written against the table's 5e stat list (`@spellDc`, `dexSave`). See data/cultivation/README.md.
  */
-const STRUCTURED_FIELDS = ['play', 'zeroBurst', 'upgrades', 'layouts', 'areaColor', 'sustainStatus', 'weaponCast', 'afterHit', 'options', 'scaling', 'durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
+const STRUCTURED_FIELDS = ['targetCondition', 'play', 'zeroBurst', 'upgrades', 'layouts', 'areaColor', 'sustainStatus', 'weaponCast', 'afterHit', 'options', 'scaling', 'durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
 const TABLE_FIELDS = ['icon', 'iconRole', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self',
-  'attacks', 'range', 'area', 'duration', 'condition', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'turnStartDamage', 'zoneTrigger', 'focusRounds', 'movementTrail', 'sustain', 'slotDice', 'followsUser', 'toggleCondition', 'transientArea', 'essenceCost', 'alliesOnly', 'includeSelf',
+  'attacks', 'range', 'area', 'duration', 'condition', 'enchantRounds', 'stackable', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'turnStartDamage', 'zoneTrigger', 'focusRounds', 'movementTrail', 'sustain', 'slotDice', 'followsUser', 'toggleCondition', 'transientArea', 'essenceCost', 'alliesOnly', 'includeSelf',
   'menu', 'halfOnMiss', 'growthDie', 'shell', 'chooseTargets', 'teleport', 'negateHit', 'tempHpRounds', ...STRUCTURED_FIELDS];
 const TABLE_USES = ['attack', 'save', 'effect', 'roll'];
 const AREA_SHAPES = { sphere: 'circle', circle: 'circle', radius: 'circle', cone: 'cone', cube: 'cube', line: 'line' };
@@ -92,7 +93,7 @@ function tableOf(metadata) {
   const table = {};
   for (const key of TABLE_FIELDS) if (metadata[key] !== undefined && metadata[key] !== '') table[key] = metadata[key];
   if (!Object.keys(table).length) return undefined;
-  for (const key of ['attacks', 'range', 'duration', 'focusRounds', 'turnStartHeal', 'essenceCost', 'chooseTargets', 'tempHpRounds']) {
+  for (const key of ['attacks', 'range', 'duration', 'focusRounds', 'turnStartHeal', 'essenceCost', 'chooseTargets', 'tempHpRounds', 'enchantRounds']) {
     if (table[key] !== undefined) table[key] = Number(table[key]);
   }
   if (table.area !== undefined) {
@@ -104,7 +105,7 @@ function tableOf(metadata) {
     const match = String(table.condition).trim().match(/^(.+?)(?:\s+(\d+))?$/);
     table.condition = { name: match[1].trim(), ...(match[2] ? { rounds: Number(match[2]) } : {}) };
   }
-  for (const key of ['modifiers', 'endsOn', 'evenOnSave']) {
+  for (const key of ['modifiers', 'endsOn', 'evenOnSave', 'stackable']) {
     if (metadata[key] === undefined) continue;
     if (!table.condition) throw new Error(`${metadata.id} needs a condition to use ${key}.`);
     table.condition[key] = metadata[key];
@@ -168,6 +169,7 @@ function formatAbility(ability) {
   if (ability.author) out += `\n    author: "${escapeString(ability.author)}",`;
   if (ability.location) out += `\n    location: "${escapeString(ability.location)}",`;
   if (ability.activation) out += `\n    activation: "${ability.activation}",`;
+  if (ability.alternateActivation) out += `\n    alternateActivation: "${ability.alternateActivation}",`;
   if (ability.upcast) out += `\n    upcast: ${JSON.stringify(ability.upcast)},`;
   if (ability.concentration) out += `\n    concentration: true,`;
   if (ability.oncePerTurn) out += `\n    oncePerTurn: true,`;
@@ -181,13 +183,16 @@ function formatAbility(ability) {
   return `${out}\n  }`;
 }
 
-const ACTIVATIONS = ['action', 'bonus action', 'reaction', 'free', 'attack', 'on hit'];
-const SPELL_ACTIVATIONS = ['action', 'bonus action', 'reaction'];
+const SPELL_ACTIVATIONS = ['action', 'bonus action', 'reaction', 'extended', 'special', 'ritual'];
+const ACTIVATIONS = [...SPELL_ACTIVATIONS, 'free', 'attack', 'on hit'];
 
 /** Activation, concentration, ritual and once-per-turn are tags; a spell's come from its 5etools entry. */
 function validateTags(ability, where) {
   const spell = ability.isSpell || ability.isCantrip;
   const allowed = spell ? SPELL_ACTIVATIONS : ACTIVATIONS;
+  if (ability.alternateActivation && (!ability.activation || !allowed.includes(ability.alternateActivation) || ability.alternateActivation === ability.activation))
+    throw new Error(ability.id + ' needs a different valid alternate activation.');
+  if (ability.activation === 'ritual' && !ability.ritual) throw new Error(ability.id + ' needs the ritual tag.');
   if (ability.activation && !allowed.includes(ability.activation)) {
     throw new Error(`"${ability.name}" in ${where} has activation "${ability.activation}"; use ${allowed.join(', ')}.`);
   }

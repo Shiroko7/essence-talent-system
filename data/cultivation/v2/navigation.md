@@ -290,6 +290,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: ritual
 author: Selûne
 location: Leatrux
 ritual: true
@@ -404,6 +405,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: ritual
 author: Selûne
 location: Leatrux
 ritual: true
@@ -428,6 +430,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: ritual
 author: Selûne
 location: Leatrux
 domain: expansion
@@ -456,6 +459,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: ritual
 author: Selûne
 location: Leatrux
 ritual: true
@@ -724,6 +728,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Belzor's Magical Manifesto
 use: effect
 condition: Celestial Pyre
@@ -747,6 +752,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 concentration: true
 use: effect
@@ -804,6 +810,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Orana's Expanded Spellbook
 concentration: true
 use: save

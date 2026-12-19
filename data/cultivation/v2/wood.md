@@ -630,6 +630,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: D&D 5e (PHB 2024)
 ritual: true
 use: effect
@@ -833,6 +834,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 use: effect
 condition: Awakened
@@ -857,6 +859,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: D&D 5e (PHB 2024)
 ritual: true
 shell: true
@@ -909,6 +912,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (XGE)
 use: effect
 range: 5
@@ -959,6 +963,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 use: effect
 condition: Regenerate 600
@@ -984,6 +989,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Kobold Press Deep Magic
 use: effect
 range: 300
@@ -1008,6 +1014,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: Fragments of the Forbidden Tome
 ritual: true
 shell: true
@@ -1080,6 +1087,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: Kobold Press Deep Magic
 ritual: true
 shell: true

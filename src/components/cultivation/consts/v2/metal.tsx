@@ -427,6 +427,7 @@ export const metalSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "extended",
     table: {"icon":"padlock","iconRole":"control","use":"save","save":"wisSave","onSave":"none","range":30,"condition":{"name":"Imprisoned","modifiers":{"speedCap":0}},"traits":["spell"]},
   },
   {

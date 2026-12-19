@@ -11,7 +11,7 @@ export const fireAbilities = [
     author: "Halgrim Ironhand",
     location: "Sirius",
     activation: "bonus action",
-    table: {"icon":"flame-shock","use":"save","save":"dexSave","damage":"2d6","damageType":"fire","onSave":"half","range":60,"condition":{"name":"Burning"},"note":"Add one stack on a failed save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks. You can use only one Shock per turn."},
+    table: {"icon":"flame-shock","use":"save","save":"dexSave","damage":"2d6","damageType":"fire","onSave":"half","range":60,"condition":{"name":"Burning","stackable":true},"note":"Add one stack on a failed save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks. You can use only one Shock per turn."},
   },
   {
     id: "fire_initiate_flame_ward",
@@ -107,7 +107,7 @@ export const fireAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "free",
-    table: {"icon":"fire-tail","use":"save","save":"dexSave","damage":"@groupMax","damageType":"fire","area":{"shape":"circle","size":5},"duration":10,"condition":{"name":"Burning"},"note":"Activate when you Dash. Move to leave fire until your turn ends. Select this again to resolve saves on entry or at turn end. On a failed save add one Burning stack per creature at most once per turn.","zoneTrigger":"later","movementTrail":true},
+    table: {"icon":"fire-tail","use":"save","save":"dexSave","damage":"@groupMax","damageType":"fire","area":{"shape":"circle","size":5},"duration":10,"condition":{"name":"Burning","stackable":true},"note":"Activate when you Dash. Move to leave fire until your turn ends. Select this again to resolve saves on entry or at turn end. On a failed save add one Burning stack per creature at most once per turn.","zoneTrigger":"later","movementTrail":true},
   },
   {
     id: "fire_adept_scorched_ground",
@@ -139,16 +139,16 @@ export const fireAbilities = [
   {
     id: "fire_adept_flametongue",
     name: "Flametongue",
-    description: "Enchant one weapon. Each hit with it deals an extra 1d8 fire damage. This damage comes from the Fire path. A weapon can carry either Flametongue or Frostbrand, never both.",
+    description: "As a bonus action, enchant one equipped weapon for 30 minutes. Every hit with that weapon deals an extra 1d8 fire damage. This damage comes from the Fire path. A new enchantment replaces the previous one on that weapon.",
     tier: "adept",
-    isActive: false,
-    isPassive: true,
+    isActive: true,
+    isPassive: false,
     isSpell: false,
     isCantrip: false,
     author: "Halgrim Ironhand",
     location: "Sirius",
-    activation: "on hit",
-    table: {"icon":"flametongue","use":"effect","damage":"1d8","damageType":"fire","note":"Tag the weapon Flametongue to include the damage on a hit. Only one enchantment per weapon.","afterHit":{"trait":"weapon","enchantment":"Flametongue"}},
+    activation: "bonus action",
+    table: {"icon":"flametongue","use":"effect","damage":"1d8","damageType":"fire","self":true,"enchantRounds":300,"note":"Choose an equipped weapon. Replaces its previous enchantment."},
   },
   {
     id: "fire_adept_searing_totem",
@@ -196,7 +196,7 @@ export const fireAbilities = [
     author: "Halgrim Ironhand",
     location: "Sirius",
     activation: "action",
-    table: {"icon":"lava-burst","use":"attack","toHit":"1d20 + @spellAttack","damage":"8d10 + @castMod","damageType":"fire","range":150,"note":"Against a Burning target, use the Burning roll on a hit and clear all stacks. Critical dice are already included.","options":[{"name":"Normal","amount":"8d10 + @castMod"},{"name":"Burning","amount":"16d10 + @castMod","criticalDiceIncluded":true}],"traits":["spell"]},
+    table: {"icon":"lava-burst","use":"attack","toHit":"1d20 + @spellAttack","damage":"8d10 + @castMod","damageType":"fire","range":150,"note":"A hit against a Burning target is a critical hit and removes all stacks.","targetCondition":{"name":"Burning","critical":true,"consume":true},"traits":["spell"]},
   },
   {
     id: "fire_greatgrandmaster_supremacy_of_fire",
@@ -623,7 +623,7 @@ export const fireSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
     upcast: {"dice":"1d8"},
-    table: {"icon":"burning-embers","use":"save","save":"conSave","damage":"6d8","damageType":"fire","range":60,"area":{"shape":"circle","size":20},"condition":{"name":"Burning","evenOnSave":true},"note":"Each creature gains one stack of Burning even on a successful save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks.","transientArea":true,"traits":["spell"]},
+    table: {"icon":"burning-embers","use":"save","save":"conSave","damage":"6d8","damageType":"fire","range":60,"area":{"shape":"circle","size":20},"condition":{"name":"Burning","evenOnSave":true,"stackable":true},"note":"Each creature gains one stack of Burning even on a successful save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks.","transientArea":true,"traits":["spell"]},
   },
   {
     id: "v2_fire_combustion",

@@ -513,11 +513,13 @@ test('Supremacy boosts path damage and leaves healing alone', () => {
   expect(catalog.abilities.find(a => a.name === 'Tidal Surge')?.upgrades).toBeUndefined()
 })
 
-test('weapon enchantments bind distinct tags to passive damage and receive the matching Supremacy', () => {
+test('weapon enchantments are timed bonus actions, paid once, with matching Supremacy', () => {
   for (const [name, type] of [['Flametongue','fire'], ['Frostbrand','cold']]) {
     const entry = catalog.abilities.find(a => a.name === name)
-    expect(entry).toMatchObject({ kind:'passive', afterHit:{trait:'weapon',enchantment:name},
-      action:{kind:'effect',amount:'1d8',damageType:type}, upgrades:[{bonusStat:'level'}] })
+    expect(entry).toMatchObject({ kind:'active', activation:'bonus action', pool:{cost:2,contribution:2},
+      action:{kind:'effect',self:true,enchantRounds:300,amount:'1d8',damageType:type}, upgrades:[{bonusStat:'level'}] })
+    expect(entry?.afterHit).toBeUndefined()
+    expect(entry?.concentration).toBeUndefined()
   }
 })
 
@@ -548,4 +550,22 @@ test('only stages of the same technique may share tabletop artwork', () => {
       if (action.icon) check(action.icon, action.name, action.name)
     }
   }
+})
+
+test('Burning stacks on application and Lava Burst reads its target without a damage menu', () => {
+  const burst = catalog.abilities.find(a=>a.name==='Lava Burst')
+  expect(burst?.options).toBeUndefined()
+  expect(burst?.action).toMatchObject({targetCondition:{name:'Burning',critical:true,consume:true}})
+  for (const name of ['Flame Shock','Blazing Trail','Emberstorm']) {
+    expect(catalog.abilities.find(a=>a.name===name)?.action).toMatchObject({condition:{name:'Burning',stackable:true}})
+  }
+})
+
+test('timing, ritual and concentration remain independently discoverable', () => {
+  for (const entry of catalog.abilities) {
+    if (entry.kind !== 'passive') expect(entry.activation, entry.name).toBeTruthy()
+    if (entry.concentration) expect(entry.tags).toContain('concentration')
+    if (entry.activation) expect(entry.tags).toContain(entry.activation)
+  }
+  expect(catalog.abilities.find(a => a.name === 'Grounding Totem')?.tags).toEqual(['bonus action','reaction'])
 })

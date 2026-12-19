@@ -193,6 +193,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (EGW)
 use: effect
 condition: Gift of Alacrity 4800
@@ -244,6 +245,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (EGW)
 use: effect
 condition: Fortune favor 600
@@ -447,6 +449,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 icon: circle
 use: effect
@@ -606,6 +609,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 icon: elven-castle
 use: effect

@@ -23,6 +23,7 @@ damageType: fire
 onSave: half
 range: 60
 condition: Burning
+stackable: true
 note: Add one stack on a failed save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks. You can use only one Shock per turn.
 ```
 
@@ -203,6 +204,7 @@ damageType: fire
 area: sphere 5
 movementTrail: true
 condition: Burning
+stackable: true
 duration: 10
 damage: @groupMax
 zoneTrigger: later
@@ -268,22 +270,23 @@ Immediately after you take fire damage, you gain advantage on attack rolls made 
 ```yaml
 id: fire_adept_flametongue
 tier: adept
-isActive: false
-isPassive: true
+isActive: true
+isPassive: false
 isSpell: false
 isCantrip: false
 author: Halgrim Ironhand
 location: Sirius
 icon: flametongue
-activation: on hit
+activation: bonus action
 use: effect
-afterHit: {"trait":"weapon","enchantment":"Flametongue"}
+self: true
+enchantRounds: 300
 damage: 1d8
 damageType: fire
-note: Tag the weapon Flametongue to include the damage on a hit. Only one enchantment per weapon.
+note: Choose an equipped weapon. Replaces its previous enchantment.
 ```
 
-Enchant one weapon. Each hit with it deals an extra 1d8 fire damage. This damage comes from the Fire path. A weapon can carry either Flametongue or Frostbrand, never both.
+As a bonus action, enchant one equipped weapon for 30 minutes. Every hit with that weapon deals an extra 1d8 fire damage. This damage comes from the Fire path. A new enchantment replaces the previous one on that weapon.
 
 ---
 
@@ -380,8 +383,8 @@ traits: ["spell"]
 damage: 8d10 + @castMod
 damageType: fire
 range: 150
-options: [{"name":"Normal","amount":"8d10 + @castMod"},{"name":"Burning","amount":"16d10 + @castMod","criticalDiceIncluded":true}]
-note: Against a Burning target, use the Burning roll on a hit and clear all stacks. Critical dice are already included.
+targetCondition: {"name":"Burning","critical":true,"consume":true}
+note: A hit against a Burning target is a critical hit and removes all stacks.
 ```
 
 Make a ranged Essence attack against a creature within 150 feet. A hit deals 8d10 fire damage plus your Essence ability modifier. If the target is Burning, the hit is a critical hit and consumes all its Burning stacks. A miss leaves the stacks intact.
@@ -1290,6 +1293,7 @@ damage: 6d8
 transientArea: true
 upcast: {"dice":"1d8"}
 condition: Burning
+stackable: true
 evenOnSave: true
 note: Each creature gains one stack of Burning even on a successful save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks.
 ```

@@ -561,6 +561,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 use: save
 save: dexSave
@@ -592,6 +593,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: D&D 5e (PHB 2024)
 ritual: true
 use: effect
@@ -681,6 +683,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 shell: true
 icon: shaking-hands
@@ -755,6 +758,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 use: effect
 condition: Heroes’ Feast 14400

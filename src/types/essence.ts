@@ -47,7 +47,8 @@ export interface Ability {
   location?: string;
   source?: string;
   /** What using it costs, shown as a tag. A spell's comes from its 5etools casting time. */
-  activation?: 'action' | 'bonus action' | 'reaction' | 'free' | 'attack' | 'on hit';
+  activation?: 'action' | 'bonus action' | 'reaction' | 'free' | 'attack' | 'on hit' | 'special' | 'extended' | 'ritual';
+  alternateActivation?: Ability['activation'];
   /** The technique's effect needs concentration, shown as a tag. */
   concentration?: boolean;
   /** Extra primary damage dice per level, or explicit per-level notes for manual effects. */
@@ -127,7 +128,10 @@ export interface AbilityTable {
   /** How many rounds the area stays (none: until the end of the user's turn). */
   duration?: number;
   /** A condition it puts on those it lands on, and for how many rounds. */
+  enchantRounds?: number;
+  targetCondition?: { name: string; critical?: boolean; consume?: boolean };
   condition?: {
+    stackable?: boolean;
     name: string;
     rounds?: number;
     endsOn?: 'source' | 'targetEnd' | 'sourceEnd';

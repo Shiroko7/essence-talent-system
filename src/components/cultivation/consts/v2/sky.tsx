@@ -107,6 +107,7 @@ export const skyAbilities = [
     author: "Halgrim Ironhand",
     location: "Sirius",
     activation: "bonus action",
+    alternateActivation: "reaction",
     series: "sky_totems",
     stage: 1,
     stages: "add",
@@ -454,6 +455,7 @@ export const skySpells = [
     isPassive: false,
     isSpell: true,
     isCantrip: false,
+    activation: "extended",
     table: {"icon":"cloud-ring","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Wind Walk","rounds":4800,"modifiers":{"flySpeed":300}},"transientArea":true,"includeSelf":true,"chooseTargets":11},
   },
   {

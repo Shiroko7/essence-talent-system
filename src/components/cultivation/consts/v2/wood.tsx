@@ -327,6 +327,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "ritual",
     ritual: true,
     table: {"icon":"owl","use":"effect","range":10,"note":"Practice stat block. Adjust the summoned token for the form you choose.","play":{"summonIcon":"owl"},"summon":{"op":"create","key":"forest-familiar","name":"Forest Familiar","rounds":10000,"max":1,"ac":"11","maxHp":"1","speed":"30","attacks":[],"channel":["spell","cantrip"]}},
   },
@@ -435,6 +436,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "extended",
     table: {"icon":"brain","use":"effect","range":5,"condition":{"name":"Awakened","modifiers":{"statSet":{"int":10}}},"note":"The target speaks and is charmed for 30 days."},
   },
   {
@@ -447,6 +449,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "ritual",
     ritual: true,
     table: {"icon":"forest","shell":true},
   },
@@ -474,6 +477,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (XGE)",
+    activation: "extended",
     table: {"icon":"forest-camp","use":"effect","range":5,"area":{"shape":"cube","size":90},"duration":10000,"note":"Mark the protected grove. Refresh the template if it is needed beyond 10000 rounds."},
   },
   {
@@ -500,6 +504,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "extended",
     table: {"icon":"healing","use":"effect","damage":"4d8 + 15","heal":true,"range":5,"condition":{"name":"Regenerate","rounds":600,"modifiers":{"startHeal":"1"}}},
   },
   {
@@ -512,6 +517,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Kobold Press Deep Magic",
+    activation: "special",
     table: {"icon":"treehouse","use":"effect","range":300,"area":{"shape":"cube","size":200},"duration":600,"note":"Mark the protected area. Adjudicate weather and plant growth."},
   },
   {
@@ -524,6 +530,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Fragments of the Forbidden Tome",
+    activation: "ritual",
     ritual: true,
     table: {"icon":"deku-tree","shell":true},
   },
@@ -563,6 +570,7 @@ export const woodSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Kobold Press Deep Magic",
+    activation: "ritual",
     ritual: true,
     table: {"icon":"flower-pot","shell":true},
   },

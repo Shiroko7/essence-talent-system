@@ -184,6 +184,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: extended
 author: Harphonia "Harpy"
 location: Sirius
 domain: expansion
@@ -322,6 +323,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: special
 author: Harphonia "Harpy"
 location: Sirius
 icon: scroll-quill
@@ -460,6 +462,7 @@ isActive: false
 isPassive: false
 isSpell: false
 isCantrip: true
+activation: special
 author: Orana's Expanded Spellbook
 icon: quill-ink
 use: effect
@@ -515,6 +518,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: D&D 5e (PHB 2024)
 ritual: true
 icon: magnifying-glass
@@ -668,6 +672,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: Kobold Press Deep Magic
 concentration: true
 ritual: true
@@ -798,6 +803,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 icon: book-cover
 shell: true
@@ -899,6 +905,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: Fragments of the Forbidden Tome
 ritual: true
 icon: ghost-ally
@@ -921,6 +928,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: Fragments of the Forbidden Tome
 ritual: true
 icon: hidden
@@ -999,6 +1007,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: D&D 5e (Arcana Unleashed)
 concentration: true
 icon: anticlockwise-rotation
