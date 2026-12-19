@@ -137,7 +137,8 @@ isSpell: false
 isCantrip: false
 author: Halgrim Ironhand
 location: Sirius
-icon: earth-shield
+icon: healing-shield
+iconRole: protection
 activation: bonus action
 use: effect
 range: 60
@@ -440,7 +441,7 @@ isCantrip: false
 author: Halgrim Ironhand
 location: Sirius
 activation: bonus action
-icon: stone-shield
+icon: totem-head
 use: effect
 range: 20
 summon: {"op":"create","key":"totem-earth","replaceExisting":true,"name":"Stoneskin Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}

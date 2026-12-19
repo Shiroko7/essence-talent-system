@@ -88,7 +88,7 @@ export const earthAbilities = [
     author: "Halgrim Ironhand",
     location: "Sirius",
     activation: "bonus action",
-    table: {"icon":"earth-shield","use":"effect","range":60,"condition":{"name":"Earth Shield","rounds":100},"note":"When an attack hits the protected creature, one charge is spent and the creature regains 3d8 hit points. Track six charges. Remove the shield after the last one."},
+    table: {"icon":"healing-shield","iconRole":"protection","use":"effect","range":60,"condition":{"name":"Earth Shield","rounds":100},"note":"When an attack hits the protected creature, one charge is spent and the creature regains 3d8 hit points. Track six charges. Remove the shield after the last one."},
   },
   {
     id: "earth_adept_earthen_resilience",
@@ -256,7 +256,7 @@ export const earthAbilities = [
     series: "earth_totems",
     stage: 2,
     stages: "add",
-    table: {"icon":"stone-shield","use":"effect","range":20,"note":"On initiative count 20, roll 1d10 + your Essence ability modifier. Each ally in range gains that many temporary hit points. While an ally has these temporary hit points, it has resistance to all damage. The temporary hit points disappear when the totem ends.","summon":{"op":"create","key":"totem-earth","replaceExisting":true,"name":"Stoneskin Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}},
+    table: {"icon":"totem-head","use":"effect","range":20,"note":"On initiative count 20, roll 1d10 + your Essence ability modifier. Each ally in range gains that many temporary hit points. While an ally has these temporary hit points, it has resistance to all damage. The temporary hit points disappear when the totem ends.","summon":{"op":"create","key":"totem-earth","replaceExisting":true,"name":"Stoneskin Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[]}},
   },
   {
     id: "earth_grandmaster_middle_mountain",

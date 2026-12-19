@@ -520,3 +520,9 @@ test('weapon enchantments bind distinct tags to passive damage and receive the m
       action:{kind:'effect',amount:'1d8',damageType:type}, upgrades:[{bonusStat:'level'}] })
   }
 })
+
+test('Earth Shield and Stoneskin Totem use distinct tabletop icons', () => {
+  const earth = catalog.abilities.filter(item => item.group === 'earth')
+  expect(earth.find(a => a.name === 'Earth Shield')).toMatchObject({icon:'healing-shield',iconColor:catalog.iconPalette.protection})
+  expect(earth.find(a => a.name === 'Stoneskin Totem')).toMatchObject({icon:'totem-head',iconColor:catalog.iconPalette.summon})
+})
