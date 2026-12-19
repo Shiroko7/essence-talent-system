@@ -37,7 +37,21 @@ export const skyAbilities = [
     isCantrip: false,
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
-    table: {"icon":"fog","shell":true},
+    table: {"icon":"footprint","shell":true},
+  },
+  {
+    id: "sky_adept_lightning_shield",
+    name: "Lightning Shield",
+    description: "As a bonus action, surround yourself with six lightning orbs. When a melee attack hits you, one orb discharges and deals 3d8 lightning damage to the attacker. The shield lasts for 10 minutes or until spent. Casting it again on the same creature replaces the previous shield.",
+    tier: "adept",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "Halgrim Ironhand",
+    location: "Sirius",
+    activation: "bonus action",
+    table: {"icon":"lightning-shield","use":"effect","self":true,"condition":{"name":"Lightning Shield","rounds":100,"modifiers":{"hitResponse":{"charges":6,"dice":"3d8","meleeOnly":true,"damageType":"lightning"}}},"note":"Six orbs. Each melee hit automatically deals 3d8 lightning damage to the attacker."},
   },
   {
     id: "lightning_adept_lightning_javelin",
@@ -82,6 +96,41 @@ export const skyAbilities = [
     table: {"icon":"electric","use":"effect","damage":"2d12","damageType":"lightning","range":5,"afterHit":{"trait":"melee"}},
   },
   {
+    id: "sky_adept_grounding_totem",
+    name: "Grounding Totem",
+    description: "As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Sky totem and lasts for 1 minute, until destroyed, or until you die. You can also place it as a reaction when a hostile spell or Essence ability targets only one ally, before the attack roll or saving throw. The ally must be within the new totem’s range.\n\n**Grounding Totem** · Small object\n\n| AC | Hit points | Speed | Effect radius |\n| --- | --- | --- | --- |\n| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |\n\nThe totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws. You count as an ally.\n\n**Effect.** The totem absorbs the first hostile spell or Essence ability that targets only one ally in range. The effect fails against that ally and the totem breaks.",
+    tier: "adept",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "Halgrim Ironhand",
+    location: "Sirius",
+    activation: "bonus action",
+    alternateActivation: "reaction",
+    series: "sky_totems",
+    stage: 1,
+    stages: "add",
+    table: {"icon":"lightning-trio","use":"effect","range":20,"note":"The totem absorbs the first hostile spell or Essence ability that targets only one ally in range. The effect fails against that ally and the totem breaks.","summon":{"op":"create","key":"totem-sky","replaceExisting":true,"name":"Grounding Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Grounding · Absorb","radius":"10 * @level","mode":"absorb","icon":"lightning-shield","activation":"reaction","note":"Automatically absorbs the first hostile single-target spell or Essence ability aimed at an ally in range, then breaks."}}},
+  },
+  {
+    id: "sky_master_windfury_totem",
+    name: "Windfury Totem",
+    description: "As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Sky totem and lasts for 1 minute, until destroyed, or until you die.\n\n**Windfury Totem** · Small object\n\n| AC | Hit points | Speed | Effect radius |\n| --- | --- | --- | --- |\n| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |\n\nThe totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws. You count as an ally.\n\n**Effect.** Once per round, when an ally in range takes the Attack action or uses Multiattack, you can grant that ally one extra weapon attack as part of that action.",
+    tier: "master",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "Halgrim Ironhand",
+    location: "Sirius",
+    activation: "bonus action",
+    series: "sky_totems",
+    stage: 2,
+    stages: "add",
+    table: {"icon":"wind-slap","use":"effect","range":20,"note":"Once per round, when an ally in range takes the Attack action or uses Multiattack, you can grant that ally one extra weapon attack as part of that action.","summon":{"op":"create","key":"totem-sky","replaceExisting":true,"name":"Windfury Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Windfury · Extra attack","radius":"10 * @level","mode":"grant","icon":"wingfoot","activation":"reaction","note":"Once per round, grant one ally an extra weapon attack during Attack or Multiattack. Use the ally’s weapon to roll it.","condition":{"name":"Windfury","rounds":1,"endsOn":"targetEnd"}}}},
+  },
+  {
     id: "lightning_initiate_lightning_step",
     name: "Lightning Step",
     description: "As a bonus action, you can harness the power of lightning to enhance your movement. Your jump distance is tripled, and your movement does not provoke opportunity attacks until the end of your turn.",
@@ -120,7 +169,7 @@ export const skyAbilities = [
     author: "Nethan (Nilo's Father)",
     location: "Leatrux",
     activation: "action",
-    table: {"icon":"cage","use":"effect","range":90,"area":{"shape":"cube","size":30},"duration":10,"condition":{"name":"Caged","rounds":10,"modifiers":{"speedFactor":0.5}},"note":"Speed halved and no reactions. Resolve contact with the bars and escape attempts separately."},
+    table: {"icon":"lightning-dome","use":"effect","range":90,"area":{"shape":"cube","size":30},"duration":10,"condition":{"name":"Caged","rounds":10,"modifiers":{"speedFactor":0.5}},"note":"Speed halved and no reactions. Resolve contact with the bars and escape attempts separately."},
   },
   {
     id: "wind_adept_calm_breeze",
@@ -134,7 +183,7 @@ export const skyAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
-    table: {"icon":"windy-stripes","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Calm Breeze","rounds":100,"modifiers":{"saveAdvantage":["frightened","charmed"]}},"transientArea":true,"includeSelf":true},
+    table: {"icon":"windchimes","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Calm Breeze","rounds":100,"modifiers":{"saveAdvantage":["frightened","charmed"]}},"transientArea":true,"includeSelf":true},
   },
   {
     id: "wind_adept_thunderstep",
@@ -148,7 +197,7 @@ export const skyAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"sonic-boom","use":"save","save":"conSave","area":{"shape":"circle","size":30},"condition":{"name":"Stunned","rounds":1},"transientArea":true},
+    table: {"icon":"lightning-slashes","use":"save","save":"conSave","area":{"shape":"circle","size":30},"condition":{"name":"Stunned","rounds":1},"transientArea":true},
   },
   {
     id: "wind_adept_wind_barrier",
@@ -162,7 +211,7 @@ export const skyAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "reaction",
-    table: {"icon":"wind-slap","use":"effect","self":true,"condition":{"name":"Wind Barrier","rounds":1,"modifiers":{"acBonus":2,"incomingDisadvantage":"*","statDelta":{"strSave":2,"dexSave":2,"conSave":2,"intSave":2,"wisSave":2,"chaSave":2}}}},
+    table: {"icon":"vibrating-shield","use":"effect","self":true,"condition":{"name":"Wind Barrier","rounds":1,"modifiers":{"acBonus":2,"incomingDisadvantage":"*","statDelta":{"strSave":2,"dexSave":2,"conSave":2,"intSave":2,"wisSave":2,"chaSave":2}}}},
   },
   {
     id: "wind_adept_whispering_winds",
@@ -176,7 +225,7 @@ export const skyAbilities = [
     author: "Lluvia Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"whirlwind","use":"effect","range":5280,"condition":{"name":"Whispering Winds","rounds":1},"note":"Choose the recipient. Exchange the message at the table."},
+    table: {"icon":"swan-breeze","use":"effect","range":5280,"condition":{"name":"Whispering Winds","rounds":1},"note":"Choose the recipient. Exchange the message at the table."},
   },
   {
     id: "wind_adept_sound_analysis",
@@ -260,7 +309,7 @@ export const skyCantrips = [
     isCantrip: true,
     author: "Transmutation / Wind",
     activation: "action",
-    table: {"icon":"wind-slap","use":"save","save":"strSave","range":30,"note":"Choose a Medium or smaller creature.","play":{"push":{"feet":5,"maxSize":1}}},
+    table: {"icon":"fluffy-swirl","use":"save","save":"strSave","range":30,"note":"Choose a Medium or smaller creature.","play":{"push":{"feet":5,"maxSize":1}}},
   },
   {
     id: "v2_sky_message",
@@ -286,7 +335,7 @@ export const skyCantrips = [
     isCantrip: true,
     author: "Cleric / Evocation",
     activation: "action",
-    table: {"icon":"thunder-skull","use":"save","save":"conSave","damage":"1d6","damageType":"thunder","onSave":"none","area":{"shape":"circle","size":5},"transientArea":true,"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"}},
+    table: {"icon":"blast","use":"save","save":"conSave","damage":"1d6","damageType":"thunder","onSave":"none","area":{"shape":"circle","size":5},"transientArea":true,"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"}},
   }
 ];
 
@@ -317,7 +366,7 @@ export const skySpells = [
     author: "D&D 5e (PHB)",
     activation: "action",
     concentration: true,
-    table: {"icon":"lightning-arc","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d12","damageType":"lightning","range":30,"note":"Activate once. Use again for the attack. Apply repeat damage to the same target manually.","focusRounds":10,"sustain":true,"traits":["ranged","spell"]},
+    table: {"icon":"bolt-drop","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d12","damageType":"lightning","range":30,"note":"Activate once. Use again for the attack. Apply repeat damage to the same target manually.","focusRounds":10,"sustain":true,"traits":["ranged","spell"]},
   },
   {
     id: "v2_sky_mordenkainens_electric_arc",
@@ -395,7 +444,7 @@ export const skySpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
-    table: {"icon":"windy-stripes","use":"save","save":"strSave","damage":"4d8","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"cube","size":50},"duration":10,"note":"Block projectiles, gas and small flyers at the table.","includeSelf":true,"layouts":[{"label":"Wall","kind":"wall","size":50,"height":15,"width":1}]},
+    table: {"icon":"sail","use":"save","save":"strSave","damage":"4d8","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"cube","size":50},"duration":10,"note":"Block projectiles, gas and small flyers at the table.","includeSelf":true,"layouts":[{"label":"Wall","kind":"wall","size":50,"height":15,"width":1}]},
   },
   {
     id: "wind_6th_level_wind_walk",
@@ -406,6 +455,7 @@ export const skySpells = [
     isPassive: false,
     isSpell: true,
     isCantrip: false,
+    activation: "extended",
     table: {"icon":"cloud-ring","use":"effect","area":{"shape":"circle","size":30},"condition":{"name":"Wind Walk","rounds":4800,"modifiers":{"flySpeed":300}},"transientArea":true,"includeSelf":true,"chooseTargets":11},
   },
   {
@@ -461,7 +511,7 @@ export const skySpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"whirlwind","use":"effect","self":true,"condition":{"name":"Warding Wind","rounds":100,"modifiers":{"aura":10,"incomingDisadvantage":"ranged"}},"note":"Deafening wind blocks gases and flames. Apply disadvantage on shots through it."},
+    table: {"icon":"crossed-air-flows","use":"effect","self":true,"condition":{"name":"Warding Wind","rounds":100,"modifiers":{"aura":10,"incomingDisadvantage":"ranged"}},"note":"Deafening wind blocks gases and flames. Apply disadvantage on shots through it."},
   },
   {
     id: "wind_2nd_level_air_bubble",
@@ -474,7 +524,7 @@ export const skySpells = [
     isCantrip: false,
     author: "D&D 5e (AAG)",
     activation: "action",
-    table: {"icon":"bubbles","use":"effect","range":60,"condition":{"name":"Air Bubble","rounds":14400}},
+    table: {"icon":"glass-ball","use":"effect","range":60,"condition":{"name":"Air Bubble","rounds":14400}},
   },
   {
     id: "wind_2nd_level_dust_devil",
@@ -503,7 +553,7 @@ export const skySpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     concentration: true,
-    table: {"icon":"wind-slap","use":"save","save":"strSave","area":{"shape":"line","size":60,"width":10},"duration":10,"zoneTrigger":"again","play":{"push":{"feet":15}}},
+    table: {"icon":"air-zigzag","use":"save","save":"strSave","area":{"shape":"line","size":60,"width":10},"duration":10,"zoneTrigger":"again","play":{"push":{"feet":15}}},
   },
   {
     id: "wind_2nd_level_misty_step",
@@ -544,7 +594,7 @@ export const skySpells = [
     author: "Tal'Dorei Campaign Setting Reborn",
     activation: "action",
     concentration: true,
-    table: {"icon":"wingfoot","use":"effect","self":true,"condition":{"name":"Freedom of the Winds","rounds":100,"modifiers":{"flySpeed":60}},"note":"When targeted you can also move up to 60 feet as a reaction."},
+    table: {"icon":"liberty-wing","use":"effect","self":true,"condition":{"name":"Freedom of the Winds","rounds":100,"modifiers":{"flySpeed":60}},"note":"When targeted you can also move up to 60 feet as a reaction."},
   },
   {
     id: "wind_3rd_level_gaseous_form",
@@ -572,7 +622,7 @@ export const skySpells = [
     author: "Obojima: Tales from the Tall Grass",
     activation: "action",
     concentration: true,
-    table: {"icon":"angel-wings","use":"save","save":"conSave","area":{"shape":"circle","size":60},"condition":{"name":"Levitating","rounds":100},"note":"Fail willing creatures by hand. Raise the affected pieces 20 feet.","transientArea":true,"chooseTargets":6},
+    table: {"icon":"flying-target","use":"save","save":"conSave","area":{"shape":"circle","size":60},"condition":{"name":"Levitating","rounds":100},"note":"Fail willing creatures by hand. Raise the affected pieces 20 feet.","transientArea":true,"chooseTargets":6},
   },
   {
     id: "wind_6th_level_investiture_of_wind",
@@ -586,7 +636,7 @@ export const skySpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     concentration: true,
-    table: {"icon":"winged-shield","use":"effect","self":true,"condition":{"name":"Investiture of Wind","rounds":100,"modifiers":{"flySpeed":60,"incomingDisadvantage":"ranged"}},"note":"Use Cube of wind while active. Move affected creatures by hand.","play":{"grants":[{"icon":"winged-shield","id":"investiture_wind","name":"Cube of wind","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"2d10","damageType":"bludgeoning","area":{"shape":"cube","size":15},"transientArea":true,"range":60}]}},
+    table: {"icon":"winged-shield","use":"effect","self":true,"condition":{"name":"Investiture of Wind","rounds":100,"modifiers":{"flySpeed":60,"incomingDisadvantage":"ranged"}},"note":"Use Cube of wind while active. Move affected creatures by hand.","play":{"grants":[{"icon":"tornado-discs","id":"investiture_wind","name":"Cube of wind","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"2d10","damageType":"bludgeoning","area":{"shape":"cube","size":15},"transientArea":true,"range":60}]}},
   },
   {
     id: "v2_sky_aura_of_evasion",
@@ -669,7 +719,7 @@ export const skySpells = [
     author: "Heliana's Guide to Monster Hunting",
     activation: "action",
     concentration: true,
-    table: {"icon":"magnet-blast","use":"effect","range":150,"area":{"shape":"cube","size":10},"duration":10,"note":"Place a storm cube. Mark additional cubes and adjudicate lightning damage with the DM."},
+    table: {"icon":"lightning-electron","use":"effect","range":150,"area":{"shape":"cube","size":10},"duration":10,"note":"Place a storm cube. Mark additional cubes and adjudicate lightning damage with the DM."},
   },
   {
     id: "v2_sky_roaring_winds_of_limbo",
@@ -683,7 +733,7 @@ export const skySpells = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     concentration: true,
-    table: {"icon":"whirlwind","use":"effect","range":150,"area":{"shape":"cube","size":10},"duration":10,"condition":{"name":"Deafened","rounds":10},"note":"Mark additional cubes and resolve the chaotic damage with the DM."},
+    table: {"icon":"sonic-screech","use":"effect","range":150,"area":{"shape":"cube","size":10},"duration":10,"condition":{"name":"Deafened","rounds":10},"note":"Mark additional cubes and resolve the chaotic damage with the DM."},
   }
 ];
 

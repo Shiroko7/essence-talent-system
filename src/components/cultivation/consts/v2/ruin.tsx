@@ -12,7 +12,7 @@ export const ruinAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["murder"],
-    table: {"icon":"broken-shield","use":"attack","toHit":"1d20 + @spellAttack","range":5,"condition":{"name":"Decaying"},"note":"For a worn item, attack the wearer. Resolve object aging and the magic item save at the table."},
+    table: {"icon":"carrion","use":"attack","toHit":"1d20 + @spellAttack","range":5,"condition":{"name":"Decaying"},"note":"For a worn item, attack the wearer. Resolve object aging and the magic item save at the table."},
   },
   {
     id: "ruin_initiate_blood_scent",
@@ -42,6 +42,7 @@ export const ruinAbilities = [
     isCantrip: false,
     author: "Bhaal / Portfolio (Murder)",
     location: "Leatrux",
+    activation: "ritual",
     ritual: true,
     facets: ["murder"],
     table: {"icon":"bloody-stash","use":"save","save":"wisSave","onSave":"none","range":5,"area":{"shape":"circle","size":30},"condition":{"name":"Hazy memory"},"transientArea":true},
@@ -131,7 +132,7 @@ export const ruinAbilities = [
     domainBonus: {"range":60},
     domainText: "Its range is 60 feet.",
     facets: ["murder"],
-    table: {"icon":"broken-heart","use":"save","save":"conSave","damage":"6d6","damageType":"fire","onSave":"half","range":15,"note":"Only on a bloodied creature. At 0 hit points from it, it dies."},
+    table: {"icon":"heart-stake","use":"save","save":"conSave","damage":"6d6","damageType":"fire","onSave":"half","range":15,"note":"Only on a bloodied creature. At 0 hit points from it, it dies."},
   },
   {
     id: "fire_adept_frightful_pursuit",
@@ -162,7 +163,7 @@ export const ruinAbilities = [
     domainBonus: {"passive":{"damageWard":{"range":30,"amount":"@level"}}},
     domainText: "You gain temporary hit points equal to your character level instead.",
     facets: ["pain"],
-    table: {"icon":"blood","passive":{"damageWard":{"range":30,"amount":"@prof"}}},
+    table: {"icon":"heart-minus","passive":{"damageWard":{"range":30,"amount":"@prof"}}},
   },
   {
     id: "torment_master_crown_of_agony",
@@ -276,7 +277,7 @@ export const ruinCantrips = [
     author: "Enchantment / Psionic",
     activation: "action",
     facets: ["strife"],
-    table: {"icon":"brain-leak","use":"save","save":"intSave","damage":"1d6","damageType":"psychic","onSave":"none","range":60,"condition":{"name":"-1d4 on next save","rounds":1,"modifiers":{"nextSavePenalty":"1d4"}},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"}},
+    table: {"icon":"sewing-string","use":"save","save":"intSave","damage":"1d6","damageType":"psychic","onSave":"none","range":60,"condition":{"name":"-1d4 on next save","rounds":1,"modifiers":{"nextSavePenalty":"1d4"}},"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d6"}},
   }
 ];
 
@@ -512,7 +513,7 @@ export const ruinSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["strife"],
-    table: {"icon":"brainstorm","use":"save","save":"intSave","damage":"8d6","damageType":"psychic","onSave":"half","range":120,"area":{"shape":"circle","size":20},"condition":{"name":"Muddled","rounds":10,"modifiers":{"strikeBonus":{"trait":"*","penalty":"1d6"},"repeatSave":"end"}},"transientArea":true},
+    table: {"icon":"static-waves","use":"save","save":"intSave","damage":"8d6","damageType":"psychic","onSave":"half","range":120,"area":{"shape":"circle","size":20},"condition":{"name":"Muddled","rounds":10,"modifiers":{"strikeBonus":{"trait":"*","penalty":"1d6"},"repeatSave":"end"}},"transientArea":true},
   },
   {
     id: "v2_ruin_power_word_stun",
@@ -526,7 +527,7 @@ export const ruinSpells = [
     author: "D&D 5e (PHB 2024)",
     activation: "action",
     facets: ["strife"],
-    table: {"icon":"thunder-skull","use":"effect","range":60,"condition":{"name":"Stunned","modifiers":{"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}},"play":{"hpLimit":150,"otherwiseSlow":"Immobilized","repeatCheck":"conSave","repeatDc":"@spellDc"}},
+    table: {"icon":"knocked-out-stars","use":"effect","range":60,"condition":{"name":"Stunned","modifiers":{"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}},"play":{"hpLimit":150,"otherwiseSlow":"Immobilized","repeatCheck":"conSave","repeatDc":"@spellDc"}},
   },
   {
     id: "v2_ruin_glibness",
@@ -641,7 +642,7 @@ export const ruinSpells = [
     author: "Cthulhu by Torchlight",
     activation: "action",
     facets: ["murder"],
-    table: {"icon":"dust-cloud","use":"save","save":"conSave","onSave":"none","area":{"shape":"cone","size":30},"condition":{"name":"Disintegrated"},"transientArea":true,"play":{"executeBloodied":true}},
+    table: {"icon":"shatter","use":"save","save":"conSave","onSave":"none","area":{"shape":"cone","size":30},"condition":{"name":"Disintegrated"},"transientArea":true,"play":{"executeBloodied":true}},
   },
   {
     id: "v2_ruin_consume_soul",
@@ -656,7 +657,7 @@ export const ruinSpells = [
     activation: "action",
     upcast: {"dice":"1d4"},
     facets: ["murder"],
-    table: {"icon":"ghost","use":"save","save":"conSave","damage":"4d4","damageType":"force","onSave":"half","range":60,"play":{"drain":"tempHp"}},
+    table: {"icon":"soul","use":"save","save":"conSave","damage":"4d4","damageType":"force","onSave":"half","range":60,"play":{"drain":"tempHp"}},
   },
   {
     id: "v2_ruin_death_grip",
@@ -684,7 +685,7 @@ export const ruinSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
     facets: ["pain"],
-    table: {"icon":"brain-tentacle","use":"save","save":"wisSave","damage":"1d10 + @castMod","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Pain","rounds":10,"modifiers":{"startDamage":{"dice":"1d10","damageType":"psychic"},"repeatSave":"end"}}},
+    table: {"icon":"dread","use":"save","save":"wisSave","damage":"1d10 + @castMod","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Pain","rounds":10,"modifiers":{"startDamage":{"dice":"1d10","damageType":"psychic"},"repeatSave":"end"}}},
   },
   {
     id: "v2_ruin_vampiric_blood",

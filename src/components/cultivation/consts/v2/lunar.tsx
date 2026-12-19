@@ -27,7 +27,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "reaction",
     facets: ["moonlight"],
-    table: {"icon":"wave-crest","use":"effect","damage":"2d8 + @castMod","area":{"shape":"circle","size":30},"note":"Choose a pending Dexterity save. The wave reduces damage after the save.","transientArea":true,"includeSelf":true,"play":{"confirmArea":true,"protectSave":"dexSave"}},
+    table: {"icon":"low-tide","use":"effect","damage":"2d8 + @castMod","area":{"shape":"circle","size":30},"note":"Choose a pending Dexterity save. The wave reduces damage after the save.","transientArea":true,"includeSelf":true,"play":{"confirmArea":true,"protectSave":"dexSave"}},
   },
   {
     id: "water_master_moonfall_condemnation",
@@ -58,7 +58,7 @@ export const lunarAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["moonlight"],
-    table: {"icon":"tornado","use":"save","save":"conSave","damage":"6d8","damageType":"radiant","onSave":"half","range":150,"area":{"shape":"circle","size":30},"duration":10,"condition":{"name":"Lifted","rounds":1},"includeSelf":true,"areaColor":"#c9bdff"},
+    table: {"icon":"swirl-ring","use":"save","save":"conSave","damage":"6d8","damageType":"radiant","onSave":"half","range":150,"area":{"shape":"circle","size":30},"duration":10,"condition":{"name":"Lifted","rounds":1},"includeSelf":true,"areaColor":"#c9bdff"},
   },
   {
     id: "wind_master_essence_waning_moon_sabers",
@@ -225,7 +225,7 @@ export const lunarAbilities = [
     domainBonus: {"modifiers":{"sizeFactor":2,"speedDelta":15},"reach":10},
     domainText: "You're one size larger, and your reach is 10 feet longer.",
     facets: ["lycanthropy"],
-    table: {"icon":"werewolf","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Moonbound Form","rounds":600,"modifiers":{"speedDelta":15}},"toggleCondition":true},
+    table: {"icon":"falcon-moon","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Moonbound Form","rounds":600,"modifiers":{"speedDelta":15}},"toggleCondition":true},
   },
   {
     id: "lunar_adept_moonblood",
@@ -239,7 +239,7 @@ export const lunarAbilities = [
     author: "Selûne",
     location: "Leatrux",
     facets: ["lycanthropy"],
-    table: {"icon":"evil-moon","use":"effect","damage":"2 * @level","tempHp":true,"self":true},
+    table: {"icon":"pierced-heart","use":"effect","damage":"2 * @level","tempHp":true,"self":true},
   },
   {
     id: "lunar_adept_hunters_moon",
@@ -275,7 +275,7 @@ export const lunarAbilities = [
     domainBonus: {"size":300},
     domainText: "The range is 300 feet.",
     facets: ["lycanthropy"],
-    table: {"icon":"wolf-howl","iconRole":"protection","use":"effect","area":{"shape":"circle","size":120},"condition":{"name":"Selune's Pack","rounds":1,"modifiers":{"saveAdvantage":["*"]},"endsOn":"source"},"note":"You and allies within 120 feet have advantage on saves.","transientArea":true,"alliesOnly":true,"includeSelf":true,"play":{"confirmArea":true},"areaColor":"#c9bdff"},
+    table: {"icon":"love-howl","iconRole":"protection","use":"effect","area":{"shape":"circle","size":120},"condition":{"name":"Selune's Pack","rounds":1,"modifiers":{"saveAdvantage":["*"]},"endsOn":"source"},"note":"You and allies within 120 feet have advantage on saves.","transientArea":true,"alliesOnly":true,"includeSelf":true,"play":{"confirmArea":true},"areaColor":"#c9bdff"},
   }
 ];
 
@@ -293,7 +293,7 @@ export const lunarCantrips = [
     activation: "action",
     concentration: true,
     facets: ["stars"],
-    table: {"icon":"star-swirl","use":"effect","range":120,"area":{"shape":"circle","size":10},"duration":10,"includeSelf":true,"areaColor":"#c9bdff","traits":["spell"]},
+    table: {"icon":"sparkles","use":"effect","range":120,"area":{"shape":"circle","size":10},"duration":10,"includeSelf":true,"areaColor":"#c9bdff","traits":["spell"]},
   },
   {
     id: "v2_lunar_starburst",
@@ -307,7 +307,7 @@ export const lunarCantrips = [
     author: "Kobold Press Deep Magic",
     activation: "action",
     facets: ["stars"],
-    table: {"icon":"star-pupil","use":"save","save":"chaSave","damage":"1d8","damageType":"radiant","onSave":"none","range":60,"area":{"shape":"cube","size":5},"transientArea":true,"includeSelf":true,"areaColor":"#c9bdff","scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"},"traits":["spell"]},
+    table: {"icon":"star-prominences","use":"save","save":"chaSave","damage":"1d8","damageType":"radiant","onSave":"none","range":60,"area":{"shape":"cube","size":5},"transientArea":true,"includeSelf":true,"areaColor":"#c9bdff","scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d8"},"traits":["spell"]},
   },
   {
     id: "v2_lunar_howl",
@@ -321,7 +321,7 @@ export const lunarCantrips = [
     author: "Heliana's Guide to Monster Hunting",
     activation: "action",
     facets: ["lycanthropy"],
-    table: {"icon":"shouting","use":"effect","range":1000,"condition":{"name":"Howl","rounds":1},"note":"Choose the recipient. Exchange the message at the table."},
+    table: {"icon":"hound","use":"effect","range":1000,"condition":{"name":"Howl","rounds":1},"note":"Choose the recipient. Exchange the message at the table."},
   }
 ];
 
@@ -381,6 +381,7 @@ export const lunarSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB)",
+    activation: "extended",
     concentration: true,
     facets: ["visions"],
     table: {"icon":"eyeball","use":"effect","self":true,"condition":{"name":"Clairvoyance","rounds":100},"traits":["spell"]},
@@ -412,7 +413,7 @@ export const lunarSpells = [
     author: "Cleric / Divination",
     activation: "action",
     facets: ["visions"],
-    table: {"icon":"eye-target","use":"effect","range":5,"condition":{"name":"Truesight","rounds":600,"modifiers":{"detectInvisible":120}},"traits":["spell"]},
+    table: {"icon":"all-seeing-eye","use":"effect","range":5,"condition":{"name":"Truesight","rounds":600,"modifiers":{"detectInvisible":120}},"traits":["spell"]},
   },
   {
     id: "moon_9th_foresight",
@@ -424,6 +425,7 @@ export const lunarSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Cleric / Divination",
+    activation: "extended",
     facets: ["visions"],
     table: {"icon":"eye-of-horus","iconRole":"protection","use":"effect","range":5,"condition":{"name":"Foresight","rounds":4800,"modifiers":{"attackAdvantage":"*","incomingDisadvantage":"*","saveAdvantage":["*"]}},"traits":["spell"]},
   },
@@ -452,6 +454,7 @@ export const lunarSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Cleric (Twilight Domain) / Illusion",
+    activation: "extended",
     facets: ["visions"],
     table: {"icon":"night-sleep","use":"save","save":"wisSave","damage":"3d6","damageType":"psychic","onSave":"none","traits":["spell"]},
   },
@@ -520,6 +523,7 @@ export const lunarSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (TCE)",
+    activation: "extended",
     facets: ["visions"],
     table: {"icon":"night-sky","use":"effect","self":true,"condition":{"name":"Dream of the Blue Veil","rounds":3600},"traits":["spell"]},
   },
@@ -535,7 +539,7 @@ export const lunarSpells = [
     author: "D&D 5e (Arcana Unleashed)",
     activation: "reaction",
     facets: ["visions"],
-    table: {"icon":"time-trap","use":"effect","self":true,"condition":{"name":"Prescience","rounds":1},"note":"Announce the replacement and correct the result at the table.","options":[{"name":"Your failed test","condition":"Treat as a natural 20"},{"name":"Incoming attack","condition":"Treat as a natural 1"}]},
+    table: {"icon":"crystal-eye","use":"effect","self":true,"condition":{"name":"Prescience","rounds":1},"note":"Announce the replacement and correct the result at the table.","options":[{"name":"Your failed test","condition":"Treat as a natural 20"},{"name":"Incoming attack","condition":"Treat as a natural 1"}]},
   },
   {
     id: "v2_lunar_moonbeam_form",
@@ -607,7 +611,7 @@ export const lunarSpells = [
     activation: "action",
     concentration: true,
     facets: ["stars"],
-    table: {"icon":"angel-wings","use":"save","save":"wisSave","onSave":"none","range":90,"area":{"shape":"circle","size":60},"condition":{"name":"Charmed","rounds":10},"transientArea":true,"includeSelf":true,"chooseTargets":100,"areaColor":"#c9bdff","traits":["spell"]},
+    table: {"icon":"moebius-star","use":"save","save":"wisSave","onSave":"none","range":90,"area":{"shape":"circle","size":60},"condition":{"name":"Charmed","rounds":10},"transientArea":true,"includeSelf":true,"chooseTargets":100,"areaColor":"#c9bdff","traits":["spell"]},
   },
   {
     id: "v2_lunar_moonfall",
@@ -621,7 +625,7 @@ export const lunarSpells = [
     author: "Belzor's Magical Manifesto",
     activation: "action",
     facets: ["moonlight"],
-    table: {"icon":"meteor-impact","use":"effect","damage":"12d12","damageType":"bludgeoning","range":500,"area":{"shape":"circle","size":100},"transientArea":true,"includeSelf":true,"areaColor":"#c9bdff","traits":["spell"]},
+    table: {"icon":"falling-boulder","use":"effect","damage":"12d12","damageType":"bludgeoning","range":500,"area":{"shape":"circle","size":100},"transientArea":true,"includeSelf":true,"areaColor":"#c9bdff","traits":["spell"]},
   },
   {
     id: "v2_lunar_supernova",

@@ -47,7 +47,8 @@ export interface Ability {
   location?: string;
   source?: string;
   /** What using it costs, shown as a tag. A spell's comes from its 5etools casting time. */
-  activation?: 'action' | 'bonus action' | 'reaction' | 'free' | 'attack' | 'on hit';
+  activation?: 'action' | 'bonus action' | 'reaction' | 'free' | 'attack' | 'on hit' | 'special' | 'extended' | 'ritual';
+  alternateActivation?: Ability['activation'];
   /** The technique's effect needs concentration, shown as a tag. */
   concentration?: boolean;
   /** Extra primary damage dice per level, or explicit per-level notes for manual effects. */
@@ -127,7 +128,10 @@ export interface AbilityTable {
   /** How many rounds the area stays (none: until the end of the user's turn). */
   duration?: number;
   /** A condition it puts on those it lands on, and for how many rounds. */
+  enchantRounds?: number;
+  targetCondition?: { name: string; critical?: boolean; consume?: boolean };
   condition?: {
+    stackable?: boolean;
     name: string;
     rounds?: number;
     endsOn?: 'source' | 'targetEnd' | 'sourceEnd';
@@ -176,8 +180,8 @@ export interface AbilityTable {
   zeroBurst?: { save: string; dc: string; blastSave: string; stats: string[]; die: string; damageType: string; radii: number[]; step: number };
   zoneTrigger?: 'later' | 'again' | 'detonate';
   focusRounds?: number;
-  afterHit?: { trait: string; adjacent?: boolean };
-  options?: { name: string; preparedForm?: boolean; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
+  afterHit?: { trait: string; adjacent?: boolean; enchantment?: string };
+  options?: { name: string; criticalDiceIncluded?: boolean; preparedForm?: boolean; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
   attacks?: number;
   upgrades?: { learned: string; radius?: number; rangeFactor?: number; bonusDice?: string }[];
   sustain?: true;
@@ -219,8 +223,11 @@ export interface TableModifiers {
   absent?: boolean;
   appearance?: string;
   sizeFactor?: number;
+  minimumSizeFeet?: number;
+  reach?: number;
   blockConditions?: string[];
-  startDamage?: { dice: string; damageType: string };
+  startDamage?: { dice: string; damageType: string; perStack?: boolean; bonus?: string };
+  repeatCheck?: { save: string; dc: string };
   endDamage?: { dice: string; damageType: string; perRank?: boolean };
   repeatSave?: 'start' | 'end';
   repeatDisadvantage?: boolean;
@@ -230,6 +237,7 @@ export interface TableModifiers {
   strikeBase?: { trait: string; die: number; addTrait: string };
   mark?: { advantage?: boolean; damage?: string; sourceOnly?: boolean; once?: boolean };
   markSource?: string;
+  hitResponse?: { charges: number; dice: string; damageType?: string; meleeOnly?: boolean };
   retaliate?: { dice: string; damageType: string; cap?: boolean };
   nextHit?: { trait: string; damage: string };
   bloodiedBonus?: { trait: string; damage: string };
@@ -288,6 +296,7 @@ export type TableSummon =
       name: string;
       rounds: number;
       max: number;
+      replaceExisting?: true;
       ac: string;
       maxHp: string;
       speed: string;
@@ -296,6 +305,10 @@ export type TableSummon =
       resist?: string[];
       vulnerable?: string[];
       attacks: { id: string; name: string; range: number; roll: string; amount: string; damageType?: string }[];
+      pulse?: { id: string; name: string; radius: string; icon: string; activation: string; note: string;
+        mode: 'attack'|'save'|'heal'|'tempHp'|'equalize'|'cleanse'|'grant'|'absorb';
+        amount?: string; roll?: string; damageType?: string; save?: string; dc?: string;
+        condition?: NonNullable<AbilityTable['condition']>; harmful?: string[] };
       utilities?: { id: string; name: string; condition: NonNullable<AbilityTable['condition']> }[];
       upgrades?: { learned: string; max?: number; paired?: true; rounds?: number; dim?: number }[];
     };

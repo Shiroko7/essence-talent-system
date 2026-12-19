@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, Unlock } from 'lucide-react';
 import { Ability } from '../../types/essence';
-import { KIND_META, TIER_IDS, groupByTier, matchesFacet, pathsByGroup, searchAll, seriesOf, tierOf, tint } from '../model';
+import { KIND_META, TIER_IDS, groupByTier, matchesFacet, pathsByGroup, searchAll, seriesOf, tierOf, tierRows, tint } from '../model';
 import type { LayoutProps } from '../TalentPage';
 import { useInitialPath } from '../routes';
 import { PageHeader } from '../header/PageHeader';
@@ -149,6 +149,7 @@ const ConstellationLayout: React.FC<LayoutProps> = ({ ctl }) => {
               (headers, one row per series, then the rest) that every tier column shares through subgrid. */}
           <div className="flex flex-col-reverse xl:grid xl:grid-cols-[minmax(0,1fr)_2.25rem_minmax(0,1fr)_2.25rem_minmax(0,1fr)_2.25rem_minmax(0,1fr)_2.25rem_minmax(0,1fr)] gap-3 xl:gap-0 items-stretch mb-10">
             {tiers.map(({ tier, abilities }, index) => {
+              const { aligned, remaining } = tierRows(abilities, series);
               const open = ctl.tierUnlocked(tier.id, pathId);
               const lineColor = open ? path.accent : 'rgba(106,106,122,0.35)';
               return (
@@ -199,15 +200,13 @@ const ConstellationLayout: React.FC<LayoutProps> = ({ ctl }) => {
                       </div>
                     </header>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 xl:contents">
-                      {series.map(id => {
-                        const stage = abilities.find(a => a.series === id);
-                        return stage
-                          ? <AbilityTile key={id} ctl={ctl} ability={stage} path={path} onInfo={setDetail} />
-                          : <div key={id} className="hidden xl:block" aria-hidden />;
-                      })}
+                      {abilities.length > 0 && aligned.map((ability, row) => ability
+                        ? <AbilityTile key={ability.id} ctl={ctl} ability={ability} path={path} onInfo={setDetail} />
+                        : <div key={series[row]} className="hidden xl:block" aria-hidden />
+                      )}
                       <div className="contents xl:flex xl:flex-col xl:gap-2">
                         {abilities.length === 0 && <p className="text-xs text-mist italic">{facet === 'all' ? 'No abilities in this tier' : 'None of this kind in this tier'}</p>}
-                        {abilities.filter(a => !a.series).map(a => <AbilityTile key={a.id} ctl={ctl} ability={a} path={path} onInfo={setDetail} />)}
+                        {remaining.map(a => <AbilityTile key={a.id} ctl={ctl} ability={a} path={path} onInfo={setDetail} />)}
                       </div>
                     </div>
                   </section>

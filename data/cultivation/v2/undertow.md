@@ -42,7 +42,7 @@ author: Yhal'etsu
 location: Sirius / Forbidden Sea
 domain: expansion
 domainText: It works out of water too.
-icon: water-splash
+icon: pouring-chalice
 use: effect
 self: true
 condition: Dash 1
@@ -66,7 +66,7 @@ author: Yhal'etsu
 location: Sirius / Forbidden Sea
 domain: expansion
 domainText: Both ranges double.
-icon: awareness
+icon: vibrating-ball
 use: effect
 self: true
 condition: Pressure Sense
@@ -104,7 +104,7 @@ condition: Grappled 10
 modifiers: {"speedCap":0}
 options: [{"name":"Strength","save":"strSave"},{"name":"Dexterity","save":"dexSave"}]
 note: Release your previous grapple when creating a new tentacle.
-icon: tentacle-strike
+icon: suckered-tentacle
 ```
 
 As an action, a tentacle rises from water, ink or the ground at a point you can see within 30 feet and seizes a creature within 5 feet of it. The creature makes a Strength or Dexterity saving throw (its choice) against your essence ability save DC. On a failure, it takes 3d8 bludgeoning damage and is grappled, with an escape DC equal to your essence ability save DC. On a success, it takes half as much damage only. The tentacle sinks away when the grapple ends or after 1 minute, and you can have only one at a time.
@@ -163,7 +163,7 @@ condition: Can't breathe 1
 play: {"push":{"feet":20,"pull":true}}
 endsOn: source
 note: Choose a restrained or grappled target. Adjust the pull straight down underwater.
-icon: drowning
+icon: sinking-trap
 ```
 
 As an action, choose a creature within 15 feet that you or your Grasping Tentacle have grappled, or that is restrained. It makes a Strength saving throw against your essence ability save DC. On a failure, it takes 4d10 bludgeoning damage, is pulled up to 20 feet (straight down if it's in water), and can't breathe until the start of your next turn. On a success, it takes half as much damage only.
@@ -337,7 +337,7 @@ save: strSave
 condition: Pulled 1
 play: {"push":{"feet":10,"pull":true}}
 note: Adjust the pull toward the water source if it is elsewhere.
-icon: water-bolt
+icon: rope-dart
 ```
 
 A whip of water from a source within 60 feet makes a melee spell attack for 1d6 slashing damage and pulls the target 10 feet toward the water on a failed Strength save.
@@ -368,7 +368,7 @@ traits: ["ranged","spell"]
 condition: Blinded 1
 modifiers: {"attackDisadvantage":"*","incomingAdvantage":"*"}
 endsOn: sourceEnd
-icon: squid
+icon: giant-squid
 ```
 
 A ranged spell attack within 60 feet bursts a squid on the target for 1d12 piercing damage, blinding it until the end of your next turn.
@@ -394,7 +394,7 @@ range: 120
 area: sphere 20
 duration: 10
 note: Lightly obscured. Apply 1d4 psychic damage at the end of each turn inside.
-icon: fog
+icon: smoking-orb
 ```
 
 A 20-foot-radius sphere of dreadful mist within 120 feet lightly obscures the area and deals 1d4 psychic damage to creatures that end their turn in it.
@@ -420,7 +420,7 @@ condition: Unable to speak 10
 range: 120
 damage: 3d6
 damageType: bludgeoning
-icon: drowning
+icon: snorkel
 ```
 
 Trench water crushes a creature within 120 feet for 3d6 bludgeoning damage and stops it speaking or casting verbal spells.
@@ -449,7 +449,7 @@ traits: ["melee","spell"]
 condition: Grappled and restrained
 modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}
 note: Resolve crushing damage each turn while held.
-icon: tentacle-strike
+icon: vomiting
 ```
 
 Tentacles from your mouth make a melee spell attack within 15 feet for 2d6 + your Strength modifier bludgeoning damage, grappling and restraining the target and crushing it each turn.
@@ -481,7 +481,7 @@ turnStartDamage: 2d6
 condition: Grappled
 modifiers: {"speedCap":0}
 note: One die is cold. Adjust for mixed resistance.
-icon: whirlpool-shuriken
+icon: hasty-grave
 ```
 
 A 10-foot-radius whirlpool within 120 feet deals 1d6 bludgeoning and 1d6 cold damage to creatures starting their turn in it, grappling them on a failed Dexterity save.
@@ -533,7 +533,7 @@ save: wisSave
 range: 60
 condition: Exhausted
 note: Choose a sleeping creature. Deny rest benefits and resolve short-term madness on waking.
-icon: night-sleep
+icon: person-in-bed
 ```
 
 A sleeping creature within 60 feet that fails a Wisdom save gains no benefit from its rest, wakes with one level of exhaustion, and suffers short-term madness.
@@ -627,7 +627,7 @@ area: cube 20
 duration: 10
 condition: Blinded and restrained 10
 modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","startDamage":{"dice":"1d6","damageType":"bludgeoning"}}
-icon: water-drop
+icon: weight-crush
 ```
 
 Deep-sea pressure fills a 20-foot cube within 30 feet. Creatures there are blinded and restrained on a failed Strength save and take 1d6 bludgeoning damage each turn.
@@ -651,7 +651,7 @@ concentration: true
 use: roll
 toHit: 12d8
 note: Compare with current HP. If covered, mark suffocation until a successful Constitution save.
-icon: drowning
+icon: at-sea
 ```
 
 Roll 12d8: a creature within 60 feet with that many hit points or fewer can't breathe or speak and begins suffocating until it succeeds on a Constitution save.
@@ -746,7 +746,7 @@ duration: 10
 condition: Stunned 1
 modifiers: {"speedCap":0,"incomingAdvantage":"*"}
 note: Resolve only for creatures falling through. Lower each by 50 feet.
-icon: vortex
+icon: octopus
 ```
 
 A 20-foot-radius portal within 30 feet opens onto the deep ocean. Creatures that fall in take 4d6 cold damage, sink 50 feet and are stunned on a failed Constitution save.
@@ -773,7 +773,7 @@ range: 60
 condition: Asleep 10
 options: [{"name":"Asleep","condition":"Asleep","modifiers":{"speedCap":0,"incomingAdvantage":"*"}},{"name":"Panicked","condition":"Panicked","modifiers":{"attackDisadvantage":"*"}},{"name":"Sickened","condition":"Sickened","modifiers":{"attackDisadvantage":"*"}}]
 note: Resolve further targets by hand during the same minute.
-icon: eyeball
+icon: bleeding-eye
 ```
 
 For up to 1 minute, each turn one creature within 60 feet falls asleep, panics or sickens on a failed Wisdom save.
@@ -802,7 +802,7 @@ damage: 6d10
 damageType: bludgeoning
 save: dexSave
 note: Repeat the damage by hand on subsequent bonus actions.
-icon: water-drop
+icon: weight
 ```
 
 Crushing water surrounds a creature's head within 120 feet for 6d10 bludgeoning damage, again as a bonus action each turn. It holds its breath until a Dexterity save frees it.
@@ -854,7 +854,7 @@ save: dexSave
 range: 120
 condition: Drowning
 note: Lower the target 60 feet. Add exhaustion each turn until it surfaces.
-icon: drowning
+icon: black-sea
 ```
 
 A watery abyss opens under a creature within 120 feet. On a failed Dexterity save it's dragged 60 feet down to drown, gaining exhaustion each turn until it reaches the surface.
@@ -913,7 +913,7 @@ area: sphere 60
 chooseTargets: 10
 transientArea: true
 note: Remove from creatures that see through the illusion.
-icon: sound-waves
+icon: echo-ripples
 ```
 
 Up to ten creatures within 60 feet believe they've been dragged into the deepest trench: blinded, deafened, suffocating and taking 6d6 psychic damage each turn until they see through it.

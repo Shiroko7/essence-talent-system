@@ -51,7 +51,7 @@ damage: 2d10
 damageType: force
 onSave: half
 note: Move up to half speed before striking. Check reach against half your speed.
-icon: fist
+icon: punch
 ```
 
 As an action, you can move up to half your speed, then channel the crushing emptiness of the void into a strike against a single creature within a distance equal to half your speed. The target must make a Charisma saving throw against your essence ability save DC.
@@ -87,7 +87,7 @@ endsOn: source
 essenceCost: 2
 activation: action
 note: Move the caster before striking. Check movement and reach against current speed.
-icon: fist
+icon: punch
 ```
 
 *Prerequisite: Netherdark Fist*
@@ -116,7 +116,7 @@ use: effect
 self: true
 condition: Umbral Form 100
 toggleCondition: true
-icon: hood
+icon: bat-mask
 modifiers: {"invisible":"untilAction"}
 note: Use in shadow. The DM adjudicates bright light and shadow leaps.
 ```
@@ -181,7 +181,7 @@ range: 120
 condition: Silenced 10
 modifiers: {"repeatSave":"end"}
 traits: ["ranged","spell"]
-icon: dark-squad
+icon: plasma-bolt
 ```
 
 As an action, you create a 4-inch beam of darkness that streaks toward a creature within 120 feet. Make a ranged spell attack. On a hit, the target takes **5d8 force damage** and must make a Constitution saving throw. On a failed save, the target is **silenced for up to 1 minute** and cannot speak or cast spells with verbal components. The target can repeat the saving throw at the end of each of its turns, ending the silence on a success.
@@ -244,7 +244,7 @@ endsOn: source
 essenceCost: 3
 activation: action
 note: Move the caster before striking. Check movement and reach against current speed.
-icon: fist
+icon: punch
 ```
 
 *Prerequisite: Netherdark Fist II*
@@ -309,7 +309,7 @@ endsOn: sourceEnd
 essenceCost: 4
 activation: action
 note: Move before striking. If the save penalty remains unused when healing returns, track it manually for the rest of the minute.
-icon: fist
+icon: punch
 ```
 
 *Prerequisite: Netherdark Fist III*
@@ -345,7 +345,7 @@ condition: Exhausted
 essenceCost: 5
 activation: action
 note: Move the caster before striking. Check movement and reach against current speed.
-icon: fist
+icon: punch
 ```
 
 *Prerequisite: Netherdark Fist IV*
@@ -403,7 +403,7 @@ modifiers: {"absent":true}
 self: true
 toggleCondition: true
 note: Move through solid objects on the Ethereal Plane.
-icon: invisible
+icon: invisible-face
 ```
 
 You step into the Border Ethereal for up to 8 hours, unseen and able to move through solid objects on your plane.
@@ -454,7 +454,7 @@ condition: Antimagic Field 600
 modifiers: {"aura":10}
 self: true
 note: Suppress magic in the aura manually.
-icon: magic-shield
+icon: shield-disabled
 ```
 
 A 10-foot aura of antimagic surrounds you for up to 1 hour. No spells or magical effects work inside it.
@@ -483,7 +483,7 @@ includeSelf: true
 chooseTargets: 100
 transientArea: true
 note: Update recipients when they cross the aura boundary.
-icon: footsteps
+icon: walking-boot
 ```
 
 You and creatures you choose in a 30-foot aura gain +10 to Stealth checks and leave no tracks for up to 1 hour.
@@ -510,7 +510,7 @@ area: sphere 15
 duration: 100
 areaColor: "#33284a"
 note: Adjudicate visibility through magical darkness.
-icon: moon
+icon: blackball
 ```
 
 Magical darkness that darkvision can't pierce fills a 15-foot-radius sphere within 60 feet for up to 10 minutes.
@@ -565,7 +565,7 @@ duration: 10
 turnStartDamage: 2d6
 damageType: cold
 note: At turn end also resolve a Dexterity save against 2d6 acid damage.
-icon: tentacles-skull
+icon: tentacles-barrier
 ```
 
 A 20-foot-radius sphere of freezing darkness within 150 feet deals 2d6 cold damage at the start of turns and 2d6 acid damage at the end on a failed Dexterity save.
@@ -588,7 +588,7 @@ activation: action
 use: effect
 condition: Nondetection 4800
 range: 5
-icon: hood
+icon: secret-door
 ```
 
 For 8 hours a creature, place or object you touch can't be targeted or perceived by divination magic.
@@ -669,7 +669,7 @@ onSave: half
 duration: 100
 zoneTrigger: later
 areaColor: "#312441"
-icon: brain
+icon: moon-bats
 ```
 
 Magical darkness fills a 60-foot-radius sphere within 150 feet for up to 10 minutes. Creatures in it take 8d8 psychic damage on a failed Wisdom save, or half on a success.
@@ -693,7 +693,7 @@ use: effect
 condition: Mirror Image 10
 self: true
 note: Track the three duplicates and redirect hits by hand.
-icon: mirror-mirror
+icon: face-to-face
 ```
 
 Three illusory duplicates of you appear for 1 minute. Each attack against you can hit a duplicate instead and destroy it.
@@ -719,7 +719,7 @@ condition: Blur 10
 modifiers: {"incomingDisadvantage":"*"}
 self: true
 note: Ignore this against creatures that do not rely on sight.
-icon: invisible
+icon: two-shadows
 ```
 
 For up to 1 minute, attack rolls against you have disadvantage from creatures that rely on sight.
@@ -772,7 +772,7 @@ use: effect
 condition: Unseen Servant 600
 self: true
 note: Direct the servant within 60 feet.
-icon: magic-palm
+icon: magic-hat
 ```
 
 An invisible, mindless force within 60 feet performs simple tasks for you for 1 hour.
@@ -798,7 +798,7 @@ condition: Elusion 10
 modifiers: {"saveAdvantage":["magic","spell"],"evasion":["strSave","dexSave","conSave","intSave","wisSave","chaSave"]}
 self: true
 note: Apply only against magical effects.
-icon: magic-shield
+icon: magick-trick
 ```
 
 For up to 1 minute you have advantage on saves against magic and take no damage when you succeed on a save for half.
@@ -824,7 +824,7 @@ heal: true
 damage: 1d4 + @castMod
 options: [{"name":"Heal","amount":"1d4 + @castMod"},{"name":"Gain 15 feet of speed","amount":"0"},{"name":"Add 1d4 to a roll","amount":"0"}]
 note: Apply the speed or roll bonus manually.
-icon: magic-swirl
+icon: swallow
 ```
 
 As a reaction when a spell fails to affect you, you swallow its magic to heal 1d4 + your spellcasting modifier, gain 15 feet of speed, or add 1d4 to a roll.
@@ -842,6 +842,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: D&D 5e (PHB 2024)
 ritual: true
 use: effect
@@ -867,6 +868,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 icon: cube
 use: effect
@@ -897,7 +899,7 @@ use: effect
 condition: Sequestered
 range: 5
 note: Remove when the specified condition is met.
-icon: invisible
+icon: lock-spy
 modifiers: {"invisible":"always","speedCap":0}
 ```
 
@@ -958,7 +960,7 @@ duration: 10
 turnStartDamage: 5d10
 damageType: force
 note: Pull pieces within 100 feet toward the sphere manually. Update restraint as creatures enter and leave.
-icon: vortex
+icon: hole
 ```
 
 A 20-foot sphere of gravity within 1,000 feet pulls everything within 100 feet toward it and deals 5d10 force damage to creatures inside, restraining them.
@@ -987,7 +989,7 @@ onSave: none
 condition: Paralyzed 10
 modifiers: {"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}
 note: Add exhaustion each time the target fails to break free.
-icon: hourglass
+icon: empty-hourglass
 ```
 
 A creature within 120 feet that fails an Intelligence save takes 10d12 psychic damage and is paralyzed, gaining exhaustion each time it fails to break free.
@@ -1005,13 +1007,14 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Kobold Press Tales from the Shadows
 concentration: true
 use: effect
 range: 90
 summon: {"op":"create","key":"shadow-titan","name":"Shadow Titan","rounds":600,"max":1,"ac":"17","maxHp":"100","speed":"40","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"3d10 + 6","damageType":"bludgeoning"}]}
 note: Practice stat block. Adjust the summoned token for the form you choose.
-icon: giant
+icon: shadow-grasp
 play: {"summonIcon":"giant"}
 ```
 
@@ -1038,7 +1041,7 @@ area: sphere 120
 duration: 10
 areaColor: "#312441"
 note: Extinguish light sources and dispel light through sixth level.
-icon: moon
+icon: eclipse
 ```
 
 A 120-foot sphere of darkness erupts from you, putting out nonmagical light and dispelling light from spells of 6th level or lower.
@@ -1093,7 +1096,7 @@ modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}
 area: cube 10
 duration: 10
 note: Mark the other two cubes. Move them up to 20 feet each round and update affected creatures.
-icon: tentacle-strike
+icon: spiral-tentacle
 ```
 
 A mass of grasping shadows fills three 10-foot cubes within 60 feet, moving 20 feet a round and restraining creatures it touches.
@@ -1124,7 +1127,7 @@ onSave: half
 duration: 10
 condition: Exhausted
 zoneTrigger: again
-icon: dark-squad
+icon: entangled-typhoon
 ```
 
 A 20-foot-radius storm of entropy within 120 feet deals 6d8 necrotic damage and exhaustion to creatures inside on a failed Constitution save, or half damage on a success.
@@ -1150,7 +1153,7 @@ condition: Shadow Form 10
 range: 5
 modifiers: {"advantageStats":["stealth"],"statSet":{"stealthProf":2}}
 note: Squeeze through small gaps.
-icon: hood
+icon: hooded-figure
 ```
 
 A creature you touch gains advantage and doubled proficiency on Stealth checks and can squeeze through small gaps.
@@ -1180,7 +1183,7 @@ chooseTargets: 100
 transientArea: true
 play: {"push":{"feet":20,"pull":true}}
 note: Restore a quarter of total damage manually.
-icon: vortex
+icon: sharped-teeth-skull
 ```
 
 Creatures of your choice within 20 feet take 6d8 necrotic damage and are pulled next to you on a failed Constitution save, or half damage on a success. You heal a quarter of the total.
@@ -1204,7 +1207,7 @@ use: effect
 condition: Blindsight 30 ft
 range: 5
 modifiers: {"aura":30}
-icon: third-eye
+icon: elysium-shade
 ```
 
 A creature you touch gains blindsight out to 30 feet.
@@ -1227,8 +1230,8 @@ activation: action
 use: effect
 condition: Investiture of Shadow 100
 self: true
-icon: invisible
-play: {"grants":[{"icon":"invisible","id":"investiture_shadow","name":"Magical darkness","kind":"effect","area":{"shape":"circle","size":15},"range":60,"duration":10}]}
+icon: wing-cloak
+play: {"grants":[{"icon":"spiky-eclipse","id":"investiture_shadow","name":"Magical darkness","kind":"effect","area":{"shape":"circle","size":15},"range":60,"duration":10}]}
 note: Invisibility returns at turn start. Magical darkness marks an area for the DM to adjudicate.
 modifiers: {"invisible":"turn","sightFeet":120}
 concentration: true
@@ -1255,7 +1258,7 @@ use: effect
 condition: Entropic Embrace 10
 self: true
 note: Apply concentration successes and the extra 1d4 necrotic once per turn by hand.
-icon: hood
+icon: ringed-tentacle
 ```
 
 As a reaction when you roll the same number on both dice of a D20 Test with advantage or disadvantage, Void shadow shrouds you for 1 minute: your space is lightly obscured, you automatically succeed on concentration saves, and once per turn you add 1d4 necrotic damage or 1d4 healing.
@@ -1284,7 +1287,7 @@ area: sphere 20
 onSave: half
 chooseTargets: 100
 transientArea: true
-icon: star-swirl
+icon: crumbling-ball
 ```
 
 Void energy blasts a 20-foot-radius sphere within 60 feet. Creatures of your choice there take 4d12 force damage on a failed Constitution save, or half on a success.
@@ -1313,7 +1316,7 @@ onSave: half
 condition: Frightened 10
 modifiers: {"attackDisadvantage":"*","repeatSave":"end"}
 note: Also stun on failure until the end of your next turn.
-icon: screaming
+icon: terror
 ```
 
 Visions of the Void overwhelm a creature within 30 feet. On a failed Wisdom save, it takes 2d10 psychic damage, is frightened for up to 1 minute (repeating the save each turn), and is stunned until the end of your next turn (half damage only on a success).
@@ -1344,7 +1347,7 @@ onSave: half
 transientArea: true
 focusRounds: 10
 note: Track Void form manually. In dim light or darkness you are invisible. Void Bolt deals 2d6 + your casting modifier within 60 feet.
-icon: black-hole-bolas
+icon: exploding-planet
 ```
 
 Shadowy Void energy blasts a 20-foot-radius sphere within 120 feet for 5d6 necrotic damage on a failed Constitution save (half on a success), and you take Void form for up to 1 minute: you're invisible in dim light or darkness and can hurl a Void Bolt (2d6 + your spellcasting modifier necrotic) within 60 feet as a bonus action.

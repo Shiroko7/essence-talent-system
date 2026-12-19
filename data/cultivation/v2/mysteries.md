@@ -51,7 +51,7 @@ use: effect
 self: true
 negateHit: true
 note: After the miss, move up to 15 feet to a visible empty space.
-icon: mirror-mirror
+icon: double-diaphragm
 ```
 
 As a reaction when an attack roll is made against you, you trade places with your own reflection. The attack targets the reflection instead and misses, and you teleport up to 15 feet to an unoccupied space you can see. For an instant, no one watching can tell which of the two was ever real.
@@ -74,7 +74,7 @@ isCantrip: false
 author: Shadow Sect
 location: Sirius
 passive: {"saveAdvantage":["charmed","frightened","illusion"]}
-icon: third-eye
+icon: heart-armor
 ```
 
 You believe in what you see so completely that what you see must agree with you.
@@ -109,7 +109,7 @@ range: 120
 condition: Soul plucked 10
 options: [{"name":"Pluck","condition":"Soul plucked"},{"name":"Hold","amount":"0","condition":"Paralyzed","modifiers":{"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}},{"name":"Drown","amount":"0","condition":"Trapped in reflection","modifiers":{"absent":true,"repeatSave":"end"}}]
 note: Choose a mode before rolling. On a success for Hold or Drown, deal 4d10 psychic manually. Track concentration for both. Apply only to creatures with souls.
-icon: moon
+icon: fishing-hook
 ```
 
 A monkey sees the moon in a well and reaches for it, and every child knows the moon is not there. You reach anyway, and the moon comes up in your hand.
@@ -171,7 +171,7 @@ use: effect
 condition: Mage Hand 10
 self: true
 note: Manipulate objects up to 10 pounds within 30 feet.
-icon: magic-palm
+icon: hand
 ```
 
 A spectral hand within 30 feet manipulates objects up to 10 pounds for 1 minute.
@@ -193,6 +193,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (EGW)
 use: effect
 condition: Gift of Alacrity 4800
@@ -244,6 +245,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (EGW)
 use: effect
 condition: Fortune favor 600
@@ -275,7 +277,7 @@ use: effect
 condition: Wristpocket 600
 self: true
 note: Track the stored object by hand.
-icon: magic-swirl
+icon: pocket-watch
 ```
 
 An object of up to 5 pounds in your hand vanishes into an extradimensional pocket, and you can summon it back or send it away again for up to 1 hour.
@@ -298,7 +300,7 @@ activation: action
 use: roll
 toHit: 1d20
 note: On 11 or higher disappear until your next turn. Repeat the roll at turn end for one minute.
-icon: invisible
+icon: semi-closed-eye
 ```
 
 For 1 minute, at the end of each of your turns you have a 50% chance to vanish into the Ethereal Plane until your next turn.
@@ -324,7 +326,7 @@ condition: Haste 10
 range: 30
 modifiers: {"speedFactor":2,"acBonus":2,"advantageStats":["dexSave"]}
 note: Grant one extra action each turn and stun for one turn when this ends.
-icon: sprint
+icon: speedometer
 ```
 
 A willing creature within 30 feet has doubled speed, +2 AC, advantage on Dexterity saves and an extra action each turn for up to 1 minute. It's stunned for a turn when the spell ends.
@@ -403,7 +405,7 @@ use: effect
 range: 60
 teleport: true
 note: Move again by hand as a bonus action each turn for up to one minute.
-icon: teleport
+icon: path-distance
 ```
 
 You teleport up to 60 feet, and can teleport again as a bonus action on each turn for up to 1 minute.
@@ -447,6 +449,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 icon: circle
 use: effect
@@ -480,7 +483,7 @@ range: 500
 area: sphere 5
 duration: 100
 note: Place the far portal here. Mark its partner within 10 feet of you and move travelers by hand.
-icon: portal
+icon: gate
 ```
 
 Two linked portals open, one within 500 feet and one within 10 feet of you, for up to 10 minutes.
@@ -507,7 +510,7 @@ condition: Scattered 1
 chooseTargets: 5
 transientArea: true
 note: Fail willing targets by hand and move affected pieces to destinations within 120 feet.
-icon: teleport
+icon: split-arrows
 ```
 
 You teleport up to five creatures within 30 feet to spaces within 120 feet. Unwilling ones make a Wisdom save.
@@ -530,7 +533,7 @@ activation: action
 use: roll
 toHit: 1d100
 note: Use destination familiarity to interpret the roll and move the party.
-icon: magic-gate
+icon: open-gate
 ```
 
 You and up to eight willing creatures, or one object, teleport to a destination on the same plane. Familiarity sets the chance of arriving on target.
@@ -606,8 +609,9 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
-icon: castle
+icon: elven-castle
 use: effect
 range: 300
 area: sphere 5
@@ -638,7 +642,7 @@ range: 60
 area: sphere 5
 duration: 600
 note: Entrance to a separate 30-foot room.
-icon: doorway
+icon: triple-gate
 ```
 
 A door within 60 feet opens onto a 30-foot empty room on its own demiplane for 1 hour.
@@ -715,7 +719,7 @@ activation: action
 use: roll
 toHit: 1d4 + 1
 note: Take this many consecutive turns, ending early if you affect another creature.
-icon: stopwatch
+icon: pause-button
 ```
 
 Time stops for everyone else while you take 1d4 + 1 turns in a row. It ends if you affect another creature.
@@ -794,7 +798,7 @@ damageType: force
 range: 60
 traits: ["ranged","spell"]
 note: Add a d6 for each 6 up to your casting modifier. Ignore partial cover.
-icon: magic-swirl
+icon: soul-vessel
 ```
 
 You cut a rift in reality and send a bolt of cosmic matter at a creature within 60 feet, ignoring half and three-quarters cover. A ranged spell attack deals 6d6 force damage, and each 6 rolled lets you add another d6 (up to your spellcasting modifier extra dice).
@@ -841,7 +845,7 @@ use: effect
 range: 120
 teleport: true
 note: Move a willing creature within 60 feet of the origin to within 5 feet of your landing point.
-icon: teleport
+icon: life-buoy
 ```
 
 You teleport up to 120 feet to an unoccupied space you can see, and one willing creature within 60 feet of the space you left teleports to a space within 5 feet of your destination.

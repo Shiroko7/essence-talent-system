@@ -148,7 +148,7 @@ use: effect
 condition: Watch Star 4800
 self: true
 note: Name the crew and watch for intruders aboard the vessel.
-icon: eye-target
+icon: polar-star
 ```
 
 As an action, you set a star above a vehicle you're aboard and name any creatures that belong there. For 8 hours, when a creature you didn't name comes aboard, you know, and you wake if you're asleep.
@@ -290,6 +290,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: ritual
 author: Selûne
 location: Leatrux
 ritual: true
@@ -385,7 +386,7 @@ transientArea: true
 includeSelf: true
 layouts: [{"label":"Three tears","kind":"bursts","size":10,"count":3}]
 note: Choose three points. Overlap counts only once. Repeat at count 20.
-icon: falling-star
+icon: tear-tracks
 ```
 
 Named for the trail of glittering shards that follows Selûne's moon across the sky. As a bonus action on your Consecrated Ground, you bare the night sky for 1 minute, whatever the hour and even through stone.
@@ -404,6 +405,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: ritual
 author: Selûne
 location: Leatrux
 ritual: true
@@ -428,6 +430,7 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: ritual
 author: Selûne
 location: Leatrux
 domain: expansion
@@ -437,7 +440,7 @@ use: effect
 condition: Silver Lady's Ward 14400
 self: true
 note: Choose the creature type. Resolve Charisma saves when boarding.
-icon: moon-claws
+icon: bordered-shield
 ```
 
 As a 10-minute ritual aboard a vehicle you're steering, you call Selûne's light over it and choose a creature type. For 24 hours, when a creature of that type tries to board the vehicle, it makes a Charisma saving throw against your essence ability save DC. On a failure, it can't come aboard until the ritual ends.
@@ -456,13 +459,14 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
+activation: ritual
 author: Selûne
 location: Leatrux
 ritual: true
 use: effect
 condition: Road Beyond the Stars 14400
 self: true
-icon: star-swirl
+icon: comet-spark
 ```
 
 As a 10-minute ritual aboard a vehicle you are steering, choose a landmark you know in open space or on the Astral Plane. For 24 hours, the vehicle can fly at its normal speed without wind or a team, the air aboard stays breathable, and you know the direction to the landmark while on the same plane as it. The vehicle can follow a route between planes through an existing crossing large enough for it to pass.
@@ -602,7 +606,7 @@ range: 150
 sustain: true
 focusRounds: 10
 note: In dim light or darkness, resolve the additional Dexterity save for 1d4 radiant.
-icon: bow-arrow
+icon: bow-string
 ```
 
 A longbow of starlight deals 2d8 radiant damage for up to 1 minute. Arrows striking targets in dim light or darkness also burst for 1d4 radiant damage on a failed Dexterity save.
@@ -655,7 +659,7 @@ use: effect
 condition: Lucky Stars 10
 self: true
 note: Three rerolls. Track the remaining stars and choose which roll to use.
-icon: stars-stack
+icon: clover
 ```
 
 Three stars circle your head for up to 1 minute. Spend one to roll another d20 on your attack, check or save, or on an attack against you, and choose which die counts.
@@ -680,7 +684,7 @@ concentration: true
 use: effect
 condition: Locate Creature 600
 self: true
-icon: target-shot
+icon: crosshair
 ```
 
 For up to 1 hour you sense the direction of a creature you know within 1,000 feet.
@@ -724,6 +728,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Belzor's Magical Manifesto
 use: effect
 condition: Celestial Pyre
@@ -747,6 +752,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 concentration: true
 use: effect
@@ -804,6 +810,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Orana's Expanded Spellbook
 concentration: true
 use: save

@@ -14,6 +14,7 @@ function validateModifiers(data, fail) {
   const flag = v => v === true;
   const valid = {
     mark: v => (v?.advantage === true || dice(v?.damage)) && (!v.damage || dice(v.damage)),
+    hitResponse: v => count(v?.charges,100) && dice(v.dice) && (!v.damageType || text(v.damageType,24)) && (v.meleeOnly === undefined || typeof v.meleeOnly === 'boolean'),
     retaliate: v => dice(v?.dice) && text(v.damageType,24),
     nextHit: bonus, bloodiedBonus: bonus, advantageAgainst: v => text(v,40),
     damageWard: v => count(v?.range) && text(v.amount),
@@ -31,9 +32,13 @@ function validateModifiers(data, fail) {
     walkSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
     absent: value => value === true,
     appearance: value => text(value, 64) && /^[a-z0-9-]+$/.test(value),
+    reach: value => count(value, 1000),
+    minimumSizeFeet: value => count(value),
     sizeFactor: value => Number.isFinite(value) && value >= 0.25 && value <= 4,
     blockConditions: words,
-    startDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40),
+    startDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) &&
+      (value.perStack === undefined || flag(value.perStack)) && (value.bonus === undefined || text(value.bonus)),
+    repeatCheck: value => key(value?.save) && text(value.dc),
     endDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) && (value.perRank === undefined || value.perRank === true),
     repeatSave: value => ['start', 'end'].includes(value),
     repeatDisadvantage: value => value === true,
@@ -75,6 +80,7 @@ function validateSummon(table, fail) {
   if (table.use !== 'effect' || table.area || table.self) fail('create and swap are targeted effects.');
   if (summon.op === 'swap') return;
   if (!table.range || !text(summon.name, 40) || !count(summon.rounds) || !count(summon.max, 20)
+      || (summon.replaceExisting !== undefined && (summon.replaceExisting !== true || summon.max !== 1))
       || ![summon.ac, summon.maxHp, summon.speed].every(value => text(value))) fail('check summon range, name, rounds, max and stat formulas.');
   for (const field of ['immune', 'resist', 'vulnerable']) {
     if (summon[field] !== undefined && !words(summon[field], 24)) fail(`invalid summon ${field} damage types.`);
@@ -89,6 +95,11 @@ function validateSummon(table, fail) {
         || !text(attack.name, 50) || !count(attack.range) || !text(attack.roll) || !text(attack.amount)
         || (attack.damageType !== undefined && !text(attack.damageType, 24))) fail('check summon attack IDs, names, ranges, rolls and damage.');
     seen.add(attack.id);
+  }
+  if (summon.pulse) {
+    const p = summon.pulse
+    if (!key(p.id) || !text(p.name,50) || !text(p.radius) || !text(p.note,500) || !key(p.icon)
+      || !['attack','save','heal','tempHp','equalize','cleanse','grant','absorb'].includes(p.mode)) fail('check the summon action.')
   }
   if (summon.utilities !== undefined && !list(summon.utilities, 12)) fail('provide up to 12 summon utilities.');
   for (const utility of summon.utilities ?? []) {
@@ -208,6 +219,15 @@ export function validateExtensions(table, fail) {
   if (table.focusRounds !== undefined && !count(table.focusRounds, 14400)) fail('check concentration duration.');
   if (table.turnStartDamage !== undefined && (!text(table.turnStartDamage) || !table.area || !table.duration || table.turnStartHeal))
     fail('turnStartDamage requires a timed area and a roll.');
+  if (condition?.stackable !== undefined && condition.stackable !== true) fail('stackable must be true.');
+  if (table.enchantRounds !== undefined && (!count(table.enchantRounds, 14400) || table.use !== 'effect' ||
+      !table.self || !table.damage || !table.damageType || table.heal || table.tempHp || condition || table.area))
+    fail('Weapon enchantments need a duration and typed damage on a self effect.');
+  if (table.targetCondition && (!text(table.targetCondition.name,40) || table.use !== 'attack' ||
+      !table.targetCondition.critical || !table.targetCondition.consume)) fail('Check the condition for critical hits.');
+  if (table.afterHit?.enchantment !== undefined && (!text(table.afterHit.enchantment, 60) || !table.damage ||
+      !table.damageType || table.heal || table.tempHp || table.condition || table.afterHit.adjacent))
+    fail('Weapon enchantments need a tag and a damage effect.');
   if (table.afterHit && (!text(table.afterHit.trait, 40) || table.use !== 'effect' || table.self || table.area)) fail('afterHit requires a trait and targeted effect.');
   if (table.options) {
     if (!list(table.options, 64) || table.options.length < 2) fail('provide at least two choices.');
@@ -222,6 +242,7 @@ export function validateExtensions(table, fail) {
       if (option.save && (!key(option.save) || !table.save)) fail('check the saving throw choice.');
       for (const [field,base] of [['amount','damage'],['roll','toHit']])
         if (option[field] && (!table[base] || !text(option[field]))) fail('check the dice choice.');
+      if (option.criticalDiceIncluded !== undefined && (option.criticalDiceIncluded !== true || table.use !== 'attack' || !option.amount)) fail('Precomputed critical dice need an attack damage option.');
       if (!(option.modifiers || option.condition || option.save || option.amount || option.roll)) fail('empty choice.');
     }
   }

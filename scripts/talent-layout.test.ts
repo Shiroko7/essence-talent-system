@@ -1,0 +1,49 @@
+import { expect, test } from 'bun:test'
+import { EXPANSIONS, HALGRIM } from '../src/data/patchNotes/v2-2-4'
+import { makeLookup } from '../src/pages/patchNotes/lookup'
+import { groupByTier, matchesFacet, seriesOf, tierRows } from '../src/talents/model'
+import { buildV1System, buildV2System } from '../src/talents/systems'
+
+const system = buildV2System()
+
+test('Fire uses the first row on both sides of the two totem stages', () => {
+  const fire = system.abilitiesByPath.fire
+  const series = seriesOf(fire)
+  const first = groupByTier(fire).map(({ abilities }) => tierRows(abilities, series).aligned[0])
+  expect(first[0]?.tier).toBe('initiate')
+  expect(first[1]?.name).toBe('Searing Totem')
+  expect(first[2]?.name).toBe('Magma Totem')
+  expect(first[3]?.tier).toBe('grandmaster')
+  expect(first[4]?.tier).toBe('greatgrandmaster')
+})
+
+test('each tier shows every card once and keeps related stages aligned across all paths and filters', () => {
+  for (const { paths, abilitiesByPath } of [buildV1System(), system]) {
+    for (const path of paths) {
+      for (const filter of ['all', ...(path.facets ?? []).map(f => f.id)]) {
+        const shown = abilitiesByPath[path.id].filter(a => matchesFacet(a, filter))
+        const series = seriesOf(shown)
+        for (const { abilities } of groupByTier(shown)) {
+          const { aligned, remaining } = tierRows(abilities, series)
+          const displayed = [...aligned, ...remaining].filter(a => a !== undefined)
+          expect(displayed.map(a => a.id).sort()).toEqual(abilities.map(a => a.id).sort())
+          if (abilities.length && series.length) expect(aligned[0]).toBeDefined()
+          for (const a of abilities) {
+            if (a.series) expect(aligned[series.indexOf(a.series)]).toBe(a)
+          }
+        }
+      }
+    }
+  }
+})
+
+test('the compact patch notes link every Halgrim technique and Earth bonus to its own card', () => {
+  const lookup = makeLookup(system)
+  const ids = HALGRIM.flatMap(({path, names}) => names.map(name => {
+    const found = lookup(path, name)
+    expect(found?.path.id).toBe(path)
+    return found?.ability.id
+  }))
+  expect(new Set(ids).size).toBe(18)
+  for (const name of EXPANSIONS) expect(lookup('earth', name)?.ability.domainText).toBeTruthy()
+})

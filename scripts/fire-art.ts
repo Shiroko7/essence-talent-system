@@ -9,6 +9,18 @@ const ember = (x: number, y: number) =>
   `M${x} ${y}c-6 0 -7 -6 -4 -10l2 3q0 -4 4 -8c-1 7 5 7 3 12q-1 3 -5 3Z`;
 
 export const fireArt: Record<string, string[]> = {
+  'flame-shock': glyph('M12 2L23 3L18 12L29 11L8 31L13 18H4Z', 'M15 6L10 15H18L14 22', 'M3 7L7 9M25 20L30 23'),
+  flametongue: glyph('M4 25L21 5L30 2L28 11L8 29Z', 'M8 25L25 7M3 17L15 29', 'M2 15Q2 6 12 2L9 10L14 6'),
+  'lava-burst': glyph('M3 25L9 16L14 18L20 10L24 19L30 26L17 30Z', 'M7 25L14 22L19 25L24 23', 'M15 13L12 3M21 7L25 2M9 12L3 7'),
+  'searing-totem': glyph(
+    'M7 12H25L22 19V27L26 30H6L10 27V19Z' + ember(16, 13),
+    'M9 15L16 19L23 15M16 20V26', 'M5 5L8 9M26 4L23 9'),
+  'magma-totem': glyph(
+    'M10 5H22L26 11L22 16V24L30 28L23 31L15 29L8 31L2 27L10 23V16L6 11Z',
+    'M11 9H21M10 12L14 14M22 12L18 14M15 16L13 21L17 20L16 26', 'M2 20L6 16M30 20L26 16'),
+  'supremacy-of-fire': glyph(
+    'M4 29L1 9L10 16L16 2L22 16L31 9L28 29Z',
+    'M6 25H26M16 12L13 19L16 22L19 19Z', 'M6 4L8 9M26 4L24 9'),
   // Ward, kinship, strike, lash, disengage, resilience, trail, ground, fury.
   'fire-ring': glyph(
     'M16 1L29 6V14Q29 25 16 31Q3 25 3 14V6Z' + ember(16, 24),

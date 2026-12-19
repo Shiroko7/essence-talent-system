@@ -23,7 +23,7 @@ range: 5
 condition: Poisoned 10
 modifiers: {"attackDisadvantage":"*","startDamage":{"dice":"1d6","damageType":"poison"},"repeatSave":"end"}
 note: Remove this poison on healing.
-icon: poison-bottle
+icon: wasp-sting
 ```
 
 As an action, you can imbue your touch with a mild poison. A creature you touch must make a Constitution saving throw against your spell save DC or become poisoned for 1 minute. While poisoned this way, the creature takes 1d6 poison damage at the start of each of its turns until it succeeds a saving throw. The poison ends early if the creature receives any kind of healing.
@@ -51,7 +51,7 @@ condition: Poisoned 10
 modifiers: {"attackDisadvantage":"*"}
 afterHit: {"trait":"weapon"}
 note: Use on the next weapon hit after coating it.
-icon: poison-gas
+icon: chemical-arrow
 ```
 
 As a bonus action, you can coat a weapon with a potent poison. The next attack you make with that weapon deals an additional 2d6 poison damage on a hit. The target must also succeed on a Constitution saving throw or be poisoned for 1 minute.
@@ -136,7 +136,7 @@ range: 60
 condition: Poisoned 10
 modifiers: {"attackDisadvantage":"*","repeatSave":"end"}
 note: Add 1d6 to incoming poison damage. On a repeat failure, resolve a new infection within 60 feet.
-icon: virus
+icon: bird-mask
 ```
 
 As an action, you infect a creature you can see within 60 feet with a virulent disease. The target must succeed on a Constitution saving throw or become poisoned for up to 1 minute. While poisoned in this way, the creature is wracked with weakness and vulnerability—it takes an additional 1d6 poison damage whenever it takes poison damage from any source.
@@ -203,7 +203,7 @@ condition: Poisoned 1
 zoneTrigger: later
 modifiers: {"attackDisadvantage":"*","speedFactor":0.5}
 note: Skip bearers of Talona symbols. Moderate wind disperses the cloud.
-icon: poison-gas
+icon: maggot
 ```
 
 As an action, you create a 20-foot-radius sphere of yellowish-green vapors centered on a point you can see within 90 feet. The cloud spreads around corners and is heavily obscured. It lasts for up to 1 minute or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it.
@@ -236,7 +236,7 @@ range: 60
 condition: Poisoned 10
 modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","repeatSave":"end"}
 note: Restrained while poisoned. Adjudicate separate early escapes from restraint by hand.
-icon: vine-whip
+icon: smoking-finger
 ```
 
 As an action, you point at a creature within 60 feet, and sickly brown energy lashes out to infect it. The target must make a Constitution saving throw. On a failed save, the target takes 5d10 poison damage and becomes both restrained and poisoned for 1 minute as virulent toxins seize its body. On a successful save, the target takes half as much damage and is not restrained or poisoned.
@@ -296,7 +296,7 @@ damageType: poison
 range: 30
 traits: ["ranged","spell"]
 scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d12"}
-icon: poison-gas
+icon: goo-spurt
 ```
 
 A ranged spell attack within 30 feet deals 1d12 poison damage.
@@ -358,7 +358,7 @@ condition: Poisoned 1
 modifiers: {"attackDisadvantage":"*"}
 endsOn: sourceEnd
 upcast: {"dice":"1d8"}
-icon: poison-bottle
+icon: skull-with-syringe
 ```
 
 A ranged spell attack within 60 feet deals 2d8 poison damage and poisons the target until the end of your next turn.
@@ -385,7 +385,7 @@ use: effect
 condition: Detect Poison and Disease 100
 modifiers: {"aura":30}
 self: true
-icon: eyeball
+icon: spyglass
 ```
 
 For up to 10 minutes you sense poisons, venomous creatures and diseases within 30 feet, and what kind each is.
@@ -476,7 +476,7 @@ onSave: half
 duration: 100
 zoneTrigger: again
 upcast: {"dice":"1d10"}
-icon: fly
+icon: flying-beetle
 ```
 
 Locusts fill a 20-foot-radius sphere within 300 feet for up to 10 minutes, dealing 4d10 piercing damage on a failed Constitution save, or half on a success.
@@ -509,7 +509,7 @@ duration: 100
 zoneTrigger: again
 upcast: {"dice":"1d8"}
 note: Move the cloud away from the caster each turn.
-icon: poison-gas
+icon: goo-skull
 ```
 
 A 20-foot-radius cloud of poison within 120 feet drifts away from you and deals 5d8 poison damage on a failed Constitution save, or half on a success.
@@ -536,7 +536,7 @@ range: 10
 area: sphere 5
 duration: 1
 note: Remove poison and rot from food and drink within the marked area.
-icon: meal
+icon: pouring-pot
 ```
 
 You remove poison and rot from food and drink in a 5-foot-radius sphere within 10 feet.
@@ -562,7 +562,7 @@ condition: Protection from Poison 600
 range: 5
 modifiers: {"resistDamage":["poison"],"saveAdvantage":["poison"]}
 play: {"clear":["Poisoned"]}
-icon: heart-shield
+icon: snake-egg
 ```
 
 You end the poisoned condition on a creature you touch, and for 1 hour it has resistance to poison and advantage on saves against poison.
@@ -589,7 +589,7 @@ range: 5
 condition: Blessed Immunity 4800
 modifiers: {"immuneDamage":["poison"],"blockConditions":["Poisoned","Diseased"]}
 note: Suppress existing poisons and diseases manually until the blessing ends.
-icon: shield
+icon: spiked-halo
 ```
 
 As an action, you touch a willing creature, granting it Talona's protection. For 8 hours, the target gains the following benefits:
@@ -625,7 +625,7 @@ range: 30
 condition: Hallucinating
 note: Only a poisoned creature; it lasts while it is poisoned.
 modifiers: {"disadvantageStats":["int","intMod","intSave","wis","wisMod","wisSave","cha","chaMod","chaSave"],"repeatSave":"end"}
-icon: eyeball
+icon: six-eyes
 ```
 
 As a bonus action, you can target one poisoned creature within 30 feet. The target must succeed on a Wisdom saving throw or be subjected to vivid hallucinations for the duration of its poisoned condition. While affected by these hallucinations, the creature has disadvantage on Intelligence, Wisdom, and Charisma saving throws and ability checks. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
@@ -651,7 +651,7 @@ range: 30
 condition: Vertigo
 note: Only a poisoned creature; it lasts while it is poisoned.
 modifiers: {"disadvantageStats":["str","strMod","strSave","dex","dexMod","dexSave","con","conMod","conSave"],"repeatSave":"end"}
-icon: whirlwind
+icon: divided-spiral
 ```
 
 As a bonus action, you can target one poisoned creature within 30 feet. The target must succeed on a Constitution saving throw or be overwhelmed by distorted bodily sensations (nausea, vertigo, and loss of coordination) for the duration of its poisoned condition. While affected, the creature has disadvantage on Strength, Dexterity, and Constitution saving throws and ability checks. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a success.
@@ -677,7 +677,7 @@ range: 5
 condition: Cursed 10
 options: [{"name":"Strength","modifiers":{"disadvantageStats":["str","strMod","strSave"]}},{"name":"Dexterity","modifiers":{"disadvantageStats":["dex","dexMod","dexSave"]}},{"name":"Constitution","modifiers":{"disadvantageStats":["con","conMod","conSave"]}},{"name":"Intelligence","modifiers":{"disadvantageStats":["int","intMod","intSave"]}},{"name":"Wisdom","modifiers":{"disadvantageStats":["wis","wisMod","wisSave"]}},{"name":"Charisma","modifiers":{"disadvantageStats":["cha","chaMod","chaSave"]}},{"name":"Wasted turns","condition":"Wasted turns"},{"name":"Disadvantage against caster","condition":"Disadvantage against caster"},{"name":"Extra necrotic damage","condition":"Extra necrotic damage"}]
 note: Resolve non-ability curse effects manually.
-icon: cursed-star
+icon: voodoo-doll
 ```
 
 A creature you touch is cursed for up to 1 minute on a failed Wisdom save: disadvantage with one ability, disadvantage against you, wasted turns, or extra necrotic damage from you.
@@ -707,7 +707,7 @@ chooseTargets: 3
 transientArea: true
 modifiers: {"nextSavePenalty":"1d4"}
 note: Subtract 1d4 from attack rolls and further saves manually.
-icon: broken-shield
+icon: broken-ribbon
 ```
 
 Up to three creatures within 30 feet that fail a Charisma save subtract 1d4 from attack rolls and saving throws for up to 1 minute.
@@ -733,7 +733,7 @@ condition: Curse lifted 1
 range: 5
 play: {"clear":["Cursed","Geas","Obsessed"]}
 note: Remove any remaining curses by hand.
-icon: broken-shield
+icon: bolt-cutter
 ```
 
 All curses on a creature or object you touch end. A cursed item's owner can unattune from it.
@@ -755,7 +755,7 @@ isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
 passive: {"advantageAgainst":"Poisoned"}
-icon: eye-target
+icon: target-arrows
 ```
 
 When attacking a creature that is poisoned, you have advantage on attack rolls against that creature.
@@ -786,7 +786,7 @@ area: sphere 20
 duration: 10
 zoneTrigger: later
 condition: Lost action 1
-icon: poison-gas
+icon: mushroom-cloud
 ```
 
 A 20-foot-radius cloud of nauseating gas within 90 feet heavily obscures the area. Creatures in it that fail a Constitution save lose their action.
@@ -814,7 +814,7 @@ tempHp: true
 damage: 15
 tempHpRounds: 600
 note: Resolve climbing and launching the bite within 50 feet at the table.
-icon: snake
+icon: cobra
 ```
 
 A spectral snake coils around you for 1 hour: 15 temporary hit points, a climb speed, and a venomous bite you can launch at creatures within 50 feet.
@@ -895,8 +895,8 @@ use: effect
 condition: Investiture of Venom 100
 modifiers: {"immuneDamage":["poison"],"blockConditions":["Poisoned"]}
 self: true
-icon: poison-bottle
-play: {"grants":[{"icon":"poison-bottle","id":"investiture_venom","name":"Venom (bonus action)","kind":"save","save":"conSave","dc":"@spellDc","onSave":"none","range":30,"condition":{"name":"Poisoned","rounds":1}}]}
+icon: snake-jar
+play: {"grants":[{"icon":"biohazard","id":"investiture_venom","name":"Venom (bonus action)","kind":"save","save":"conSave","dc":"@spellDc","onSave":"none","range":30,"condition":{"name":"Poisoned","rounds":1}}]}
 note: Use Venom within 30 feet. Confirm poison resistance and duration with the DM.
 ```
 
@@ -929,7 +929,7 @@ options: [{"name":"Strength","modifiers":{"attackDisadvantage":"*","disadvantage
 chooseTargets: 10
 transientArea: true
 note: Make one melee spell attack first. Choose up to your casting modifier in targets on a hit. Track the seven-day limit.
-icon: virus
+icon: spotted-wound
 ```
 
 Like Contagion, but one melee spell attack infects a number of creatures within reach equal to your spellcasting modifier.
@@ -948,8 +948,9 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
-icon: rune-sword
+icon: rune-stone
 use: save
 save: conSave
 damage: 10d10
@@ -990,7 +991,7 @@ range: 150
 area: cube 30
 onSave: half
 transientArea: true
-icon: dead-wood
+icon: desert-skull
 ```
 
 Moisture is drawn from creatures in a 30-foot cube within 150 feet for 12d8 necrotic damage on a failed Constitution save, or half on a success.
@@ -1075,7 +1076,7 @@ use: effect
 condition: Creeping Death
 range: 60
 note: Roll and spend eight Hit Point Dice separately. Track the death threshold manually.
-icon: death-note
+icon: death-juice
 ```
 
 You spend eight Hit Point Dice to set a threshold. A creature within 60 feet dies the moment its hit points fall to or below it.
@@ -1104,7 +1105,7 @@ followsUser: true
 turnStartDamage: 4d6
 damageType: necrotic
 note: Resolve entry damage and caster healing manually.
-icon: life-tap
+icon: heart-battery
 ```
 
 A 15-foot aura deals 4d6 necrotic damage to creatures that enter or start their turn in it, and heals you each turn.
@@ -1123,6 +1124,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: Deep Magic (01-20)
 ritual: true
 use: save
@@ -1160,7 +1162,7 @@ save: conSave
 damage: 1d4
 damageType: psychic
 note: On each failed repeat save, apply the next damage die manually up to 1d12.
-icon: screaming
+icon: open-wound
 ```
 
 You curse a creature within 30 feet with escalating agony for up to 1 minute. It takes 1d4 psychic damage and repeats a Constitution save at the end of each turn, taking damage each time as the die steps up (1d4 to 1d12) on failures until a success ends the curse.
@@ -1192,7 +1194,7 @@ condition: Cursed 1
 modifiers: {"mark":{"damage":"1d6"}}
 endsOn: sourceEnd
 transientArea: true
-icon: death-zone
+icon: graveyard
 ```
 
 Corruption ripples through a 20-foot-radius sphere within 60 feet. Creatures that fail a Wisdom save take 2d6 necrotic damage and are cursed until the end of your next turn so your attacks against them deal an extra 1d6 necrotic damage (half damage only on a success).

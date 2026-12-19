@@ -38,7 +38,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"radar-sweep","use":"effect","area":{"shape":"circle","size":30},"duration":1,"areaColor":"#8bb7ce"},
+    table: {"icon":"metal-detector","use":"effect","area":{"shape":"circle","size":30},"duration":1,"areaColor":"#8bb7ce"},
   },
   {
     id: "metal_initiate_keen_edge",
@@ -52,7 +52,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
-    table: {"icon":"sword-brandish","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Keen Edge (+1)","rounds":600,"modifiers":{"strikeBonus":{"trait":"weapon","hit":1,"damage":"1"}}}},
+    table: {"icon":"pointy-sword","iconRole":"utility","use":"effect","self":true,"condition":{"name":"Keen Edge (+1)","rounds":600,"modifiers":{"strikeBonus":{"trait":"weapon","hit":1,"damage":"1"}}}},
   },
   {
     id: "metal_initiate_magnetic_focus",
@@ -110,7 +110,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"shield-reflect","use":"effect","self":true,"condition":{"name":"Enhanced Armor","rounds":600},"note":"Resistance to the damage type you chose while you wear armor.","options":[{"name":"Acid","modifiers":{"resistDamage":["acid"]}},{"name":"Bludgeoning","modifiers":{"resistDamage":["bludgeoning"]}},{"name":"Cold","modifiers":{"resistDamage":["cold"]}},{"name":"Fire","modifiers":{"resistDamage":["fire"]}},{"name":"Force","modifiers":{"resistDamage":["force"]}},{"name":"Lightning","modifiers":{"resistDamage":["lightning"]}},{"name":"Necrotic","modifiers":{"resistDamage":["necrotic"]}},{"name":"Piercing","modifiers":{"resistDamage":["piercing"]}},{"name":"Poison","modifiers":{"resistDamage":["poison"]}},{"name":"Psychic","modifiers":{"resistDamage":["psychic"]}},{"name":"Radiant","modifiers":{"resistDamage":["radiant"]}},{"name":"Slashing","modifiers":{"resistDamage":["slashing"]}},{"name":"Thunder","modifiers":{"resistDamage":["thunder"]}}]},
+    table: {"icon":"armor-upgrade","use":"effect","self":true,"condition":{"name":"Enhanced Armor","rounds":600},"note":"Resistance to the damage type you chose while you wear armor.","options":[{"name":"Acid","modifiers":{"resistDamage":["acid"]}},{"name":"Bludgeoning","modifiers":{"resistDamage":["bludgeoning"]}},{"name":"Cold","modifiers":{"resistDamage":["cold"]}},{"name":"Fire","modifiers":{"resistDamage":["fire"]}},{"name":"Force","modifiers":{"resistDamage":["force"]}},{"name":"Lightning","modifiers":{"resistDamage":["lightning"]}},{"name":"Necrotic","modifiers":{"resistDamage":["necrotic"]}},{"name":"Piercing","modifiers":{"resistDamage":["piercing"]}},{"name":"Poison","modifiers":{"resistDamage":["poison"]}},{"name":"Psychic","modifiers":{"resistDamage":["psychic"]}},{"name":"Radiant","modifiers":{"resistDamage":["radiant"]}},{"name":"Slashing","modifiers":{"resistDamage":["slashing"]}},{"name":"Thunder","modifiers":{"resistDamage":["thunder"]}}]},
   },
   {
     id: "metal_adept_magnetic_shield",
@@ -138,7 +138,7 @@ export const metalAbilities = [
     author: "Llamarada Tribe",
     location: "Phudara / Isle of Whispers",
     activation: "action",
-    table: {"icon":"whirlwind","use":"save","save":"dexSave","damage":"7d6","damageType":"slashing","onSave":"half","area":{"shape":"circle","size":30},"transientArea":true,"areaColor":"#8bb7ce"},
+    table: {"icon":"dervish-swords","use":"save","save":"dexSave","damage":"7d6","damageType":"slashing","onSave":"half","area":{"shape":"circle","size":30},"transientArea":true,"areaColor":"#8bb7ce"},
   },
   {
     id: "metal_adept_gem_cocoon",
@@ -294,7 +294,7 @@ export const metalSpells = [
     isCantrip: false,
     author: "Belzor's Magical Manifesto",
     activation: "action",
-    table: {"icon":"spikes","iconRole":"control","use":"save","save":"dexSave","damage":"6d8","damageType":"piercing","onSave":"half","area":{"shape":"circle","size":20},"condition":{"name":"Impaled","rounds":1,"modifiers":{"speedCap":0}},"transientArea":true,"areaColor":"#8bb7ce","traits":["spell"]},
+    table: {"icon":"spikeball","iconRole":"control","use":"save","save":"dexSave","damage":"6d8","damageType":"piercing","onSave":"half","area":{"shape":"circle","size":20},"condition":{"name":"Impaled","rounds":1,"modifiers":{"speedCap":0}},"transientArea":true,"areaColor":"#8bb7ce","traits":["spell"]},
   },
   {
     id: "metal_5th_level_animate_objects",
@@ -333,7 +333,7 @@ export const metalSpells = [
     isCantrip: false,
     activation: "action",
     concentration: true,
-    table: {"icon":"broadsword","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d12 + @castMod","damageType":"force","range":90,"focusRounds":10,"sustain":true,"traits":["spell"]},
+    table: {"icon":"relic-blade","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d12 + @castMod","damageType":"force","range":90,"focusRounds":10,"sustain":true,"traits":["spell"]},
   },
   {
     id: "v2_metal_magic_weapon",
@@ -387,7 +387,7 @@ export const metalSpells = [
     isCantrip: false,
     author: "Obojima: Tales from the Tall Grass",
     activation: "action",
-    table: {"icon":"stone-pile","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d12","damageType":"bludgeoning","range":30,"traits":["spell"]},
+    table: {"icon":"djed-pillar","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d12","damageType":"bludgeoning","range":30,"traits":["spell"]},
   },
   {
     id: "acid_5th_level_wall_of_force",
@@ -415,7 +415,7 @@ export const metalSpells = [
     author: "D&D 5e (TCE)",
     activation: "bonus action",
     concentration: true,
-    table: {"icon":"sword-break","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d12","damageType":"force","attacks":2,"range":60,"focusRounds":10,"sustain":true,"traits":["spell"]},
+    table: {"icon":"shard-sword","use":"attack","toHit":"1d20 + @spellAttack","damage":"4d12","damageType":"force","attacks":2,"range":60,"focusRounds":10,"sustain":true,"traits":["spell"]},
   },
   {
     id: "earth_9th_level_imprisonment",
@@ -427,6 +427,7 @@ export const metalSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "extended",
     table: {"icon":"padlock","iconRole":"control","use":"save","save":"wisSave","onSave":"none","range":30,"condition":{"name":"Imprisoned","modifiers":{"speedCap":0}},"traits":["spell"]},
   },
   {

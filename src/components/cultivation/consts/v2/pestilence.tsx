@@ -12,7 +12,7 @@ export const pestilenceAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     facets: ["venom"],
-    table: {"icon":"poison-bottle","use":"save","save":"conSave","range":5,"condition":{"name":"Poisoned","rounds":10,"modifiers":{"attackDisadvantage":"*","startDamage":{"dice":"1d6","damageType":"poison"},"repeatSave":"end"}},"note":"Remove this poison on healing."},
+    table: {"icon":"wasp-sting","use":"save","save":"conSave","range":5,"condition":{"name":"Poisoned","rounds":10,"modifiers":{"attackDisadvantage":"*","startDamage":{"dice":"1d6","damageType":"poison"},"repeatSave":"end"}},"note":"Remove this poison on healing."},
   },
   {
     id: "poison_adept_venomous_strike",
@@ -27,7 +27,7 @@ export const pestilenceAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["venom"],
-    table: {"icon":"poison-gas","use":"effect","save":"conSave","damage":"2d6","damageType":"poison","condition":{"name":"Poisoned","rounds":10,"modifiers":{"attackDisadvantage":"*"}},"note":"Use on the next weapon hit after coating it.","afterHit":{"trait":"weapon"}},
+    table: {"icon":"chemical-arrow","use":"effect","save":"conSave","damage":"2d6","damageType":"poison","condition":{"name":"Poisoned","rounds":10,"modifiers":{"attackDisadvantage":"*"}},"note":"Use on the next weapon hit after coating it.","afterHit":{"trait":"weapon"}},
   },
   {
     id: "pestilence_initiate_corrosive_touch",
@@ -76,7 +76,7 @@ export const pestilenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["disease"],
-    table: {"icon":"virus","use":"save","save":"conSave","range":60,"condition":{"name":"Poisoned","rounds":10,"modifiers":{"attackDisadvantage":"*","repeatSave":"end"}},"note":"Add 1d6 to incoming poison damage. On a repeat failure, resolve a new infection within 60 feet."},
+    table: {"icon":"bird-mask","use":"save","save":"conSave","range":60,"condition":{"name":"Poisoned","rounds":10,"modifiers":{"attackDisadvantage":"*","repeatSave":"end"}},"note":"Add 1d6 to incoming poison damage. On a repeat failure, resolve a new infection within 60 feet."},
   },
   {
     id: "poison_adept_toxic_skin_secretion_2",
@@ -110,7 +110,7 @@ export const pestilenceAbilities = [
     activation: "action",
     concentration: true,
     facets: ["disease"],
-    table: {"icon":"poison-gas","use":"save","save":"conSave","damage":"3d8","damageType":"poison","onSave":"half","range":90,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Poisoned","rounds":1,"modifiers":{"attackDisadvantage":"*","speedFactor":0.5}},"note":"Skip bearers of Talona symbols. Moderate wind disperses the cloud.","zoneTrigger":"later"},
+    table: {"icon":"maggot","use":"save","save":"conSave","damage":"3d8","damageType":"poison","onSave":"half","range":90,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Poisoned","rounds":1,"modifiers":{"attackDisadvantage":"*","speedFactor":0.5}},"note":"Skip bearers of Talona symbols. Moderate wind disperses the cloud.","zoneTrigger":"later"},
   },
   {
     id: "pestilence_adept_lingering_touch",
@@ -125,7 +125,7 @@ export const pestilenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["disease"],
-    table: {"icon":"vine-whip","use":"save","save":"conSave","damage":"5d10","damageType":"poison","onSave":"half","range":60,"condition":{"name":"Poisoned","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","repeatSave":"end"}},"note":"Restrained while poisoned. Adjudicate separate early escapes from restraint by hand."},
+    table: {"icon":"smoking-finger","use":"save","save":"conSave","damage":"5d10","damageType":"poison","onSave":"half","range":60,"condition":{"name":"Poisoned","rounds":10,"modifiers":{"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","repeatSave":"end"}},"note":"Restrained while poisoned. Adjudicate separate early escapes from restraint by hand."},
   },
   {
     id: "poison_adept_toxic_skin_secretion_3",
@@ -158,7 +158,7 @@ export const pestilenceAbilities = [
     location: "Leatrux",
     activation: "action",
     facets: ["disease","venom"],
-    table: {"icon":"shield","use":"effect","range":5,"condition":{"name":"Blessed Immunity","rounds":4800,"modifiers":{"immuneDamage":["poison"],"blockConditions":["Poisoned","Diseased"]}},"note":"Suppress existing poisons and diseases manually until the blessing ends."},
+    table: {"icon":"spiked-halo","use":"effect","range":5,"condition":{"name":"Blessed Immunity","rounds":4800,"modifiers":{"immuneDamage":["poison"],"blockConditions":["Poisoned","Diseased"]}},"note":"Suppress existing poisons and diseases manually until the blessing ends."},
   },
   {
     id: "poison_adept_hallucinogenic_trance",
@@ -173,7 +173,7 @@ export const pestilenceAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "bonus action",
     facets: ["venom"],
-    table: {"icon":"eyeball","use":"save","save":"wisSave","range":30,"condition":{"name":"Hallucinating","modifiers":{"disadvantageStats":["int","intMod","intSave","wis","wisMod","wisSave","cha","chaMod","chaSave"],"repeatSave":"end"}},"note":"Only a poisoned creature; it lasts while it is poisoned."},
+    table: {"icon":"six-eyes","use":"save","save":"wisSave","range":30,"condition":{"name":"Hallucinating","modifiers":{"disadvantageStats":["int","intMod","intSave","wis","wisMod","wisSave","cha","chaMod","chaSave"],"repeatSave":"end"}},"note":"Only a poisoned creature; it lasts while it is poisoned."},
   },
   {
     id: "poison_adept_vestibular_trance",
@@ -188,7 +188,7 @@ export const pestilenceAbilities = [
     location: "Sirius",
     activation: "bonus action",
     facets: ["venom"],
-    table: {"icon":"whirlwind","use":"save","save":"conSave","range":30,"condition":{"name":"Vertigo","modifiers":{"disadvantageStats":["str","strMod","strSave","dex","dexMod","dexSave","con","conMod","conSave"],"repeatSave":"end"}},"note":"Only a poisoned creature; it lasts while it is poisoned."},
+    table: {"icon":"divided-spiral","use":"save","save":"conSave","range":30,"condition":{"name":"Vertigo","modifiers":{"disadvantageStats":["str","strMod","strSave","dex","dexMod","dexSave","con","conMod","conSave"],"repeatSave":"end"}},"note":"Only a poisoned creature; it lasts while it is poisoned."},
   },
   {
     id: "poison_adept_venomous_precision",
@@ -202,7 +202,7 @@ export const pestilenceAbilities = [
     author: "Espora Tribe",
     location: "Phudara / Isle of Whispers",
     facets: ["venom"],
-    table: {"icon":"eye-target","passive":{"advantageAgainst":"Poisoned"}},
+    table: {"icon":"target-arrows","passive":{"advantageAgainst":"Poisoned"}},
   }
 ];
 
@@ -219,7 +219,7 @@ export const pestilenceCantrips = [
     author: "Cleric / Conjuration",
     activation: "action",
     facets: ["venom"],
-    table: {"icon":"poison-gas","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d12","damageType":"poison","range":30,"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d12"},"traits":["ranged","spell"]},
+    table: {"icon":"goo-spurt","use":"attack","toHit":"1d20 + @spellAttack","damage":"1d12","damageType":"poison","range":30,"scaling":{"stat":"level","thresholds":[5,11,17],"dice":"1d12"},"traits":["ranged","spell"]},
   },
   {
     id: "pestilence_cantrip_infestation",
@@ -251,7 +251,7 @@ export const pestilenceSpells = [
     activation: "action",
     upcast: {"dice":"1d8"},
     facets: ["disease"],
-    table: {"icon":"poison-bottle","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d8","damageType":"poison","range":60,"condition":{"name":"Poisoned","rounds":1,"modifiers":{"attackDisadvantage":"*"},"endsOn":"sourceEnd"},"traits":["ranged","spell"]},
+    table: {"icon":"skull-with-syringe","use":"attack","toHit":"1d20 + @spellAttack","damage":"2d8","damageType":"poison","range":60,"condition":{"name":"Poisoned","rounds":1,"modifiers":{"attackDisadvantage":"*"},"endsOn":"sourceEnd"},"traits":["ranged","spell"]},
   },
   {
     id: "pestilence_1st_detect_poison_and_disease",
@@ -267,7 +267,7 @@ export const pestilenceSpells = [
     concentration: true,
     ritual: true,
     facets: ["disease","venom"],
-    table: {"icon":"eyeball","use":"effect","self":true,"condition":{"name":"Detect Poison and Disease","rounds":100,"modifiers":{"aura":30}}},
+    table: {"icon":"spyglass","use":"effect","self":true,"condition":{"name":"Detect Poison and Disease","rounds":100,"modifiers":{"aura":30}}},
   },
   {
     id: "pestilence_4th_blight",
@@ -312,7 +312,7 @@ export const pestilenceSpells = [
     upcast: {"dice":"1d10"},
     concentration: true,
     facets: ["disease"],
-    table: {"icon":"fly","use":"save","save":"conSave","damage":"4d10","damageType":"piercing","onSave":"half","range":300,"area":{"shape":"circle","size":20},"duration":100,"zoneTrigger":"again"},
+    table: {"icon":"flying-beetle","use":"save","save":"conSave","damage":"4d10","damageType":"piercing","onSave":"half","range":300,"area":{"shape":"circle","size":20},"duration":100,"zoneTrigger":"again"},
   },
   {
     id: "pestilence_5th_cloudkill",
@@ -328,7 +328,7 @@ export const pestilenceSpells = [
     upcast: {"dice":"1d8"},
     concentration: true,
     facets: ["venom"],
-    table: {"icon":"poison-gas","use":"save","save":"conSave","damage":"5d8","damageType":"poison","onSave":"half","range":120,"area":{"shape":"circle","size":20},"duration":100,"note":"Move the cloud away from the caster each turn.","zoneTrigger":"again"},
+    table: {"icon":"goo-skull","use":"save","save":"conSave","damage":"5d8","damageType":"poison","onSave":"half","range":120,"area":{"shape":"circle","size":20},"duration":100,"note":"Move the cloud away from the caster each turn.","zoneTrigger":"again"},
   },
   {
     id: "pestilence_1st_purify_food_and_drink",
@@ -343,7 +343,7 @@ export const pestilenceSpells = [
     activation: "action",
     ritual: true,
     facets: ["disease","venom"],
-    table: {"icon":"meal","use":"effect","range":10,"area":{"shape":"circle","size":5},"duration":1,"note":"Remove poison and rot from food and drink within the marked area."},
+    table: {"icon":"pouring-pot","use":"effect","range":10,"area":{"shape":"circle","size":5},"duration":1,"note":"Remove poison and rot from food and drink within the marked area."},
   },
   {
     id: "pestilence_2nd_protection_from_poison",
@@ -357,7 +357,7 @@ export const pestilenceSpells = [
     author: "Cleric / Abjuration",
     activation: "action",
     facets: ["venom"],
-    table: {"icon":"heart-shield","use":"effect","range":5,"condition":{"name":"Protection from Poison","rounds":600,"modifiers":{"resistDamage":["poison"],"saveAdvantage":["poison"]}},"play":{"clear":["Poisoned"]}},
+    table: {"icon":"snake-egg","use":"effect","range":5,"condition":{"name":"Protection from Poison","rounds":600,"modifiers":{"resistDamage":["poison"],"saveAdvantage":["poison"]}},"play":{"clear":["Poisoned"]}},
   },
   {
     id: "torment_3rd_bestow_curse",
@@ -372,7 +372,7 @@ export const pestilenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["curses"],
-    table: {"icon":"cursed-star","use":"save","save":"wisSave","range":5,"condition":{"name":"Cursed","rounds":10},"note":"Resolve non-ability curse effects manually.","options":[{"name":"Strength","modifiers":{"disadvantageStats":["str","strMod","strSave"]}},{"name":"Dexterity","modifiers":{"disadvantageStats":["dex","dexMod","dexSave"]}},{"name":"Constitution","modifiers":{"disadvantageStats":["con","conMod","conSave"]}},{"name":"Intelligence","modifiers":{"disadvantageStats":["int","intMod","intSave"]}},{"name":"Wisdom","modifiers":{"disadvantageStats":["wis","wisMod","wisSave"]}},{"name":"Charisma","modifiers":{"disadvantageStats":["cha","chaMod","chaSave"]}},{"name":"Wasted turns","condition":"Wasted turns"},{"name":"Disadvantage against caster","condition":"Disadvantage against caster"},{"name":"Extra necrotic damage","condition":"Extra necrotic damage"}]},
+    table: {"icon":"voodoo-doll","use":"save","save":"wisSave","range":5,"condition":{"name":"Cursed","rounds":10},"note":"Resolve non-ability curse effects manually.","options":[{"name":"Strength","modifiers":{"disadvantageStats":["str","strMod","strSave"]}},{"name":"Dexterity","modifiers":{"disadvantageStats":["dex","dexMod","dexSave"]}},{"name":"Constitution","modifiers":{"disadvantageStats":["con","conMod","conSave"]}},{"name":"Intelligence","modifiers":{"disadvantageStats":["int","intMod","intSave"]}},{"name":"Wisdom","modifiers":{"disadvantageStats":["wis","wisMod","wisSave"]}},{"name":"Charisma","modifiers":{"disadvantageStats":["cha","chaMod","chaSave"]}},{"name":"Wasted turns","condition":"Wasted turns"},{"name":"Disadvantage against caster","condition":"Disadvantage against caster"},{"name":"Extra necrotic damage","condition":"Extra necrotic damage"}]},
   },
   {
     id: "torment_1st_bane",
@@ -387,7 +387,7 @@ export const pestilenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["curses"],
-    table: {"icon":"broken-shield","use":"save","save":"chaSave","area":{"shape":"circle","size":30},"condition":{"name":"Bane","rounds":10,"modifiers":{"nextSavePenalty":"1d4"}},"note":"Subtract 1d4 from attack rolls and further saves manually.","transientArea":true,"chooseTargets":3},
+    table: {"icon":"broken-ribbon","use":"save","save":"chaSave","area":{"shape":"circle","size":30},"condition":{"name":"Bane","rounds":10,"modifiers":{"nextSavePenalty":"1d4"}},"note":"Subtract 1d4 from attack rolls and further saves manually.","transientArea":true,"chooseTargets":3},
   },
   {
     id: "v2_providence_remove_curse",
@@ -401,7 +401,7 @@ export const pestilenceSpells = [
     author: "D&D 5e (PHB)",
     activation: "action",
     facets: ["curses"],
-    table: {"icon":"broken-shield","use":"effect","range":5,"condition":{"name":"Curse lifted","rounds":1},"note":"Remove any remaining curses by hand.","play":{"clear":["Cursed","Geas","Obsessed"]}},
+    table: {"icon":"bolt-cutter","use":"effect","range":5,"condition":{"name":"Curse lifted","rounds":1},"note":"Remove any remaining curses by hand.","play":{"clear":["Cursed","Geas","Obsessed"]}},
   },
   {
     id: "wind_3rd_level_stinking_cloud",
@@ -416,7 +416,7 @@ export const pestilenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["venom"],
-    table: {"icon":"poison-gas","use":"save","save":"conSave","range":90,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Lost action","rounds":1},"zoneTrigger":"later"},
+    table: {"icon":"mushroom-cloud","use":"save","save":"conSave","range":90,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Lost action","rounds":1},"zoneTrigger":"later"},
   },
   {
     id: "poison_3rd_level_sylunes_viper",
@@ -430,7 +430,7 @@ export const pestilenceSpells = [
     author: "D&D 5e (Heroes of Faerûn)",
     activation: "bonus action",
     facets: ["venom"],
-    table: {"icon":"snake","use":"effect","damage":"15","tempHp":true,"self":true,"condition":{"name":"Spectral Viper","rounds":600},"note":"Resolve climbing and launching the bite within 50 feet at the table.","tempHpRounds":600},
+    table: {"icon":"cobra","use":"effect","damage":"15","tempHp":true,"self":true,"condition":{"name":"Spectral Viper","rounds":600},"note":"Resolve climbing and launching the bite within 50 feet at the table.","tempHpRounds":600},
   },
   {
     id: "acid_4th_level_elemental_bane",
@@ -475,7 +475,7 @@ export const pestilenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["venom"],
-    table: {"icon":"poison-bottle","use":"effect","self":true,"condition":{"name":"Investiture of Venom","rounds":100,"modifiers":{"immuneDamage":["poison"],"blockConditions":["Poisoned"]}},"note":"Use Venom within 30 feet. Confirm poison resistance and duration with the DM.","play":{"grants":[{"icon":"poison-bottle","id":"investiture_venom","name":"Venom (bonus action)","kind":"save","save":"conSave","dc":"@spellDc","onSave":"none","range":30,"condition":{"name":"Poisoned","rounds":1}}]}},
+    table: {"icon":"snake-jar","use":"effect","self":true,"condition":{"name":"Investiture of Venom","rounds":100,"modifiers":{"immuneDamage":["poison"],"blockConditions":["Poisoned"]}},"note":"Use Venom within 30 feet. Confirm poison resistance and duration with the DM.","play":{"grants":[{"icon":"biohazard","id":"investiture_venom","name":"Venom (bonus action)","kind":"save","save":"conSave","dc":"@spellDc","onSave":"none","range":30,"condition":{"name":"Poisoned","rounds":1}}]}},
   },
   {
     id: "v2_pestilence_contagious_touch",
@@ -489,7 +489,7 @@ export const pestilenceSpells = [
     author: "Blackstaff's Book of 1000 Spells",
     activation: "action",
     facets: ["disease"],
-    table: {"icon":"virus","use":"save","save":"conSave","damage":"11d8","damageType":"necrotic","onSave":"none","area":{"shape":"circle","size":5},"condition":{"name":"Poisoned"},"note":"Make one melee spell attack first. Choose up to your casting modifier in targets on a hit. Track the seven-day limit.","transientArea":true,"chooseTargets":10,"options":[{"name":"Strength","modifiers":{"attackDisadvantage":"*","disadvantageStats":["strSave"]}},{"name":"Dexterity","modifiers":{"attackDisadvantage":"*","disadvantageStats":["dexSave"]}},{"name":"Constitution","modifiers":{"attackDisadvantage":"*","disadvantageStats":["conSave"]}},{"name":"Intelligence","modifiers":{"attackDisadvantage":"*","disadvantageStats":["intSave"]}},{"name":"Wisdom","modifiers":{"attackDisadvantage":"*","disadvantageStats":["wisSave"]}},{"name":"Charisma","modifiers":{"attackDisadvantage":"*","disadvantageStats":["chaSave"]}}]},
+    table: {"icon":"spotted-wound","use":"save","save":"conSave","damage":"11d8","damageType":"necrotic","onSave":"none","area":{"shape":"circle","size":5},"condition":{"name":"Poisoned"},"note":"Make one melee spell attack first. Choose up to your casting modifier in targets on a hit. Track the seven-day limit.","transientArea":true,"chooseTargets":10,"options":[{"name":"Strength","modifiers":{"attackDisadvantage":"*","disadvantageStats":["strSave"]}},{"name":"Dexterity","modifiers":{"attackDisadvantage":"*","disadvantageStats":["dexSave"]}},{"name":"Constitution","modifiers":{"attackDisadvantage":"*","disadvantageStats":["conSave"]}},{"name":"Intelligence","modifiers":{"attackDisadvantage":"*","disadvantageStats":["intSave"]}},{"name":"Wisdom","modifiers":{"attackDisadvantage":"*","disadvantageStats":["wisSave"]}},{"name":"Charisma","modifiers":{"attackDisadvantage":"*","disadvantageStats":["chaSave"]}}]},
   },
   {
     id: "v2_pestilence_symbol",
@@ -501,8 +501,9 @@ export const pestilenceSpells = [
     isSpell: true,
     isCantrip: false,
     author: "D&D 5e (PHB 2024)",
+    activation: "extended",
     facets: ["curses"],
-    table: {"icon":"rune-sword","use":"save","save":"conSave","damage":"10d10","damageType":"necrotic","onSave":"half","range":5,"area":{"shape":"circle","size":60},"duration":10000,"condition":{"name":"Symbol","rounds":1},"note":"Place the trigger area. Trigger it manually and adjudicate secondary effects.","zoneTrigger":"later","options":[{"name":"Death","amount":"10d10","condition":"Death glyph 1"},{"name":"Fear","amount":"0","save":"wisSave","condition":"Frightened"},{"name":"Sleep","amount":"0","save":"wisSave","condition":"Unconscious"},{"name":"Insanity","amount":"0","save":"intSave","condition":"Insanity"}]},
+    table: {"icon":"rune-stone","use":"save","save":"conSave","damage":"10d10","damageType":"necrotic","onSave":"half","range":5,"area":{"shape":"circle","size":60},"duration":10000,"condition":{"name":"Symbol","rounds":1},"note":"Place the trigger area. Trigger it manually and adjudicate secondary effects.","zoneTrigger":"later","options":[{"name":"Death","amount":"10d10","condition":"Death glyph 1"},{"name":"Fear","amount":"0","save":"wisSave","condition":"Frightened"},{"name":"Sleep","amount":"0","save":"wisSave","condition":"Unconscious"},{"name":"Insanity","amount":"0","save":"intSave","condition":"Insanity"}]},
   },
   {
     id: "v2_pestilence_abi_dalzims_horrid_wilting",
@@ -516,7 +517,7 @@ export const pestilenceSpells = [
     author: "D&D 5e (XGE)",
     activation: "action",
     facets: ["disease"],
-    table: {"icon":"dead-wood","use":"save","save":"conSave","damage":"12d8","damageType":"necrotic","onSave":"half","range":150,"area":{"shape":"cube","size":30},"transientArea":true},
+    table: {"icon":"desert-skull","use":"save","save":"conSave","damage":"12d8","damageType":"necrotic","onSave":"half","range":150,"area":{"shape":"cube","size":30},"transientArea":true},
   },
   {
     id: "v2_pestilence_fleshcrawl",
@@ -561,7 +562,7 @@ export const pestilenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["curses"],
-    table: {"icon":"death-note","use":"effect","range":60,"condition":{"name":"Creeping Death"},"note":"Roll and spend eight Hit Point Dice separately. Track the death threshold manually."},
+    table: {"icon":"death-juice","use":"effect","range":60,"condition":{"name":"Creeping Death"},"note":"Roll and spend eight Hit Point Dice separately. Track the death threshold manually."},
   },
   {
     id: "v2_pestilence_lifesink",
@@ -576,7 +577,7 @@ export const pestilenceSpells = [
     activation: "action",
     concentration: true,
     facets: ["disease"],
-    table: {"icon":"life-tap","use":"effect","damageType":"necrotic","area":{"shape":"circle","size":15},"duration":10,"note":"Resolve entry damage and caster healing manually.","turnStartDamage":"4d6","followsUser":true},
+    table: {"icon":"heart-battery","use":"effect","damageType":"necrotic","area":{"shape":"circle","size":15},"duration":10,"note":"Resolve entry damage and caster healing manually.","turnStartDamage":"4d6","followsUser":true},
   },
   {
     id: "v2_pestilence_afflict_line",
@@ -588,6 +589,7 @@ export const pestilenceSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Deep Magic (01-20)",
+    activation: "ritual",
     ritual: true,
     facets: ["curses"],
     table: {"icon":"family-tree","use":"save","save":"wisSave","range":5280,"condition":{"name":"Cursed"},"note":"Choose your spellcasting ability. Extend the curse to the firstborn by hand.","options":[{"name":"Wisdom","modifiers":{"disadvantageStats":["wis","wisMod","wisSave"]}},{"name":"Intelligence","modifiers":{"disadvantageStats":["int","intMod","intSave"]}},{"name":"Charisma","modifiers":{"disadvantageStats":["cha","chaMod","chaSave"]}}]},
@@ -604,7 +606,7 @@ export const pestilenceSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
     facets: ["curses"],
-    table: {"icon":"screaming","use":"effect","save":"conSave","damage":"1d4","damageType":"psychic","range":30,"condition":{"name":"Cursed","rounds":10,"modifiers":{"repeatSave":"end"}},"note":"On each failed repeat save, apply the next damage die manually up to 1d12."},
+    table: {"icon":"open-wound","use":"effect","save":"conSave","damage":"1d4","damageType":"psychic","range":30,"condition":{"name":"Cursed","rounds":10,"modifiers":{"repeatSave":"end"}},"note":"On each failed repeat save, apply the next damage die manually up to 1d12."},
   },
   {
     id: "v2_pestilence_death_and_decay",
@@ -618,7 +620,7 @@ export const pestilenceSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
     facets: ["disease","curses"],
-    table: {"icon":"death-zone","use":"save","save":"wisSave","damage":"2d6","damageType":"necrotic","onSave":"half","range":60,"area":{"shape":"circle","size":20},"condition":{"name":"Cursed","rounds":1,"modifiers":{"mark":{"damage":"1d6"}},"endsOn":"sourceEnd"},"transientArea":true},
+    table: {"icon":"graveyard","use":"save","save":"wisSave","damage":"2d6","damageType":"necrotic","onSave":"half","range":60,"area":{"shape":"circle","size":20},"condition":{"name":"Cursed","rounds":1,"modifiers":{"mark":{"damage":"1d6"}},"endsOn":"sourceEnd"},"transientArea":true},
   },
   {
     id: "v2_pestilence_serpent_sting",

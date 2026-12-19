@@ -104,7 +104,7 @@ export const tempestAbilities = [
     author: "Nethan (Nilo's Father)",
     location: "Leatrux",
     activation: "action",
-    table: {"icon":"lightning-branches","use":"save","save":"dexSave","damage":"6d12","damageType":"lightning","onSave":"half","area":{"shape":"cone","size":60},"note":"Choose one ongoing magical effect to end on each failed save.","transientArea":true},
+    table: {"icon":"lightning-dissipation","use":"save","save":"dexSave","damage":"6d12","damageType":"lightning","onSave":"half","area":{"shape":"cone","size":60},"note":"Choose one ongoing magical effect to end on each failed save.","transientArea":true},
   },
   {
     id: "tempest_master_thunderhead_judgment",
@@ -153,7 +153,7 @@ export const tempestAbilities = [
     location: "Leatrux",
     activation: "bonus action",
     domain: "bound",
-    table: {"icon":"cloudy-fork","use":"effect","self":true,"condition":{"name":"Sea Storm","rounds":10},"note":"Chosen creatures and vehicles are pushed 15 feet at initiative count 20."},
+    table: {"icon":"lightning-shadow","use":"effect","self":true,"condition":{"name":"Sea Storm","rounds":10},"note":"Chosen creatures and vehicles are pushed 15 feet at initiative count 20."},
   },
   {
     id: "tempest_grandmaster_red_lightning_of_punishment",
@@ -219,7 +219,7 @@ export const tempestSpells = [
     author: "Cleric (Tempest Domain) / Conjuration",
     activation: "action",
     concentration: true,
-    table: {"icon":"cloud-ring","use":"effect","range":120,"area":{"shape":"circle","size":20},"duration":600},
+    table: {"icon":"smoke-bomb","use":"effect","range":120,"area":{"shape":"circle","size":20},"duration":600},
   },
   {
     id: "v2_tempest_demolishing_smite",
@@ -233,7 +233,7 @@ export const tempestSpells = [
     author: "Abi-Dalzim's Abhorrent Adventurers",
     activation: "bonus action",
     concentration: true,
-    table: {"icon":"sword-break","use":"effect","self":true,"condition":{"name":"Demolishing Smite","rounds":10,"modifiers":{"nextHit":{"damage":"2d6","trait":"weapon"}}},"note":"Deafen the target and add 8d6 against objects."},
+    table: {"icon":"shattered-sword","use":"effect","self":true,"condition":{"name":"Demolishing Smite","rounds":10,"modifiers":{"nextHit":{"damage":"2d6","trait":"weapon"}}},"note":"Deafen the target and add 8d6 against objects."},
   },
   {
     id: "v2_tempest_storm_form",
@@ -247,7 +247,7 @@ export const tempestSpells = [
     author: "Deep Magic (01-20)",
     activation: "action",
     concentration: true,
-    table: {"icon":"lightning-storm","use":"effect","self":true,"condition":{"name":"Storm Form","rounds":10,"modifiers":{"retaliate":{"dice":"3d8","damageType":"lightning"},"immuneDamage":["lightning"],"resistDamage":["piercing","slashing","bludgeoning"]}},"note":"Fly 60 ft. Melee attackers take 3d8 lightning. Resistance applies to nonmagical hits."},
+    table: {"icon":"lightning-mask","use":"effect","self":true,"condition":{"name":"Storm Form","rounds":10,"modifiers":{"retaliate":{"dice":"3d8","damageType":"lightning"},"immuneDamage":["lightning"],"resistDamage":["piercing","slashing","bludgeoning"]}},"note":"Fly 60 ft. Melee attackers take 3d8 lightning. Resistance applies to nonmagical hits."},
   },
   {
     id: "tempest_7th_whirlwind",
@@ -261,7 +261,7 @@ export const tempestSpells = [
     author: "Evocation / Hurricane",
     activation: "action",
     concentration: true,
-    table: {"icon":"whirlwind","use":"save","save":"dexSave","damage":"10d6","damageType":"bludgeoning","onSave":"half","range":300,"area":{"shape":"circle","size":10},"duration":10,"zoneTrigger":"again"},
+    table: {"icon":"half-tornado","use":"save","save":"dexSave","damage":"10d6","damageType":"bludgeoning","onSave":"half","range":300,"area":{"shape":"circle","size":10},"duration":10,"zoneTrigger":"again"},
   },
   {
     id: "tempest_5th_destructive_wave",
@@ -274,7 +274,7 @@ export const tempestSpells = [
     isCantrip: false,
     author: "Cleric (Tempest Domain) / Paladin",
     activation: "action",
-    table: {"icon":"wave-strike","use":"save","save":"conSave","damage":"10d6","damageType":"thunder and radiant","onSave":"half","area":{"shape":"circle","size":30},"condition":{"name":"Prone"},"transientArea":true,"includeSelf":true,"chooseTargets":100},
+    table: {"icon":"smash-arrows","use":"save","save":"conSave","damage":"10d6","damageType":"thunder and radiant","onSave":"half","area":{"shape":"circle","size":30},"condition":{"name":"Prone"},"transientArea":true,"includeSelf":true,"chooseTargets":100},
   },
   {
     id: "tempest_9th_storm_of_vengeance",
@@ -288,7 +288,7 @@ export const tempestSpells = [
     author: "Cleric (Tempest Domain) / Conjuration",
     activation: "action",
     concentration: true,
-    table: {"icon":"lightning-tree","use":"save","save":"conSave","onSave":"none","range":5280,"area":{"shape":"circle","size":300},"duration":10,"condition":{"name":"Deafened","rounds":10},"note":"Use the storm area for the following rounds. Resolve each change of weather separately."},
+    table: {"icon":"lightning-shout","use":"save","save":"conSave","onSave":"none","range":5280,"area":{"shape":"circle","size":300},"duration":10,"condition":{"name":"Deafened","rounds":10},"note":"Use the storm area for the following rounds. Resolve each change of weather separately."},
   },
   {
     id: "tempest_3rd_call_lightning",
@@ -317,7 +317,7 @@ export const tempestSpells = [
     author: "Cleric (Tempest Domain) / Conjuration",
     activation: "action",
     concentration: true,
-    table: {"icon":"snowing","use":"save","save":"dexSave","onSave":"none","range":150,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Prone"},"zoneTrigger":"again","play":{"breakFocus":true}},
+    table: {"icon":"person-in-blizzard","use":"save","save":"dexSave","onSave":"none","range":150,"area":{"shape":"circle","size":20},"duration":10,"condition":{"name":"Prone"},"zoneTrigger":"again","play":{"breakFocus":true}},
   },
   {
     id: "tempest_3rd_tidal_wave",
@@ -330,7 +330,7 @@ export const tempestSpells = [
     isCantrip: false,
     author: "Cleric / Conjuration",
     activation: "action",
-    table: {"icon":"big-wave","use":"save","save":"dexSave","damage":"4d8","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"line","size":30,"width":10},"condition":{"name":"Prone"},"transientArea":true},
+    table: {"icon":"high-tide","use":"save","save":"dexSave","damage":"4d8","damageType":"bludgeoning","onSave":"half","range":120,"area":{"shape":"line","size":30,"width":10},"condition":{"name":"Prone"},"transientArea":true},
   },
   {
     id: "tempest_4th_storm_sphere",
@@ -370,8 +370,9 @@ export const tempestSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Cleric (Tempest Domain) / Transmutation",
+    activation: "extended",
     concentration: true,
-    table: {"icon":"windy-stripes","use":"effect","self":true,"condition":{"name":"Control Weather","rounds":4800}},
+    table: {"icon":"fluffy-cloud","use":"effect","self":true,"condition":{"name":"Control Weather","rounds":4800}},
   },
   {
     id: "tempest_8th_tsunami",
@@ -383,8 +384,9 @@ export const tempestSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Cleric / Conjuration",
+    activation: "extended",
     concentration: true,
-    table: {"icon":"wave-crest","use":"save","save":"strSave","damage":"6d10","damageType":"bludgeoning","onSave":"half","range":5280,"area":{"shape":"line","size":300,"width":50},"duration":6,"note":"Move the wall and carry creatures on subsequent turns."},
+    table: {"icon":"sea-cliff","use":"save","save":"strSave","damage":"6d10","damageType":"bludgeoning","onSave":"half","range":5280,"area":{"shape":"line","size":300,"width":50},"duration":6,"note":"Move the wall and carry creatures on subsequent turns."},
   },
   {
     id: "v2_tempest_thunderous_smite",
@@ -413,7 +415,7 @@ export const tempestSpells = [
     author: "D&D 5e (PHB)",
     activation: "action",
     upcast: {"dice":"1d8"},
-    table: {"icon":"ice-bolt","use":"save","save":"dexSave","damage":"2d8 + 4d6","damageType":"bludgeoning and cold","onSave":"half","range":300,"area":{"shape":"circle","size":20},"duration":1},
+    table: {"icon":"icebergs","use":"save","save":"dexSave","damage":"2d8 + 4d6","damageType":"bludgeoning and cold","onSave":"half","range":300,"area":{"shape":"circle","size":20},"duration":1},
   },
   {
     id: "lightning_5th_level_ride_the_lightning",
@@ -439,8 +441,9 @@ export const tempestSpells = [
     isSpell: true,
     isCantrip: false,
     author: "Grim Hollow Player's Guide",
+    activation: "special",
     concentration: true,
-    table: {"icon":"blood","use":"effect","self":true,"condition":{"name":"Red Rain","rounds":4800},"note":"Spend eight Hit Point Dice and apply weather effects at the table."},
+    table: {"icon":"chalice-drops","use":"effect","self":true,"condition":{"name":"Red Rain","rounds":4800},"note":"Spend eight Hit Point Dice and apply weather effects at the table."},
   },
   {
     id: "v2_tempest_beast_of_ragnarok",
@@ -453,7 +456,7 @@ export const tempestSpells = [
     isCantrip: false,
     author: "Kobold Press Northlands Worldbook",
     activation: "action",
-    table: {"icon":"wolf-head","use":"effect","self":true,"condition":{"name":"Beast of Ragnarok"},"note":"Resolve Fenris powers and weather at the table."},
+    table: {"icon":"direwolf","use":"effect","self":true,"condition":{"name":"Beast of Ragnarok"},"note":"Resolve Fenris powers and weather at the table."},
   }
 ];
 

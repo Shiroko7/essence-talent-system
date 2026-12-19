@@ -49,7 +49,7 @@ isCantrip: false
 author: Netherdark Emperor "Yuji" (Shadow Sect)
 location: Leatrux
 activation: reaction
-icon: wave-crest
+icon: low-tide
 use: effect
 area: sphere 30
 damage: 2d8 + @castMod
@@ -122,7 +122,7 @@ range: 150
 area: sphere 30
 duration: 10
 condition: Lifted 1
-icon: tornado
+icon: swirl-ring
 areaColor: "#c9bdff"
 includeSelf: true
 ```
@@ -288,6 +288,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB)
 concentration: true
 use: effect
@@ -346,7 +347,7 @@ activation: action
 use: effect
 condition: Truesight 600
 range: 5
-icon: eye-target
+icon: all-seeing-eye
 traits: ["spell"]
 modifiers: {"detectInvisible":120}
 ```
@@ -374,7 +375,7 @@ use: effect
 range: 120
 area: sphere 10
 duration: 10
-icon: star-swirl
+icon: sparkles
 traits: ["spell"]
 areaColor: "#c9bdff"
 includeSelf: true
@@ -396,6 +397,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: Cleric / Divination
 use: effect
 condition: Foresight 4800
@@ -445,6 +447,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: Cleric (Twilight Domain) / Illusion
 use: save
 save: wisSave
@@ -605,6 +608,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (TCE)
 use: effect
 condition: Dream of the Blue Veil 3600
@@ -631,7 +635,7 @@ isSpell: true
 isCantrip: false
 author: D&D 5e (Arcana Unleashed)
 activation: reaction
-icon: time-trap
+icon: crystal-eye
 use: effect
 self: true
 condition: Prescience 1
@@ -865,7 +869,7 @@ onSave: none
 range: 60
 area: cube 5
 scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
-icon: star-pupil
+icon: star-prominences
 traits: ["spell"]
 areaColor: "#c9bdff"
 transientArea: true
@@ -1014,7 +1018,7 @@ onSave: none
 condition: Charmed 10
 area: sphere 60
 chooseTargets: 100
-icon: angel-wings
+icon: moebius-star
 traits: ["spell"]
 areaColor: "#c9bdff"
 transientArea: true
@@ -1044,7 +1048,7 @@ damage: 12d12
 damageType: bludgeoning
 range: 500
 area: sphere 100
-icon: meteor-impact
+icon: falling-boulder
 traits: ["spell"]
 areaColor: "#c9bdff"
 transientArea: true
@@ -1138,7 +1142,7 @@ self: true
 condition: Moonbound Form 600
 toggleCondition: true
 modifiers: {"speedDelta":15}
-icon: werewolf
+icon: falcon-moon
 iconRole: utility
 ```
 
@@ -1162,7 +1166,7 @@ use: effect
 self: true
 damage: 2 * @level
 tempHp: true
-icon: evil-moon
+icon: pierced-heart
 ```
 
 When you take a hybrid shape, you gain temporary hit points equal to twice your character level. Whenever you finish a short rest in that shape, you regain them. Any of these temporary hit points that remain disappear when the shape ends.
@@ -1213,7 +1217,7 @@ domainBonus: {"size":300}
 activation: bonus action
 alliesOnly: true
 endsOn: source
-icon: wolf-howl
+icon: love-howl
 areaColor: "#c9bdff"
 includeSelf: true
 iconRole: protection
@@ -1242,7 +1246,7 @@ isSpell: false
 isCantrip: true
 author: Heliana's Guide to Monster Hunting
 activation: action
-icon: shouting
+icon: hound
 use: effect
 range: 1000
 condition: Howl 1

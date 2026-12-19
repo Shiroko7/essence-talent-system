@@ -19,7 +19,7 @@ use: effect
 range: 120
 area: sphere 20
 duration: 600
-icon: cloud-ring
+icon: smoke-bomb
 ```
 
 A 20-foot-radius sphere of fog within 120 feet heavily obscures the area for up to 1 hour.
@@ -45,7 +45,7 @@ condition: Demolishing Smite 10
 modifiers: {"nextHit":{"damage":"2d6","trait":"weapon"}}
 self: true
 note: Deafen the target and add 8d6 against objects.
-icon: sword-break
+icon: shattered-sword
 ```
 
 Your next weapon hit roars with hurricane force for an extra 2d6 thunder damage and deafens the target. Objects you hit take an extra 8d6 thunder damage.
@@ -71,7 +71,7 @@ condition: Storm Form 10
 modifiers: {"retaliate":{"dice":"3d8","damageType":"lightning"},"immuneDamage":["lightning"],"resistDamage":["piercing","slashing","bludgeoning"]}
 self: true
 note: Fly 60 ft. Melee attackers take 3d8 lightning. Resistance applies to nonmagical hits.
-icon: lightning-storm
+icon: lightning-mask
 ```
 
 You become a living storm cloud: 60-foot fly speed, resistance to nonmagical damage, immunity to lightning, and 3d8 lightning damage to creatures that hit you in melee.
@@ -101,7 +101,7 @@ onSave: half
 area: sphere 10
 duration: 10
 zoneTrigger: again
-icon: whirlwind
+icon: half-tornado
 ```
 
 A 10-foot-radius whirlwind within 300 feet deals 10d6 bludgeoning damage on a failed Dexterity save, can suck creatures up, and moves 30 feet each turn.
@@ -156,7 +156,7 @@ area: sphere 30
 chooseTargets: 100
 includeSelf: true
 transientArea: true
-icon: wave-strike
+icon: smash-arrows
 ```
 
 Creatures you choose within 30 feet take 5d6 thunder and 5d6 radiant or necrotic damage and fall prone on a failed Constitution save, or half on a success.
@@ -185,7 +185,7 @@ onSave: none
 area: sphere 300
 duration: 10
 note: Use the storm area for the following rounds. Resolve each change of weather separately.
-icon: lightning-tree
+icon: lightning-shout
 ```
 
 A 300-foot-radius storm within 1 mile deafens creatures and brings acid rain, lightning bolts, hail and freezing wind over several rounds.
@@ -246,7 +246,7 @@ play: {"breakFocus":true}
 area: sphere 20
 duration: 10
 zoneTrigger: again
-icon: snowing
+icon: person-in-blizzard
 ```
 
 Sleet fills a 20-foot-radius cylinder within 150 feet for up to 1 minute: heavily obscured, slippery difficult terrain that breaks concentration.
@@ -275,7 +275,7 @@ condition: Prone
 onSave: half
 area: line 30x10
 transientArea: true
-icon: big-wave
+icon: high-tide
 ```
 
 A wave up to 30 feet long within 120 feet deals 4d8 bludgeoning damage and knocks creatures prone on a failed Dexterity save, or half damage on a success.
@@ -356,12 +356,13 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: Cleric (Tempest Domain) / Transmutation
 concentration: true
 use: effect
 condition: Control Weather 4800
 self: true
-icon: windy-stripes
+icon: fluffy-cloud
 ```
 
 For up to 8 hours you change the weather within 5 miles: precipitation, temperature and wind.
@@ -379,6 +380,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: Cleric / Conjuration
 concentration: true
 use: save
@@ -390,7 +392,7 @@ onSave: half
 area: line 300x50
 duration: 6
 note: Move the wall and carry creatures on subsequent turns.
-icon: wave-crest
+icon: sea-cliff
 ```
 
 A wall of water up to 300 feet long within 1 mile deals 6d10 bludgeoning damage on a failed Strength save, then rolls away from you, carrying creatures with it.
@@ -475,7 +477,7 @@ onSave: half
 area: sphere 20
 duration: 1
 upcast: {"dice":"1d8"}
-icon: ice-bolt
+icon: icebergs
 ```
 
 Hail pounds a 20-foot-radius cylinder within 300 feet for 2d8 bludgeoning and 4d6 cold damage on a failed Dexterity save, or half on a success, leaving difficult terrain.
@@ -631,7 +633,7 @@ isCantrip: false
 author: Nethan (Nilo's Father)
 location: Leatrux
 activation: action
-icon: lightning-branches
+icon: lightning-dissipation
 use: save
 save: dexSave
 damage: 6d12
@@ -725,7 +727,7 @@ use: effect
 self: true
 condition: Sea Storm 10
 note: Chosen creatures and vehicles are pushed 15 feet at initiative count 20.
-icon: cloudy-fork
+icon: lightning-shadow
 ```
 
 As a bonus action on your Consecrated Ground, you raise a sea storm across the entire domain for 1 minute. When you raise the storm, choose any number of creatures and land, water, or air vehicles you can see there. The gales make the domain difficult terrain for those targets until you choose again or the storm ends.
@@ -848,13 +850,14 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Grim Hollow Player's Guide
 concentration: true
 use: effect
 condition: Red Rain 4800
 self: true
 note: Spend eight Hit Point Dice and apply weather effects at the table.
-icon: blood
+icon: chalice-drops
 ```
 
 You spend eight Hit Point Dice to bring a rain of blood within 5 miles that frightens Beasts and Plants, withers crops, and empowers your blood magic.
@@ -878,7 +881,7 @@ use: effect
 condition: Beast of Ragnarok
 self: true
 note: Resolve Fenris powers and weather at the table.
-icon: wolf-head
+icon: direwolf
 ```
 
 Snow and darkness fill a 1-mile sphere around you. You see clearly in it, gain the power of Fenris, and can hurl ice and lightning at your foes.

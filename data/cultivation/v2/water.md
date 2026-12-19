@@ -4,6 +4,36 @@ Tradition: Primordial
 Concept: Water, ice, mist, tides, and fluid adaptation.
 Facets: Water, Ice
 
+### Frost Shock
+
+```yaml
+id: water_initiate_frost_shock
+tier: initiate
+facets: ice
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+icon: frost-shock
+activation: bonus action
+use: save
+save: conSave
+damage: 2d8
+damageType: cold
+onSave: half
+range: 60
+condition: Frost Shock 1
+endsOn: targetEnd
+modifiers: {"speedFactor":0.5}
+note: On failure, the target cannot take reactions until the end of its next turn. You can use only one Shock per turn.
+```
+
+As a bonus action, choose a creature within 60 feet. On a failed Constitution save it takes 2d8 cold damage, its speed is halved and it cannot take reactions until the end of its next turn. On a success it takes half damage only. You can use only one Shock per turn.
+
+---
+
 ### Tidespeech
 
 ```yaml
@@ -166,6 +196,32 @@ As an action, you create a 20-foot radius of gentle rain centered on you that la
 ---
 
 ## Adept Tier
+
+---
+
+### Frostbrand
+
+```yaml
+id: water_adept_frostbrand
+tier: adept
+facets: ice
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+icon: frostbrand
+activation: bonus action
+use: effect
+self: true
+enchantRounds: 300
+damage: 1d8
+damageType: cold
+note: Choose an equipped weapon. Replaces its previous enchantment.
+```
+
+As a bonus action, enchant one equipped weapon for 30 minutes. Every hit with that weapon deals an extra 1d8 cold damage. This damage comes from the Water path. A new enchantment replaces the previous one on that weapon.
 
 ---
 
@@ -393,6 +449,142 @@ In addition, your mastery deepens:
 - You can now summon up to three Water Clones simultaneously.
 - Your Water Clones last for 10 minutes.
 - Your Water Clones emit dim moonlight in a 60-foot radius around them.
+
+## Adept Tier
+
+---
+
+### Cleansing Totem
+
+```yaml
+id: water_adept_cleansing_totem
+tier: adept
+series: water_totems
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+facets: water
+activation: bonus action
+icon: cleansing-totem
+use: effect
+range: 20
+summon: {"op":"create","key":"totem-water","replaceExisting":true,"name":"Cleansing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Cleansing · Pulse","radius":"10 * @level","mode":"cleanse","icon":"healing-shield","activation":"initiative 20","note":"Remove one random harmful condition from each chosen ally.","harmful":["Blinded","Burning","Charmed","Deafened","Frightened","Grappled","Incapacitated","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Slowed","Silenced","Bleeding","Confused","Weakened","Dazed","Exhaustion","Cursed","Diseased","Chilled","Frozen"]}}
+note: On initiative count 20, end one random harmful condition on each ally in range. Determine the condition separately for each ally.
+```
+
+As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Water totem and lasts for 1 minute, until destroyed, or until you die.
+
+**Cleansing Totem** · Small object
+
+| AC | Hit points | Speed | Effect radius |
+| --- | --- | --- | --- |
+| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |
+
+The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws. You count as an ally.
+
+**Pulse.** On initiative count 20, end one random harmful condition on each ally in range. Determine the condition separately for each ally.
+
+## Master Tier
+
+---
+
+### Healing Stream Totem
+
+```yaml
+id: water_master_healing_stream_totem
+tier: master
+series: water_totems
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+facets: water
+activation: bonus action
+icon: healing-stream-totem
+use: effect
+range: 20
+summon: {"op":"create","key":"totem-water","replaceExisting":true,"name":"Healing Stream Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Healing Stream · Pulse","radius":"10 * @level","mode":"heal","icon":"splashy-stream","activation":"initiative 20","note":"Choose allies to heal.","amount":"1d6 + @castMod"}}
+note: On initiative count 20, roll 1d6 + your Essence ability modifier. Each ally in range regains that many hit points.
+```
+
+As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Water totem and lasts for 1 minute, until destroyed, or until you die.
+
+**Healing Stream Totem** · Small object
+
+| AC | Hit points | Speed | Effect radius |
+| --- | --- | --- | --- |
+| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |
+
+The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws. You count as an ally.
+
+**Pulse.** On initiative count 20, roll 1d6 + your Essence ability modifier. Each ally in range regains that many hit points.
+
+## Grandmaster Tier
+
+---
+
+### Spirit Link Totem
+
+```yaml
+id: water_grandmaster_spirit_link_totem
+tier: grandmaster
+series: water_totems
+stages: add
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+facets: water
+activation: bonus action
+icon: spirit-link-totem
+use: effect
+range: 20
+summon: {"op":"create","key":"totem-water","replaceExisting":true,"name":"Spirit Link Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Spirit Link · Pulse","radius":"10 * @level","mode":"equalize","icon":"linked-rings","activation":"initiative 20","note":"Choose two willing allies to divide their current hit points equally."}}
+note: On initiative count 20, choose two willing allies in range. Divide their combined current hit points equally between them. The ally with fewer hit points receives any odd point. If either share exceeds an ally’s maximum, give the excess to the other ally.
+```
+
+As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Water totem and lasts for 1 minute, until destroyed, or until you die.
+
+**Spirit Link Totem** · Small object
+
+| AC | Hit points | Speed | Effect radius |
+| --- | --- | --- | --- |
+| 10 + your PB | 3 × your level | 0 ft. | 10 ft. × your level |
+
+The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws. You count as an ally.
+
+**Pulse.** On initiative count 20, choose two willing allies in range. Divide their combined current hit points equally between them. The ally with fewer hit points receives any odd point. If either share exceeds an ally’s maximum, give the excess to the other ally.
+
+## Great Grandmaster Tier
+
+---
+
+### Supremacy of Cold
+
+```yaml
+id: water_greatgrandmaster_supremacy_of_cold
+tier: greatgrandmaster
+isActive: false
+isPassive: true
+isSpell: false
+isCantrip: false
+author: Halgrim Ironhand
+location: Sirius
+facets: water, ice
+icon: supremacy-of-cold
+shell: true
+```
+
+Add your level to each damage roll you make with a Water Essence ability, including recurring damage. Apply the bonus once per roll before saving throws, even when several creatures share the roll.
 
 ## Cantrips
 
@@ -1000,7 +1192,7 @@ concentration: true
 use: effect
 self: true
 condition: Investiture of Ice 100
-play: {"grants":[{"icon":"icicles-aura","id":"investiture_ice","name":"Cone of cold","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"4d6","damageType":"cold","area":{"shape":"cone","size":15},"transientArea":true,"condition":{"name":"Chilled","rounds":1,"modifiers":{"speedFactor":0.5}}}]}
+play: {"grants":[{"icon":"thermometer-cold","id":"investiture_ice","name":"Cone of cold","kind":"save","save":"conSave","dc":"@spellDc","onSave":"half","amount":"4d6","damageType":"cold","area":{"shape":"cone","size":15},"transientArea":true,"condition":{"name":"Chilled","rounds":1,"modifiers":{"speedFactor":0.5}}}]}
 note: Use Cone of cold while active. Treat the 10-foot ring as difficult terrain by hand.
 modifiers: {"immuneDamage":["cold"],"resistDamage":["fire"],"aura":10}
 ```

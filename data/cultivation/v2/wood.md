@@ -64,7 +64,7 @@ range: 30
 condition: Restrained
 options: [{"name":"Restrain","condition":"Restrained","modifiers":{"speedCap":0,"incomingAdvantage":"*","attackDisadvantage":"*"}},{"name":"Grapple","condition":"Grappled","modifiers":{"speedCap":0}}]
 note: Alternatively draw a 10-foot square of difficult terrain for 1 minute.
-icon: vine-whip
+icon: curling-vines
 ```
 
 You gain the ability to manipulate vines and roots within 30 feet of you.
@@ -176,7 +176,7 @@ isSpell: false
 isCantrip: false
 author: Espora Tribe
 location: Phudara / Isle of Whispers
-icon: footsteps
+icon: boot-prints
 use: effect
 self: true
 condition: Woodland Stride
@@ -203,7 +203,7 @@ use: effect
 self: true
 condition: Verdant Armor 10
 modifiers: {"startHeal":"1d6"}
-icon: tree-face
+icon: solid-leaf
 ```
 
 As a bonus action, you encase yourself in a layer of living wood and leaves for 1 minute. At the start of each of your turns while this armor is active, you regain hit points equal to 1d6.
@@ -344,7 +344,7 @@ range: 5
 condition: Speed -10 ft 1
 modifiers: {"speedDelta":-10}
 endsOn: source
-icon: root-tip
+icon: tree-roots
 ```
 
 As a reaction to a creature provoking your opportunity attack, roots reduce its speed by 10 feet until your next turn.
@@ -397,7 +397,7 @@ duration: 10
 condition: Restrained 10
 modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}
 note: Difficult terrain. Remove restraint on a successful escape check.
-icon: vine-leaf
+icon: spider-web
 ```
 
 Plants fill a 20-foot square within 90 feet as difficult terrain, restraining creatures that fail a Strength save for up to 1 minute.
@@ -444,7 +444,7 @@ use: effect
 condition: Speak with Plants 100
 modifiers: {"aura":30}
 self: true
-icon: talk
+icon: willow-tree
 ```
 
 For 10 minutes plants in a 30-foot area around you can talk with you, answer questions about the past day, and move aside or entangle at your command.
@@ -473,7 +473,7 @@ sustain: true
 focusRounds: 10
 traits: ["spell","melee"]
 play: {"push":{"feet":30,"pull":true}}
-icon: vine-whip
+icon: vines
 ```
 
 A vine within 60 feet makes a melee spell attack for 4d8 bludgeoning damage and pulls the target 30 feet, again as a bonus action each turn.
@@ -530,7 +530,7 @@ includeSelf: true
 layouts: [{"label":"Wall","kind":"wall","size":60,"height":10,"width":5}]
 zoneTrigger: again
 upcast: {"dice":"1d8"}
-icon: thorn-helix
+icon: spiked-wall
 ```
 
 A wall of thorns up to 60 feet long rises within 120 feet. Creatures in it or passing through take 7d8 piercing damage on a failed Dexterity save.
@@ -549,7 +549,7 @@ isPassive: false
 isSpell: true
 isCantrip: false
 activation: action
-icon: tree-door
+icon: wooden-door
 use: effect
 range: 10
 area: sphere 5
@@ -575,7 +575,7 @@ isSpell: false
 isCantrip: true
 author: D&D 5e (PHB)
 activation: action
-icon: plant-seed
+icon: sprout
 use: effect
 self: true
 condition: Draw the effect 1
@@ -612,7 +612,7 @@ modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*","start
 save: strSave
 afterHit: {"trait":"weapon"}
 note: On a hit. Remove the vines after a successful escape.
-icon: vine-whip
+icon: thorny-tentacle
 ```
 
 When you hit with a weapon, vines restrain the target on a failed Strength save and deal 1d6 piercing damage each turn.
@@ -630,6 +630,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: D&D 5e (PHB 2024)
 ritual: true
 use: effect
@@ -687,7 +688,7 @@ condition: Sprout Foliage
 self: true
 toggleCondition: true
 note: While still and prone, you resemble a bush.
-icon: vine-leaf
+icon: leaf-swirl
 ```
 
 Leaves cover your body so that while prone and still you look like a bush.
@@ -733,7 +734,7 @@ author: D&D 5e (PHB 2024)
 activation: action
 ritual: true
 shell: true
-icon: animal-skull
+icon: plants-and-animals
 ```
 
 You learn the direction and distance to the nearest Beast or plant of a kind you name within 5 miles.
@@ -814,7 +815,7 @@ use: effect
 range: 90
 summon: {"op":"create","key":"plant-spirit","name":"Plant Spirit","rounds":600,"max":1,"ac":"14","maxHp":"30","speed":"30","attacks":[{"id":"strike","name":"Strike","range":10,"roll":"1d20 + @spellAttack","amount":"1d8 + 7","damageType":"bludgeoning"}]}
 note: Practice stat block. Adjust the summoned token for the form you choose.
-icon: plant-roots
+icon: plant-watering
 play: {"summonIcon":"plant-roots"}
 ```
 
@@ -833,6 +834,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 use: effect
 condition: Awakened
@@ -857,6 +859,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: D&D 5e (PHB 2024)
 ritual: true
 shell: true
@@ -891,7 +894,7 @@ modifiers: {"speedCap":0,"attackDisadvantage":"*","incomingAdvantage":"*"}
 zoneTrigger: again
 play: {"enemiesOnly":true}
 note: Trigger grasping roots. Handle terrain and branch damage separately.
-icon: forest
+icon: evil-tree
 ```
 
 Trees, rocks and grass in a 60-foot cube within 120 feet attack your enemies for up to 1 minute: difficult terrain, slashing branches and grasping roots.
@@ -909,13 +912,14 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (XGE)
 use: effect
 range: 5
 area: cube 90
 duration: 10000
 note: Mark the protected grove. Refresh the template if it is needed beyond 10000 rounds.
-icon: forest
+icon: forest-camp
 ```
 
 You ward an outdoor area up to a 90-foot cube for 24 hours with fog, grasping undergrowth, guardian trees and other protections.
@@ -959,6 +963,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 use: effect
 condition: Regenerate 600
@@ -984,13 +989,14 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: special
 author: Kobold Press Deep Magic
 use: effect
 range: 300
 area: cube 200
 duration: 600
 note: Mark the protected area. Adjudicate weather and plant growth.
-icon: forest
+icon: treehouse
 ```
 
 In a forest, a 200-foot cube within 300 feet is shielded from storms, floods and blight, and plants there grow and heal.
@@ -1008,10 +1014,11 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: Fragments of the Forbidden Tome
 ritual: true
 shell: true
-icon: oak
+icon: deku-tree
 ```
 
 You grow a colossal living tree up to 5 miles tall that becomes part of the world.
@@ -1036,7 +1043,7 @@ range: 150
 area: cube 150
 duration: 100
 note: Mark overgrowth and resolve attacks from the forest at the table.
-icon: forest
+icon: jungle
 ```
 
 A rainforest fills a 150-foot cube within 150 feet for up to 10 minutes, overgrowing structures and fighting your enemies. Planted over time, it becomes permanent.
@@ -1080,6 +1087,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: Kobold Press Deep Magic
 ritual: true
 shell: true
@@ -1139,7 +1147,7 @@ duration: 10
 turnStartHeal: 5
 alliesOnly: true
 note: Heals allies at turn start. End the zone manually after 20 total healing.
-icon: flower-pot
+icon: flower-twirl
 ```
 
 A spectral bulb sprouts from the ground within 60 feet for up to 1 minute. At the end of each of your turns, chosen allies within 10 feet of it regain 5 hit points, until it has restored 20 hit points in total.

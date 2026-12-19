@@ -19,7 +19,7 @@ activation: action
 use: effect
 range: 15
 condition: Stable
-icon: heart-plus
+icon: half-heart
 ```
 
 A creature within 15 feet at 0 hit points becomes stable.
@@ -66,7 +66,7 @@ damage: 1d4
 tempHp: true
 range: 5
 note: It may repeat a save against being poisoned or one level of exhaustion.
-icon: healing
+icon: hand-bandage
 ```
 
 As an action, you touch a willing creature, granting it immediate relief from minor physical burdens. The target gains **1d4 temporary hit points** and can immediately repeat a saving throw against one condition affecting it: **poisoned** or **one level of exhaustion**. If the target succeeds, the condition or exhaustion level ends.
@@ -177,7 +177,7 @@ self: true
 condition: Martyr's Flame Aura 10
 note: Allies within 30 feet resist fire, and gain 2d6 + your Charisma modifier temporary hit points as they enter it or start their turn in it.
 modifiers: {"aura":30,"resistDamage":["fire"]}
-icon: fire-shield
+icon: fire-shrine
 ```
 
 You wreathe yourself in holy fire for up to 1 minute (requires concentration), creating a 30-foot protective aura centered on you:
@@ -208,7 +208,7 @@ chooseTargets: 6
 includeSelf: true
 transientArea: true
 note: End one condition on each chosen creature. Track advantage against that condition for 1 minute.
-icon: wind-slap
+icon: winged-sword
 ```
 
 A cleansing wind sweeps from you to creatures within 60 feet. Choose up to six targets:
@@ -239,7 +239,7 @@ concentration: true
 use: effect
 range: 5
 condition: Guidance (+1d4) 10
-icon: sunbeams
+icon: pointing
 ```
 
 A willing creature you touch adds 1d4 to ability checks with one skill you choose, for up to 1 minute.
@@ -264,7 +264,7 @@ concentration: true
 use: effect
 range: 5
 condition: Resistance (-1d4) 10
-icon: shield-echoes
+icon: round-shield
 ```
 
 A willing creature you touch reduces damage of one type you choose by 1d4, once per turn, for up to 1 minute.
@@ -398,7 +398,7 @@ use: effect
 condition: Freedom of Movement 600
 range: 5
 modifiers: {"blockConditions":["Paralyzed","Restrained","Slowed"]}
-icon: winged-shield
+icon: winged-leg
 ```
 
 For 1 hour a willing creature you touch ignores difficult terrain and can't be paralyzed, restrained or slowed by magic.
@@ -463,7 +463,7 @@ area: sphere 30
 chooseTargets: 3
 includeSelf: true
 transientArea: true
-icon: cross-flare
+icon: holy-grail
 ```
 
 Up to three creatures within 30 feet add 1d4 to attack rolls and saving throws for up to 1 minute.
@@ -542,7 +542,7 @@ use: effect
 condition: Absorb Elements 1
 self: true
 options: [{"name":"Acid","modifiers":{"resistDamage":["acid"],"nextHit":{"damage":"1d6","trait":"melee"}}},{"name":"Cold","modifiers":{"resistDamage":["cold"],"nextHit":{"damage":"1d6","trait":"melee"}}},{"name":"Fire","modifiers":{"resistDamage":["fire"],"nextHit":{"damage":"1d6","trait":"melee"}}},{"name":"Lightning","modifiers":{"resistDamage":["lightning"],"nextHit":{"damage":"1d6","trait":"melee"}}},{"name":"Thunder","modifiers":{"resistDamage":["thunder"],"nextHit":{"damage":"1d6","trait":"melee"}}}]
-icon: shield-reflect
+icon: bolt-shield
 ```
 
 As a reaction to elemental damage, you gain resistance to it, and your next melee hit deals an extra 1d6 of that type.
@@ -561,6 +561,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 use: save
 save: dexSave
@@ -573,7 +574,7 @@ duration: 10000
 zoneTrigger: later
 upcast: {"dice":"1d8"}
 note: Trigger the explosive glyph when its condition is met. Remove the area afterward. Stored spells are adjudicated separately.
-icon: magic-swirl
+icon: wax-seal
 ```
 
 You inscribe a glyph that triggers an explosion of 5d8 elemental damage or a stored spell when its condition is met.
@@ -592,6 +593,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: ritual
 author: D&D 5e (PHB 2024)
 ritual: true
 use: effect
@@ -631,7 +633,7 @@ play: {"mobileSave":true,"enemiesOnly":true}
 area: sphere 15
 duration: 100
 upcast: {"dice":"1d8"}
-icon: angel-wings
+icon: winged-emblem
 ```
 
 Spirits fill a 15-foot emanation around you for up to 10 minutes. Enemies there have half speed and take 3d8 radiant or necrotic damage on a failed Wisdom save.
@@ -681,6 +683,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 shell: true
 icon: shaking-hands
@@ -736,7 +739,7 @@ condition: Holy Weapon 600
 range: 5
 modifiers: {"strikeBonus":{"trait":"weapon","damage":"2d8"}}
 note: Use on the wielder. Resolve the optional blinding burst separately.
-icon: shining-sword
+icon: holy-hand-grenade
 ```
 
 A weapon you touch deals an extra 2d8 radiant damage for up to 1 hour. You can end it to blind nearby enemies.
@@ -755,6 +758,7 @@ isActive: false
 isPassive: false
 isSpell: true
 isCantrip: false
+activation: extended
 author: D&D 5e (PHB 2024)
 use: effect
 condition: Heroes’ Feast 14400
@@ -881,7 +885,7 @@ onSave: half
 area: sphere 30
 transientArea: true
 note: Resolve the caster’s death and return at the table.
-icon: burning-meteor
+icon: flame-claws
 ```
 
 You burn yourself to death. Creatures in a 30-foot emanation take 30d6 radiant damage and gain exhaustion on a failed Constitution save, and you can return to life.
@@ -962,7 +966,7 @@ turnStartDamage: 1d8
 area: sphere 15
 duration: 10
 note: Apply damage to chosen creatures. Difficult terrain for fiends and undead.
-icon: sun-radiations
+icon: holy-symbol
 ```
 
 Holy light consecrates a 15-foot emanation around you for up to 1 minute. Chosen creatures starting their turn there take 1d8 radiant damage, and the area is difficult terrain for Fiends and Undead.
@@ -991,7 +995,7 @@ damage: 8d4 + @castMod
 self: true
 endsOn: sourceEnd
 upcast: {"dice":"2d4"}
-icon: heart-wings
+icon: prayer-beads
 ```
 
 As a reaction when you become Bloodied or take damage while Bloodied, you regain 8d4 + your spellcasting modifier hit points and gain advantage on your next attack roll before the end of your next turn.
@@ -1017,7 +1021,7 @@ condition: Prayer of Mending 10
 range: 60
 modifiers: {"mend":"1d8 + @castMod"}
 note: After triggering, move the ward to another ally within 30 ft, up to five heals.
-icon: wrapped-heart
+icon: prayer
 ```
 
 You place a holy ward on an ally within 60 feet for 1 minute. The next time it takes damage, it regains 1d8 + your spellcasting modifier hit points, and the ward jumps to another ally within 30 feet, healing up to five times.
@@ -1100,7 +1104,7 @@ condition: Apotheosis 10
 modifiers: {"resistDamage":["bludgeoning","piercing","slashing","radiant"]}
 self: true
 note: Fly 90 ft. Choose the adjusted slot level for healing and radiant spells.
-icon: angel-wings
+icon: queen-crown
 ```
 
 For 1 minute you take a spectral angelic form with a 90-foot fly speed and resistance to bludgeoning, piercing, slashing, and radiant damage. Your leveled spells that heal or deal radiant damage take effect as if cast two slot levels higher (up to 9th).
