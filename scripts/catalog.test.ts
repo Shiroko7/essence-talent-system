@@ -7,6 +7,17 @@ import { importCultivationData } from '../src/utils/cultivationData'
 import { calculatePathEssenceStatus } from '../src/utils/cultivationUtils'
 
 const catalog = buildCatalog('https://example.test')
+test('both Mage Hand entries summon the same noncombat helper', () => {
+  const entry = catalog.abilities.find(entry => entry.id === 'v2_mystery_mage_hand')!
+  expect(entry.independentId).toBe('independent_v2_mystery_mage_hand')
+  expect(entry.action).toMatchObject({
+    kind: 'effect', range: 30, summon: {
+      key: 'mage-hand', max: 1, replaceExisting: true, rounds: 10, movement: { fly: 30 }, attacks: [],
+      helper: { appearance: 'hand', leash: 30, carry: 10 },
+    },
+  })
+})
+
 test('the Great Wolf occupies 50 feet at any grid scale and has its own attacks', () => {
   const wolf = catalog.abilities.find(entry => entry.id === 'lunar_grandmaster_great_wolf_of_selune')
   expect(wolf).toMatchObject({

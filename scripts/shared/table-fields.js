@@ -100,6 +100,13 @@ function validateSummon(table, fail) {
         || (attack.damageType !== undefined && !text(attack.damageType, 24))) fail('check summon attack IDs, names, ranges, rolls and damage.');
     seen.add(attack.id);
   }
+  if (summon.helper !== undefined) {
+    const h = summon.helper;
+    if (!/^[a-z0-9-]{1,64}$/.test(h?.appearance ?? '') || !count(h.leash) || !count(h.carry, 1000) ||
+        !count(summon.movement?.fly, 1000) || !summon.replaceExisting || summon.attacks.length ||
+        summon.channel || summon.pulse || summon.utilities || summon.teleport)
+      fail('a utility summon needs a sprite, tether, flight and carrying limits. It replaces its predecessor and cannot fight.');
+  }
   if (summon.pulse) {
     const p = summon.pulse
     if (!key(p.id) || !text(p.name,50) || !text(p.radius) || !text(p.note,500) || !key(p.icon)

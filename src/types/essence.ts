@@ -307,6 +307,8 @@ export type TableSummon =
       rounds: number;
       max: number;
       replaceExisting?: true;
+      movement?: { fly?: number; swim?: number };
+      helper?: { appearance: string; leash: number; carry: number };
       ac: string;
       maxHp: string;
       speed: string;

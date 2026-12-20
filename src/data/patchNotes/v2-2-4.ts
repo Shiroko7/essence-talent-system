@@ -4,7 +4,7 @@ export const PATCH = {
   name: 'Paju',
   date: '2026-12-19',
   title: 'The Techniques of Paju',
-  summary: '31 new techniques and 10 updated abilities across six paths, plus rules for Burning and Frostbite.',
+  summary: '31 new techniques and 11 updated abilities across seven paths, plus rules for Burning and Frostbite.',
   image: '/og/patch-notes-v2-2-4.png'
 };
 
@@ -55,6 +55,11 @@ export const SECTIONS: PatchSection[] = [
     id: 'wings', kicker: 'Providence · Wings of Retribution', title: 'Kim So-ra',
     intro: 'Kim So-ra’s Signature Master Technique',
     rows: [{ path: 'providence', names: ['Wings of Retribution'] }]
+  },
+  {
+    id: 'table', kicker: 'At the table', title: 'A hand you can move',
+    intro: 'Select Mage Hand on the scene to move it, work a door or carry an object. Casting it again replaces the old hand.',
+    rows: [{ path: 'mysteries', names: ['Mage Hand'], updated: true }]
   },
   {
     id: 'conditions', kicker: 'Combat rules', title: 'Burning and Frostbite',

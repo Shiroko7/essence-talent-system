@@ -51,7 +51,9 @@ test('V2.2.4 links distinct additions and updates to the right path', () => {
     return found?.ability.id
   }))
   expect(additions.flatMap(row => row.names)).toHaveLength(31)
-  expect(new Set(ids).size).toBe(41)
+  expect(changes.flatMap(row => row.names)).toHaveLength(11)
+  expect(new Set(rows.map(row => row.path)).size).toBe(7)
+  expect(new Set(ids).size).toBe(42)
 })
 
 test('V2.2.4 introduces new techniques in actor order with their catalog authors', () => {
