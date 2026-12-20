@@ -7,6 +7,17 @@ import { importCultivationData } from '../src/utils/cultivationData'
 import { calculatePathEssenceStatus } from '../src/utils/cultivationUtils'
 
 const catalog = buildCatalog('https://example.test')
+test('the Great Wolf occupies 50 feet at any grid scale and has its own attacks', () => {
+  const wolf = catalog.abilities.find(entry => entry.id === 'lunar_grandmaster_great_wolf_of_selune')
+  expect(wolf).toMatchObject({
+    text: expect.stringContaining('50-foot square'),
+    play: { form: { sizeFeet: 50, size: 10, maxHp: '10 * @level', actions: [
+      { id: 'wolf-bite' }, { id: 'wolf-claw' }, { id: 'wolf-howl' },
+    ] } },
+    action: { toggleCondition: true, condition: { rounds: 600, modifiers: { sightFeet: 120 } } },
+  })
+})
+
 test('path groups carry the same accent colours as the talent system', () => {
   for (const {id,accentColor} of importCultivationData('v2').paths) {
     expect(catalog.groups.find(group => group.id === id)).toMatchObject({accentColor})

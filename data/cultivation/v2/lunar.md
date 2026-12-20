@@ -821,12 +821,12 @@ use: effect
 self: true
 toggleCondition: true
 condition: Great Wolf of Selune 600
-modifiers: {"appearance":"wolf-head"}
-note: Use again to revert. Only your wolf actions and Lunar abilities and passives remain available.
-play: {"form":{"ac":"13 + @prof","maxHp":"10 * @level","size":3,"speed":60,"strength":28,"values":{"str":28,"dex":16,"con":24},"actions":[{"id":"wolf-bite","name":"Bite","kind":"attack","range":10,"roll":"1d20 + @prof + max(@strMod, @castMod)","amount":"2d10 + 2d6 + max(@strMod, @castMod)","damageType":"piercing + radiant","condition":{"name":"Grappled"},"note":"The 2d6 are radiant. Escape against your essence save DC.","traits":["weapon"],"icon":"fangs"},{"id":"wolf-claw","name":"Claw","kind":"attack","range":10,"roll":"1d20 + @prof + max(@strMod, @castMod)","amount":"2d6 + max(@strMod, @castMod)","damageType":"slashing","note":"You may push the target up to 10 feet. Multiattack is one Bite and two Claws.","traits":["weapon"],"icon":"claw-slashes"},{"id":"wolf-howl","name":"Howl of the Hunted Moon","kind":"save","dc":"@spellDc","save":"wisSave","amount":"6d8","damageType":"psychic","onSave":"half","area":{"shape":"circle","size":120},"condition":{"name":"Frightened","rounds":1,"endsOn":"sourceEnd"},"transientArea":true,"chooseTargets":100,"icon":"wolf-howl","note":"Bonus action. Recharge 5-6."}]}}
+modifiers: {"appearance":"wolf-head","sightFeet":120}
+note: You occupy a 50-foot square. Use again to revert. Only your wolf actions and Lunar abilities and passives remain available.
+play: {"form":{"ac":"13 + @prof","maxHp":"10 * @level","size":10,"sizeFeet":50,"speed":60,"strength":28,"values":{"str":28,"dex":16,"con":24},"actions":[{"id":"wolf-bite","name":"Bite","kind":"attack","range":10,"roll":"1d20 + @prof + max(@strMod, @castMod)","amount":"2d10 + 2d6 + max(@strMod, @castMod)","damageType":"piercing + radiant","condition":{"name":"Grappled"},"note":"The 2d6 are radiant. Escape against your essence save DC.","traits":["weapon"],"icon":"fangs"},{"id":"wolf-claw","name":"Claw","kind":"attack","range":10,"roll":"1d20 + @prof + max(@strMod, @castMod)","amount":"2d6 + max(@strMod, @castMod)","damageType":"slashing","note":"You may push the target up to 10 feet. Multiattack is one Bite and two Claws.","traits":["weapon"],"icon":"claw-slashes"},{"id":"wolf-howl","name":"Howl of the Hunted Moon","kind":"save","dc":"@spellDc","save":"wisSave","amount":"6d8","damageType":"psychic","onSave":"half","area":{"shape":"circle","size":120},"condition":{"name":"Frightened","rounds":1,"endsOn":"sourceEnd"},"transientArea":true,"chooseTargets":100,"icon":"wolf-howl","note":"Bonus action. Recharge 5-6."}]}}
 ```
 
-As an action, you transform into the Great Wolf of Selûne, a Huge celestial wolf, for 1 hour, or until you revert as a bonus action. You use the statistics below, but you keep your Intelligence, Wisdom, and Charisma scores, your personality, and your memories.
+As an action, you transform into the Great Wolf of Selûne, a Gargantuan celestial wolf that occupies a 50-foot square, for 1 hour, or until you revert as a bonus action. You use the statistics below, but you keep your Intelligence, Wisdom, and Charisma scores, your personality, and your memories.
 
 | AC | Hit Points | Speed | Str | Dex | Con |
 |---|---|---|---|---|---|
