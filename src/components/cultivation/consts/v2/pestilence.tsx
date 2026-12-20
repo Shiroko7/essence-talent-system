@@ -60,7 +60,7 @@ export const pestilenceAbilities = [
     series: "toxic_skin_secretion",
     stage: 1,
     stages: "replace",
-    table: {"icon":"poison","use":"save","save":"conSave","condition":{"name":"Poisoned","rounds":1,"modifiers":{"attackDisadvantage":"*"},"endsOn":"targetEnd"},"note":"Trigger once per turn after taking a melee hit."},
+    table: {"icon":"slime","use":"save","save":"conSave","condition":{"name":"Poisoned","rounds":1,"modifiers":{"attackDisadvantage":"*"},"endsOn":"targetEnd"},"note":"Trigger once per turn after taking a melee hit."},
   },
   {
     id: "pestilence_initiate_creeping_pestilence",
@@ -94,7 +94,7 @@ export const pestilenceAbilities = [
     series: "toxic_skin_secretion",
     stage: 2,
     stages: "replace",
-    table: {"icon":"poison","use":"save","save":"conSave","damage":"@prof","damageType":"poison","onSave":"none","condition":{"name":"Poisoned","rounds":10,"modifiers":{"attackDisadvantage":"*"}},"note":"Trigger once per turn after taking a melee hit."},
+    table: {"icon":"gooey-impact","use":"save","save":"conSave","damage":"@prof","damageType":"poison","onSave":"none","condition":{"name":"Poisoned","rounds":10,"modifiers":{"attackDisadvantage":"*"}},"note":"Trigger once per turn after taking a melee hit."},
   },
   {
     id: "pestilence_adept_pestilent_cloud",

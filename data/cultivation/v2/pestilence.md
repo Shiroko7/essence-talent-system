@@ -109,7 +109,7 @@ condition: Poisoned 1
 modifiers: {"attackDisadvantage":"*"}
 endsOn: targetEnd
 note: Trigger once per turn after taking a melee hit.
-icon: poison
+icon: slime
 ```
 
 Once per turn, when a creature hits you with a melee attack, that creature must succeed on a Constitution saving throw against your spell save DC or become poisoned until the end of its next turn.
@@ -170,7 +170,7 @@ onSave: none
 condition: Poisoned 10
 modifiers: {"attackDisadvantage":"*"}
 note: Trigger once per turn after taking a melee hit.
-icon: poison
+icon: gooey-impact
 ```
 
 Once per turn, when a creature hits you with a melee attack, that creature must succeed on a Constitution saving throw against your spell save DC or become poisoned for 1 minute. On a failed save, the creature also takes poison damage equal to your proficiency bonus.
@@ -1228,4 +1228,3 @@ icon: snake-bite
 Immediately after hitting with a weapon, the target takes an extra 4d6 poison damage and is poisoned for up to 1 minute, taking 2d6 poison damage at the end of each of its turns on a failed Constitution save until a success ends the spell.
 
 Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#serpent%20sting_wow).
-

@@ -155,6 +155,13 @@ export interface AbilityTable {
     summonIcon?: string;
     confirmArea?: boolean; protectSave?: string; mobileSave?: boolean; enemiesOnly?: boolean; summonGroup?: boolean;
     training?: boolean;
+    openingRound?: boolean;
+    damageMark?: { name: string; stacks: number; die: number; type: string };
+    detonate?: { name: string; radius: number };
+    roundMark?: { mark: { name: string; stacks: number; die: number; type: string }; save: string; dc: string };
+    turnMark?: { mark: { name: string; stacks: number; die: number; type: string }; save: string; dc: string };
+    pairOpening?: { stages: string[]; rounds: number; restHp?: number };
+    endSave?: { save: string; dc: string; stat: string };
     drain?: 'heal' | 'tempHp'; sacrifice?: string; atZero?: string[]; selfHeal?: string; healOthers?: string;
     execute?: number; executeBloodied?: boolean; hpLimit?: number; otherwiseSlow?: string;
     woundedDie?: number; walkRange?: boolean; blink?: boolean; splitAmount?: boolean;
@@ -226,7 +233,7 @@ export interface TableModifiers {
   minimumSizeFeet?: number;
   reach?: number;
   blockConditions?: string[];
-  startDamage?: { dice: string; damageType: string; perStack?: boolean; bonus?: string };
+  startDamage?: { dice: string; damageType: string; perStack?: boolean; applyStacks?: number; bonus?: string };
   repeatCheck?: { save: string; dc: string };
   endDamage?: { dice: string; damageType: string; perRank?: boolean };
   repeatSave?: 'start' | 'end';
@@ -239,7 +246,7 @@ export interface TableModifiers {
   markSource?: string;
   hitResponse?: { charges: number; dice: string; damageType?: string; meleeOnly?: boolean };
   retaliate?: { dice: string; damageType: string; cap?: boolean };
-  nextHit?: { trait: string; damage: string };
+  nextHit?: { trait: string; alsoTrait?: string; damage: string };
   bloodiedBonus?: { trait: string; damage: string };
   advantageAgainst?: string;
   damageWard?: { range: number; amount: string };
@@ -253,11 +260,14 @@ export interface TableModifiers {
   mirrorDamage?: boolean;
   firstAdvantage?: boolean;
   attackDisadvantage?: string;
+  recoverOne?: boolean;
+  singleDamage?: { faces: number; type: string; cost: { name: string; stacks: number; die: number; type: string } };
   attackDie?: string;
   nextSavePenalty?: string;
   saveDie?: { die: string; against?: string[] };
   nextStrike?: { trait: string; damage: string; types?: string[] };
-  strikeBonus?: { trait: string; penalty?: string; hit?: number; damage?: string };
+  whileTempHp?: boolean;
+  strikeBonus?: { trait: string; penalty?: string; hit?: number; damage?: string; damageType?: string };
   incomingAdvantage?: string;
   incomingDisadvantage?: string;
   resistDamage?: string[];

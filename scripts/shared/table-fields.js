@@ -8,6 +8,7 @@ const words = (items, chars = 40) => list(items) && items.every(word => text(wor
 const statChanges = data => data && list(Object.keys(data)) && Object.entries(data).every(([name, value]) =>
   /^[a-zA-Z]\w{0,23}$/.test(name) && Number.isInteger(value) && Math.abs(value) <= 100);
 
+const validMark = m => text(m?.name,40) && count(m.stacks,5) && [4,6,8,10,12,20].includes(m.die) && key(m.type);
 function validateModifiers(data, fail) {
   const dice = d => /^[1-9]d(4|6|8|10|12|20)$/.test(d);
   const bonus = v => text(v?.trait,40) && dice(v.damage);
@@ -16,10 +17,12 @@ function validateModifiers(data, fail) {
     mark: v => (v?.advantage === true || dice(v?.damage)) && (!v.damage || dice(v.damage)),
     hitResponse: v => count(v?.charges,100) && dice(v.dice) && (!v.damageType || text(v.damageType,24)) && (v.meleeOnly === undefined || typeof v.meleeOnly === 'boolean'),
     retaliate: v => dice(v?.dice) && text(v.damageType,24),
-    nextHit: bonus, bloodiedBonus: bonus, advantageAgainst: v => text(v,40),
+    nextHit: v => bonus(v) && (v.alsoTrait === undefined || text(v.alsoTrait,40)), bloodiedBonus: bonus, advantageAgainst: v => text(v,40),
     damageWard: v => count(v?.range) && text(v.amount),
     noHealing: flag, noTempHp: flag, maxHealing: flag, survive: flag, mirrorDamage: flag, firstAdvantage: flag,
     hpBonus: v => count(v,1000), healingBonus: dice, mend: v => text(v), attackDisadvantage: v => text(v,40),
+    recoverOne: flag,
+    singleDamage: v => key(v?.type) && [4,6,8,10,12].includes(v?.faces) && validMark(v.cost),
     attackDie: dice, nextSavePenalty: dice, saveDie: v => dice(v?.die) && (!v.against || words(v.against)),
     resistDamage: words, immuneDamage: words, vulnerableDamage: words, saveAdvantage: words, evasion: words,
     acBonus: value => Number.isInteger(value) && Math.abs(value) <= 100,
@@ -37,7 +40,7 @@ function validateModifiers(data, fail) {
     sizeFactor: value => Number.isFinite(value) && value >= 0.25 && value <= 4,
     blockConditions: words,
     startDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) &&
-      (value.perStack === undefined || flag(value.perStack)) && (value.bonus === undefined || text(value.bonus)),
+      (value.applyStacks === undefined || count(value.applyStacks,5)) && (value.perStack === undefined || flag(value.perStack)) && (value.bonus === undefined || text(value.bonus)),
     repeatCheck: value => key(value?.save) && text(value.dc),
     endDamage: value => /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(value?.dice) && text(value.damageType, 40) && (value.perRank === undefined || value.perRank === true),
     repeatSave: value => ['start', 'end'].includes(value),
@@ -46,7 +49,8 @@ function validateModifiers(data, fail) {
     trainedWeapons: words,
     strikeBase: v => text(v?.trait,40) && [4,6,8,10,12,20].includes(v.die) && text(v.addTrait,40),
     nextStrike: v => text(v?.trait,40) && /^[1-9]d(4|6|8|10|12|20)$/.test(v.damage),
-    strikeBonus: data => (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
+    whileTempHp: flag,
+    strikeBonus: data => (data?.damageType === undefined || (data.damage && text(data.damageType,40))) && (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
       && (data.damage === undefined || (typeof data.damage === 'string' && /^[1-9]\d?(?:d(?:4|6|8|10|12|20))?$/.test(data.damage))),
     attackAdvantage: value => text(value, 40),
     onDamage: value => text(value?.type, 40) && text(value.name, 40) && count(value.rounds, 14400)
@@ -149,10 +153,20 @@ export function validateExtensions(table, fail) {
   if (table.layouts !== undefined) validateLayouts(table, fail);
   const { condition, resource, distanceAmounts, durationFormula } = table;
   const damageDice = value => /^[1-9]d(4|6|8|10|12|20)$/.test(value);
+  if (condition?.modifiers?.whileTempHp && (!table.tempHp || !table.tempHpRounds || !table.self || table.tempHpRounds !== condition.rounds)) fail('link the effect to its own timed temporary HP.');
   const play = table.play;
   if (play !== undefined) {
     if (!play || typeof play !== 'object') fail('play must describe an action.');
     if (play.grants && (!table.self || !condition || !list(play.grants) || !play.grants.every(g => key(g.id) && text(g.name) && ['effect','attack','save','roll'].includes(g.kind)))) fail('invalid granted actions.');
+    if (play.openingRound && (condition?.rounds !== 1)) fail('opening round requires a one-round ritual.');
+    if (play.roundMark && (!table.sustainStatus || !validMark(play.roundMark.mark) || !key(play.roundMark.save) || !text(play.roundMark.dc))) fail('check the round mark.');
+    if (play.detonate && (!text(play.detonate.name,40) || !count(play.detonate.radius,120) || !table.damageType)) fail('check the burst condition and radius.');
+    if ((play.roundMark || play.detonate) && (!table.chooseTargets || !table.transientArea || table.use !== 'effect' || table.damage || table.range || (play.roundMark && play.detonate))) fail('choose creatures in a centered area.');
+    if (play.turnMark && (table.use !== 'effect' || !table.turnStartDamage || table.followsUser || !validMark(play.turnMark.mark) || !key(play.turnMark.save) || !text(play.turnMark.dc))) fail('check the turn damage mark.');
+    const mark = play.damageMark;
+    if (mark && (table.use !== 'save' || !validMark(mark))) fail('check the damage mark.');
+    if (play.endSave && (!(table.tempHpRounds || condition?.rounds) || !key(play.endSave.save) || !text(play.endSave.dc) || !key(play.endSave.stat))) fail('check the save when an effect ends.');
+    if (play.pairOpening && (!play.openingRound || !list(play.pairOpening.stages,5) || !play.pairOpening.stages.every(key) || (play.pairOpening.restHp !== undefined && !count(play.pairOpening.restHp,999)) || !count(play.pairOpening.rounds,10) || play.pairOpening.rounds < 2)) fail('check the paired ritual.');
     if (play.barrier && !table.layouts) fail('a barrier needs a wall layout.');
     if (play.burningAura && (!table.self || !condition || !count(play.burningAura.radius) || !damageDice(play.burningAura.dice) || !key(play.burningAura.type))) fail('invalid burning aura.');
     const interaction = play.interaction;
@@ -262,7 +276,7 @@ export function validateExtensions(table, fail) {
       (light && (!Array.isArray(light) || light.length !== 2 || !light.every(n => count(n,1000)) || light[0] > light[1])))
       fail('check sustainStatus timing, duration and light radii.');
   }
-  if (table.sustain && table.use !== 'attack') fail('sustain requires an attack.');
+  if (table.sustain && table.use !== 'attack' && !play?.roundMark) fail('sustain requires an attack.');
   if (table.slotDice && (table.damage !== table.slotDice || !/^1d(?:4|6|8|10|12|20)$/.test(table.slotDice))) fail('slotDice needs one matching damage die.');
   if (table.scaling && (!key(table.scaling.stat) || !list(table.scaling.thresholds, 10)
       || !table.scaling.thresholds.every(n => count(n)) || !text(table.scaling.dice))) fail('check scaling stat, thresholds and dice.');

@@ -44,7 +44,7 @@ export const shadowAbilities = [
     series: "netherdark_fist",
     stage: 2,
     stages: "add",
-    table: {"icon":"punch","use":"save","save":"chaSave","damage":"4d10","damageType":"force","onSave":"half","condition":{"name":"Slowed","rounds":1,"modifiers":{"speedDelta":-10},"endsOn":"source"},"note":"Move the caster before striking. Check movement and reach against current speed.","essenceCost":2},
+    table: {"icon":"boot-stomp","use":"save","save":"chaSave","damage":"4d10","damageType":"force","onSave":"half","condition":{"name":"Slowed","rounds":1,"modifiers":{"speedDelta":-10},"endsOn":"source"},"note":"Move the caster before striking. Check movement and reach against current speed.","essenceCost":2},
   },
   {
     id: "wind_adept_umbral_form",
@@ -118,7 +118,7 @@ export const shadowAbilities = [
     series: "netherdark_fist",
     stage: 3,
     stages: "add",
-    table: {"icon":"punch","use":"save","save":"chaSave","damage":"6d10","damageType":"force","onSave":"half","condition":{"name":"Prone and unable to react","rounds":1,"endsOn":"source"},"note":"Move the caster before striking. Check movement and reach against current speed.","essenceCost":3},
+    table: {"icon":"crush","use":"save","save":"chaSave","damage":"6d10","damageType":"force","onSave":"half","condition":{"name":"Prone and unable to react","rounds":1,"endsOn":"source"},"note":"Move the caster before striking. Check movement and reach against current speed.","essenceCost":3},
   },
   {
     id: "acid_grandmaster_ethereal_phase_barrier",
@@ -148,7 +148,7 @@ export const shadowAbilities = [
     series: "netherdark_fist",
     stage: 4,
     stages: "add",
-    table: {"icon":"punch","use":"save","save":"chaSave","damage":"8d10","damageType":"force","onSave":"half","condition":{"name":"Reality Rend","rounds":1,"modifiers":{"noHealing":true,"nextSavePenalty":"1d4"},"endsOn":"sourceEnd"},"note":"Move before striking. If the save penalty remains unused when healing returns, track it manually for the rest of the minute.","essenceCost":4},
+    table: {"icon":"cracked-disc","use":"save","save":"chaSave","damage":"8d10","damageType":"force","onSave":"half","condition":{"name":"Reality Rend","rounds":1,"modifiers":{"noHealing":true,"nextSavePenalty":"1d4"},"endsOn":"sourceEnd"},"note":"Move before striking. If the save penalty remains unused when healing returns, track it manually for the rest of the minute.","essenceCost":4},
   },
   {
     id: "void_greatgrandmaster_netherdark_fist_v",
@@ -165,7 +165,7 @@ export const shadowAbilities = [
     series: "netherdark_fist",
     stage: 5,
     stages: "add",
-    table: {"icon":"punch","use":"save","save":"chaSave","damage":"10d10","damageType":"force","onSave":"half","condition":{"name":"Exhausted"},"note":"Move the caster before striking. Check movement and reach against current speed.","essenceCost":5},
+    table: {"icon":"eclipse-flare","use":"save","save":"chaSave","damage":"10d10","damageType":"force","onSave":"half","condition":{"name":"Exhausted"},"note":"Move the caster before striking. Check movement and reach against current speed.","essenceCost":5},
   },
   {
     id: "wind_adept_echoing_footsteps",

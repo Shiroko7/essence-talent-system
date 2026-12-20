@@ -1,64 +1,97 @@
 import { useMemo, useState } from 'react';
+import { ArrowRight, Megaphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { buildV2System } from '../../talents/systems';
+import DamageDiagram from '../../components/DamageDiagram';
 import { patchDate } from '../../data/patchNotes';
-import { EXPANSIONS, HALGRIM, PATCH } from '../../data/patchNotes/v2-2-4';
-import { AbilityDialog, Chips, PathChip, Prose, Section } from './shared';
+import { PATCH, SECTIONS } from '../../data/patchNotes/v2-2-4';
+import { tint } from '../../talents/model';
+import { buildV2System } from '../../talents/systems';
 import { Found, makeLookup } from './lookup';
+import { AbilityDialog, Chips, PathChip, Prose, Section } from './shared';
+
+const rows = SECTIONS.flatMap(section => section.rows);
+const summary = [
+  [rows.filter(row => !row.updated).flatMap(r => r.names).length, 'new techniques'],
+  [rows.filter(row => row.updated).flatMap(r => r.names).length, 'updated abilities'],
+  [new Set(rows.map(row => row.path)).size, 'paths expanded']
+] as const;
 
 export default function PatchV2_2_4() {
   const system = useMemo(() => buildV2System(), []);
   const find = useMemo(() => makeLookup(system), [system]);
   const [open, setOpen] = useState<Found | null>(null);
+  const path = (id: string) => system.paths.find(p => p.id === id);
+  const ice = tint(path('water')?.accent ?? '#7dd3fc', 0.14);
+  const wings = tint(path('providence')?.accent ?? '#fbbf24', 0.12);
 
   return (
-    <article className="mx-auto max-w-4xl space-y-12 pb-12">
-      <header className="arcane-panel relative overflow-hidden px-6 py-9 md:px-10 md:py-12">
-        <svg aria-hidden="true" viewBox="0 0 900 240" preserveAspectRatio="none" className="absolute inset-0 w-full h-full text-gold">
-          <path fill="currentColor" opacity=".09" d="M0 240L180 181 270 214 405 154 476 184 630 95 667 114 778 18 900 145V240Z" />
-          <path fill="currentColor" opacity=".08" d="M250 240L590 169 650 198 739 129 768 146 860 88 900 104V240Z" />
-          <path fill="none" stroke="currentColor" opacity=".35" d="M405 154L476 184 630 95 667 114 778 18 900 145M778 18L751 91 702 129" />
-        </svg>
+    <>
+      <header className="arcane-panel p-6 md:p-10 mb-8 overflow-hidden relative">
+        <div className="absolute inset-0 pointer-events-none"
+          style={{ background: `radial-gradient(60% 90% at 15% 0%, ${ice}, transparent 70%), radial-gradient(50% 90% at 90% 0%, ${wings}, transparent 70%)` }} />
         <div className="relative">
-          <p className="text-xs tracking-widest uppercase text-gold">Patch {PATCH.version} · {patchDate(PATCH)}</p>
-          <h1 className="font-display text-3xl md:text-5xl leading-tight text-ivory mt-3 max-w-lg">{PATCH.title}</h1>
-          <p className="mt-4 text-parchment">22 new techniques across Earth, Fire, Water and Sky.</p>
+          <p className="flex flex-wrap items-center gap-2 font-display text-[11px] tracking-[0.25em] uppercase text-gold">
+            <Megaphone size={14} /> Patch {PATCH.version} · {PATCH.name} <span className="text-mist">· {patchDate(PATCH)}</span>
+          </p>
+          <h1 className="mt-3 font-display text-3xl md:text-5xl text-ivory leading-tight tracking-wide max-w-4xl">{PATCH.title}</h1>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+            {summary.map(([value, label]) => (
+              <div key={label}>
+                <p className="font-display text-2xl text-gold-bright tabular-nums">{value}</p>
+                <p className="text-mist">{label}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </header>
 
-      <Section id="techniques" kicker="Earth · Grandmaster" title="Go Geon’s techniques">
-        <Chips pathId="earth" names={['Middle Mountain', 'Severing Mountain', 'Avatar of the Mountain']} lookup={find} onOpen={setOpen} />
-      </Section>
+      <div className="lg:grid lg:grid-cols-[200px_1fr] lg:gap-10">
+        <nav className="hidden lg:block" aria-label="Patch notes sections">
+          <ul className="sticky top-6 space-y-1 border-l border-gold-subtle">
+            {SECTIONS.map(({id, title}) => (
+              <li key={id}>
+                <a href={`#${id}`} className="block pl-4 py-1 text-sm text-fog hover:text-gold-bright -ml-px border-l border-transparent hover:border-gold">
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <Section id="halgrim" kicker="Primordial" title="Halgrim’s techniques">
-        <div className="divide-y divide-gold-subtle">
-          {HALGRIM.map(({ path, names }) => (
-            <div key={path} className="grid sm:grid-cols-[100px_1fr] gap-2 items-center py-3">
-              <PathChip path={system.paths.find(p => p.id === path)} />
-              <Chips pathId={path} names={names} lookup={find} onOpen={setOpen} />
-            </div>
+        <div className="space-y-14 min-w-0">
+          {SECTIONS.map(section => (
+            <Section key={section.id} id={section.id} kicker={section.kicker} title={section.title}>
+              <Prose><p>{section.intro}</p></Prose>
+              {section.id === 'conditions' && (
+                <>
+                  <DamageDiagram />
+                  <Link className="inline-flex items-center gap-2 text-sm text-gold hover:text-gold-bright" to="/rules#damage-conditions">
+                    Full condition rules <ArrowRight size={14} />
+                  </Link>
+                </>
+              )}
+              <div className="arcane-panel px-4">
+                {section.rows.map(row => (
+                  <div key={row.names[0]} className="py-4 border-t border-gold-subtle first:border-t-0 space-y-2.5">
+                    {row.heading ? <h3 className="font-display text-lg text-ivory">{row.heading}</h3> : (
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <PathChip path={path(row.path)} />
+                        <Link to={`/?path=${row.path}`} className="inline-flex items-center gap-1 text-xs font-display tracking-wide text-gold-dim hover:text-gold-bright">
+                          Open path <ArrowRight size={12} />
+                        </Link>
+                      </div>
+                    )}
+                    {row.note && <p className="text-sm text-parchment/85">{row.note}</p>}
+                    <Chips pathId={row.path} names={row.names} lookup={find} onOpen={setOpen} />
+                  </div>
+                ))}
+              </div>
+            </Section>
           ))}
         </div>
-        <p className="text-parchment">Burning now stacks. Each stack deals 1d6 fire damage at the start of the target’s turn.</p>
-      </Section>
+      </div>
 
-      <Section id="earth" kicker="Earth · Grandmaster" title="New domain technique">
-        <p className="text-parchment">Raise a mountain range across your Favored Domain for one hour.</p>
-        <Chips pathId="earth" names={['Endless Mountains Beyond Mountains']} lookup={find} onOpen={setOpen} />
-      </Section>
-
-      <Section id="expansions" kicker="Earth" title="New Favored Domain bonuses">
-        <Chips pathId="earth" names={EXPANSIONS} lookup={find} onOpen={setOpen} />
-      </Section>
-
-      <Section id="table" kicker="Since V2.2.3" title="Tabletop and rules">
-        <Prose>
-          <p>All 19 paths are in the <a className="text-gold" href="/reference/v2/catalog.json">tabletop catalog</a>. Domain expansions and <Link className="text-gold" to="/rules">clashes</Link> are optional.</p>
-          <p>Totems follow a separate sequence for each path. Placing a totem replaces your previous one on that path.</p>
-          <p>Clarified Alchemy cloud movement, Fire spell scaling and targeting, and Water wall dimensions and damage.</p>
-        </Prose>
-      </Section>
       <AbilityDialog found={open} onClose={() => setOpen(null)} />
-    </article>
+    </>
   );
 }

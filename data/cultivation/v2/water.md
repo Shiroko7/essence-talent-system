@@ -19,6 +19,7 @@ location: Sirius
 icon: frost-shock
 activation: bonus action
 use: save
+play: {"damageMark":{"name":"Frostbite","stacks":1,"die":6,"type":"cold"}}
 save: conSave
 damage: 2d8
 damageType: cold
@@ -27,10 +28,10 @@ range: 60
 condition: Frost Shock 1
 endsOn: targetEnd
 modifiers: {"speedFactor":0.5}
-note: On failure, the target cannot take reactions until the end of its next turn. You can use only one Shock per turn.
+note: On failure, add one Frostbite after damage. The target cannot take reactions until the end of its next turn. You can use only one Shock per turn.
 ```
 
-As a bonus action, choose a creature within 60 feet. On a failed Constitution save it takes 2d8 cold damage, its speed is halved and it cannot take reactions until the end of its next turn. On a success it takes half damage only. You can use only one Shock per turn.
+As a bonus action, choose a creature within 60 feet. On a failed Constitution save it takes 2d8 cold damage, its speed is halved and it cannot take reactions until the end of its next turn. On a success it takes half damage only. On a failed save, add one stack of Frostbite after dealing damage. You can use only one Shock per turn.
 
 ---
 
@@ -472,7 +473,7 @@ activation: bonus action
 icon: cleansing-totem
 use: effect
 range: 20
-summon: {"op":"create","key":"totem-water","replaceExisting":true,"name":"Cleansing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Cleansing · Pulse","radius":"10 * @level","mode":"cleanse","icon":"healing-shield","activation":"initiative 20","note":"Remove one random harmful condition from each chosen ally.","harmful":["Blinded","Burning","Charmed","Deafened","Frightened","Grappled","Incapacitated","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Slowed","Silenced","Bleeding","Confused","Weakened","Dazed","Exhaustion","Cursed","Diseased","Chilled","Frozen"]}}
+summon: {"op":"create","key":"totem-water","replaceExisting":true,"name":"Cleansing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Cleansing · Pulse","radius":"10 * @level","mode":"cleanse","icon":"healing-shield","activation":"initiative 20","note":"Remove one random harmful condition from each chosen ally.","harmful":["Blinded","Burning","Frostbite","Charmed","Deafened","Frightened","Grappled","Incapacitated","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Slowed","Silenced","Bleeding","Confused","Weakened","Dazed","Exhaustion","Cursed","Diseased","Chilled","Frozen"]}}
 note: On initiative count 20, end one random harmful condition on each ally in range. Determine the condition separately for each ally.
 ```
 
@@ -1630,3 +1631,124 @@ Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spel
 
 
 
+
+---
+
+### Glass Nerves
+
+```yaml
+id: water_adept_glass_nerves
+tier: adept
+facets: ice
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Lee Yeon-hwa
+location: Sirius
+icon: glass-heart
+activation: action
+use: effect
+range: 30
+condition: Glass Nerves 10
+modifiers: {"singleDamage":{"faces":8,"type":"cold","cost":{"name":"Frostbite","stacks":1,"die":6,"type":"cold"}},"repeatCheck":{"save":"conSave","dc":"@spellDc"}}
+play: {"endSave":{"save":"conSave","dc":"@spellDc","stat":"exhaustion"}}
+note: Each damaging single-target attack or ability adds 1d8 cold and gives its user one Frostbite. When the buff ends, save against exhaustion.
+```
+
+Choose yourself or one willing creature within 30 feet. For 1 minute, ice runs through the recipient’s nerves. Whenever the recipient deals damage with a single-target attack or ability, it deals an extra 1d8 cold damage and the recipient gains one Frostbite. Area damage, multiple targets and recurring damage do not qualify. The extra die cannot trigger itself or double on a critical hit.
+
+When the effect ends for any reason, including early removal or replacement, the recipient makes a Constitution save against your Essence save DC. On failure, it gains one level of exhaustion.
+
+---
+
+### Shattered Winter
+
+```yaml
+id: water_master_shattered_winter
+tier: master
+facets: ice
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Lee Yeon-hwa
+location: Sirius
+icon: rime-burst
+activation: action
+use: effect
+damageType: cold
+area: sphere 120
+chooseTargets: 100
+includeSelf: true
+transientArea: true
+play: {"detonate":{"name":"Frostbite","radius":30}}
+note: Choose visible creatures with Frostbite within 120 feet. Each spends all stacks in a 30-foot-radius burst for 1d6 cold per stack. Overlapping bursts add together and can hit allies.
+```
+
+As an action, choose any number of creatures you can see within 120 feet that have Frostbite. Ice splinters outward from each of them. All bursts happen simultaneously.
+
+Spend all Frostbite on each chosen creature. Roll 1d6 cold damage for each stack it spent. That creature and every creature within 30 feet of it take the rolled damage, including you and your allies. There is no saving throw.
+
+A creature caught in several bursts takes damage from each. Each stack is spent only once. A creature you did not choose that takes damage from a burst consumes its own Frostbite normally, without creating another burst.
+
+---
+
+### Red Snow
+
+```yaml
+id: water_master_red_snow
+tier: grandmaster
+facets: ice
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Lee Yeon-hwa
+location: Sirius
+icon: cut-palm
+activation: bonus action
+domain: bound
+use: effect
+area: sphere 5280
+chooseTargets: 100
+includeSelf: true
+transientArea: true
+sustain: true
+sustainStatus: {"rounds":10,"activation":"start of round"}
+play: {"roundMark":{"mark":{"name":"Frostbite","stacks":1,"die":6,"type":"cold"},"save":"conSave","dc":"@spellDc"}}
+note: Activate in your Favored Domain. At the start of each of the next ten rounds, use this again for free to choose visible creatures in the domain. Each gains one Frostbite.
+```
+
+As a bonus action in your Favored Domain, call down crimson snow across the entire domain for 1 minute. Domain Manifestation covers a 1-mile radius. The snow requires no concentration.
+
+At the start of each of the next ten rounds, choose any number of creatures you can see within the domain. Each gains one Frostbite without a saving throw. You can change your choices each round without spending an action or more Essence.
+
+The snow deals no direct damage. Each affected creature can make the usual Constitution save against your Essence save DC at the end of its turn to remove one stack.
+
+---
+
+### Winter Marrow
+
+```yaml
+id: water_grandmaster_winter_marrow
+tier: grandmaster
+facets: ice
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Lee Yeon-hwa
+location: Sirius
+icon: backbone-shell
+activation: action
+use: effect
+range: 30
+damage: 15 * @prof
+tempHp: true
+tempHpRounds: 10
+play: {"endSave":{"save":"conSave","dc":"@spellDc","stat":"exhaustion"}}
+note: When the ice breaks, expires or is replaced, the bearer owes a Constitution save against your Essence save DC. Failure adds one level of exhaustion.
+```
+
+Encapsulate one willing creature within 30 feet in a second skeleton of ice. It gains temporary hit points equal to 15 times your proficiency bonus for 1 minute. When the effect ends for any reason, including damage, expiry, early removal or replacement, the bearer must make a Constitution save against your Essence save DC or gain one level of exhaustion.

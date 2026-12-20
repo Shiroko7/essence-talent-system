@@ -158,6 +158,38 @@ Additionally, the target **cannot be knocked prone, moved, or grappled** against
 
 ---
 
+### Wings of Retribution
+
+```yaml
+id: providence_master_wings_of_the_martyr
+tier: master
+facets: endurance, wards
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Kim So-ra
+location: Sirius
+icon: martyr-wings
+activation: bonus action
+use: effect
+self: true
+damage: 4 * @level
+tempHp: true
+tempHpRounds: 10
+condition: Wings of Retribution 10
+modifiers: {"whileTempHp":true,"flySpeed":40,"strikeBonus":{"trait":"weapon","damage":"2d8","damageType":"radiant"}}
+note: Gain temporary HP equal to four times your level. While they last, fly 40 feet and deal an extra 2d8 radiant damage on every weapon hit. Up to 1 minute, no concentration.
+```
+
+As a bonus action, a pair of **golden wings of radiant light** springs from your back. You gain temporary hit points equal to **four times your level** for up to 1 minute. This technique requires no concentration.
+
+While you have these temporary hit points, you have a **flying speed of 40 feet** and your weapon attacks deal an extra **2d8 radiant damage** on a hit.
+
+With each blow the wings absorb, golden feathers scatter and fade. The wings vanish and both benefits end when these temporary hit points run out, expire or are replaced. If you are airborne without another means of flight, you fall.
+
+---
+
 ### Martyr’s Flame Aura
 
 ```yaml

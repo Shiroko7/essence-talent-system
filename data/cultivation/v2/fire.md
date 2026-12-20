@@ -24,13 +24,13 @@ onSave: half
 range: 60
 condition: Burning
 stackable: true
-modifiers: {"startDamage":{"dice":"1d6","damageType":"fire","perStack":true},"repeatSave":"end","repeatCheck":{"save":"conSave","dc":"@spellDc"}}
-note: Add one stack on a failed save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks. You can use only one Shock per turn.
+modifiers: {"startDamage":{"dice":"1d6","damageType":"fire","perStack":true,"applyStacks":1},"repeatSave":"end","recoverOne":true,"repeatCheck":{"save":"dexSave","dc":"@spellDc"}}
+note: Add one stack on a failed save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Dexterity save against your Essence save DC removes one stack. You can use only one Shock per turn.
 ```
 
 As a bonus action, choose a creature within 60 feet. It takes 2d6 fire damage and gains one stack of Burning on a failed Dexterity save. On a success, it takes half damage and gains no stacks. You can use only one Shock per turn.
 
-**Burning.** Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks.
+**Burning.** Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Dexterity save against your Essence save DC removes one stack.
 
 ---
 
@@ -206,14 +206,14 @@ area: sphere 5
 movementTrail: true
 condition: Burning
 stackable: true
-modifiers: {"startDamage":{"dice":"1d6","damageType":"fire","perStack":true},"repeatSave":"end","repeatCheck":{"save":"conSave","dc":"@spellDc"}}
+modifiers: {"startDamage":{"dice":"1d6","damageType":"fire","perStack":true,"applyStacks":2},"repeatSave":"end","recoverOne":true,"repeatCheck":{"save":"dexSave","dc":"@spellDc"}}
 duration: 10
 damage: @groupMax
 zoneTrigger: later
-note: Activate when you Dash. Move to leave fire until your turn ends. Select this again to resolve saves on entry or at turn end. On a failed save add one Burning stack per creature at most once per turn.
+note: Activate when you Dash. Move to leave fire until your turn ends. Select this again to resolve saves on entry or at turn end. On a failed save add 2 Burning stacks per creature at most once per turn.
 ```
 
-When you take the Dash action, you can leave a trail of fire in your wake. For the duration of your movement, any creature that enters or ends its turn within the 10-foot-wide line of fire you create takes fire damage equal to your total fire essences. The creature must make a Dexterity saving throw, taking half damage on a success. A failed save also adds one stack of Burning, at most once per creature per turn. This trail lasts for 1 minute or until you choose to end it.
+When you take the Dash action, you can leave a trail of fire in your wake. For the duration of your movement, any creature that enters or ends its turn within the 10-foot-wide line of fire you create takes fire damage equal to your total fire essences. The creature must make a Dexterity saving throw, taking half damage on a success. A failed save also adds 2 stacks of Burning, at most once per creature per turn. This trail lasts for 1 minute or until you choose to end it.
 
 ---
 
@@ -309,8 +309,8 @@ activation: bonus action
 icon: searing-totem
 use: effect
 range: 20
-summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Searing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Searing · Pulse","radius":"10 * @level","mode":"attack","icon":"fire-ray","activation":"initiative 20","note":"One enemy. A hit adds one Burning stack.","roll":"1d20 + @spellAttack","amount":"2d8 + @castMod","damageType":"fire","condition":{"name":"Burning","stackable":true,"modifiers":{"startDamage":{"dice":"1d6","damageType":"fire","perStack":true},"repeatSave":"end","repeatCheck":{"save":"conSave","dc":"@spellDc"}}}}}
-note: On initiative count 20, make a ranged spell attack using your Essence attack bonus against one enemy in range. On a hit, the target takes 2d8 + your Essence ability modifier in fire damage and gains one stack of Burning.
+summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Searing Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Searing · Pulse","radius":"10 * @level","mode":"attack","icon":"fire-ray","activation":"initiative 20","note":"One enemy. A hit adds 2 Burning stacks.","roll":"1d20 + @spellAttack","amount":"2d8 + @castMod","damageType":"fire","condition":{"name":"Burning","stackable":true,"modifiers":{"startDamage":{"dice":"1d6","damageType":"fire","perStack":true,"applyStacks":2},"repeatSave":"end","recoverOne":true,"repeatCheck":{"save":"dexSave","dc":"@spellDc"}}}}}
+note: On initiative count 20, make a ranged spell attack using your Essence attack bonus against one enemy in range. On a hit, the target takes 2d8 + your Essence ability modifier in fire damage and gains 2 stacks of Burning.
 ```
 
 As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Fire totem and lasts for 1 minute, until destroyed, or until you die.
@@ -323,7 +323,7 @@ As a bonus action, place this totem in an unoccupied space within 20 feet. It im
 
 The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws.
 
-**Pulse.** On initiative count 20, make a ranged spell attack using your Essence attack bonus against one enemy in range. On a hit, the target takes 2d8 + your Essence ability modifier in fire damage and gains one stack of Burning.
+**Pulse.** On initiative count 20, make a ranged spell attack using your Essence attack bonus against one enemy in range. On a hit, the target takes 2d8 + your Essence ability modifier in fire damage and gains 2 stacks of Burning.
 
 ## Master Tier
 
@@ -346,8 +346,8 @@ activation: bonus action
 icon: magma-totem
 use: effect
 range: 20
-summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Magma Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Magma · Pulse","radius":"10 * @level","mode":"save","icon":"eruption","activation":"initiative 20","note":"Choose enemies. A failed Dexterity save adds one Burning stack.","save":"dexSave","dc":"@spellDc","amount":"2d6 + @castMod","damageType":"fire","condition":{"name":"Burning","stackable":true,"modifiers":{"startDamage":{"dice":"1d6","damageType":"fire","perStack":true},"repeatSave":"end","repeatCheck":{"save":"conSave","dc":"@spellDc"}}}}}
-note: On initiative count 20, each enemy in range makes a Dexterity saving throw against your Essence save DC. Roll 2d6 + your Essence ability modifier once. On a failure, the enemy takes that much fire damage and gains one stack of Burning. On a success, it takes half damage only.
+summon: {"op":"create","key":"totem-fire","replaceExisting":true,"name":"Magma Totem","rounds":10,"max":1,"ac":"10 + @prof","maxHp":"3 * @level","speed":"0","immune":["poison","psychic"],"attacks":[],"pulse":{"id":"pulse","name":"Magma · Pulse","radius":"10 * @level","mode":"save","icon":"eruption","activation":"initiative 20","note":"Choose enemies. A failed Dexterity save adds 3 Burning stacks.","save":"dexSave","dc":"@spellDc","amount":"2d6 + @castMod","damageType":"fire","condition":{"name":"Burning","stackable":true,"modifiers":{"startDamage":{"dice":"1d6","damageType":"fire","perStack":true,"applyStacks":3},"repeatSave":"end","recoverOne":true,"repeatCheck":{"save":"dexSave","dc":"@spellDc"}}}}}
+note: On initiative count 20, each enemy in range makes a Dexterity saving throw against your Essence save DC. Roll 2d6 + your Essence ability modifier once. On a failure, the enemy takes that much fire damage and gains 3 stacks of Burning. On a success, it takes half damage only.
 ```
 
 As a bonus action, place this totem in an unoccupied space within 20 feet. It immediately replaces your previous Fire totem and lasts for 1 minute, until destroyed, or until you die.
@@ -360,7 +360,7 @@ As a bonus action, place this totem in an unoccupied space within 20 feet. It im
 
 The totem is immune to poison and psychic damage and all conditions. It automatically fails Strength and Dexterity saving throws.
 
-**Pulse.** On initiative count 20, each enemy in range makes a Dexterity saving throw against your Essence save DC. Roll 2d6 + your Essence ability modifier once. On a failure, the enemy takes that much fire damage and gains one stack of Burning. On a success, it takes half damage only.
+**Pulse.** On initiative count 20, each enemy in range makes a Dexterity saving throw against your Essence save DC. Roll 2d6 + your Essence ability modifier once. On a failure, the enemy takes that much fire damage and gains 3 stacks of Burning. On a success, it takes half damage only.
 
 ## Grandmaster Tier
 
@@ -1296,12 +1296,12 @@ transientArea: true
 upcast: {"dice":"1d8"}
 condition: Burning
 stackable: true
-modifiers: {"startDamage":{"dice":"1d6","damageType":"fire","perStack":true},"repeatSave":"end","repeatCheck":{"save":"conSave","dc":"@spellDc"}}
+modifiers: {"startDamage":{"dice":"1d6","damageType":"fire","perStack":true,"applyStacks":1},"repeatSave":"end","recoverOne":true,"repeatCheck":{"save":"dexSave","dc":"@spellDc"}}
 evenOnSave: true
-note: Each creature gains one stack of Burning even on a successful save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks.
+note: Each creature gains one stack of Burning even on a successful save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Dexterity save against your Essence save DC removes one stack.
 ```
 
-White-hot embers fill a 20-foot-radius sphere within 60 feet for 6d8 fire damage on a failed Constitution save, or half on a success, and ignite unattended flammable objects. Every creature in the sphere gains one stack of Burning even on a successful save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Constitution save against your Essence save DC ends all stacks.
+White-hot embers fill a 20-foot-radius sphere within 60 feet for 6d8 fire damage on a failed Constitution save, or half on a success, and ignite unattended flammable objects. Every creature in the sphere gains one stack of Burning even on a successful save. Each stack of Burning deals 1d6 fire damage at the start of the creature’s turn. Roll all its stacks together. At the end of each turn, a successful Dexterity save against your Essence save DC removes one stack.
 
 Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#emberstorm_wow).
 
