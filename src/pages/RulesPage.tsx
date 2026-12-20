@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, ExternalLink } from 'lucide-react';
+import DamageDiagram from '../components/DamageDiagram';
+import { DAMAGE_DETAILS, STACK_RULE } from '../data/damageConditions';
 import Layout from '../components/layout/Layout';
 import { SystemPath, tint } from '../talents/model';
 import { buildV2System } from '../talents/systems';
@@ -99,7 +101,7 @@ const RulesPage: React.FC = () => {
   useEffect(() => {
     const previous = document.title;
     document.title = 'Essence Dao Rules · Essence Talent System';
-    if (initial === 'domain-clash') document.getElementById('domain-clash')?.scrollIntoView();
+    if (initial === 'domain-clash' || initial === 'damage-conditions') document.getElementById(initial)?.scrollIntoView();
     return () => { document.title = previous; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -122,6 +124,7 @@ const RulesPage: React.FC = () => {
           </a>
         </header>
 
+        <a className="inline-block text-gold underline underline-offset-4" href="#damage-conditions">Burning and Frostbite</a>
         <ul className="space-y-1 text-parchment/85 list-disc pl-5">
           {GENERAL_RULES.map(rule => <li key={rule}>{rule}</li>)}
         </ul>
@@ -231,6 +234,21 @@ const RulesPage: React.FC = () => {
           <p className="text-parchment/90"><span className="font-display tracking-wide" style={{ color: accent }}>Sovereign Domain.</span> {DOMAIN_CLASH.sovereign}</p>
 
           <MatchupChart paths={domainPaths} />
+        </section>
+        <section className="arcane-panel scroll-mt-6 p-6 space-y-4" id="damage-conditions">
+          <h2 className="font-display text-2xl text-ivory">Burning and Frostbite</h2>
+          <p className="text-parchment">{STACK_RULE}</p>
+          <DamageDiagram />
+          <p className="text-parchment">Make one free save per condition against its latest source’s Essence save DC.</p>
+          <h3 className="font-display text-lg text-ivory">Damage order and special cases</h3>
+          <dl className="divide-y divide-gold-subtle">
+            {DAMAGE_DETAILS.map(([label, text]) => (
+              <div key={label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                <dt className="font-display text-gold">{label}</dt>
+                <dd className="text-parchment">{text}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
       </div>
     </Layout>

@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { Plugin } from 'vite'
+import { DAMAGE_CONDITIONS } from '../src/data/damageConditions'
 import { ATTUNEMENTS, DOMAIN_CLASH, DOMAIN_LABELS, GENERAL_RULES, VAULT_URL, matchup } from '../src/data/attunementRules'
 import { TIERS, calculateEssencePoints, getTierCost, type SpellLevel } from '../src/types/essence'
 import type { CultivationPath } from '../src/types/cultivation'
@@ -108,6 +109,7 @@ export function referenceDocuments(): Document[] {
         'Active stages each add their own cost to the family pool and each costs Essence when used. Stages costing 1, 2, and 3 therefore add 6 usable Essence together.',
         'In a replace series, the character sheet shows only the highest learned stage. In an add series, every learned stage remains a separate ability.'
       ]) },
+      { id: 'damage-conditions', title: 'Burning and Frostbite', content: list(DAMAGE_CONDITIONS.map(([label,text]) => '**' + label + '.** ' + text)) },
       { id: 'domain-effects', title: 'Domain effects on techniques', content: list([
         ...GENERAL_RULES,
         'A Domain Expansion works everywhere and gains its extra domain text inside its domain.',

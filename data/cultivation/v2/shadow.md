@@ -87,7 +87,7 @@ endsOn: source
 essenceCost: 2
 activation: action
 note: Move the caster before striking. Check movement and reach against current speed.
-icon: punch
+icon: boot-stomp
 ```
 
 *Prerequisite: Netherdark Fist*
@@ -244,7 +244,7 @@ endsOn: source
 essenceCost: 3
 activation: action
 note: Move the caster before striking. Check movement and reach against current speed.
-icon: punch
+icon: crush
 ```
 
 *Prerequisite: Netherdark Fist II*
@@ -309,7 +309,7 @@ endsOn: sourceEnd
 essenceCost: 4
 activation: action
 note: Move before striking. If the save penalty remains unused when healing returns, track it manually for the rest of the minute.
-icon: punch
+icon: cracked-disc
 ```
 
 *Prerequisite: Netherdark Fist III*
@@ -345,7 +345,7 @@ condition: Exhausted
 essenceCost: 5
 activation: action
 note: Move the caster before striking. Check movement and reach against current speed.
-icon: punch
+icon: eclipse-flare
 ```
 
 *Prerequisite: Netherdark Fist IV*
@@ -1353,6 +1353,3 @@ icon: exploding-planet
 Shadowy Void energy blasts a 20-foot-radius sphere within 120 feet for 5d6 necrotic damage on a failed Constitution save (half on a success), and you take Void form for up to 1 minute: you're invisible in dim light or darkness and can hurl a Void Bolt (2d6 + your spellcasting modifier necrotic) within 60 feet as a bonus action.
 
 Source reference: [D&D 5e (World of Warcraft) on 5e.tools](https://5e.tools/spells.html#void%20eruption_wow).
-
-
-

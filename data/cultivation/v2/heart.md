@@ -19,7 +19,7 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
-icon: fist
+icon: brass-knuckles
 passive: {"strikeBase":{"trait":"unarmed","die":4,"addTrait":"magical"}}
 ```
 
@@ -73,7 +73,7 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
-icon: fist
+icon: mailed-fist
 passive: {"strikeBase":{"trait":"unarmed","die":6,"addTrait":"magical"}}
 ```
 
@@ -132,7 +132,7 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
-icon: fist
+icon: gauntlet
 passive: {"strikeBase":{"trait":"unarmed","die":8,"addTrait":"magical"}}
 ```
 
@@ -221,7 +221,7 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
-icon: fist
+icon: armor-punch
 passive: {"strikeBase":{"trait":"unarmed","die":10,"addTrait":"magical"}}
 ```
 
@@ -243,7 +243,7 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
-icon: fist
+icon: punch-blast
 passive: {"strikeBase":{"trait":"unarmed","die":12,"addTrait":"magical"}}
 ```
 
@@ -951,3 +951,125 @@ traits: ["melee","weapon","magical"]
 ```
 
 When you take the Attack action, you can replace one of your attacks with a bite attack, imbuing it with a potent venom. Make a melee weapon attack against a creature within your reach. On a hit, the target takes 1d12 piercing damage and must succeed on a Constitution saving throw against your essence ability save DC or become poisoned for 1 minute. The bite attack is considered magical for the purposes of overcoming resistance and immunity to nonmagical attacks.
+
+---
+
+### First Breath
+
+```yaml
+id: heart_initiate_first_breath
+series: heart_meditation
+stages: add
+tier: initiate
+facets: unarmed, blades, spears, blunt, ranged, body-mind
+isActive: false
+isPassive: true
+isSpell: false
+isCantrip: false
+author: Ji Hyun
+location: Sirius
+icon: steady-breath
+activation: ritual
+ritual: true
+use: effect
+condition: First Breath 1
+self: true
+modifiers: {"firstAdvantage":true}
+play: {"openingRound":true}
+note: Meditate for at least 10 minutes before combat. In round one of your next combat, you have advantage on your first attack roll.
+```
+
+Meditate for at least 10 minutes before combat. In round one of your next combat, you have advantage on your first attack roll.
+
+---
+
+### Empty Palm
+
+```yaml
+id: heart_adept_empty_palm
+series: heart_meditation
+stages: add
+tier: adept
+facets: unarmed, blades, spears, blunt, ranged, body-mind
+isActive: false
+isPassive: true
+isSpell: false
+isCantrip: false
+author: Ji Hyun
+location: Sirius
+icon: open-palm
+activation: ritual
+ritual: true
+use: effect
+condition: Empty Palm 1
+self: true
+modifiers: {"nextHit":{"trait":"weapon","alsoTrait":"unarmed","damage":"2d8"}}
+play: {"openingRound":true}
+note: Meditate for at least 10 minutes before combat. In round one of your next combat, your first weapon or unarmed hit deals 2d8 extra damage.
+```
+
+Meditate for at least 10 minutes before combat. In round one of your next combat, your first weapon or unarmed hit deals **2d8 extra damage**.
+
+---
+
+### One Breath
+
+```yaml
+id: heart_master_one_breath
+series: heart_meditation
+stages: add
+tier: master
+facets: unarmed, blades, spears, blunt, ranged, body-mind
+isActive: false
+isPassive: true
+isSpell: false
+isCantrip: false
+author: Ji Hyun
+location: Sirius
+icon: windy-stripes
+activation: ritual
+ritual: true
+use: effect
+condition: One Breath 1
+area: sphere 60
+chooseTargets: 100
+includeSelf: true
+transientArea: true
+modifiers: {"speedFactor":2}
+play: {"openingRound":true}
+note: Meditate for at least 10 minutes before combat. You and willing allies who meditate with you within 60 feet double your speeds in round one of your next combat.
+```
+
+Meditate for at least 10 minutes before combat. You and willing allies who meditate with you within 60 feet double your speeds in round one of your next combat. You can separate after meditating.
+
+---
+
+### Dual Cultivation
+
+```yaml
+id: heart_grandmaster_dual_cultivation
+series: heart_meditation
+stages: add
+tier: grandmaster
+facets: unarmed, blades, spears, blunt, ranged, body-mind
+isActive: false
+isPassive: true
+isSpell: false
+isCantrip: false
+author: Ji Hyun
+location: Sirius
+icon: paired-breath
+activation: ritual
+ritual: true
+use: effect
+condition: Dual Cultivation 1
+range: 5
+play: {"openingRound":true,"pairOpening":{"stages":["heart_initiate_first_breath","heart_adept_empty_palm","heart_master_one_breath"],"rounds":10,"restHp":40}}
+note: Meditate together for at least 10 minutes. Both share all three meditations and gain 40 current and maximum HP once per day until their next long rest.
+```
+
+Sit palm to palm with one willing partner within 5 feet, close enough to feel each other’s breath. Meditate in rhythm for at least 10 minutes. How long you keep that rhythm is between you.
+
+When your next combat begins, each of you gains **40 current and maximum HP** until your next long rest, once per person per day regardless of partner.
+
+Both gain **First Breath, Empty Palm and One Breath** in round one. If either attacks that round, all three renew each round through round ten or combat’s end.

@@ -43,11 +43,37 @@ const find = (id: string) => {
   return entry
 }
 
+test('Ice trades protection for consequences and Heart prepares the opening round', () => {
+  expect(find('water_grandmaster_winter_marrow')).toMatchObject({
+    action: { tempHp: true, tempHpRounds: 10, amount: '15 * @prof' },
+    play: { endSave: { save: 'conSave', dc: '@spellDc', stat: 'exhaustion' } },
+  })
+  expect(find('water_master_red_snow')).toMatchObject({
+    domain:{kind:'bound'}, pool:{cost:4}, action:{kind:'effect',area:{size:5280}},sustain:true,sustainStatus:{rounds:10},
+    play:{roundMark:{save:'conSave',dc:'@spellDc',mark:{name:'Frostbite',die:6,type:'cold',stacks:1}}},
+  })
+  expect(find('water_master_shattered_winter')).toMatchObject({
+    pool:{cost:3}, action:{area:{size:120}},play:{detonate:{name:'Frostbite',radius:30}},
+  })
+  expect(find('water_initiate_frost_shock').play).toMatchObject({damageMark:{name:'Frostbite',die:6,type:'cold',stacks:1}})
+  for (const a of catalog.abilities) if (a.kind === 'spell' || a.kind === 'cantrip') expect(a.play?.damageMark).toBeUndefined()
+  expect(find('water_adept_glass_nerves').action?.condition?.modifiers).toMatchObject({singleDamage:{faces:8,type:'cold',cost:{name:'Frostbite',stacks:1}}})
+  expect(catalog.abilities.find(item => item.id === 'heart_adept_empty_palm')?.action?.condition?.modifiers).toMatchObject({nextHit:{trait:'weapon',alsoTrait:'unarmed',damage:'2d8'}})
+  for (const id of ['heart_initiate_first_breath','heart_adept_empty_palm', 'heart_master_one_breath', 'heart_grandmaster_dual_cultivation'])
+    expect(catalog.abilities.find(item => item.id === id)).toMatchObject({ kind: 'passive', series:'heart_meditation', activation: 'ritual', text: expect.stringContaining('at least 10 minutes'), pool: {cost:0, contribution:0}, play: { openingRound: true } })
+  expect(catalog.abilities.find(item => item.id === 'heart_grandmaster_dual_cultivation')?.play?.pairOpening).toEqual({
+    stages:['heart_initiate_first_breath','heart_adept_empty_palm','heart_master_one_breath'], rounds:10, restHp:40,
+  })
+  expect(catalog.abilities.find(item => item.id === 'heart_master_one_breath')?.action).toMatchObject({
+    area: { shape: 'circle', size: 60 }, condition: { rounds: 1, modifiers: { speedFactor: 2 } },
+  })
+})
+
 test('every Water entry has a stable catalog ID and one of the expected table roles', () => {
   const source = importCultivationData('v2')
   const ids = [...source.abilities.water, ...source.cantrips.water, ...source.spells.water].map(item => item.id)
   expect(water.map(item => item.id)).toEqual(ids)
-  expect(water.filter(item => item.action)).toHaveLength(51)
+  expect(water.filter(item => item.action)).toHaveLength(55)
   expect(water.filter(item => item.passive)).toEqual([expect.objectContaining({
     id: 'water_adept_aqua_agility', passive: { swimAsWalk: true },
   })])
@@ -201,7 +227,7 @@ test('timed modifiers ride on conditions and preserve zero values', () => {
 
 test('pool contributions match the planner across all families, independent of activation and payment', () => {
   const data = importCultivationData('v2')
-  expect(new Set(water.map(item => JSON.stringify(item.art))).size).toBe(53)
+  expect(new Set(water.map(item => JSON.stringify(item.art))).size).toBe(57)
   for (const item of water) expect(item.art).toBeDefined()
   for (const path of data.paths) {
     const entries = catalog.abilities.filter(item => item.group === path.id)
@@ -293,7 +319,7 @@ test('reject invalid learned upgrades, volleys and strike modifiers', () => {
 })
 
 test('Earth, Wisdom and Heart have complete books and publish their play rules', () => {
-  for (const [group, count] of [['earth',48],['wisdom',39],['heart',33]] as const) {
+  for (const [group, count] of [['earth',48],['wisdom',39],['heart',37]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const entry of entries) {
@@ -332,7 +358,7 @@ test('only spells and cantrips offer a distinct, stable independent learning ID'
 })
 
 test('the four divine paths publish complete books and preserve mechanical rules', () => {
-  for (const [group, count] of [['providence',40],['ruin',48],['tempest',31],['navigation',33]] as const) {
+  for (const [group, count] of [['providence',41],['ruin',48],['tempest',31],['navigation',33]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const item of entries) {
@@ -342,6 +368,13 @@ test('the four divine paths publish complete books and preserve mechanical rules
     }
   }
   const named = (name:string) => catalog.abilities.find(item => item.name === name)
+  expect(named('Wings of Retribution')?.concentration).toBeUndefined()
+  expect(named('Wings of Retribution')).toMatchObject({
+    pool:{cost:3},activation:'bonus action',
+    action:{self:true,tempHp:true,tempHpRounds:10,amount:'4 * @level',condition:{modifiers:{
+      whileTempHp:true,flySpeed:40,strikeBonus:{trait:'weapon',damage:'2d8',damageType:'radiant'},
+    }}},
+  })
   expect(named('Death Ward')?.action).toMatchObject({ condition:{ rounds:4800,modifiers:{survive:true} } })
   expect(named('Spirit Guardians')?.play).toMatchObject({mobileSave:true,enemiesOnly:true})
   expect(named('Mark for Death')?.action).toMatchObject({condition:{modifiers:{mark:{sourceOnly:true},noHealing:true}}})
@@ -410,8 +443,8 @@ test('the domain catalog carries the rules, pairings and ability overrides', () 
   expect(catalog.domains.levels.at(-1)).toMatchObject({level:20, bonus:7, die:'d10', stronger:'d12'})
   expect(catalog.domains.pairs).toContainEqual(expect.objectContaining({a:'sky',b:'fire',kind:'coexist'}))
   const entries = catalog.abilities.filter(a => a.domain)
-  expect(entries).toHaveLength(73)
-  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(12)
+  expect(entries).toHaveLength(74)
+  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(13)
   expect(entries.find(a => a.name === 'Grasping Tentacle')?.domain).toMatchObject({kind:'expansion',bonus:expect.any(Object)})
 })
 
@@ -530,7 +563,7 @@ test('Earth Shield and Stoneskin Totem use distinct tabletop icons', () => {
   expect(earth.find(a => a.name === 'Stoneskin Totem')).toMatchObject({icon:'totem-head',iconColor:catalog.iconPalette.summon})
 })
 
-test('only stages of the same technique may share tabletop artwork', () => {
+test('each tabletop ability has distinct artwork, including every stage', () => {
   // The game-icons set exposes alternate names for the same masks.
   const aliases = new Map([['star-sattelites', 'star-satellites'], ['sattelite', 'satellite'], ['eskimo', 'person-in-blizzard']])
   const owners = new Map<string, string>()
@@ -543,7 +576,7 @@ test('only stages of the same technique may share tabletop artwork', () => {
   type Form = { actions?: Action[] }
   for (const item of catalog.abilities) {
     const art = item.art as { paths: string[] } | undefined
-    check(art ? JSON.stringify(art.paths) : String(item.icon), String(item.series ?? item.id), item.name)
+    check(art ? JSON.stringify(art.paths) : String(item.icon), String(item.id), item.name)
     const play = item.play as { grants?: Action[], form?: Form } | undefined
     const options = item.options as { form?: Form }[] | undefined
     const forms = [play?.form, ...(options ?? []).map(option => option.form)]
@@ -554,11 +587,22 @@ test('only stages of the same technique may share tabletop artwork', () => {
 })
 
 test('Burning stacks on application and Lava Burst reads its target without a damage menu', () => {
+  const techniques = catalog.abilities.filter(a=>a.kind==='active')
+  const byTier = ['Initiate','Adept','Master','Grandmaster','Great Grandmaster']
+  for (const a of techniques) {
+    const stacks = byTier.indexOf(a.tier) + 1
+    const direct = a.action?.condition
+    const pulse = a.action?.summon?.pulse?.condition
+    for (const c of [direct,pulse]) if (c?.name === 'Burning') {
+      expect(c.modifiers).toMatchObject({startDamage:{applyStacks:stacks},recoverOne:true,repeatCheck:{save:'dexSave'}})
+    }
+    if (a.play?.damageMark?.name === 'Frostbite') expect(a.play.damageMark.stacks).toBe(stacks)
+  }
   const burst = catalog.abilities.find(a=>a.name==='Lava Burst')
   expect(burst?.options).toBeUndefined()
   expect(burst?.action).toMatchObject({targetCondition:{name:'Burning',critical:true,consume:true}})
   for (const name of ['Flame Shock','Blazing Trail','Emberstorm']) {
-    expect(catalog.abilities.find(a=>a.name===name)?.action).toMatchObject({condition:{name:'Burning',stackable:true,modifiers:{startDamage:{perStack:true,dice:'1d6'},repeatSave:'end',repeatCheck:{save:'conSave',dc:'@spellDc'}}}})
+    expect(catalog.abilities.find(a=>a.name===name)?.action).toMatchObject({condition:{name:'Burning',stackable:true,modifiers:{startDamage:{perStack:true,dice:'1d6'},recoverOne:true,repeatSave:'end',repeatCheck:{save:'dexSave',dc:'@spellDc'}}}})
   }
 })
 

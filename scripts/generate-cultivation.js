@@ -144,6 +144,7 @@ function validateTable(ability, where) {
   if (table.use === 'effect' && !(table.damage || table.condition || table.area || table.summon || table.teleport || table.negateHit)) {
     fail('an effect needs an amount, a condition, an area, a summon, a teleport or a reaction that negates a hit.');
   }
+  if (table.play?.openingRound && !ability.ritual) fail('opening round requires a ritual.');
   validateExtensions(table, fail);
   if (table.note !== undefined && String(table.note).length > 500) fail('keep the note under 500 characters.');
   if (table.condition && table.condition.name.length > 40) fail(`keep the condition's name "${table.condition.name}" under 40 characters.`);

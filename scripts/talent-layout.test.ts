@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { EXPANSIONS, HALGRIM } from '../src/data/patchNotes/v2-2-4'
+import { SECTIONS } from '../src/data/patchNotes/v2-2-4'
 import { makeLookup } from '../src/pages/patchNotes/lookup'
 import { groupByTier, matchesFacet, seriesOf, tierRows } from '../src/talents/model'
 import { buildV1System, buildV2System } from '../src/talents/systems'
@@ -37,13 +37,30 @@ test('each tier shows every card once and keeps related stages aligned across al
   }
 })
 
-test('the compact patch notes link every Halgrim technique and Earth bonus to its own card', () => {
+test('V2.2.4 links distinct additions and updates to the right path', () => {
   const lookup = makeLookup(system)
-  const ids = HALGRIM.flatMap(({path, names}) => names.map(name => {
+  expect(new Set(SECTIONS.map(s => s.id)).size).toBe(SECTIONS.length)
+  const rows = SECTIONS.flatMap(section => section.rows)
+  const additions = rows.filter(row => !row.updated)
+  const changes = rows.filter(row => row.updated)
+  expect(SECTIONS[0].rows.find(row => row.heading === 'Earth domain bonuses')?.names).toHaveLength(8)
+  const ids = [...additions, ...changes].flatMap(({path, names}) => names.map(name => {
     const found = lookup(path, name)
     expect(found?.path.id).toBe(path)
+    if (path === 'earth' && changes.some(row => row.names.includes(name))) expect(found?.ability.domainText).toBeTruthy()
     return found?.ability.id
   }))
-  expect(new Set(ids).size).toBe(18)
-  for (const name of EXPANSIONS) expect(lookup('earth', name)?.ability.domainText).toBeTruthy()
+  expect(additions.flatMap(row => row.names)).toHaveLength(31)
+  expect(new Set(ids).size).toBe(41)
+})
+
+test('V2.2.4 introduces new techniques in actor order with their catalog authors', () => {
+  const lookup = makeLookup(system)
+  const sections = SECTIONS.filter(section => section.rows.some(row => !row.updated))
+  expect(sections.map(s => s.title)).toEqual(['Go Geon', 'Halgrim Ironhand', 'Ji Hyun', 'Lee Yeon-hwa', 'Kim So-ra'])
+  for (const {title, rows} of sections) {
+    for (const {path, names} of rows.filter(row => !row.updated)) {
+      for (const name of names) expect(lookup(path, name)?.ability.author).toBe(title)
+    }
+  }
 })
