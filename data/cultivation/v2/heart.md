@@ -1073,3 +1073,35 @@ Sit palm to palm with one willing partner within 5 feet, close enough to feel ea
 When your next combat begins, each of you gains **40 current and maximum HP** until your next long rest, once per person per day regardless of partner.
 
 Both gain **First Breath, Empty Palm and One Breath** in round one. If either attacks that round, all three renew each round through round ten or combat’s end.
+
+---
+
+### Heart-Severing Palm
+
+```yaml
+id: heart_grandmaster_heart_severing_palm
+tier: grandmaster
+facets: unarmed
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: attack
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 6d10
+damageType: force
+range: 5
+save: conSave
+condition: Stunned 1
+endsOn: targetEnd
+modifiers: {"speedCap":0,"incomingAdvantage":"*"}
+note: It replaces two of your attacks.
+icon: broken-heart-zone
+```
+
+When you take the Attack action, you can replace two of your attacks with one Heart-Severing Palm, a melee attack that drives your Essence through the target's guard and into its heart. On a hit, it takes 6d10 force damage and makes a Constitution saving throw against your essence ability save DC. On a failure, it is stunned until the end of its next turn.
+
+---

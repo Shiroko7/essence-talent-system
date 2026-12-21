@@ -78,6 +78,7 @@ export const buildV2System = (): TalentSystem => {
     patron: path.thematicFoundation,
     accent: path.accentColor,
     facets: facets[path.id]?.length ? facets[path.id] : undefined,
+    locked: path.locked,
     icon: (size = 18, color = path.accentColor) => getCultivationPathIcon(path.id, color, size)
   }));
   return {

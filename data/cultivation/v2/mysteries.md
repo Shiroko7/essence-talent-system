@@ -127,6 +127,55 @@ As an action, choose a creature you can see within 120 feet. The ground beneath 
 
 ---
 
+### Stolen Moment
+
+```yaml
+id: mysteries_grandmaster_stolen_moment
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: wisSave
+onSave: none
+range: 60
+condition: Stolen Moment 1
+endsOn: targetEnd
+note: On a failure it loses its next turn. On a success its speed is halved until the end of its next turn instead.
+icon: extra-time
+```
+
+As an action, you pry a moment loose from a creature you can see within 60 feet. It makes a Wisdom saving throw against your essence ability save DC. On a failure, time skips past it: it loses its next turn, and it notices nothing until the turn after. On a success, its speed is halved until the end of its next turn.
+
+---
+
+### Soul Fold
+
+```yaml
+id: mysteries_grandmaster_soul_fold
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Jun, the Soul Rider
+location: Sirius
+activation: reaction
+use: effect
+self: true
+negateHit: true
+note: Swap places with the creature. The attack hits it instead, so roll its damage against that creature.
+icon: folded-paper
+```
+
+When an attack would hit you, you can use your reaction to fold yourself into a creature within 60 feet of you that is charmed by you or willing. You and it swap places, and the attack hits it instead of you.
+
+---
+
 ## Cantrips
 
 ---

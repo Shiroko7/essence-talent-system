@@ -935,6 +935,37 @@ As a reaction, you dissolve into wind until the start of your next turn, passing
 
 ---
 
+## Grandmaster Tier
+
+---
+
+### Heaven's Lash
+
+```yaml
+id: sky_grandmaster_heavens_lash
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: dexSave
+damage: 8d8
+damageType: lightning
+onSave: half
+range: 120
+play: {"bounces":{"range":30,"count":2}}
+note: Pick the first target, then up to two more, each within 30 feet of the one before.
+icon: lightning-arc
+```
+
+As an action, you crack the sky like a whip. Lightning strikes a creature you can see within 120 feet, then leaps to up to two more creatures, each within 30 feet of the one before it. Each creature struck makes a Dexterity saving throw against your essence ability save DC, taking 8d8 lightning damage on a failure or half as much on a success.
+
+---
+
 ## Spells restored from V1
 
 ---

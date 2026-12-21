@@ -13,8 +13,10 @@
 | | Tempest (Umberlee) | |
 | | Providence (Ilmater) | |
 | | Undertow (Yhal'etsu) | |
+| | Crypt (Myrkul) | |
+| | Tyranny (Bane), sealed | |
 
-The six Primordial paths cover the five classical elements plus Sky, which houses air and lightning. The nine Divine portfolios preserve the deity themes most important to the setting; Selûne holds two of them, Lunar for the moon and stars themselves and Navigation for the reading of them; Undertow belongs to Yhal'etsu, a god candidate beneath the Forbidden Sea in Sirius rather than an established deity. Immortal holds Alchemy as a learned craft, Heart as martial discipline and embodied mastery, Mysteries as the grasp of space, time, and the illusory made real, and Wisdom as memory, names, and deduction. Pain is part of Ruin; venom, disease, and curses are part of Pestilence, and crafted poisons are part of Alchemy. Abilities without a useful campaign home were pruned rather than kept to fill a quota.
+The six Primordial paths cover the five classical elements plus Sky, which houses air and lightning. The eleven Divine portfolios preserve the deity themes most important to the setting; Selûne holds two of them, Lunar for the moon and stars themselves and Navigation for the reading of them; Undertow belongs to Yhal'etsu, a god candidate beneath the Forbidden Sea in Sirius rather than an established deity. Immortal holds Alchemy as a learned craft, Heart as martial discipline and embodied mastery, Mysteries as the grasp of space, time, and the illusory made real, and Wisdom as memory, names, and deduction. Pain is part of Ruin; venom, disease, and curses are part of Pestilence, and crafted poisons are part of Alchemy. Abilities without a useful campaign home were pruned rather than kept to fill a quota.
 
 ## Which family a path belongs to
 
@@ -117,7 +119,7 @@ The archived sixteen-path source remains under [`data/cultivation/archive/v2.2/`
 
 ## Balance and implementation
 
-The current roster has 295 custom talents (209 active, 86 passive), 47 cantrips, and 465 leveled spells, for 807 total entries. Its path totals range from 24 to 80 entries; the detailed table is in [`data/cultivation/README.md`](../data/cultivation/README.md). The lower totals belong to focused paths such as Love and Tempest, while Sky and Alchemy cover wider sets of effects. Counts help expose where choices concentrate; they do not measure power. Review damage, control, defense, healing, mobility, and action economy in play.
+The current roster has 335 custom talents (243 active, 92 passive), 50 cantrips, and 506 leveled spells, for 891 total entries. Its path totals range from 24 to 81 entries; the detailed table is in [`data/cultivation/README.md`](../data/cultivation/README.md). The lower totals belong to focused paths such as Love and Tempest, while Sky and Alchemy cover wider sets of effects. Counts help expose where choices concentrate; they do not measure power. Review damage, control, defense, healing, mobility, and action economy in play.
 
 At least 40% of a path's techniques below Grandmaster answer its domain: weaker ones gain a one-line Domain Expansion there. In every family, the strongest one or two Grandmaster or higher techniques work only there, and are strong enough to be worth that limit. Spells and cantrips never get a domain line. Undertow was the first path built this way; the reasoning, rules, and modifier catalogue are in [`domain-expansion-design.md`](domain-expansion-design.md).
 

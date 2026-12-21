@@ -584,6 +584,38 @@ As a bonus action, draw stone from your Favored Domain into your body. For up to
 - Your weapon attacks deal an extra 2d10 damage of the weapon’s type on a hit.
 - You have advantage on Strength checks and Strength saving throws.
 
+---
+
+### Fault Line
+
+```yaml
+id: earth_grandmaster_fault_line
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: dexSave
+damage: 8d10
+damageType: bludgeoning
+onSave: half
+area: line 60x10
+transientArea: true
+condition: Prone
+note: The ground along the line stays broken and is difficult terrain.
+icon: groundbreaker
+```
+
+As an action, you split the earth in a 60-foot line, 10 feet wide, running from you in a direction you choose. Each creature in the line makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 8d10 bludgeoning damage and falls prone. On a success, it takes half as much damage and stays standing.
+
+The ground along the line stays broken, and it is difficult terrain.
+
+---
+
 ## Cantrips
 
 ---

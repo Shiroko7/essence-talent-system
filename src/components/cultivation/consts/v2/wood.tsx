@@ -133,6 +133,20 @@ export const woodAbilities = [
     location: "Phudara / Isle of Whispers",
     activation: "action",
     table: {"icon":"tree-branch","use":"effect","damage":"2 * @level","tempHp":true,"self":true,"condition":{"name":"Tree Form","rounds":10,"modifiers":{"ac":17,"grantAttack":{"id":"tree-slam","name":"Slam","roll":"1d20 + 6","amount":"2d6 + 4","damageType":"bludgeoning","range":5}}},"note":"Once per long rest. Choose a stance when transforming. Use again to revert.","toggleCondition":true,"tempHpRounds":10,"options":[{"name":"Mobile","modifiers":{"ac":17,"grantAttack":{"id":"tree-slam","name":"Slam","roll":"1d20 + 6","amount":"2d6 + 4","damageType":"bludgeoning","range":5}}},{"name":"Rooted","modifiers":{"ac":17,"grantAttack":{"id":"tree-slam","name":"Slam","roll":"1d20 + 6","amount":"2d6 + 4","damageType":"bludgeoning","range":5},"speedCap":0,"advantageStats":["strSave","conSave"],"aura":5,"rootDamage":"1d6"}}]},
+  },
+  {
+    id: "wood_grandmaster_strangling_grove",
+    name: "Strangling Grove",
+    description: "As an action, a grove of thorned roots and strangling vines bursts up in a 30-foot-radius circle centered on a point you can see within 120 feet. The area is difficult terrain for 1 minute.\n\nEach creature in the area when the grove appears makes a Strength saving throw against your essence ability save DC. On a failure, it is restrained by the vines and takes 4d8 piercing damage at the start of each of its turns while restrained. It repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+    tier: "grandmaster",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "The sects of Gyeongju",
+    location: "Sirius",
+    activation: "action",
+    table: {"icon":"vine-flower","use":"save","save":"strSave","onSave":"none","range":120,"area":{"shape":"circle","size":30},"duration":10,"condition":{"name":"Restrained","modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"startDamage":{"dice":"4d8","damageType":"piercing"},"repeatSave":"end"}},"note":"The grove is difficult terrain for 1 minute."},
   }
 ];
 

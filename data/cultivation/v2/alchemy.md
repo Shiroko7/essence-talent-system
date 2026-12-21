@@ -997,6 +997,35 @@ As a bonus action, you poison your Sanctum for 1 minute. Any number of creatures
 
 ---
 
+### Transmuted Flesh
+
+```yaml
+id: alchemy_grandmaster_transmuted_flesh
+tier: grandmaster
+facets: transmutation
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: conSave
+damage: 8d8
+damageType: necrotic
+onSave: half
+range: 60
+condition: Transmuted 10
+modifiers: {"speedFactor":0.5}
+note: If it fails by 5 or more, it is also petrified until the end of its next turn.
+icon: fleshy-mass
+```
+
+As an action, you reach into the substance of a creature you can see within 60 feet and turn its flesh against itself. It makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 8d8 necrotic damage and its speed is halved for 1 minute. If it fails by 5 or more, it is also petrified until the end of its next turn. On a success, it takes half as much damage only.
+
+---
+
 ## Cantrips
 
 ---

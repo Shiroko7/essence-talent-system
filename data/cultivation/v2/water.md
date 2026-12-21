@@ -1752,3 +1752,34 @@ note: When the ice breaks, expires or is replaced, the bearer owes a Constitutio
 ```
 
 Encapsulate one willing creature within 30 feet in a second skeleton of ice. It gains temporary hit points equal to 15 times your proficiency bonus for 1 minute. When the effect ends for any reason, including damage, expiry, early removal or replacement, the bearer must make a Constitution save against your Essence save DC or gain one level of exhaustion.
+
+---
+
+### Drowning Grasp
+
+```yaml
+id: water_grandmaster_drowning_grasp
+tier: grandmaster
+facets: water
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: conSave
+damage: 8d8
+damageType: bludgeoning
+onSave: half
+range: 60
+condition: Drowning 1
+endsOn: targetEnd
+note: On a failure it cannot speak or cast spells with verbal components until the end of its next turn.
+icon: lungs
+```
+
+As an action, you close your hand and the water in a creature you can see within 60 feet turns on it. It makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 8d8 bludgeoning damage, and water fills its throat: it can't speak or cast spells with verbal components until the end of its next turn. On a success, it takes half as much damage only.
+
+---

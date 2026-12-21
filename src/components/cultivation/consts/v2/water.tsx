@@ -344,6 +344,21 @@ export const waterAbilities = [
     activation: "action",
     facets: ["ice"],
     table: {"icon":"backbone-shell","use":"effect","damage":"15 * @prof","tempHp":true,"range":30,"note":"When the ice breaks, expires or is replaced, the bearer owes a Constitution save against your Essence save DC. Failure adds one level of exhaustion.","tempHpRounds":10,"play":{"endSave":{"save":"conSave","dc":"@spellDc","stat":"exhaustion"}}},
+  },
+  {
+    id: "water_grandmaster_drowning_grasp",
+    name: "Drowning Grasp",
+    description: "As an action, you close your hand and the water in a creature you can see within 60 feet turns on it. It makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 8d8 bludgeoning damage, and water fills its throat: it can't speak or cast spells with verbal components until the end of its next turn. On a success, it takes half as much damage only.",
+    tier: "grandmaster",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "The sects of Gyeongju",
+    location: "Sirius",
+    activation: "action",
+    facets: ["water"],
+    table: {"icon":"lungs","use":"save","save":"conSave","damage":"8d8","damageType":"bludgeoning","onSave":"half","range":60,"condition":{"name":"Drowning","rounds":1,"endsOn":"targetEnd"},"note":"On a failure it cannot speak or cast spells with verbal components until the end of its next turn."},
   }
 ];
 

@@ -281,6 +281,20 @@ export const skyAbilities = [
     location: "Sirius",
     activation: "reaction",
     table: {"icon":"dust-cloud","use":"effect","self":true,"condition":{"name":"Wind Form","rounds":1,"modifiers":{"resistDamage":["bludgeoning","slashing","piercing"]}},"note":"Ignore nonmagical physical damage and pass through solid objects until your next turn."},
+  },
+  {
+    id: "sky_grandmaster_heavens_lash",
+    name: "Heaven's Lash",
+    description: "As an action, you crack the sky like a whip. Lightning strikes a creature you can see within 120 feet, then leaps to up to two more creatures, each within 30 feet of the one before it. Each creature struck makes a Dexterity saving throw against your essence ability save DC, taking 8d8 lightning damage on a failure or half as much on a success.",
+    tier: "grandmaster",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "The sects of Gyeongju",
+    location: "Sirius",
+    activation: "action",
+    table: {"icon":"lightning-arc","use":"save","save":"dexSave","damage":"8d8","damageType":"lightning","onSave":"half","range":120,"note":"Pick the first target, then up to two more, each within 30 feet of the one before.","play":{"bounces":{"range":30,"count":2}}},
   }
 ];
 

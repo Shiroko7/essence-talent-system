@@ -113,7 +113,7 @@ test('every Water entry has a stable catalog ID and one of the expected table ro
   const source = importCultivationData('v2')
   const ids = [...source.abilities.water, ...source.cantrips.water, ...source.spells.water].map(item => item.id)
   expect(water.map(item => item.id)).toEqual(ids)
-  expect(water.filter(item => item.action)).toHaveLength(55)
+  expect(water.filter(item => item.action)).toHaveLength(56)
   expect(water.filter(item => item.passive)).toEqual([expect.objectContaining({
     id: 'water_adept_aqua_agility', passive: { swimAsWalk: true },
   })])
@@ -150,11 +150,11 @@ test('damage and effect colours are independent of path, shape and secondary dam
 test('Fire uses generic catalog effects, main damage colors, typed triggers and ranked slot attacks', () => {
   const fire = catalog.abilities.filter(item => item.group === 'fire')
   const entry = (name: string) => fire.find(item => item.name === name)!
-  expect(fire).toHaveLength(47)
+  expect(fire).toHaveLength(48)
   expect(fire.filter(item => item.shell).map(item => item.name)).toEqual(['Supremacy of Fire'])
-  expect(fire.filter(item => item.action || item.passive || item.shell)).toHaveLength(47)
+  expect(fire.filter(item => item.action || item.passive || item.shell)).toHaveLength(48)
   expect(fire.every(item => item.art)).toBeTrue()
-  expect(new Set(fire.map(item => JSON.stringify(item.art))).size).toBe(47)
+  expect(new Set(fire.map(item => JSON.stringify(item.art))).size).toBe(48)
   expect(entry('Ember Strike')).toMatchObject({ kind: 'passive', afterHit: { trait: 'weapon' }, pool: { cost: 0 }, payment: { minimum: 1 } })
   expect((entry('Ember Strike').payment as { levels: unknown[] }).levels[8]).toEqual({ detail: '9d12', bonusDice: '8d12' })
   expect(entry('Flame Blade')).toMatchObject({ sustain: true, concentration: { rounds: 100 }, action: { amount: '3d6 + @castMod' } })
@@ -177,7 +177,7 @@ test('Fire uses generic catalog effects, main damage colors, typed triggers and 
 test('ranged layouts use real dimensions and apply the same cast to every affected creature', () => {
   const byName = (name: string) => catalog.abilities.find(entry => entry.name === name)!
   const layouts = catalog.abilities.filter(entry => entry.action?.layouts)
-  expect(layouts).toHaveLength(20)
+  expect(layouts).toHaveLength(21)
   expect(byName('Wind Wall').action).toMatchObject({layouts:[{kind:'wall',size:50,height:15,width:1}]})
   expect(byName('Wall of Thorns').action).toMatchObject({layouts:[{kind:'wall',size:60,height:10,width:5}]})
   expect(byName('Tears of Selûne').action).toMatchObject({layouts:[{kind:'bursts',size:10,count:3}]})
@@ -271,7 +271,7 @@ test('timed modifiers ride on conditions and preserve zero values', () => {
 
 test('pool contributions match the planner across all families, independent of activation and payment', () => {
   const data = importCultivationData('v2')
-  expect(new Set(water.map(item => JSON.stringify(item.art))).size).toBe(57)
+  expect(new Set(water.map(item => JSON.stringify(item.art))).size).toBe(58)
   for (const item of water) expect(item.art).toBeDefined()
   for (const path of data.paths) {
     const entries = catalog.abilities.filter(item => item.group === path.id)
@@ -330,7 +330,7 @@ test('invalid nested fields fail generation', () => {
 })
 
 test('Alchemy, Metal and Lunar publish all stages with an action or explicit manual card', () => {
-  for (const [group, count] of [['alchemy',80],['metal',35],['lunar',44]] as const) {
+  for (const [group, count] of [['alchemy',81],['metal',36],['lunar',44]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     expect(entries.every(item => item.icon && (item.art || item.iconColor))).toBeTrue()
@@ -363,7 +363,7 @@ test('reject invalid learned upgrades, volleys and strike modifiers', () => {
 })
 
 test('Earth, Wisdom and Heart have complete books and publish their play rules', () => {
-  for (const [group, count] of [['earth',48],['wisdom',39],['heart',37]] as const) {
+  for (const [group, count] of [['earth',49],['wisdom',40],['heart',38]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const entry of entries) {
@@ -402,7 +402,7 @@ test('only spells and cantrips offer a distinct, stable independent learning ID'
 })
 
 test('the four divine paths publish complete books and preserve mechanical rules', () => {
-  for (const [group, count] of [['providence',41],['ruin',48],['tempest',31],['navigation',33]] as const) {
+  for (const [group, count] of [['providence',41],['ruin',45],['tempest',31],['navigation',33]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const item of entries) {
@@ -430,7 +430,7 @@ test('the four divine paths publish complete books and preserve mechanical rules
 })
 
 test('Sky and Wood publish complete books and their movement and turn effects', () => {
-  for (const [group, count] of [['sky',53],['wood',45]] as const) {
+  for (const [group, count] of [['sky',54],['wood',46]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const item of entries) {
@@ -451,8 +451,8 @@ test('Sky and Wood publish complete books and their movement and turn effects', 
   expect(entry('Tree Form')?.options).toHaveLength(2)
 })
 
-test('the remaining five paths export complete books with explicit manual entries', () => {
-  for (const [group, count] of Object.entries({undertow:32, mysteries:32, shadow:48, pestilence:42, love:24})) {
+test('the remaining paths export complete books with explicit manual entries', () => {
+  for (const [group, count] of Object.entries({undertow:32, mysteries:34, shadow:48, pestilence:40, love:24, crypt:36, tyranny:33})) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const item of entries) {
@@ -482,14 +482,28 @@ test('the practice paths retain targeting, durations, choices and upgrade costs'
 })
 
 test('the domain catalog carries the rules, pairings and ability overrides', () => {
-  expect(catalog.domains.paths).toHaveLength(19)
+  expect(catalog.domains.paths).toHaveLength(21)
   expect(catalog.domains.paths.find(p => p.path === 'alchemy')).toMatchObject({endures:true, expansion:'Dao Domain'})
   expect(catalog.domains.levels.at(-1)).toMatchObject({level:20, bonus:7, die:'d10', stronger:'d12'})
   expect(catalog.domains.pairs).toContainEqual(expect.objectContaining({a:'sky',b:'fire',kind:'coexist'}))
   const entries = catalog.abilities.filter(a => a.domain)
-  expect(entries).toHaveLength(74)
-  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(13)
+  expect(entries).toHaveLength(84)
+  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(15)
   expect(entries.find(a => a.name === 'Grasping Tentacle')?.domain).toMatchObject({kind:'expansion',bonus:expect.any(Object)})
+})
+
+test('Crypt, Tyranny and the Gyeongju techniques publish complete actions', () => {
+  const byId = (id: string) => catalog.abilities.find(a => a.id === id)!
+  expect(catalog.groups.filter(g => g.id === 'crypt' || g.id === 'tyranny').map(g => g.parent)).toEqual(['divine', 'divine'])
+  for (const id of ['ruin_cantrip_chill_touch', 'ruin_6th_circle_of_death', 'ruin_7th_finger_of_death', 'pestilence_4th_blight']) expect(byId(id).group).toBe('crypt')
+  expect(byId('fire_grandmaster_pyre_bloom')).toMatchObject({ cost: 4, minLevel: 13, action: { kind: 'save', save: 'dexSave', amount: '10d8', area: { shape: 'circle', size: 20 }, duration: 10, turnStartDamage: '2d6' } })
+  expect(byId('sky_grandmaster_heavens_lash')).toMatchObject({ play: { bounces: { range: 30, count: 2 } }, action: { amount: '8d8', range: 120 } })
+  expect(byId('heart_grandmaster_heart_severing_palm')).toMatchObject({ activation: 'part of an attack', action: { kind: 'attack', save: 'conSave', condition: { name: 'Stunned', rounds: 1, endsOn: 'targetEnd' } } })
+  expect(byId('ruin_greatgrandmaster_yoke_of_ruin')).toMatchObject({ cost: 5, minLevel: 17, action: { area: { shape: 'circle', size: 30 }, condition: { modifiers: { speedCap: 0 } } } })
+  expect(byId('mysteries_grandmaster_soul_fold')).toMatchObject({ activation: 'reaction', action: { self: true, negateHit: true } })
+  expect(byId('ruin_greatgrandmaster_raise_the_wed')).toMatchObject({ shell: true })
+  expect(byId('tyranny_initiate_chains_of_the_black_lord')).toMatchObject({ domain: { kind: 'expansion' }, action: { save: 'strSave', condition: { name: 'Grappled' } } })
+  expect(byId('tyranny_grandmaster_throne_of_dread')).toMatchObject({ domain: { kind: 'bound' }, action: { self: true } })
 })
 
 test('training, typed dice, practice summons and portal destinations are catalog rules', () => {

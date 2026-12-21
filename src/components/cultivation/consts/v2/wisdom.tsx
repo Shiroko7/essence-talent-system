@@ -243,6 +243,21 @@ export const wisdomAbilities = [
     activation: "action",
     facets: ["thoughts-deduction"],
     table: {"icon":"brainstorm","use":"save","save":"intSave","damage":"10d10","damageType":"psychic","onSave":"half","range":60,"condition":{"name":"Incapacitated","rounds":1,"endsOn":"targetEnd"}},
+  },
+  {
+    id: "wisdom_grandmaster_unspoken_name",
+    name: "Unspoken Name",
+    description: "As an action, you speak the part of a creature's name that it has never said aloud. A creature within 60 feet that can hear you makes an Intelligence saving throw against your essence ability save DC. On a failure, it takes 8d10 psychic damage and loses its highest unused spell slot or 4 Essence, its choice. On a success, it takes half as much damage only.",
+    tier: "grandmaster",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "The sects of Gyeongju",
+    location: "Sirius",
+    activation: "action",
+    facets: ["names"],
+    table: {"icon":"silence","use":"save","save":"intSave","damage":"8d10","damageType":"psychic","onSave":"half","range":60,"note":"On a failure it also loses its highest unused spell slot or 4 Essence."},
   }
 ];
 

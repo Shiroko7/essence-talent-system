@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { SECTIONS } from '../src/data/patchNotes/v2-2-4'
+import { SECTIONS as V2_2_5 } from '../src/data/patchNotes/v2-2-5'
 import { makeLookup } from '../src/pages/patchNotes/lookup'
 import { groupByTier, matchesFacet, seriesOf, tierRows } from '../src/talents/model'
 import { buildV1System, buildV2System } from '../src/talents/systems'
@@ -65,4 +66,22 @@ test('V2.2.4 introduces new techniques in actor order with their catalog authors
       for (const name of names) expect(lookup(path, name)?.ability.author).toBe(title)
     }
   }
+})
+
+test('V2.2.5 links every new technique and moved spell to its path and teacher', () => {
+  const lookup = makeLookup(system)
+  const authors: Record<string, string> = { crypt: 'Song Tae-eun', tyranny: 'Bane / Portfolio (Tyranny)', gyeongju: 'The sects of Gyeongju', jun: 'Jun, the Soul Rider' }
+  const ids = new Set<string>()
+  for (const section of V2_2_5) {
+    for (const row of section.rows) {
+      for (const name of row.names) {
+        const found = lookup(row.path, name)
+        expect(found?.path.id, name).toBe(row.path)
+        if (!row.updated) expect(found?.ability.author, name).toBe(authors[section.id])
+        ids.add(found!.ability.id)
+      }
+    }
+  }
+  expect(ids.size).toBe(39)
+  expect(system.paths.find(path => path.id === 'tyranny')?.locked).toBeTrue()
 })

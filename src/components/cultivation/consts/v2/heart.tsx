@@ -572,6 +572,21 @@ export const heartAbilities = [
     stage: 4,
     stages: "add",
     table: {"icon":"paired-breath","use":"effect","range":5,"condition":{"name":"Dual Cultivation","rounds":1},"note":"Meditate together for at least 10 minutes. Both share all three meditations and gain 40 current and maximum HP once per day until their next long rest.","play":{"openingRound":true,"pairOpening":{"stages":["heart_initiate_first_breath","heart_adept_empty_palm","heart_master_one_breath"],"rounds":10,"restHp":40}}},
+  },
+  {
+    id: "heart_grandmaster_heart_severing_palm",
+    name: "Heart-Severing Palm",
+    description: "When you take the Attack action, you can replace two of your attacks with one Heart-Severing Palm, a melee attack that drives your Essence through the target's guard and into its heart. On a hit, it takes 6d10 force damage and makes a Constitution saving throw against your essence ability save DC. On a failure, it is stunned until the end of its next turn.",
+    tier: "grandmaster",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "The sects of Gyeongju",
+    location: "Sirius",
+    activation: "attack",
+    facets: ["unarmed"],
+    table: {"icon":"broken-heart-zone","use":"attack","toHit":"1d20 + @meleeAttack","save":"conSave","damage":"6d10","damageType":"force","range":5,"condition":{"name":"Stunned","rounds":1,"modifiers":{"speedCap":0,"incomingAdvantage":"*"},"endsOn":"targetEnd"},"note":"It replaces two of your attacks."},
   }
 ];
 

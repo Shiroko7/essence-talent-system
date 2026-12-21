@@ -81,6 +81,8 @@ export const ATTUNEMENTS: Attunement[] = [
       { path: 'navigation', name: 'The Charted Way', examples: 'Lighthouses, observatories, chart rooms, any ship or caravan holding its course' },
       { path: 'love', name: 'Places of Beauty', examples: 'Festivals, weddings, theatres, gardens in bloom' },
       { path: 'ruin', name: 'Places of Undoing', examples: 'Battlefields, execution grounds, the scene of a murder' },
+      { path: 'crypt', name: 'Places of the Dead', examples: 'Crypts, graveyards, ossuaries, temples of Myrkul, unburied battlefields' },
+      { path: 'tyranny', name: 'Places of Dominion', examples: 'Temples of Bane, a tyrant’s throne room or fortress, conquered cities, slave pits' },
       { path: 'pestilence', name: 'Places of Sickness', examples: 'Plague towns, poisoned lands, sickrooms, sewers' },
       { path: 'shadow', name: 'The Dark', examples: 'Darkness, lightless underground, places of loss' },
       { path: 'tempest', name: 'The Storm', examples: 'At sea, inside a storm, shipwrecks' },
@@ -159,7 +161,10 @@ export const COEXIST: [string, string, string][] = [
   ['water', 'undertow', 'The deep is still the sea.'], ['pestilence', 'shadow', 'Talona is Shar’s ally: plague spreads in the dark.'],
   ['lunar', 'sky', 'The moon rides the open sky.'], ['earth', 'shadow', 'Shar keeps her caverns in the stone.'],
   ['lunar', 'navigation', 'The sky Selûne lights is the sky her navigators read.'], ['navigation', 'sky', 'The stars are read from the open sky.'],
-  ['navigation', 'water', 'Sailors steer by the stars and ride the water.']
+  ['navigation', 'water', 'Sailors steer by the stars and ride the water.'],
+  ['ruin', 'crypt', 'Bhaal and Myrkul are two of the Dead Three: murder fills the grave.'],
+  ['ruin', 'tyranny', 'Bhaal and Bane are two of the Dead Three, who won their power from Jergal together.'],
+  ['crypt', 'tyranny', 'Myrkul chose the dead because every subject of Bane’s ends up his.']
 ];
 
 /**
@@ -188,7 +193,9 @@ export const OVERCOMES: [string, string, string][] = [
   ['undertow', 'metal', 'The pressure of the deep crushes iron.'], ['earth', 'undertow', 'Stone doesn’t drown.'],
   ['lunar', 'ruin', 'Selûne’s light exposes Mask’s thieves.'],
   ['lunar', 'tempest', 'Every storm blows over, and the moon still rises.'],
-  ['wisdom', 'shadow', 'What is remembered can’t be lost to Shar’s forgetting.']
+  ['wisdom', 'shadow', 'What is remembered can’t be lost to Shar’s forgetting.'],
+  ['crypt', 'wood', 'Myrkul’s autumn strips every bough.'],
+  ['providence', 'tyranny', 'Ilmater breaks the chains Bane forges.']
 ];
 
 /** Opposite paths (either way round), with the reason. */

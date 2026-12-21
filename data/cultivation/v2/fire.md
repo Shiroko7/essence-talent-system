@@ -393,6 +393,37 @@ Make a ranged Essence attack against a creature within 150 feet. A hit deals 8d1
 
 ---
 
+### Pyre Bloom
+
+```yaml
+id: fire_grandmaster_pyre_bloom
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: dexSave
+damage: 10d8
+damageType: fire
+onSave: half
+range: 120
+area: sphere 20
+duration: 10
+turnStartDamage: 2d6
+note: The area burns for 1 minute. A creature that enters it or starts its turn there takes 2d6 fire damage.
+icon: fire-flower
+```
+
+As an action, a flower of fire opens at a point you can see within 120 feet. Each creature in a 20-foot-radius sphere centered there makes a Dexterity saving throw against your essence ability save DC, taking 10d8 fire damage on a failure or half as much on a success.
+
+The area keeps burning for 1 minute. A creature that enters it for the first time on a turn or starts its turn there takes 2d6 fire damage.
+
+---
+
 ## Great Grandmaster Tier
 
 ---

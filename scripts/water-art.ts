@@ -8,6 +8,9 @@ const twins = dot(9, 11, 4.5) + dot(23, 11, 4.5)
   + 'M2 24Q2 17 9 17Q15 17 15 24ZM17 24Q17 17 23 17Q30 17 30 24Z';
 const currents = 'M3 25Q6 22 10 25T17 25T24 25T29 25';
 export const waterArt: Record<string, string[]> = {
+  // Drowning Grasp: lungs filling with water.
+  'lungs': glyph('M15 1H17V9Q26 8 28.5 18Q29.5 28 23 28.5Q18 28.5 18 22V12H14V22Q14 28.5 9 28.5Q2.5 28 3.5 18Q6 8 15 9Z',
+    'M5 19Q7.5 17 10 19T14 19M18 19Q20.5 17 23 19T28 19M6 24Q8.5 22 11 24M21 24Q23.5 22 26 24', 'M16 9L13 13M16 9L19 13', dot(9, 14, 1.5) + dot(23, 14, 1.5)),
   'steady-breath': glyph('M3 10Q10 2 16 10T29 10M3 16Q10 8 16 16T29 16M3 22Q10 14 16 22T29 22'),
   'martyr-wings': glyph('M16 12L11 8L1 3Q2 17 12 22L16 29L20 22Q30 17 31 3L21 8Z',
     'M3 9L11 14M29 9L21 14M6 16L11 19M26 16L21 19M16 10V24M12 15H20', dot(16,5,3)),

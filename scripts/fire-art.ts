@@ -9,6 +9,9 @@ const ember = (x: number, y: number) =>
   `M${x} ${y}c-6 0 -7 -6 -4 -10l2 3q0 -4 4 -8c-1 7 5 7 3 12q-1 3 -5 3Z`;
 
 export const fireArt: Record<string, string[]> = {
+  // Pyre Bloom: a flower of flame over burning ground.
+  'fire-flower': glyph('M16 3Q20 9 17 13Q22 8 27 10Q24 16 19 16Q25 18 25 25Q19 24 17 19Q18 26 16 30Q14 26 15 19Q13 24 7 25Q7 18 13 16Q8 16 5 10Q10 8 15 13Q12 9 16 3Z',
+    'M16 8V13M22 12L18 15M22 22L18 18M10 22L14 18M10 12L14 15', 'M4 30Q16 26 28 30', disc(16, 16, 2.2)),
   'flame-shock': glyph('M12 2L23 3L18 12L29 11L8 31L13 18H4Z', 'M15 6L10 15H18L14 22', 'M3 7L7 9M25 20L30 23'),
   flametongue: glyph('M4 25L21 5L30 2L28 11L8 29Z', 'M8 25L25 7M3 17L15 29', 'M2 15Q2 6 12 2L9 10L14 6'),
   'lava-burst': glyph('M3 25L9 16L14 18L20 10L24 19L30 26L17 30Z', 'M7 25L14 22L19 25L24 23', 'M15 13L12 3M21 7L25 2M9 12L3 7'),
