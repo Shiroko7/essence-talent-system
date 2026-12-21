@@ -62,7 +62,7 @@ A dharma weapon grants whoever is bonded to it these benefits:
 
 ### Level 1: Weapon Form
 
-**Shifting.** Once on your turn, you can shift between Body Form and Weapon Form without taking an action. To become a weapon, you must be holding a dharma weapon. If you're holding two, you become both, as a matched pair that can be wielded together.
+**Shifting.** You become the weapon itself. You keep your own Hit Points, statistics, and saving throws. Once on your turn, you can shift between Body Form and Weapon Form without taking an action. To become a weapon, you must be holding a dharma weapon. If you're holding two, you become both, as a matched pair that can be wielded together.
 
 **Becoming the weapon.** Choose your shape: any Simple or Martial weapon, keeping the dharma weapon's magic and mastery. You stay in your space, or land in the hand of someone willing within your reach. Your gear merges into you or drops, as you choose. Merged gear retains its passive magical benefits. Unless otherwise specified, you can't activate magic items or physically use equipment while it is merged into you.
 
@@ -83,7 +83,7 @@ A dharma weapon grants whoever is bonded to it these benefits:
 - They're proficient with you and can use your mastery property.
 - You move with them, sharing their space.
 - On your turn, you act from their space. You can leave their grasp and move on your own turn without taking an action, using your own movement as normal. If they become Unconscious, you can leave their grasp and hover in their space without taking an action.
-- **Shared Body.** When they take damage, you can take a Reaction to take half of it instead.
+- **Shared Body.** While someone wields you in Weapon Form, you can use your Reaction when they take damage. You take half of that damage in their place. You stay in Weapon Form, and your Hit Points remain separate.
 
 ### Level 2: Resonance
 
@@ -120,11 +120,11 @@ Your wielder can do the same for themselves, using their own Reaction and spell 
 
 ### Level 6: Undying Vessel
 
-When you're reduced to 0 Hit Points and not killed outright, you can drop to 1 Hit Point instead and enter Weapon Form, or stay in it. You can enter Weapon Form this way even outside your turn and without holding a dharma weapon. You appear in the hand of a willing partner within 60 feet of you, or where you fell if no partner is that close. Once you do this, you can't again until you finish a Long Rest, unless you expend a spell slot of level 3 or higher.
+When you're reduced to 0 Hit Points and not killed outright, you can drop to 1 Hit Point instead and enter Weapon Form, or stay in it. You can enter Weapon Form this way even outside your turn and without holding a dharma weapon. You appear in the hand of a willing partner within 60 feet of you, or where you fell if no partner is that close. Your first use is free. Each further use costs a spell slot of level 3 or higher until you finish a Long Rest.
 
 ### Level 7: Fight as One
 
-This works in both directions, once per turn each:
+You and your partners can follow up on one another’s hits once per turn in each direction. The 120-foot limit below applies only to commanding a released weapon.
 
 - **When you hit,** one partner or your wielder who can see the target can take a Reaction to make one attack against it or cast a cantrip that targets only it.
 - **When a partner or your wielder hits,** you can take a Reaction to make one attack against the target. In Body Form, you attack with a dharma weapon you're holding, or command a released one within 120 feet of you to fly up to 60 feet and strike. In Weapon Form, you attack as yourself, from where you are or from your wielder's space.

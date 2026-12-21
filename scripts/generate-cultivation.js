@@ -82,7 +82,7 @@ const splitList = value => (value ? value.split(',').map(item => item.trim()).fi
  * How a virtual tabletop resolves the ability (Puzzle Slop reads them from the catalog, scripts/catalog.ts): optional
  * fields beside the tags, written against the table's 5e stat list (`@spellDc`, `dexSave`). See data/cultivation/README.md.
  */
-const STRUCTURED_FIELDS = ['targetCondition', 'play', 'zeroBurst', 'upgrades', 'layouts', 'areaColor', 'sustainStatus', 'weaponCast', 'afterHit', 'options', 'scaling', 'durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
+const STRUCTURED_FIELDS = ['targetCondition', 'play', 'zeroBurst', 'upgrades', 'layouts', 'areaColor', 'sustainStatus', 'weaponCast', 'afterHit', 'options', 'scaling', 'rangeSteps', 'durationFormula', 'passive', 'modifiers', 'traits', 'resource', 'distanceAmounts', 'summon'];
 const TABLE_FIELDS = ['icon', 'iconRole', 'use', 'toHit', 'dc', 'save', 'damage', 'damageType', 'onSave', 'heal', 'tempHp', 'self',
   'attacks', 'range', 'area', 'duration', 'condition', 'enchantRounds', 'stackable', 'note', 'endsOn', 'evenOnSave', 'turnStartHeal', 'turnStartDamage', 'zoneTrigger', 'focusRounds', 'movementTrail', 'sustain', 'slotDice', 'followsUser', 'toggleCondition', 'transientArea', 'essenceCost', 'alliesOnly', 'includeSelf',
   'menu', 'halfOnMiss', 'growthDie', 'shell', 'chooseTargets', 'teleport', 'negateHit', 'tempHpRounds', ...STRUCTURED_FIELDS];

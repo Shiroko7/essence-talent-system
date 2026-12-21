@@ -187,7 +187,7 @@ export const shadowCantrips = [
   {
     id: "void_cantrip_minor_illusion",
     name: "Minor Illusion",
-    description: "You create a sound or an image of an object within 30 feet for 1 minute. A creature can study it to see through it.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#minor%20illusion_xphb).",
+    description: "Create a sound or the image of an object within 30 feet. The object fits inside a 5-foot cube. The illusion lasts 1 minute or until you cast this cantrip again. A creature can study it with an Intelligence (Investigation) check against your spell save DC. Touching the image reveals the illusion.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#minor%20illusion_xphb).",
     tier: "cantrip",
     isActive: false,
     isPassive: false,
@@ -195,7 +195,7 @@ export const shadowCantrips = [
     isCantrip: true,
     author: "Cleric (Trickery) / Illusion",
     activation: "action",
-    table: {"icon":"magic-swirl","use":"effect","self":true,"condition":{"name":"Draw the effect","rounds":1},"note":"Opens the drawing tool. Mark the affected region or edit a piece by hand.","play":{"interaction":{"kind":"draw"}}},
+    table: {"icon":"magic-swirl","use":"effect","range":30,"note":"Choose an image or a sound marker, then place it within 30 feet. Recast to replace the illusion or dismiss it.","traits":["spell"],"summon":{"op":"create","name":"Minor Illusion","key":"minor-illusion","max":1,"replaceExisting":true,"rounds":10,"projection":{"sizeFeet":5,"sounds":true},"ac":"0","maxHp":"1","speed":"0","attacks":[]}},
   }
 ];
 

@@ -12,6 +12,7 @@
  *
  * An ability with table fields (data/cultivation/README.md) also carries the action the table resolves.
  */
+import { classBooks } from './class-catalog'
 import { ATTUNEMENTS, DOMAIN_CLASH, matchup } from '../src/data/attunementRules'
 import { TIERS, calculateEssencePoints, getTierCost, type Ability, type SpellLevel, type TierId } from '../src/types/essence'
 import { importCultivationData } from '../src/utils/cultivationData'
@@ -25,11 +26,17 @@ export const iconPalette = {
   elemental: '#e6adfa', acid: '#c6ec51', bludgeoning: '#f2ac70', cold: '#5ecbff', fire: '#ff7145',
   force: '#fb72b4', lightning: '#929eff', necrotic: '#bb83e6', piercing: '#ff847c',
   poison: '#82d254', psychic: '#f187ee', radiant: '#fff093', slashing: '#f35768', thunder: '#8295ea',
-  healing: '#4ee491', protection: '#ffd065', movement: '#36e1d1', control: '#b391ff',
+  healing: '#4ee491', 'temporary hp': '#68efd0', 'maximum hp': '#a2f497',
+  protection: '#ffd065', movement: '#36e1d1', control: '#b391ff',
   summon: '#f398d2', utility: '#c2d3e3', damage: '#e59480',
 }
 
-function artColor(table: NonNullable<Ability['table']>) {
+function artColor(table: NonNullable<Ability['table']>, text: string) {
+  if (table.condition?.modifiers?.hpBonus || table.passive?.hpBonus || table.play?.pairOpening?.restHp)
+    return iconPalette['maximum hp']
+  if (table.tempHp || table.play?.drain === 'tempHp' || (table.summon?.op === 'create' && table.summon.pulse?.mode === 'tempHp') ||
+      /\b(?:gains?|gaining|grants?|granting|gives?|receives?)\b[^.;:!?]{0,74}\btemporary hit points?\b/i.test(text))
+    return iconPalette['temporary hp']
   const response = table.condition?.modifiers?.hitResponse
   if (response) {
     const type = response.damageType?.trim().toLowerCase()
@@ -37,7 +44,7 @@ function artColor(table: NonNullable<Ability['table']>) {
     return Object.hasOwn(iconPalette, type) ? iconPalette[type as keyof typeof iconPalette] : iconPalette.damage
   }
   if (table.heal || table.turnStartHeal) return iconPalette.healing
-  if (table.tempHp || table.negateHit) return iconPalette.protection
+  if (table.negateHit) return iconPalette.protection
   if (table.damageType) {
     const primary = table.damageType.toLowerCase().trim().split(/\s+and\s+|\s*[,/+&]\s*/)[0]
     return Object.hasOwn(iconPalette, primary) ? iconPalette[primary as keyof typeof iconPalette] : iconPalette.damage
@@ -78,6 +85,7 @@ function actionOf(ability: Ability) {
   if (table.onSave) out.onSave = table.onSave
   if (table.damageType) out.damageType = table.damageType
   if (table.range) out.range = table.range
+  if (table.rangeSteps) out.rangeSteps = table.rangeSteps
   if (table.area) out.area = table.area
   if (table.layouts) out.layouts = table.layouts
   if (table.duration) out.duration = table.duration
@@ -174,7 +182,11 @@ export function buildCatalog(site: string) {
         cost: getTierCost(ability.tier), minLevel,
       }
       // A second learnable ID shares the same rules and art, without membership in the path.
-      if (ability.isSpell || ability.isCantrip) out.independentId = 'independent_' + ability.id
+      if (ability.isSpell || ability.isCantrip) {
+        out.independentId = 'independent_' + ability.id
+        const reference = ability.description.match(/https:\/\/5e\.tools\/spells\.html#[^\s]+_[\w%:-]+/i)
+        if (reference) out.spellLink = reference[0]
+      }
       // The family, capacity and per-use payment are independent of the activation (a passive may have a reaction).
       const contribution = ability.isActive || ability.isSpell ? getTierCost(ability.tier) : 0
       out.pool = {
@@ -213,7 +225,7 @@ export function buildCatalog(site: string) {
         const { icon } = ability.table
         if (icon) out.icon = icon
         const paths = icon && illustrations[icon]
-        const color = artColor(ability.table)
+        const color = artColor(ability.table, ability.description)
         if (Array.isArray(paths)) out.art = { paths, color }
         else out.iconColor = color
       }
@@ -239,6 +251,8 @@ export function buildCatalog(site: string) {
     id: 'essence-v2',
     name: 'Essence (V2 cultivation)',
     homepage: `${site}${BASE}`,
+    libraryName: 'Essence',
+    classBooks: classBooks(site),
     credit: 'Essence Dao by Shiroko7. Spells link to 5e.tools.',
     groups,
     domains,

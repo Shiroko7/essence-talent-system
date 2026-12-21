@@ -168,13 +168,13 @@ isCantrip: true
 author: D&D 5e (PHB)
 activation: action
 use: effect
-condition: Mage Hand 10
-self: true
-note: Manipulate objects up to 10 pounds within 30 feet.
+range: 30
+summon: {"op":"create","key":"mage-hand","name":"Mage Hand","max":1,"replaceExisting":true,"rounds":10,"ac":"0","maxHp":"1","speed":"0","movement":{"fly":30},"attacks":[],"helper":{"appearance":"hand","leash":30,"carry":10}}
+note: Select the hand to move it, work a door, lift or set down an object, or dismiss it.
 icon: hand
 ```
 
-A spectral hand within 30 feet manipulates objects up to 10 pounds for 1 minute.
+Place a spectral hand within 30 feet. It lasts for 1 minute, until you cast this spell again, or until it moves more than 30 feet from you. As an action, move it up to 30 feet and use it to handle an object, work an unlocked door or container, retrieve or stow an item, or pour out a vial. It can carry up to 10 pounds. It cannot attack or activate magic items.
 
 Source reference: [D&D 5e PHB on 5e.tools](https://5e.tools/spells.html#mage%20hand_phb).
 

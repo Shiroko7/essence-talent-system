@@ -20,7 +20,7 @@ function validateModifiers(data, fail) {
     nextHit: v => bonus(v) && (v.alsoTrait === undefined || text(v.alsoTrait,40)), bloodiedBonus: bonus, advantageAgainst: v => text(v,40),
     damageWard: v => count(v?.range) && text(v.amount),
     noHealing: flag, noTempHp: flag, maxHealing: flag, survive: flag, mirrorDamage: flag, firstAdvantage: flag,
-    hpBonus: v => count(v,1000), healingBonus: dice, mend: v => text(v), attackDisadvantage: v => text(v,40),
+    hpBonus: v => count(v,1000), healingBonus: dice, mend: v => text(v), mendCharges: v => count(v,20), mendRange: v => count(v,1000), attackDisadvantage: v => text(v,40),
     recoverOne: flag,
     singleDamage: v => key(v?.type) && [4,6,8,10,12].includes(v?.faces) && validMark(v.cost),
     attackDie: dice, nextSavePenalty: dice, saveDie: v => dice(v?.die) && (!v.against || words(v.against)),
@@ -29,7 +29,7 @@ function validateModifiers(data, fail) {
     incomingAdvantage: value => text(value, 40),
     incomingDisadvantage: value => text(value, 40),
     invisible:v=>['always','turn','untilAction'].includes(v), detectInvisible:n=>count(n),
-    revealInvisible:flag, resistOrdinaryWeapons:flag,
+    revealInvisible:flag, resistOrdinaryWeapons:flag, stable:flag,
     sightFeet: n=>count(n), extendSightFeet:n=>count(n), onRankSpend:v=>text(v?.label,40) && count(v.count,10),
     checkMinimum: statChanges, statDelta: statChanges, statSet: statChanges,
     walkSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
@@ -99,6 +99,20 @@ function validateSummon(table, fail) {
         || !text(attack.name, 50) || !count(attack.range) || !text(attack.roll) || !text(attack.amount)
         || (attack.damageType !== undefined && !text(attack.damageType, 24))) fail('check summon attack IDs, names, ranges, rolls and damage.');
     seen.add(attack.id);
+  }
+  if (summon.projection !== undefined) {
+    const p = summon.projection;
+    if (!count(p?.sizeFeet,1000) || (p.sounds !== undefined && typeof p.sounds !== 'boolean') ||
+        !summon.replaceExisting || summon.helper || summon.movement || summon.attacks.length ||
+        summon.channel || summon.pulse || summon.utilities || summon.teleport || summon.upgrades)
+      fail('a projection needs a size and a single noncombat object that replaces its predecessor.');
+  }
+  if (summon.helper !== undefined) {
+    const h = summon.helper;
+    if (!/^[a-z0-9-]{1,64}$/.test(h?.appearance ?? '') || !count(h.leash) || !count(h.carry, 1000) ||
+        !count(summon.movement?.fly, 1000) || !summon.replaceExisting || summon.attacks.length ||
+        summon.channel || summon.pulse || summon.utilities || summon.teleport)
+      fail('a utility summon needs a sprite, tether, flight and carrying limits. It replaces its predecessor and cannot fight.');
   }
   if (summon.pulse) {
     const p = summon.pulse
@@ -278,6 +292,12 @@ export function validateExtensions(table, fail) {
   }
   if (table.sustain && table.use !== 'attack' && !play?.roundMark) fail('sustain requires an attack.');
   if (table.slotDice && (table.damage !== table.slotDice || !/^1d(?:4|6|8|10|12|20)$/.test(table.slotDice))) fail('slotDice needs one matching damage die.');
+  if (table.rangeSteps !== undefined) {
+    const rules = table.rangeSteps;
+    if (!table.range || !key(rules?.stat) || !list(rules.steps,20) ||
+        !rules.steps.every((s,i) => count(s?.feet) && count(s.at) && (!i || rules.steps[i-1].at < s.at)))
+      fail('range steps require a base range, a stat, and increasing thresholds with distances in feet.');
+  }
   if (table.scaling && (!key(table.scaling.stat) || !list(table.scaling.thresholds, 10)
       || !table.scaling.thresholds.every(n => count(n)) || !text(table.scaling.dice))) fail('check scaling stat, thresholds and dice.');
   if (table.passive !== undefined) validateModifiers(table.passive, fail);

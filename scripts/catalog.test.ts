@@ -7,6 +7,46 @@ import { importCultivationData } from '../src/utils/cultivationData'
 import { calculatePathEssenceStatus } from '../src/utils/cultivationUtils'
 
 const catalog = buildCatalog('https://example.test')
+test('the path and independent versions share current cantrip mechanics', () => {
+  const ward = catalog.abilities.find(a => a.id === 'v2_providence_prayer_of_mending')!
+  expect(ward.action?.condition).toMatchObject({rounds:10,modifiers:{mend:'1d8 + @castMod',mendRange:30,mendCharges:5}})
+  const spare = catalog.abilities.find(a => a.id === 'providence_cantrip_spare_the_dying')!
+  expect(spare.independentId).toBe('independent_providence_cantrip_spare_the_dying')
+  expect(spare.action).toMatchObject({
+    range: 15, rangeSteps: { stat: 'level', steps: [{ at:5, feet:30 }, { at:11, feet:60 }, { at:17, feet:120 }] },
+    condition: { name:'Stable', modifiers: { stable:true } }, traits: ['spell','verbal'],
+  })
+  const illusion = catalog.abilities.find(a => a.id === 'void_cantrip_minor_illusion')!
+  expect(illusion.independentId).toBe('independent_void_cantrip_minor_illusion')
+  expect(illusion.action).toMatchObject({
+    range:30, summon:{ key:'minor-illusion', rounds:10, max:1, replaceExisting:true, attacks:[],
+      projection:{ sizeFeet:5, sounds:true } },
+  })
+  expect(illusion.play).toBeUndefined()
+})
+
+test('both Mage Hand entries summon the same noncombat helper', () => {
+  const entry = catalog.abilities.find(entry => entry.id === 'v2_mystery_mage_hand')!
+  expect(entry.independentId).toBe('independent_v2_mystery_mage_hand')
+  expect(entry.action).toMatchObject({
+    kind: 'effect', range: 30, summon: {
+      key: 'mage-hand', max: 1, replaceExisting: true, rounds: 10, movement: { fly: 30 }, attacks: [],
+      helper: { appearance: 'hand', leash: 30, carry: 10 },
+    },
+  })
+})
+
+test('the Great Wolf occupies 50 feet at any grid scale and has its own attacks', () => {
+  const wolf = catalog.abilities.find(entry => entry.id === 'lunar_grandmaster_great_wolf_of_selune')
+  expect(wolf).toMatchObject({
+    text: expect.stringContaining('50-foot square'),
+    play: { form: { sizeFeet: 50, size: 10, maxHp: '10 * @level', actions: [
+      { id: 'wolf-bite' }, { id: 'wolf-claw' }, { id: 'wolf-howl' },
+    ] } },
+    action: { toggleCondition: true, condition: { rounds: 600, modifiers: { sightFeet: 120 } } },
+  })
+})
+
 test('path groups carry the same accent colours as the talent system', () => {
   for (const {id,accentColor} of importCultivationData('v2').paths) {
     expect(catalog.groups.find(group => group.id === id)).toMatchObject({accentColor})
@@ -87,6 +127,10 @@ test('damage and effect colours are independent of path, shape and secondary dam
   for (const item of catalog.abilities) {
     const type = (item.action as { damageType?: string } | undefined)?.damageType
     if (!type) continue
+    if (['Weight of Lives', 'Consume Soul'].includes(String(item.name))) {
+      expect(item.iconColor).toBe(colors['temporary hp'])
+      continue
+    }
     const main = type.split(' and ')[0] as keyof typeof colors
     expect(colors[main]).toBeDefined()
     expect((item.art as { color: string } | undefined)?.color ?? item.iconColor).toBe(colors[main])
@@ -96,7 +140,7 @@ test('damage and effect colours are independent of path, shape and secondary dam
   expect(color('Water Bullet')).toBe(colors.bludgeoning)
   expect(color('Restorative Rain')).toBe(colors.healing)
   expect(color('Tidal Surge')).toBe(colors.healing)
-  expect(color('Glacial Shield')).toBe(colors.protection)
+  expect(color('Glacial Shield')).toBe(colors['temporary hp'])
   expect(color('Hydroportation')).toBe(colors.movement)
   expect(color('Freezing Trap')).toBe(colors.control)
   expect(color('Ice Soldiers')).toBe(colors.summon)
@@ -560,7 +604,7 @@ test('weapon enchantments are timed bonus actions, paid once, with matching Supr
 test('Earth Shield and Stoneskin Totem use distinct tabletop icons', () => {
   const earth = catalog.abilities.filter(item => item.group === 'earth')
   expect(earth.find(a => a.name === 'Earth Shield')).toMatchObject({icon:'healing-shield',iconColor:catalog.iconPalette.healing})
-  expect(earth.find(a => a.name === 'Stoneskin Totem')).toMatchObject({icon:'totem-head',iconColor:catalog.iconPalette.summon})
+  expect(earth.find(a => a.name === 'Stoneskin Totem')).toMatchObject({icon:'totem-head',iconColor:catalog.iconPalette['temporary hp']})
 })
 
 test('each tabletop ability has distinct artwork, including every stage', () => {
@@ -621,4 +665,45 @@ test('shields are charged responses and damaging pulses use learned bonuses', ()
   expect(find('Lightning Shield').iconColor).toBe(catalog.iconPalette.lightning)
   expect(find('Lightning Shield').action).toMatchObject({condition:{modifiers:{hitResponse:{charges:6,meleeOnly:true,damageType:'lightning'}}}})
   for (const name of ['Magma Totem','Searing Totem']) expect(find(name).upgrades).toContainEqual({learned:'fire_greatgrandmaster_supremacy_of_fire',bonusStat:'level'})
+})
+
+test('the reference exports base classes, prestige classes and direct spell references apart from path learning', () => {
+  expect(catalog.classBooks.filter(book => book.kind === 'class').map(book => book.name))
+    .toEqual(['Alchemist', 'Animist', 'Bloodrager', 'Slayer', 'Thaumaturge'])
+  expect(catalog.classBooks.filter(book => book.kind === 'prestige')).toHaveLength(6)
+  expect(catalog.classBooks.find(b => b.id === 'dharma-protector')).toMatchObject({ hitDie: 10, maxLevel: 10 })
+  expect(catalog.classBooks.find(b => b.id === 'arcane-trickster')).toMatchObject({ hitDie: 6 })
+  expect(catalog.classBooks.find(b => b.id === 'animist')).toMatchObject({ hitDie: 8, maxLevel: 20 })
+  for (const book of catalog.classBooks) {
+    expect(new Set(book.features.map(f => f.id)).size).toBe(book.features.length)
+    expect(book.features.every(f => f.level > 0 && f.text && f.link.startsWith(book.link + '#'))).toBeTrue()
+  }
+  const caster = (id: string) => catalog.classBooks.find(b => b.id === id)?.casterLevels
+  expect(caster('arcane-trickster')).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+  expect(caster('dharma-protector')?.[6]).toBe(4)
+  expect(caster('animist')?.[19]).toBe(20)
+  expect(caster('slayer')).toBeUndefined()
+  const features = (id: string) => catalog.classBooks.find(c => c.id === id)!.features
+  expect(features('arcane-trickster')).toContainEqual(expect.objectContaining({ name: 'Surprise Spells', level: 1 }))
+  expect(features('dharma-protector')).toContainEqual(expect.objectContaining({ name: 'Spellcasting', level: 1 }))
+  expect(features('alchemist')).toContainEqual(expect.objectContaining({ name: 'Bombs', level: 1 }))
+  expect(features('alchemist')).toContainEqual(expect.objectContaining({ name: 'Cluster Bombs', level: 6, subclass: 'Bomber' }))
+  expect(features('alchemist')).toContainEqual(expect.objectContaining({ name: 'Smoke Bomb', level: 1, subclass: 'Discoveries', choice: true }))
+  expect(features('animist')).toContainEqual(expect.objectContaining({ name: 'Wood Apparition', level: 2, choice: true }))
+  expect(features('slayer')).toContainEqual(expect.objectContaining({ name: 'Apex Prey', subclass: 'Apex Hunter' }))
+  expect(features('thaumaturge')).toContainEqual(expect.objectContaining({ name: 'Borrowed Pages', subclass: 'Tome' }))
+  const spells = catalog.abilities.filter(a => a.independentId)
+  expect(spells.every(a => /^https:\/\/5e\.tools\/spells\.html#.+_.+/.test(String(a.spellLink)))).toBeTrue()
+})
+
+test('temporary and maximum hit points each have a green distinct from healing and protection', () => {
+  const palette = catalog.iconPalette
+  expect(new Set(Object.values(palette)).size).toBe(Object.keys(palette).length)
+  for (const a of catalog.abilities) {
+    const color = (a.art as { color: string } | undefined)?.color ?? a.iconColor
+    if ((a.action as { tempHp?: boolean } | undefined)?.tempHp || ['Blood Tithe', 'Consume Soul', 'Weight of Lives'].includes(String(a.name)))
+      expect(color).toBe(palette['temporary hp'])
+    if (['Aid', 'Vampiric Blood', 'Dual Cultivation'].includes(String(a.name))) expect(color).toBe(palette['maximum hp'])
+    if (a.name === 'Unbroken Spirit') expect(color).toBe(palette.utility)
+  }
 })
