@@ -111,6 +111,7 @@ export interface AbilityTable {
   self?: true;
   /** Range in feet. */
   range?: number;
+  rangeSteps?: { stat: string; steps: { at: number; feet: number }[] };
   /** save, effect: the area it covers, in feet. */
   area?: { shape: 'circle' | 'cone' | 'cube' | 'line'; size: number; width?: number };
   /** Pick one layout for a ranged area. Lengths and radii are in feet. */
@@ -219,6 +220,7 @@ export interface TableModifiers {
   statSet?: Record<string, number>;
   walkSpeed?: number;
   invisible?: 'always' | 'turn' | 'untilAction';
+  stable?: boolean;
   detectInvisible?: number;
   revealInvisible?: boolean;
   resistOrdinaryWeapons?: boolean;
@@ -257,6 +259,8 @@ export interface TableModifiers {
   hpBonus?: number;
   healingBonus?: string;
   mend?: string;
+  mendCharges?: number;
+  mendRange?: number;
   mirrorDamage?: boolean;
   firstAdvantage?: boolean;
   attackDisadvantage?: string;
@@ -309,6 +313,7 @@ export type TableSummon =
       replaceExisting?: true;
       movement?: { fly?: number; swim?: number };
       helper?: { appearance: string; leash: number; carry: number };
+      projection?: { sizeFeet: number; sounds?: boolean };
       ac: string;
       maxHp: string;
       speed: string;

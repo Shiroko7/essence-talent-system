@@ -85,6 +85,7 @@ function actionOf(ability: Ability) {
   if (table.onSave) out.onSave = table.onSave
   if (table.damageType) out.damageType = table.damageType
   if (table.range) out.range = table.range
+  if (table.rangeSteps) out.rangeSteps = table.rangeSteps
   if (table.area) out.area = table.area
   if (table.layouts) out.layouts = table.layouts
   if (table.duration) out.duration = table.duration

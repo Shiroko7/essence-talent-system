@@ -372,13 +372,13 @@ author: Cleric (Trickery) / Illusion
 activation: action
 icon: magic-swirl
 use: effect
-self: true
-condition: Draw the effect 1
-play: {"interaction":{"kind":"draw"}}
-note: Opens the drawing tool. Mark the affected region or edit a piece by hand.
+range: 30
+traits: ["spell"]
+summon: {"op":"create","name":"Minor Illusion","key":"minor-illusion","max":1,"replaceExisting":true,"rounds":10,"projection":{"sizeFeet":5,"sounds":true},"ac":"0","maxHp":"1","speed":"0","attacks":[]}
+note: Choose an image or a sound marker, then place it within 30 feet. Recast to replace the illusion or dismiss it.
 ```
 
-You create a sound or an image of an object within 30 feet for 1 minute. A creature can study it to see through it.
+Create a sound or the image of an object within 30 feet. The object fits inside a 5-foot cube. The illusion lasts 1 minute or until you cast this cantrip again. A creature can study it with an Intelligence (Investigation) check against your spell save DC. Touching the image reveals the illusion.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#minor%20illusion_xphb).
 

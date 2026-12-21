@@ -18,11 +18,14 @@ author: Cleric / Necromancy
 activation: action
 use: effect
 range: 15
+rangeSteps: {"stat":"level","steps":[{"at":5,"feet":30},{"at":11,"feet":60},{"at":17,"feet":120}]}
+traits: ["spell","verbal"]
 condition: Stable
+modifiers: {"stable":true}
 icon: half-heart
 ```
 
-A creature within 15 feet at 0 hit points becomes stable.
+Stabilize a living creature at 0 hit points. Your range starts at 15 feet and increases with your total level. It reaches 30 feet at level 5, 60 feet at level 11, and 120 feet at level 17.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#spare%20the%20dying_xphb).
 
@@ -1051,8 +1054,8 @@ activation: action
 use: effect
 condition: Prayer of Mending 10
 range: 60
-modifiers: {"mend":"1d8 + @castMod"}
-note: After triggering, move the ward to another ally within 30 ft, up to five heals.
+modifiers: {"mend":"1d8 + @castMod","mendCharges":5,"mendRange":30}
+note: Damage triggers healing, then the ward jumps to the nearest other ally within 30 ft. Up to five heals in 1 minute.
 icon: prayer
 ```
 

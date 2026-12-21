@@ -7,6 +7,24 @@ import { importCultivationData } from '../src/utils/cultivationData'
 import { calculatePathEssenceStatus } from '../src/utils/cultivationUtils'
 
 const catalog = buildCatalog('https://example.test')
+test('the path and independent versions share current cantrip mechanics', () => {
+  const ward = catalog.abilities.find(a => a.id === 'v2_providence_prayer_of_mending')!
+  expect(ward.action?.condition).toMatchObject({rounds:10,modifiers:{mend:'1d8 + @castMod',mendRange:30,mendCharges:5}})
+  const spare = catalog.abilities.find(a => a.id === 'providence_cantrip_spare_the_dying')!
+  expect(spare.independentId).toBe('independent_providence_cantrip_spare_the_dying')
+  expect(spare.action).toMatchObject({
+    range: 15, rangeSteps: { stat: 'level', steps: [{ at:5, feet:30 }, { at:11, feet:60 }, { at:17, feet:120 }] },
+    condition: { name:'Stable', modifiers: { stable:true } }, traits: ['spell','verbal'],
+  })
+  const illusion = catalog.abilities.find(a => a.id === 'void_cantrip_minor_illusion')!
+  expect(illusion.independentId).toBe('independent_void_cantrip_minor_illusion')
+  expect(illusion.action).toMatchObject({
+    range:30, summon:{ key:'minor-illusion', rounds:10, max:1, replaceExisting:true, attacks:[],
+      projection:{ sizeFeet:5, sounds:true } },
+  })
+  expect(illusion.play).toBeUndefined()
+})
+
 test('both Mage Hand entries summon the same noncombat helper', () => {
   const entry = catalog.abilities.find(entry => entry.id === 'v2_mystery_mage_hand')!
   expect(entry.independentId).toBe('independent_v2_mystery_mage_hand')

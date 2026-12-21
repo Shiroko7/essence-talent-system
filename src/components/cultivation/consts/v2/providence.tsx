@@ -157,7 +157,7 @@ export const providenceCantrips = [
   {
     id: "providence_cantrip_spare_the_dying",
     name: "Spare the Dying",
-    description: "A creature within 15 feet at 0 hit points becomes stable.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#spare%20the%20dying_xphb).",
+    description: "Stabilize a living creature at 0 hit points. Your range starts at 15 feet and increases with your total level. It reaches 30 feet at level 5, 60 feet at level 11, and 120 feet at level 17.\n\nSource reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#spare%20the%20dying_xphb).",
     tier: "cantrip",
     isActive: false,
     isPassive: false,
@@ -166,7 +166,7 @@ export const providenceCantrips = [
     author: "Cleric / Necromancy",
     activation: "action",
     facets: ["endurance"],
-    table: {"icon":"half-heart","use":"effect","range":15,"condition":{"name":"Stable"}},
+    table: {"icon":"half-heart","use":"effect","range":15,"condition":{"name":"Stable","modifiers":{"stable":true}},"rangeSteps":{"stat":"level","steps":[{"at":5,"feet":30},{"at":11,"feet":60},{"at":17,"feet":120}]},"traits":["spell","verbal"]},
   },
   {
     id: "providence_cantrip_guidance",
@@ -562,7 +562,7 @@ export const providenceSpells = [
     author: "D&D 5e (World of Warcraft)",
     activation: "action",
     facets: ["wards"],
-    table: {"icon":"prayer","use":"effect","range":60,"condition":{"name":"Prayer of Mending","rounds":10,"modifiers":{"mend":"1d8 + @castMod"}},"note":"After triggering, move the ward to another ally within 30 ft, up to five heals."},
+    table: {"icon":"prayer","use":"effect","range":60,"condition":{"name":"Prayer of Mending","rounds":10,"modifiers":{"mend":"1d8 + @castMod","mendCharges":5,"mendRange":30}},"note":"Damage triggers healing, then the ward jumps to the nearest other ally within 30 ft. Up to five heals in 1 minute."},
   },
   {
     id: "v2_providence_divine_shield",
