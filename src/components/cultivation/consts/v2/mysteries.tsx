@@ -57,7 +57,7 @@ export const mysteriesAbilities = [
   {
     id: "mysteries_grandmaster_stolen_moment",
     name: "Stolen Moment",
-    description: "As an action, you pry a moment loose from a creature you can see within 60 feet. It makes a Wisdom saving throw against your essence ability save DC. On a failure, time skips past it: it loses its next turn, and it notices nothing until the turn after. On a success, its speed is halved until the end of its next turn.",
+    description: "As an action, you pry a moment loose from a creature you can see within 60 feet. It makes a Wisdom saving throw against your essence ability save DC. On a failure, it takes 8d10 force damage and is time-slipped until the end of its next turn: its speed is halved, it can't take reactions, on its turn it can use either an action or a bonus action (not both), and it can make no more than one attack. You steal that slack for yourself, immediately moving up to your speed without provoking opportunity attacks and gaining advantage on the next attack roll or saving throw you make before the end of your next turn. On a success, it takes half as much damage only.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
@@ -66,21 +66,7 @@ export const mysteriesAbilities = [
     author: "The sects of Gyeongju",
     location: "Sirius",
     activation: "action",
-    table: {"icon":"extra-time","use":"save","save":"wisSave","onSave":"none","range":60,"condition":{"name":"Stolen Moment","rounds":1,"endsOn":"targetEnd"},"note":"On a failure it loses its next turn. On a success its speed is halved until the end of its next turn instead."},
-  },
-  {
-    id: "mysteries_grandmaster_soul_fold",
-    name: "Soul Fold",
-    description: "When an attack would hit you, you can use your reaction to fold yourself into a creature within 60 feet of you that is charmed by you or willing. You and it swap places, and the attack hits it instead of you.",
-    tier: "grandmaster",
-    isActive: true,
-    isPassive: false,
-    isSpell: false,
-    isCantrip: false,
-    author: "Jun, the Soul Rider",
-    location: "Sirius",
-    activation: "reaction",
-    table: {"icon":"folded-paper","use":"effect","self":true,"note":"Swap places with the creature. The attack hits it instead, so roll its damage against that creature.","negateHit":true},
+    table: {"icon":"extra-time","use":"save","save":"wisSave","damage":"8d10","damageType":"force","onSave":"half","range":60,"condition":{"name":"Time-Slipped","rounds":1,"modifiers":{"speedFactor":0.5},"endsOn":"targetEnd"},"note":"On a failure it can take either an action or a bonus action (not both), no reactions, and at most one attack until the end of its next turn; you immediately move up to your speed without provoking and have advantage on your next attack or save before your next turn ends."},
   }
 ];
 

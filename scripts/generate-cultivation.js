@@ -140,7 +140,7 @@ function validateTable(ability, where) {
   if (table.use === 'attack' && !table.toHit) fail('an attack needs toHit, such as 1d20 + @spellAttack.');
   if (table.use === 'roll' && !table.toHit) fail('a roll needs toHit: what is rolled.');
   if (table.use === 'save' && !table.save) fail('a save needs save: the stat the target rolls, such as dexSave.');
-  if (['attack', 'effect'].includes(table.use) && table.save && !table.condition) fail('an attack or an effect asks for a save once it lands only against its condition: give it one.');
+  if (table.use === 'effect' && table.save && !table.condition) fail('an effect asks for a save once it lands only against its condition: give it one.');
   if (table.use === 'effect' && !(table.damage || table.condition || table.area || table.summon || table.teleport || table.negateHit)) {
     fail('an effect needs an amount, a condition, an area, a summon, a teleport or a reaction that negates a hit.');
   }

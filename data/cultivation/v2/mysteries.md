@@ -141,38 +141,18 @@ location: Sirius
 activation: action
 use: save
 save: wisSave
-onSave: none
+damage: 8d10
+damageType: force
+onSave: half
 range: 60
-condition: Stolen Moment 1
+condition: Time-Slipped 1
 endsOn: targetEnd
-note: On a failure it loses its next turn. On a success its speed is halved until the end of its next turn instead.
+modifiers: {"speedFactor":0.5}
+note: On a failure it can take either an action or a bonus action (not both), no reactions, and at most one attack until the end of its next turn; you immediately move up to your speed without provoking and have advantage on your next attack or save before your next turn ends.
 icon: extra-time
 ```
 
-As an action, you pry a moment loose from a creature you can see within 60 feet. It makes a Wisdom saving throw against your essence ability save DC. On a failure, time skips past it: it loses its next turn, and it notices nothing until the turn after. On a success, its speed is halved until the end of its next turn.
-
----
-
-### Soul Fold
-
-```yaml
-id: mysteries_grandmaster_soul_fold
-tier: grandmaster
-isActive: true
-isPassive: false
-isSpell: false
-isCantrip: false
-author: Jun, the Soul Rider
-location: Sirius
-activation: reaction
-use: effect
-self: true
-negateHit: true
-note: Swap places with the creature. The attack hits it instead, so roll its damage against that creature.
-icon: folded-paper
-```
-
-When an attack would hit you, you can use your reaction to fold yourself into a creature within 60 feet of you that is charmed by you or willing. You and it swap places, and the attack hits it instead of you.
+As an action, you pry a moment loose from a creature you can see within 60 feet. It makes a Wisdom saving throw against your essence ability save DC. On a failure, it takes 8d10 force damage and is time-slipped until the end of its next turn: its speed is halved, it can't take reactions, on its turn it can use either an action or a bonus action (not both), and it can make no more than one attack. You steal that slack for yourself, immediately moving up to your speed without provoking opportunity attacks and gaining advantage on the next attack roll or saving throw you make before the end of your next turn. On a success, it takes half as much damage only.
 
 ---
 

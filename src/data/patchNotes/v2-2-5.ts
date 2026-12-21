@@ -4,7 +4,7 @@ export const PATCH = {
   name: 'Gyeongju',
   date: '2026-12-21',
   title: 'Crypt, Tyranny and the Sects of Gyeongju',
-  summary: 'Two new Divine paths, Crypt and the sealed Tyranny, and fourteen Grandmaster techniques from the sects of Gyeongju.',
+  summary: 'Two new Divine paths, Crypt and the sealed Tyranny, and twelve Grandmaster and Great Grandmaster techniques from Gyeongju.',
   image: '/og/patch-notes-v2-2-5.png'
 };
 
@@ -36,7 +36,7 @@ export const SECTIONS: PatchSection[] = [
     ]
   },
   {
-    id: 'gyeongju', kicker: 'Eleven paths · Grandmaster techniques', title: 'The sects of Gyeongju',
+    id: 'gyeongju', kicker: 'Ten paths · Grandmaster techniques', title: 'The sects of Gyeongju',
     intro: 'The grandmasters of the Gyeongju sects each mastered one path. Every technique costs 4 Essence.',
     rows: [
       { path: 'fire', names: ['Pyre Bloom'] },
@@ -46,23 +46,16 @@ export const SECTIONS: PatchSection[] = [
       { path: 'wood', names: ['Strangling Grove'] },
       { path: 'sky', names: ['Heaven’s Lash'] },
       { path: 'alchemy', names: ['Transmuted Flesh'] },
-      { path: 'heart', names: ['Heart-Severing Palm'] },
+      { path: 'heart', names: ['Shockwave Palm'] },
       { path: 'mysteries', names: ['Stolen Moment'] },
-      { path: 'wisdom', names: ['Unspoken Name'] },
       { path: 'ruin', names: ['Unmaking Blow'] }
     ]
   },
   {
-    id: 'jun', kicker: 'Ruin and Mysteries · Three techniques', title: 'Jun, the Soul Rider',
-    intro: 'Jun’s techniques: two Great Grandmaster techniques for Ruin and one Grandmaster technique for Mysteries.',
+    id: 'jun', kicker: 'Ruin · Two techniques', title: 'Jun, the Soul Rider',
+    intro: 'Jun’s Ruin techniques: Soul Fold at Grandmaster and Yoke of Ruin at Great Grandmaster.',
     rows: [
-      { path: 'ruin', names: ['Raise the Wed', 'Yoke of Ruin'] },
-      { path: 'mysteries', names: ['Soul Fold'] }
+      { path: 'ruin', names: ['Soul Fold', 'Yoke of Ruin'] }
     ]
-  },
-  {
-    id: 'table', kicker: 'At the table', title: 'Every new ability is playable',
-    intro: 'Each Crypt and Tyranny ability, and each technique above, now has its rolls, saves, areas and conditions in the tabletop catalog. The few that are resolved by hand, such as raising the dead, appear as cards.',
-    rows: []
   }
 ];

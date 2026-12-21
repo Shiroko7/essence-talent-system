@@ -1770,16 +1770,16 @@ location: Sirius
 activation: action
 use: save
 save: conSave
-damage: 8d8
+damage: 10d8
 damageType: bludgeoning
 onSave: half
 range: 60
-condition: Drowning 1
-endsOn: targetEnd
-note: On a failure it cannot speak or cast spells with verbal components until the end of its next turn.
+condition: Drowning 10
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"startDamage":{"dice":"4d8","damageType":"bludgeoning"},"repeatSave":"end"}
+note: On a failure it is restrained, cannot speak or cast verbal spells, and takes 4d8 bludgeoning at the start of each turn. Repeat the Constitution save at the end of each turn.
 icon: lungs
 ```
 
-As an action, you close your hand and the water in a creature you can see within 60 feet turns on it. It makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 8d8 bludgeoning damage, and water fills its throat: it can't speak or cast spells with verbal components until the end of its next turn. On a success, it takes half as much damage only.
+As an action, you close your hand and the water in a creature you can see within 60 feet turns on it. It makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 10d8 bludgeoning damage and is drowning for 1 minute: crushing water restrains it, fills its throat so it can't speak or cast spells with verbal components, and deals 4d8 bludgeoning damage at the start of each of its turns. It repeats the saving throw at the end of each of its turns, ending the effect on a success. On a success against the initial save, it takes half as much damage only.
 
 ---

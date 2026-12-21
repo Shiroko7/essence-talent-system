@@ -119,7 +119,7 @@ The archived sixteen-path source remains under [`data/cultivation/archive/v2.2/`
 
 ## Balance and implementation
 
-The current roster has 335 custom talents (243 active, 92 passive), 50 cantrips, and 506 leveled spells, for 891 total entries. Its path totals range from 24 to 81 entries; the detailed table is in [`data/cultivation/README.md`](../data/cultivation/README.md). The lower totals belong to focused paths such as Love and Tempest, while Sky and Alchemy cover wider sets of effects. Counts help expose where choices concentrate; they do not measure power. Review damage, control, defense, healing, mobility, and action economy in play.
+The current roster has 333 custom talents (241 active, 92 passive), 50 cantrips, and 506 leveled spells, for 889 total entries. Its path totals range from 24 to 81 entries; the detailed table is in [`data/cultivation/README.md`](../data/cultivation/README.md). The lower totals belong to focused paths such as Love and Tempest, while Sky and Alchemy cover wider sets of effects. Counts help expose where choices concentrate; they do not measure power. Review damage, control, defense, healing, mobility, and action economy in play.
 
 At least 40% of a path's techniques below Grandmaster answer its domain: weaker ones gain a one-line Domain Expansion there. In every family, the strongest one or two Grandmaster or higher techniques work only there, and are strong enough to be worth that limit. Spells and cantrips never get a domain line. Undertow was the first path built this way; the reasoning, rules, and modifier catalogue are in [`domain-expansion-design.md`](domain-expansion-design.md).
 

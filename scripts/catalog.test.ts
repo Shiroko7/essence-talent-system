@@ -363,7 +363,7 @@ test('reject invalid learned upgrades, volleys and strike modifiers', () => {
 })
 
 test('Earth, Wisdom and Heart have complete books and publish their play rules', () => {
-  for (const [group, count] of [['earth',49],['wisdom',40],['heart',38]] as const) {
+  for (const [group, count] of [['earth',49],['wisdom',39],['heart',38]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const entry of entries) {
@@ -452,7 +452,7 @@ test('Sky and Wood publish complete books and their movement and turn effects', 
 })
 
 test('the remaining paths export complete books with explicit manual entries', () => {
-  for (const [group, count] of Object.entries({undertow:32, mysteries:34, shadow:48, pestilence:40, love:24, crypt:36, tyranny:33})) {
+  for (const [group, count] of Object.entries({undertow:32, mysteries:33, shadow:48, pestilence:40, love:24, crypt:36, tyranny:33})) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const item of entries) {
@@ -496,12 +496,14 @@ test('Crypt, Tyranny and the Gyeongju techniques publish complete actions', () =
   const byId = (id: string) => catalog.abilities.find(a => a.id === id)!
   expect(catalog.groups.filter(g => g.id === 'crypt' || g.id === 'tyranny').map(g => g.parent)).toEqual(['divine', 'divine'])
   for (const id of ['ruin_cantrip_chill_touch', 'ruin_6th_circle_of_death', 'ruin_7th_finger_of_death', 'pestilence_4th_blight']) expect(byId(id).group).toBe('crypt')
-  expect(byId('fire_grandmaster_pyre_bloom')).toMatchObject({ cost: 4, minLevel: 13, action: { kind: 'save', save: 'dexSave', amount: '10d8', area: { shape: 'circle', size: 20 }, duration: 10, turnStartDamage: '2d6' } })
-  expect(byId('sky_grandmaster_heavens_lash')).toMatchObject({ play: { bounces: { range: 30, count: 2 } }, action: { amount: '8d8', range: 120 } })
-  expect(byId('heart_grandmaster_heart_severing_palm')).toMatchObject({ activation: 'part of an attack', action: { kind: 'attack', save: 'conSave', condition: { name: 'Stunned', rounds: 1, endsOn: 'targetEnd' } } })
-  expect(byId('ruin_greatgrandmaster_yoke_of_ruin')).toMatchObject({ cost: 5, minLevel: 17, action: { area: { shape: 'circle', size: 30 }, condition: { modifiers: { speedCap: 0 } } } })
-  expect(byId('mysteries_grandmaster_soul_fold')).toMatchObject({ activation: 'reaction', action: { self: true, negateHit: true } })
-  expect(byId('ruin_greatgrandmaster_raise_the_wed')).toMatchObject({ shell: true })
+  expect(byId('fire_grandmaster_pyre_bloom')).toMatchObject({ cost: 4, minLevel: 13, play: { zoneEndCondition: true }, action: { kind: 'save', save: 'dexSave', amount: '10d8', area: { shape: 'circle', size: 120 }, duration: 10, condition: { name: 'Burning', stackable: true } } })
+  expect(byId('sky_grandmaster_heavens_lash')).toMatchObject({ play: { bounces: { range: 30, count: 3 }, push: { feet: 20, pull: true } }, action: { amount: '10d8', range: 120 } })
+  expect(byId('heart_grandmaster_shockwave_palm')).toMatchObject({ activation: 'part of an attack', play: { push: { feet: 30 } }, action: { kind: 'save', save: 'strSave', amount: '8d10', area: { shape: 'cone', size: 60 }, condition: { name: 'Prone' } } })
+  expect(byId('ruin_grandmaster_unmaking_blow')).toMatchObject({ activation: 'part of an attack', action: { kind: 'attack', amount: '6d10', save: 'chaSave', dc: '@spellDc' } })
+  expect(byId('ruin_grandmaster_soul_fold')).toMatchObject({ activation: 'reaction', action: { self: true, negateHit: true } })
+  expect(byId('ruin_greatgrandmaster_yoke_of_ruin')).toMatchObject({ cost: 5, minLevel: 17, action: { amount: '12d10', area: { shape: 'circle', size: 40 }, condition: { modifiers: { speedCap: 0, noHealing: true } } } })
+  expect(catalog.abilities.find(a => a.id === 'wisdom_grandmaster_unspoken_name')).toBeUndefined()
+  expect(catalog.abilities.find(a => a.id === 'ruin_greatgrandmaster_raise_the_wed')).toBeUndefined()
   expect(byId('tyranny_initiate_chains_of_the_black_lord')).toMatchObject({ domain: { kind: 'expansion' }, action: { save: 'strSave', condition: { name: 'Grappled' } } })
   expect(byId('tyranny_grandmaster_throne_of_dread')).toMatchObject({ domain: { kind: 'bound' }, action: { self: true } })
 })

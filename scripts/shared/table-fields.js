@@ -174,6 +174,7 @@ export function validateExtensions(table, fail) {
     if (play.grants && (!table.self || !condition || !list(play.grants) || !play.grants.every(g => key(g.id) && text(g.name) && ['effect','attack','save','roll'].includes(g.kind)))) fail('invalid granted actions.');
     if (play.openingRound && (condition?.rounds !== 1)) fail('opening round requires a one-round ritual.');
     if (play.roundMark && (!table.sustainStatus || !validMark(play.roundMark.mark) || !key(play.roundMark.save) || !text(play.roundMark.dc))) fail('check the round mark.');
+    if (play.zoneEndCondition !== undefined && (play.zoneEndCondition !== true || !table.area || !table.duration || !condition)) fail('zoneEndCondition needs a timed area with a condition.');
     if (play.detonate && (!text(play.detonate.name,40) || !count(play.detonate.radius,120) || !table.damageType)) fail('check the burst condition and radius.');
     if ((play.roundMark || play.detonate) && (!table.chooseTargets || !table.transientArea || table.use !== 'effect' || table.damage || table.range || (play.roundMark && play.detonate))) fail('choose creatures in a centered area.');
     if (play.turnMark && (table.use !== 'effect' || !table.turnStartDamage || table.followsUser || !validMark(play.turnMark.mark) || !key(play.turnMark.save) || !text(play.turnMark.dc))) fail('check the turn damage mark.');

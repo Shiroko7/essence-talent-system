@@ -362,7 +362,7 @@ export const alchemyAbilities = [
   {
     id: "alchemy_grandmaster_transmuted_flesh",
     name: "Transmuted Flesh",
-    description: "As an action, you reach into the substance of a creature you can see within 60 feet and turn its flesh against itself. It makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 8d8 necrotic damage and its speed is halved for 1 minute. If it fails by 5 or more, it is also petrified until the end of its next turn. On a success, it takes half as much damage only.",
+    description: "As an action, you reach into the substance of a creature you can see within 60 feet and force its flesh toward brittle mineral. It makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 10d10 force damage and is petrified until the end of its next turn, after which calcified seams keep it restrained for up to 1 minute (if it failed the initial save by 5 or more, it stays petrified instead of restrained). It repeats the saving throw at the end of each of its turns, ending the effect on a success. On a success against the initial save, it takes half as much damage only.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
@@ -372,7 +372,7 @@ export const alchemyAbilities = [
     location: "Sirius",
     activation: "action",
     facets: ["transmutation"],
-    table: {"icon":"fleshy-mass","use":"save","save":"conSave","damage":"8d8","damageType":"necrotic","onSave":"half","range":60,"condition":{"name":"Transmuted","rounds":10,"modifiers":{"speedFactor":0.5}},"note":"If it fails by 5 or more, it is also petrified until the end of its next turn."},
+    table: {"icon":"fleshy-mass","use":"save","save":"conSave","damage":"10d10","damageType":"force","onSave":"half","range":60,"condition":{"name":"Transmuted","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"repeatSave":"end"}},"note":"On a failure it is petrified until the end of its next turn (or until it saves if it failed by 5 or more), then restrained for 1 minute; repeat the Constitution save at the end of each turn."},
   },
   {
     id: "acid_master_erosion_of_being",

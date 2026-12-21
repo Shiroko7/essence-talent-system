@@ -1076,10 +1076,10 @@ Both gain **First Breath, Empty Palm and One Breath** in round one. If either at
 
 ---
 
-### Heart-Severing Palm
+### Shockwave Palm
 
 ```yaml
-id: heart_grandmaster_heart_severing_palm
+id: heart_grandmaster_shockwave_palm
 tier: grandmaster
 facets: unarmed
 isActive: true
@@ -1089,19 +1089,19 @@ isCantrip: false
 author: The sects of Gyeongju
 location: Sirius
 activation: attack
-use: attack
-toHit: 1d20 + @meleeAttack
-damage: 6d10
+use: save
+save: strSave
+damage: 8d10
 damageType: force
-range: 5
-save: conSave
-condition: Stunned 1
-endsOn: targetEnd
-modifiers: {"speedCap":0,"incomingAdvantage":"*"}
-note: It replaces two of your attacks.
-icon: broken-heart-zone
+onSave: half
+area: cone 60
+transientArea: true
+condition: Prone
+play: {"push":{"feet":30}}
+note: Replaces one unarmed strike in the Attack action. On a failure, pushed 30 feet and knocked prone.
+icon: shockwave
 ```
 
-When you take the Attack action, you can replace two of your attacks with one Heart-Severing Palm, a melee attack that drives your Essence through the target's guard and into its heart. On a hit, it takes 6d10 force damage and makes a Constitution saving throw against your essence ability save DC. On a failure, it is stunned until the end of its next turn.
+When you take the Attack action, you can replace one unarmed strike with a Shockwave Palm, driving a concussive wave of martial Essence outward in a 60-foot cone. Each creature in the cone makes a Strength saving throw against your essence ability save DC. On a failure, it takes 8d10 force damage, is pushed 30 feet away from you, and falls prone. On a success, it takes half as much damage only.
 
 ---

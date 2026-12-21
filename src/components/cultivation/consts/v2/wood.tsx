@@ -137,7 +137,7 @@ export const woodAbilities = [
   {
     id: "wood_grandmaster_strangling_grove",
     name: "Strangling Grove",
-    description: "As an action, a grove of thorned roots and strangling vines bursts up in a 30-foot-radius circle centered on a point you can see within 120 feet. The area is difficult terrain for 1 minute.\n\nEach creature in the area when the grove appears makes a Strength saving throw against your essence ability save DC. On a failure, it is restrained by the vines and takes 4d8 piercing damage at the start of each of its turns while restrained. It repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.",
+    description: "As an action, a grove of thorned roots and strangling vines bursts up in a 30-foot-radius circle centered on a point you can see within 120 feet. The area is difficult terrain for 1 minute.\n\nEach creature in the area when the grove appears, or that enters it for the first time on a turn or ends its turn there, makes a Strength saving throw against your essence ability save DC. On a failure, it takes 8d8 piercing damage, is restrained by the vines for 1 minute, and takes 4d8 piercing damage at the start of each of its turns while restrained. It repeats the saving throw at the end of each of its turns, ending the restrained condition on a success. On a success against the initial save, it takes half as much damage only.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
@@ -146,7 +146,7 @@ export const woodAbilities = [
     author: "The sects of Gyeongju",
     location: "Sirius",
     activation: "action",
-    table: {"icon":"vine-flower","use":"save","save":"strSave","onSave":"none","range":120,"area":{"shape":"circle","size":30},"duration":10,"condition":{"name":"Restrained","modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"startDamage":{"dice":"4d8","damageType":"piercing"},"repeatSave":"end"}},"note":"The grove is difficult terrain for 1 minute."},
+    table: {"icon":"vine-flower","use":"save","save":"strSave","damage":"8d8","damageType":"piercing","onSave":"half","range":120,"area":{"shape":"circle","size":30},"duration":10,"condition":{"name":"Restrained","rounds":10,"modifiers":{"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"startDamage":{"dice":"4d8","damageType":"piercing"},"repeatSave":"end"}},"note":"The grove is difficult terrain for 1 minute. Use again when a creature enters or ends its turn in the grove.","zoneTrigger":"again"},
   }
 ];
 

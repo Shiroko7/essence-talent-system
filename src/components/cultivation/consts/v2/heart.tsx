@@ -574,9 +574,9 @@ export const heartAbilities = [
     table: {"icon":"paired-breath","use":"effect","range":5,"condition":{"name":"Dual Cultivation","rounds":1},"note":"Meditate together for at least 10 minutes. Both share all three meditations and gain 40 current and maximum HP once per day until their next long rest.","play":{"openingRound":true,"pairOpening":{"stages":["heart_initiate_first_breath","heart_adept_empty_palm","heart_master_one_breath"],"rounds":10,"restHp":40}}},
   },
   {
-    id: "heart_grandmaster_heart_severing_palm",
-    name: "Heart-Severing Palm",
-    description: "When you take the Attack action, you can replace two of your attacks with one Heart-Severing Palm, a melee attack that drives your Essence through the target's guard and into its heart. On a hit, it takes 6d10 force damage and makes a Constitution saving throw against your essence ability save DC. On a failure, it is stunned until the end of its next turn.",
+    id: "heart_grandmaster_shockwave_palm",
+    name: "Shockwave Palm",
+    description: "When you take the Attack action, you can replace one unarmed strike with a Shockwave Palm, driving a concussive wave of martial Essence outward in a 60-foot cone. Each creature in the cone makes a Strength saving throw against your essence ability save DC. On a failure, it takes 8d10 force damage, is pushed 30 feet away from you, and falls prone. On a success, it takes half as much damage only.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
@@ -586,7 +586,7 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "attack",
     facets: ["unarmed"],
-    table: {"icon":"broken-heart-zone","use":"attack","toHit":"1d20 + @meleeAttack","save":"conSave","damage":"6d10","damageType":"force","range":5,"condition":{"name":"Stunned","rounds":1,"modifiers":{"speedCap":0,"incomingAdvantage":"*"},"endsOn":"targetEnd"},"note":"It replaces two of your attacks."},
+    table: {"icon":"shockwave","use":"save","save":"strSave","damage":"8d10","damageType":"force","onSave":"half","area":{"shape":"cone","size":60},"condition":{"name":"Prone"},"note":"Replaces one unarmed strike in the Attack action. On a failure, pushed 30 feet and knocked prone.","transientArea":true,"play":{"push":{"feet":30}}},
   }
 ];
 

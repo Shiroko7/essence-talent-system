@@ -411,16 +411,19 @@ damage: 10d8
 damageType: fire
 onSave: half
 range: 120
-area: sphere 20
+area: sphere 120
 duration: 10
-turnStartDamage: 2d6
-note: The area burns for 1 minute. A creature that enters it or starts its turn there takes 2d6 fire damage.
+condition: Burning
+stackable: true
+modifiers: {"startDamage":{"dice":"1d6","damageType":"fire","perStack":true,"applyStacks":4},"repeatSave":"end","recoverOne":true,"repeatCheck":{"save":"dexSave","dc":"@spellDc"}}
+play: {"zoneEndCondition":true}
+note: On a failed save add 4 stacks of Burning. For 1 minute the 120-foot-radius area burns, and any creature that ends its turn there gains 4 stacks of Burning.
 icon: fire-flower
 ```
 
-As an action, a flower of fire opens at a point you can see within 120 feet. Each creature in a 20-foot-radius sphere centered there makes a Dexterity saving throw against your essence ability save DC, taking 10d8 fire damage on a failure or half as much on a success.
+As an action, a flower of fire opens at a point you can see within 120 feet, engulfing a 120-foot-radius sphere in flames. Each creature in the area makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 10d8 fire damage and gains 4 stacks of Burning. On a success, it takes half as much damage and gains no Burning stacks.
 
-The area keeps burning for 1 minute. A creature that enters it for the first time on a turn or starts its turn there takes 2d6 fire damage.
+The 120-foot-radius area stays in flames for 1 minute. Any creature that ends its turn in the area gains 4 stacks of Burning.
 
 ---
 

@@ -600,19 +600,20 @@ location: Sirius
 activation: action
 use: save
 save: dexSave
-damage: 8d10
+damage: 10d10
 damageType: bludgeoning
 onSave: half
-area: line 60x10
+area: line 100x15
 transientArea: true
-condition: Prone
-note: The ground along the line stays broken and is difficult terrain.
+condition: Prone · Restrained 10
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"repeatSave":"end","repeatCheck":{"save":"strSave","dc":"@spellDc"}}
+note: The fissure is difficult terrain and deals double damage to structures. Repeat a Strength save at the end of each turn to break free of the rubble.
 icon: groundbreaker
 ```
 
-As an action, you split the earth in a 60-foot line, 10 feet wide, running from you in a direction you choose. Each creature in the line makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 8d10 bludgeoning damage and falls prone. On a success, it takes half as much damage and stays standing.
+As an action, you split the earth in a 100-foot line, 15 feet wide, running from you in a direction you choose. Each creature in the line makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 10d10 bludgeoning damage, falls prone, and is restrained by slamming slabs of rubble for 1 minute; it repeats a Strength saving throw at the end of each of its turns, ending the restrained condition on a success. On a success against the initial save, it takes half as much damage only.
 
-The ground along the line stays broken, and it is difficult terrain.
+The ground along the line splits into a jagged fissure of difficult terrain, and the tremor deals double damage to structures and nonmagical objects in the line.
 
 ---
 

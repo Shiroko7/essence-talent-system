@@ -293,19 +293,22 @@ location: Sirius
 activation: action
 use: save
 save: strSave
-onSave: none
+damage: 8d8
+damageType: piercing
+onSave: half
 range: 120
 area: sphere 30
 duration: 10
-condition: Restrained
+zoneTrigger: again
+condition: Restrained 10
 modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"startDamage":{"dice":"4d8","damageType":"piercing"},"repeatSave":"end"}
-note: The grove is difficult terrain for 1 minute.
+note: The grove is difficult terrain for 1 minute. Use again when a creature enters or ends its turn in the grove.
 icon: vine-flower
 ```
 
 As an action, a grove of thorned roots and strangling vines bursts up in a 30-foot-radius circle centered on a point you can see within 120 feet. The area is difficult terrain for 1 minute.
 
-Each creature in the area when the grove appears makes a Strength saving throw against your essence ability save DC. On a failure, it is restrained by the vines and takes 4d8 piercing damage at the start of each of its turns while restrained. It repeats the saving throw at the end of each of its turns, ending the effect on itself on a success.
+Each creature in the area when the grove appears, or that enters it for the first time on a turn or ends its turn there, makes a Strength saving throw against your essence ability save DC. On a failure, it takes 8d8 piercing damage, is restrained by the vines for 1 minute, and takes 4d8 piercing damage at the start of each of its turns while restrained. It repeats the saving throw at the end of each of its turns, ending the restrained condition on a success. On a success against the initial save, it takes half as much damage only.
 
 ---
 

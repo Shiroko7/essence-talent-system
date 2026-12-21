@@ -428,33 +428,6 @@ As an action, you show a creature you can see within 60 feet every life it could
 
 ---
 
-### Unspoken Name
-
-```yaml
-id: wisdom_grandmaster_unspoken_name
-tier: grandmaster
-facets: names
-isActive: true
-isPassive: false
-isSpell: false
-isCantrip: false
-author: The sects of Gyeongju
-location: Sirius
-activation: action
-use: save
-save: intSave
-damage: 8d10
-damageType: psychic
-onSave: half
-range: 60
-note: On a failure it also loses its highest unused spell slot or 4 Essence.
-icon: silence
-```
-
-As an action, you speak the part of a creature's name that it has never said aloud. A creature within 60 feet that can hear you makes an Intelligence saving throw against your essence ability save DC. On a failure, it takes 8d10 psychic damage and loses its highest unused spell slot or 4 Essence, its choice. On a success, it takes half as much damage only.
-
----
-
 ## Cantrips
 
 ### Encode Thoughts

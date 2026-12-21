@@ -215,7 +215,7 @@ export const metalAbilities = [
   {
     id: "metal_grandmaster_thousand_needle_rain",
     name: "Thousand Needle Rain",
-    description: "As an action, you open your hand and a thousand steel needles rain out of it in a 30-foot cone. Each creature in the cone makes a Dexterity saving throw against your essence ability save DC, taking 12d6 piercing damage on a failure or half as much on a success.",
+    description: "As an action, you open your hand and a storm of razor-fine steel needles tears outward in a 60-foot cone. Each creature in the cone makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 12d8 piercing damage and is skewered for 1 minute: its speed is 0 and it takes 3d8 piercing damage at the start of each of its turns. It repeats a Strength saving throw at the end of each of its turns, tearing the needles free on a success. On a success against the initial save, it takes half as much damage only.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
@@ -224,7 +224,7 @@ export const metalAbilities = [
     author: "The sects of Gyeongju",
     location: "Sirius",
     activation: "action",
-    table: {"icon":"sword-array","use":"save","save":"dexSave","damage":"12d6","damageType":"piercing","onSave":"half","area":{"shape":"cone","size":30},"transientArea":true},
+    table: {"icon":"sword-array","use":"save","save":"dexSave","damage":"12d8","damageType":"piercing","onSave":"half","area":{"shape":"cone","size":60},"condition":{"name":"Skewered","rounds":10,"modifiers":{"speedCap":0,"startDamage":{"dice":"3d8","damageType":"piercing"},"repeatSave":"end","repeatCheck":{"save":"strSave","dc":"@spellDc"}}},"note":"On a failure, speed is 0 and it takes 3d8 piercing at the start of each turn until it passes a Strength save at the end of its turn.","transientArea":true},
   }
 ];
 

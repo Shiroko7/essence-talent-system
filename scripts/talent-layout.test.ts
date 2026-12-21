@@ -82,6 +82,6 @@ test('V2.2.5 links every new technique and moved spell to its path and teacher',
       }
     }
   }
-  expect(ids.size).toBe(39)
+  expect(ids.size).toBe(37)
   expect(system.paths.find(path => path.id === 'tyranny')?.locked).toBeTrue()
 })

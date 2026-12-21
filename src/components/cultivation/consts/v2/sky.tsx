@@ -285,7 +285,7 @@ export const skyAbilities = [
   {
     id: "sky_grandmaster_heavens_lash",
     name: "Heaven's Lash",
-    description: "As an action, you crack the sky like a whip. Lightning strikes a creature you can see within 120 feet, then leaps to up to two more creatures, each within 30 feet of the one before it. Each creature struck makes a Dexterity saving throw against your essence ability save DC, taking 8d8 lightning damage on a failure or half as much on a success.",
+    description: "As an action, you crack the sky like a whip. Lightning lashes a creature you can see within 120 feet, then leaps to up to three more creatures within 30 feet of it. Each creature struck makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 10d8 lightning damage, is yanked 20 feet toward you, falls prone, and can't take reactions until the end of its next turn. On a success, it takes half as much damage only.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
@@ -294,7 +294,7 @@ export const skyAbilities = [
     author: "The sects of Gyeongju",
     location: "Sirius",
     activation: "action",
-    table: {"icon":"lightning-arc","use":"save","save":"dexSave","damage":"8d8","damageType":"lightning","onSave":"half","range":120,"note":"Pick the first target, then up to two more, each within 30 feet of the one before.","play":{"bounces":{"range":30,"count":2}}},
+    table: {"icon":"lightning-arc","use":"save","save":"dexSave","damage":"10d8","damageType":"lightning","onSave":"half","range":120,"condition":{"name":"Prone · no reactions","rounds":1,"endsOn":"targetEnd"},"note":"Pick the first target, then up to three more within 30 feet of it. On a failure, pull it 20 feet toward you, knock it prone, and strip its reactions until the end of its next turn.","play":{"bounces":{"range":30,"count":3},"push":{"feet":20,"pull":true}}},
   }
 ];
 

@@ -953,16 +953,18 @@ location: Sirius
 activation: action
 use: save
 save: dexSave
-damage: 8d8
+damage: 10d8
 damageType: lightning
 onSave: half
 range: 120
-play: {"bounces":{"range":30,"count":2}}
-note: Pick the first target, then up to two more, each within 30 feet of the one before.
+condition: Prone · no reactions 1
+endsOn: targetEnd
+play: {"bounces":{"range":30,"count":3},"push":{"feet":20,"pull":true}}
+note: Pick the first target, then up to three more within 30 feet of it. On a failure, pull it 20 feet toward you, knock it prone, and strip its reactions until the end of its next turn.
 icon: lightning-arc
 ```
 
-As an action, you crack the sky like a whip. Lightning strikes a creature you can see within 120 feet, then leaps to up to two more creatures, each within 30 feet of the one before it. Each creature struck makes a Dexterity saving throw against your essence ability save DC, taking 8d8 lightning damage on a failure or half as much on a success.
+As an action, you crack the sky like a whip. Lightning lashes a creature you can see within 120 feet, then leaps to up to three more creatures within 30 feet of it. Each creature struck makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 10d8 lightning damage, is yanked 20 feet toward you, falls prone, and can't take reactions until the end of its next turn. On a success, it takes half as much damage only.
 
 ---
 
