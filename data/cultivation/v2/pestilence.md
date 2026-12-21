@@ -394,35 +394,6 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#d
 
 ---
 
-### Blight
-
-```yaml
-id: pestilence_4th_blight
-tier: 4th
-facets: disease
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Cleric (Death Domain) / Necromancy
-activation: action
-use: save
-save: conSave
-damage: 8d8
-damageType: necrotic
-range: 30
-onSave: half
-upcast: {"dice":"1d8"}
-note: Fail plant saves by hand.
-icon: dead-wood
-```
-
-A creature within 30 feet takes 8d8 necrotic damage on a failed Constitution save, or half on a success. Plants fail automatically.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#blight_xphb).
-
----
-
 ### Contagion
 
 ```yaml
@@ -968,35 +939,6 @@ note: Place the trigger area. Trigger it manually and adjudicate secondary effec
 You inscribe a 10-foot glyph that triggers a harmful effect you choose, such as death, fear, sleep or insanity, on creatures nearby.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#symbol_xphb).
-
----
-
-### Abi-Dalzim's Horrid Wilting
-
-```yaml
-id: v2_pestilence_abi_dalzims_horrid_wilting
-tier: 8th
-facets: disease
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: D&D 5e (XGE)
-activation: action
-use: save
-save: conSave
-damage: 12d8
-damageType: necrotic
-range: 150
-area: cube 30
-onSave: half
-transientArea: true
-icon: desert-skull
-```
-
-Moisture is drawn from creatures in a 30-foot cube within 150 feet for 12d8 necrotic damage on a failed Constitution save, or half on a success.
-
-Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#abi-dalzim's%20horrid%20wilting_xge).
 
 ---
 

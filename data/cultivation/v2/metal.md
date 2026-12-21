@@ -382,6 +382,39 @@ Your Loom now lasts up to 8 hours, and its threads hold out to 300 feet.
 
 ---
 
+## Grandmaster Tier
+
+---
+
+### Thousand Needle Rain
+
+```yaml
+id: metal_grandmaster_thousand_needle_rain
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: dexSave
+damage: 12d8
+damageType: piercing
+onSave: half
+area: cone 60
+transientArea: true
+condition: Skewered 10
+modifiers: {"speedCap":0,"startDamage":{"dice":"3d8","damageType":"piercing"},"repeatSave":"end","repeatCheck":{"save":"strSave","dc":"@spellDc"}}
+note: On a failure, speed is 0 and it takes 3d8 piercing at the start of each turn until it passes a Strength save at the end of its turn.
+icon: sword-array
+```
+
+As an action, you open your hand and a storm of razor-fine steel needles tears outward in a 60-foot cone. Each creature in the cone makes a Dexterity saving throw against your essence ability save DC. On a failure, it takes 12d8 piercing damage and is skewered for 1 minute: its speed is 0 and it takes 3d8 piercing damage at the start of each of its turns. It repeats a Strength saving throw at the end of each of its turns, tearing the needles free on a success. On a success against the initial save, it takes half as much damage only.
+
+---
+
 ## Cantrips
 
 ---

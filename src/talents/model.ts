@@ -25,6 +25,8 @@ export interface SystemPath {
   accent: string;
   /** Sub-themes the path's abilities are tagged with, for filtering (Alchemy's poisons, Water's ice). */
   facets?: PathFacet[];
+  /** Visible for transparency, but nothing in it can be learned until it unlocks in the campaign. */
+  locked?: boolean;
   icon: (size?: number, color?: string) => ReactNode;
 }
 

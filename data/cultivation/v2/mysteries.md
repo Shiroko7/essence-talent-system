@@ -127,6 +127,35 @@ As an action, choose a creature you can see within 120 feet. The ground beneath 
 
 ---
 
+### Stolen Moment
+
+```yaml
+id: mysteries_grandmaster_stolen_moment
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: wisSave
+damage: 8d10
+damageType: force
+onSave: half
+range: 60
+condition: Time-Slipped 1
+endsOn: targetEnd
+modifiers: {"speedFactor":0.5}
+note: On a failure it can take either an action or a bonus action (not both), no reactions, and at most one attack until the end of its next turn; you immediately move up to your speed without provoking and have advantage on your next attack or save before your next turn ends.
+icon: extra-time
+```
+
+As an action, you pry a moment loose from a creature you can see within 60 feet. It makes a Wisdom saving throw against your essence ability save DC. On a failure, it takes 8d10 force damage and is time-slipped until the end of its next turn: its speed is halved, it can't take reactions, on its turn it can use either an action or a bonus action (not both), and it can make no more than one attack. You steal that slack for yourself, immediately moving up to your speed without provoking opportunity attacks and gaining advantage on the next attack roll or saving throw you make before the end of your next turn. On a success, it takes half as much damage only.
+
+---
+
 ## Cantrips
 
 ---

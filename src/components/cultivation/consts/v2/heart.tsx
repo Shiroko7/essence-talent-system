@@ -572,6 +572,21 @@ export const heartAbilities = [
     stage: 4,
     stages: "add",
     table: {"icon":"paired-breath","use":"effect","range":5,"condition":{"name":"Dual Cultivation","rounds":1},"note":"Meditate together for at least 10 minutes. Both share all three meditations and gain 40 current and maximum HP once per day until their next long rest.","play":{"openingRound":true,"pairOpening":{"stages":["heart_initiate_first_breath","heart_adept_empty_palm","heart_master_one_breath"],"rounds":10,"restHp":40}}},
+  },
+  {
+    id: "heart_grandmaster_shockwave_palm",
+    name: "Shockwave Palm",
+    description: "When you take the Attack action, you can replace one unarmed strike with a Shockwave Palm, driving a concussive wave of martial Essence outward in a 60-foot cone. Each creature in the cone makes a Strength saving throw against your essence ability save DC. On a failure, it takes 8d10 force damage, is pushed 30 feet away from you, and falls prone. On a success, it takes half as much damage only.",
+    tier: "grandmaster",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "The sects of Gyeongju",
+    location: "Sirius",
+    activation: "attack",
+    facets: ["unarmed"],
+    table: {"icon":"shockwave","use":"save","save":"strSave","damage":"8d10","damageType":"force","onSave":"half","area":{"shape":"cone","size":60},"condition":{"name":"Prone"},"note":"Replaces one unarmed strike in the Attack action. On a failure, pushed 30 feet and knocked prone.","transientArea":true,"play":{"push":{"feet":30}}},
   }
 ];
 

@@ -53,6 +53,20 @@ export const mysteriesAbilities = [
     location: "Sirius",
     activation: "action",
     table: {"icon":"fishing-hook","use":"save","save":"chaSave","damage":"8d10","damageType":"psychic","onSave":"half","range":120,"condition":{"name":"Soul plucked","rounds":10},"note":"Choose a mode before rolling. On a success for Hold or Drown, deal 4d10 psychic manually. Track concentration for both. Apply only to creatures with souls.","options":[{"name":"Pluck","condition":"Soul plucked"},{"name":"Hold","amount":"0","condition":"Paralyzed","modifiers":{"speedCap":0,"incomingAdvantage":"*","repeatSave":"end"}},{"name":"Drown","amount":"0","condition":"Trapped in reflection","modifiers":{"absent":true,"repeatSave":"end"}}]},
+  },
+  {
+    id: "mysteries_grandmaster_stolen_moment",
+    name: "Stolen Moment",
+    description: "As an action, you pry a moment loose from a creature you can see within 60 feet. It makes a Wisdom saving throw against your essence ability save DC. On a failure, it takes 8d10 force damage and is time-slipped until the end of its next turn: its speed is halved, it can't take reactions, on its turn it can use either an action or a bonus action (not both), and it can make no more than one attack. You steal that slack for yourself, immediately moving up to your speed without provoking opportunity attacks and gaining advantage on the next attack roll or saving throw you make before the end of your next turn. On a success, it takes half as much damage only.",
+    tier: "grandmaster",
+    isActive: true,
+    isPassive: false,
+    isSpell: false,
+    isCantrip: false,
+    author: "The sects of Gyeongju",
+    location: "Sirius",
+    activation: "action",
+    table: {"icon":"extra-time","use":"save","save":"wisSave","damage":"8d10","damageType":"force","onSave":"half","range":60,"condition":{"name":"Time-Slipped","rounds":1,"modifiers":{"speedFactor":0.5},"endsOn":"targetEnd"},"note":"On a failure it can take either an action or a bonus action (not both), no reactions, and at most one attack until the end of its next turn; you immediately move up to your speed without provoking and have advantage on your next attack or save before your next turn ends."},
   }
 ];
 

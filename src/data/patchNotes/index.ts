@@ -13,6 +13,7 @@ import { PATCH as V2_2_1 } from './v2-2-1';
 import { PATCH as V2_2_2 } from './v2-2-2';
 import { PATCH as V2_2_3 } from './v2-2-3';
 import { PATCH as V2_2_4 } from './v2-2-4';
+import { PATCH as V2_2_5 } from './v2-2-5';
 
 export interface PatchMeta {
   /** URL segment: /patch-notes/<slug>. */
@@ -28,7 +29,7 @@ export interface PatchMeta {
   image: string;
 }
 
-export const PATCHES: PatchMeta[] = [V2_2_4, V2_2_3, V2_2_2, V2_2_1, V2_2, V2_1_1, V2_1, V2_0];
+export const PATCHES: PatchMeta[] = [V2_2_5, V2_2_4, V2_2_3, V2_2_2, V2_2_1, V2_2, V2_1_1, V2_1, V2_0];
 
 export const LATEST_PATCH = PATCHES[0];
 

@@ -201,68 +201,95 @@ On a failed save, the target is marked for death and suffers the following effec
 
 The marked creature feels a sense of impending doom but doesn't know the source. Only one creature can bear your mark at a time. If you use this again while a creature is already marked, the previous mark ends.
 
-## Cantrips
+---
+
+### Unmaking Blow
+
+```yaml
+id: ruin_grandmaster_unmaking_blow
+tier: grandmaster
+facets: strife
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: attack
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 6d10
+damageType: force
+range: 5
+save: chaSave
+note: It replaces one of your attacks. On a failed Charisma save, one spell or magical effect of 8th level or lower on the target ends.
+icon: cracked-saber
+```
+
+When you take the Attack action, you can replace one of your attacks with an Unmaking Blow, a melee attack that tears at what holds the target together. On a hit, it takes 6d10 force damage and makes a Charisma saving throw against your essence ability save DC. On a failure, one spell or magical effect of 8th level or lower on it ends. You choose which, if you know of one; otherwise the DM chooses.
 
 ---
 
-### Toll the Dead
+### Soul Fold
 
 ```yaml
-id: ruin_cantrip_toll_the_dead
-tier: cantrip
-facets: murder
-isActive: false
+id: ruin_grandmaster_soul_fold
+tier: grandmaster
+facets: strife
+isActive: true
 isPassive: false
 isSpell: false
-isCantrip: true
-author: Cleric / Necromancy
+isCantrip: false
+author: Jun, the Soul Rider
+location: Sirius
+activation: reaction
+use: effect
+self: true
+negateHit: true
+note: Swap places with the creature. The attack hits it instead, so roll its damage against that creature.
+icon: folded-paper
+```
+
+When an attack would hit you, you can use your reaction to fold yourself into a creature within 60 feet of you that is charmed by you or willing. You and it swap places, and the attack hits it instead of you.
+
+---
+
+## Great Grandmaster Tier
+
+---
+
+### Yoke of Ruin
+
+```yaml
+id: ruin_greatgrandmaster_yoke_of_ruin
+tier: greatgrandmaster
+facets: pain
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Jun, the Soul Rider
+location: Sirius
 activation: action
 use: save
 save: wisSave
-damage: 1d8
+damage: 12d10
 damageType: necrotic
-onSave: none
-range: 60
-note: 1d12 instead if it is missing any hit points.
-play: {"woundedDie":12}
-scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d8"}
-icon: bell-shield
+onSave: half
+area: sphere 40
+transientArea: true
+condition: Yoked · Prone 1
+endsOn: targetEnd
+modifiers: {"speedCap":0,"noHealing":true}
+note: On a failure it falls prone, its speed is 0, it cannot take reactions, and it cannot regain hit points until the end of its next turn.
+icon: spiked-collar
 ```
 
-A creature within 60 feet takes 1d8 necrotic damage on a failed Wisdom save, or 1d12 if it's missing any hit points.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#toll%20the%20dead_xphb).
+As an action, you lay the yoke of ruin on everyone around you. Each other creature within 40 feet of you makes a Wisdom saving throw against your essence ability save DC. On a failure, it takes 12d10 necrotic damage, falls prone, and until the end of its next turn its speed is 0, it can't take reactions, and it can't regain hit points. On a success, it takes half as much damage only.
 
 ---
 
-### Chill Touch
-
-```yaml
-id: ruin_cantrip_chill_touch
-tier: cantrip
-facets: murder
-isActive: false
-isPassive: false
-isSpell: false
-isCantrip: true
-author: Cleric (Death Domain) / Necromancy
-activation: action
-use: attack
-toHit: 1d20 + @spellAttack
-damage: 1d10
-damageType: necrotic
-range: 5
-condition: Can't regain hit points 1
-modifiers: {"noHealing":true}
-scaling: {"stat":"level","thresholds":[5,11,17],"dice":"1d10"}
-icon: skeletal-hand
-```
-
-A melee spell attack deals 1d10 necrotic damage, and the target can't regain hit points until the end of your next turn.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#chill%20touch_xphb).
-
-## Spells
+## Cantrips
 
 ---
 
@@ -348,64 +375,6 @@ icon: death-note
 You promise a humanoid within 30 feet its death for 24 hours. Each time you damage it you can add a curse layer: you heal for each layer if it dies, and it takes 1d6 psychic damage per layer if it survives.
 
 Source reference: [The Compendium of Forgotten Secrets: Awakening on 5e.tools](https://5e.tools/spells.html#assassin's%20promise_cofsa).
-
----
-
-### Circle of Death
-
-```yaml
-id: ruin_6th_circle_of_death
-tier: 6th
-facets: murder
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Cleric (Death Domain) / Necromancy
-activation: action
-use: save
-save: conSave
-damage: 8d8
-damageType: necrotic
-range: 150
-onSave: half
-area: sphere 60
-transientArea: true
-upcast: {"dice":"2d8"}
-icon: death-star
-```
-
-Negative energy fills a 60-foot-radius sphere within 150 feet, dealing 8d8 necrotic damage on a failed Constitution save, or half on a success.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#circle%20of%20death_xphb).
-
----
-
-### Finger of Death
-
-```yaml
-id: ruin_7th_finger_of_death
-tier: 7th
-facets: murder
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Cleric (Death Domain) / Necromancy
-activation: action
-use: save
-save: conSave
-damage: 7d8 + 30
-damageType: necrotic
-range: 60
-onSave: half
-note: Raise a killed humanoid as a zombie at the table.
-icon: finger-print
-```
-
-A creature within 60 feet takes 7d8 + 30 necrotic damage on a failed Constitution save, or half on a success. A Humanoid it kills rises as your zombie.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#finger%20of%20death_xphb).
 
 ---
 
@@ -879,30 +848,6 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#h
 
 ---
 
-### Speak with Dead
-
-```yaml
-id: wood_3rd_level_speak_with_dead
-tier: 3rd
-facets: murder
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: D&D 5e (PHB 2024)
-activation: action
-use: effect
-condition: Speak with Dead 100
-range: 10
-icon: skull-staff
-```
-
-A corpse within 10 feet answers up to five questions with what it knew in life.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#speak%20with%20dead_xphb).
-
----
-
 ### Antilife Shell
 
 ```yaml
@@ -1040,38 +985,6 @@ icon: screaming
 Up to ten creatures within 90 feet take 14d6 psychic damage and are stunned on a failed Intelligence save, or half damage on a success. A creature it kills has its head explode.
 
 Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#psychic%20scream_xge).
-
----
-
-### Wail of the Banshee
-
-```yaml
-id: v2_ruin_wail_of_the_banshee
-tier: 9th
-facets: murder
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: D&D 5e (Arcana Unleashed)
-activation: action
-use: save
-save: conSave
-damage: 12d10
-damageType: psychic
-condition: Deafened
-onSave: half
-area: sphere 60
-chooseTargets: 10
-includeSelf: true
-transientArea: true
-play: {"execute":50}
-icon: dread-skull
-```
-
-Up to ten creatures within 60 feet with 50 hit points or fewer die. Stronger ones take 12d10 psychic damage and are deafened on a failed Constitution save, or half on a success.
-
-Source reference: [D&D 5e (Arcana Unleashed) on 5e.tools](https://5e.tools/spells.html#wail%20of%20the%20banshee_au).
 
 ---
 

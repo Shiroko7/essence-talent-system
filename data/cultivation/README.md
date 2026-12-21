@@ -4,28 +4,30 @@ The canonical catalog intended for V2 groups campaign-relevant paths into **Prim
 
 Each named spell or cantrip belongs to exactly one path. The generator rejects duplicate spell and cantrip titles and duplicate ability IDs. Spellcasting paths need at least one cantrip and one leveled spell; Heart is explicitly marked as a custom-talent path without a spell list.
 
-The catalog contains 295 custom talents (209 active and 86 passive), 47 cantrips, and 465 leveled spells, for 807 entries. Path totals range from 24 to 80 entries. These counts measure available choices; they do not rate mechanical power.
+The catalog contains 333 custom talents (241 active and 92 passive), 50 cantrips, and 506 leveled spells, for 889 entries. Path totals range from 24 to 81 entries. These counts measure available choices; they do not rate mechanical power.
 
 | Family | Path | Active / passive | Cantrips | Spells | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Primordial | Wood | 5 / 5 | 4 | 31 | 45 |
-| Primordial | Fire | 9 / 6 | 5 | 27 | 47 |
-| Primordial | Earth | 13 / 9 | 2 | 24 | 48 |
-| Primordial | Metal | 14 / 1 | 2 | 18 | 35 |
-| Primordial | Water | 11 / 7 | 3 | 32 | 53 |
-| Primordial | Sky | 15 / 5 | 4 | 29 | 53 |
+| Primordial | Wood | 6 / 5 | 4 | 31 | 46 |
+| Primordial | Fire | 11 / 5 | 5 | 27 | 48 |
+| Primordial | Earth | 14 / 9 | 2 | 24 | 49 |
+| Primordial | Metal | 15 / 1 | 2 | 18 | 36 |
+| Primordial | Water | 17 / 6 | 3 | 32 | 58 |
+| Primordial | Sky | 16 / 5 | 4 | 29 | 54 |
 | Divine | Lunar | 13 / 4 | 3 | 24 | 44 |
 | Divine | Navigation | 12 / 6 | 1 | 14 | 33 |
-| Divine | Providence | 7 / 2 | 3 | 28 | 40 |
+| Divine | Providence | 8 / 2 | 3 | 28 | 41 |
 | Divine | Love | 2 / 0 | 2 | 20 | 24 |
 | Divine | Tempest | 11 / 1 | 1 | 18 | 31 |
 | Divine | Undertow | 7 / 3 | 2 | 20 | 32 |
-| Divine | Ruin | 11 / 3 | 3 | 31 | 48 |
-| Divine | Pestilence | 9 / 4 | 2 | 27 | 42 |
+| Divine | Ruin | 14 / 3 | 1 | 27 | 45 |
+| Divine | Crypt | 7 / 2 | 3 | 24 | 36 |
+| Divine | Tyranny (sealed) | 6 / 2 | 2 | 23 | 33 |
+| Divine | Pestilence | 9 / 4 | 2 | 25 | 40 |
 | Divine | Shadow | 6 / 6 | 1 | 35 | 48 |
-| Immortal | Alchemy | 25 / 12 | 3 | 40 | 80 |
-| Immortal | Heart | 24 / 8 | 1 | 0 | 33 |
-| Immortal | Mysteries | 3 / 1 | 2 | 26 | 32 |
+| Immortal | Alchemy | 26 / 12 | 3 | 40 | 81 |
+| Immortal | Heart | 25 / 12 | 1 | 0 | 38 |
+| Immortal | Mysteries | 4 / 1 | 2 | 26 | 33 |
 | Immortal | Wisdom | 12 / 3 | 3 | 21 | 39 |
 
 ## Path boundaries
@@ -48,6 +50,7 @@ The catalog contains 295 custom talents (209 active and 86 passive), 47 cantrips
 - **Mysteries and Alchemy:** Alchemy turns something into something else. Mysteries makes something from nothing, moves it elsewhere, or moves it in time.
 - **Heart and Shadow:** Netherdark Fist stays in Shadow because its defining theme is void and darkness, despite its martial form. Heart holds techniques whose defining identity is embodied martial discipline.
 - **Ruin:** Murder and assassination (Bhaal), pain (Loviatar), and strife (Cyric) share one portfolio. There is no separate Pain path; Loviatar’s suffering-based talents are assigned here. Ruin also holds death and retribution spells such as Speak with Dead, Antilife Shell, and Hellish Rebuke.
+- **Ruin, Crypt, and Tyranny:** Ruin is the killing: murder, pain, and strife. Crypt is Myrkul’s death as an ending, what comes after: corpses, bones, the dead who serve, decay, and the weariness of the grave. Its necromancy spells moved there from Ruin, Pestilence, and Wood: Chill Touch, Toll the Dead, Speak with Dead, Blight, Circle of Death, Finger of Death, Abi-Dalzim’s Horrid Wilting, and Wail of the Banshee. Tyranny is Bane’s rule by fear and command. It is sealed: the tree shows it, but no one can learn it until it opens in the campaign.
 - **Mysteries and Ruin:** Mage Hand is Mysteries, as space moved at a distance; Ruin keeps no utility cantrip.
 - **Wisdom:** Memory, names, history, and deduction. Following Reverend Insanity's wisdom path, deduction needs evidence: Wisdom works from what the cultivator has already seen, never from information the DM has to invent. Mysteries is what cannot be put into words; Wisdom is what has been. Lunar keeps the future (foresight and prophecy), and Wisdom keeps the past. Names define what a thing is: they can strengthen an ally or shackle an enemy, as with the oaths and titles of the Naming Supreme Deity in *A Regressor's Tale of Cultivation*, but they never grant full control. Befuddlement moved from Pestilence to Wisdom, because it wipes out what a mind holds.
 - **Lunar and Alchemy:** Lunar holds lycanthropy as Selûne's gift to good and neutral lycanthropes: wolf-kin hybrid forms such as Aspect of the Moon, and the pack's howl. Alchemy keeps general animal shaping by craft, such as Animal Shapes and Polymorph.
@@ -59,7 +62,7 @@ The former Void label is now **Shadow**, matching Shar’s darkness and shadow p
 
 ## Sources and saved builds
 
-The 5e spell entries link to 5e.tools and include concise effect summaries with their source. Spells from partnered and community books, such as Grim Hollow, Kobold Press, or The Elements and Beyond, only open on 5e.tools once that homebrew is loaded in its Homebrew manager. Every custom talent names an author and a location, so players know who taught it and where: a sect, tribe, person, or deity, and Sirius, Leatrux, or Phudara / Isle of Whispers. Deity and portfolio techniques (Bhaal, Cyric, Loviatar, Ilmater, Talona, Shar, Selûne, and Kelemvor) are learned in Leatrux. Undertow's techniques come from Yhal'etsu, a god candidate beneath the Forbidden Sea in Sirius. Wisdom is taught by Harphonia "Harpy" in Sirius. Spells and cantrips instead name their sourcebook as the author and have no location. The current cultivation build uses the shared Essence budget. It reconciles saved V2.3 configurations by surviving ability IDs and shows a notice for retired selections. Abilities that changed tier or moved path keep their IDs; `RETIERED_TALENT_IDS` and `MOVED_TALENT_IDS` in `src/utils/cultivationUtils.ts` list them, and a saved build holding one is re-checked on load. Anything whose tier no longer opens is removed with a notice and its Essence refunded. The moved abilities are Haste, Teleport, Time Stop, Paradox, Time Ravage, and Mage Hand (now Mysteries), Heart Exchange (now Heart), Locate Creature and Storm Navigator (now Navigation), and Befuddlement (now Wisdom). Water's Echoes of the Deep talent was renamed Tidespeech and kept its ID, since Echoes of the Deep is now an Undertow spell.
+The 5e spell entries link to 5e.tools and include concise effect summaries with their source. Spells from partnered and community books, such as Grim Hollow, Kobold Press, or The Elements and Beyond, only open on 5e.tools once that homebrew is loaded in its Homebrew manager. Every custom talent names an author and a location, so players know who taught it and where: a sect, tribe, person, or deity, and Sirius, Leatrux, or Phudara / Isle of Whispers. Deity and portfolio techniques (Bhaal, Cyric, Loviatar, Ilmater, Talona, Shar, Selûne, and Kelemvor) are learned in Leatrux. Undertow's techniques come from Yhal'etsu, a god candidate beneath the Forbidden Sea in Sirius. Wisdom is taught by Harphonia "Harpy" in Sirius. Spells and cantrips instead name their sourcebook as the author and have no location. The current cultivation build uses the shared Essence budget. It reconciles saved V2.3 configurations by surviving ability IDs and shows a notice for retired selections. Abilities that changed tier or moved path keep their IDs; `RETIERED_TALENT_IDS` and `MOVED_TALENT_IDS` in `src/utils/cultivationUtils.ts` list them, and a saved build holding one is re-checked on load. Anything whose tier no longer opens is removed with a notice and its Essence refunded. The moved abilities are Haste, Teleport, Time Stop, Paradox, Time Ravage, and Mage Hand (now Mysteries), eight necromancy spells (now Crypt, listed under Path boundaries), Heart Exchange (now Heart), Locate Creature and Storm Navigator (now Navigation), and Befuddlement (now Wisdom). Water's Echoes of the Deep talent was renamed Tidespeech and kept its ID, since Echoes of the Deep is now an Undertow spell.
 
 Spells restored from the V1 essences keep their V1 IDs so V1 characters carry them over. When V2 knows a V1 ability under a different ID (a spell that moved path, or one V1 listed under two essences), `RENAMED_V1_IDS` in `src/utils/cultivationUtils.ts` maps the old ID to the new one. Eight V1 spells are retired in V2: Dragon’s Breath, Ember Belly, Elemental Exhalation, Songal’s Elemental Suffusion, Conjure Minor Elementals, Draconic Transformation, Primordial Power, and Lightning Arrow. Reverse Gravity, which V1 listed under Air and Earth, returns in Mysteries.
 

@@ -273,6 +273,45 @@ While in this form, you gain the following benefits:
 - **Slam Attack:** You can make a slam melee attack with a +6 bonus to hit, dealing 2d6 + 4 bludgeoning damage.
 - **Rooted Stance:** You can root yourself to the ground. While rooted, you cannot move, but you have advantage on Strength and Constitution saving throws, and any creature that starts its turn within 5 feet of you takes 1d6 bludgeoning damage.
 
+---
+
+## Grandmaster Tier
+
+---
+
+### Strangling Grove
+
+```yaml
+id: wood_grandmaster_strangling_grove
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: strSave
+damage: 8d8
+damageType: piercing
+onSave: half
+range: 120
+area: sphere 30
+duration: 10
+zoneTrigger: again
+condition: Restrained 10
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"startDamage":{"dice":"4d8","damageType":"piercing"},"repeatSave":"end"}
+note: The grove is difficult terrain for 1 minute. Use again when a creature enters or ends its turn in the grove.
+icon: vine-flower
+```
+
+As an action, a grove of thorned roots and strangling vines bursts up in a 30-foot-radius circle centered on a point you can see within 120 feet. The area is difficult terrain for 1 minute.
+
+Each creature in the area when the grove appears, or that enters it for the first time on a turn or ends its turn there, makes a Strength saving throw against your essence ability save DC. On a failure, it takes 8d8 piercing damage, is restrained by the vines for 1 minute, and takes 4d8 piercing damage at the start of each of its turns while restrained. It repeats the saving throw at the end of each of its turns, ending the restrained condition on a success. On a success against the initial save, it takes half as much damage only.
+
+---
+
 ## Master Tier
 
 ---

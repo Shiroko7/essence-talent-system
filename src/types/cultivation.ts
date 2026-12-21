@@ -18,6 +18,8 @@ export interface CultivationPath {
   glowClass: string;
   badgeClass: string;
   accentColor: string;
+  /** Shown in the catalog but not learnable until it unlocks in the campaign. */
+  locked?: boolean;
 }
 
 export interface CultivationPathGroup {
@@ -62,6 +64,8 @@ const palettes = {
   undertow: ['bg-violet-700/25', 'text-violet-300', 'border-violet-400/50', 'shadow-glow-undertow', 'bg-violet-950/80 text-violet-200 border-violet-500/40', '#9d90ff'],
   navigation: ['bg-yellow-300/20', 'text-yellow-200', 'border-yellow-200/50', 'shadow-glow-navigation', 'bg-yellow-950/70 text-yellow-100 border-yellow-200/40', '#fde68a'],
   providence: ['bg-amber-500/25', 'text-amber-300', 'border-amber-400/50', 'shadow-glow-providence', 'bg-amber-950/70 text-amber-200 border-amber-400/40', '#fbbf24'],
+  crypt: ['bg-emerald-700/25', 'text-emerald-300', 'border-emerald-500/50', 'shadow-glow-crypt', 'bg-emerald-950/80 text-emerald-200 border-emerald-500/40', '#34d399'],
+  tyranny: ['bg-red-800/30', 'text-red-400', 'border-red-700/50', 'shadow-glow-tyranny', 'bg-red-950/80 text-red-200 border-red-700/50', '#dc143c'],
   wisdom: ['bg-indigo-600/25', 'text-indigo-300', 'border-indigo-400/50', 'shadow-glow-wisdom', 'bg-indigo-950/80 text-indigo-200 border-indigo-400/40', '#6f8ff7']
 } as const;
 
@@ -99,6 +103,8 @@ const paths: CultivationPath[] = [
   makePath('navigation', 'Navigation', 'divine', 'Reading the stars and finding the way home', 'Pilot vehicles, chart routes across land and sea, find passage through winds and tunnels, and sail the Astral Plane.', 'navigation', 'Selûne'),
   makePath('providence', 'Providence', 'divine', 'Endurance, hope, and freedom', 'Perseverance, bearing burdens for others, protection, and liberation from bonds.', 'providence', 'Ilmater'),
   makePath('love', 'Love', 'divine', 'Affection and emotional bonds', 'Beauty, attraction, devotion, empathy, and the bonds between people.', 'love', 'Sune'),
+  makePath('crypt', 'Crypt', 'divine', 'Death as an ending', 'Corpses, bones, the dead who serve, decay, old age, and the weariness of the grave.', 'crypt', 'Myrkul'),
+  { ...makePath('tyranny', 'Tyranny', 'divine', 'Rule by fear and one iron will', 'Commands, chains, dread, and the obedience of many.', 'tyranny', 'Bane'), locked: true },
   makePath('tempest', 'Tempest', 'divine', 'Weather and storm authority', 'Storm fronts, rain, thunder, violent seas, and maritime peril.', 'tempest', 'Umberlee'),
   makePath('undertow', 'Undertow', 'divine', 'The deep\'s hunger and the grasp that pulls you under', 'Lightless water, ink, crushing pressure, tentacles, drowning, and whatever is dragged below.', 'undertow', 'Yhal\'etsu'),
   makePath('ruin', 'Ruin', 'divine', 'Violence and deliberate undoing', 'Murder, pain, strife, and the collapse of a chosen foe.', 'ruin', 'Bhaal, Cyric, and Loviatar'),

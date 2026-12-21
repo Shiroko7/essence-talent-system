@@ -997,6 +997,35 @@ As a bonus action, you poison your Sanctum for 1 minute. Any number of creatures
 
 ---
 
+### Transmuted Flesh
+
+```yaml
+id: alchemy_grandmaster_transmuted_flesh
+tier: grandmaster
+facets: transmutation
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: The sects of Gyeongju
+location: Sirius
+activation: action
+use: save
+save: conSave
+damage: 10d10
+damageType: force
+onSave: half
+range: 60
+condition: Transmuted 10
+modifiers: {"speedCap":0,"incomingAdvantage":"*","disadvantageStats":["dexSave"],"repeatSave":"end"}
+note: On a failure it is petrified until the end of its next turn (or until it saves if it failed by 5 or more), then restrained for 1 minute; repeat the Constitution save at the end of each turn.
+icon: fleshy-mass
+```
+
+As an action, you reach into the substance of a creature you can see within 60 feet and force its flesh toward brittle mineral. It makes a Constitution saving throw against your essence ability save DC. On a failure, it takes 10d10 force damage and is petrified until the end of its next turn, after which calcified seams keep it restrained for up to 1 minute (if it failed the initial save by 5 or more, it stays petrified instead of restrained). It repeats the saving throw at the end of each of its turns, ending the effect on a success. On a success against the initial save, it takes half as much damage only.
+
+---
+
 ## Cantrips
 
 ---

@@ -18,6 +18,8 @@ import {
   Orbit,
   Anchor,
   ScrollText,
+  Bone,
+  Crown,
   Compass
 } from 'lucide-react';
 import { CultivationPathId } from '../../types/cultivation';
@@ -45,6 +47,8 @@ export const getCultivationPathIcon = (id: CultivationPathId, color: string, siz
     case 'undertow': return <Anchor {...props} />;
     case 'wisdom': return <ScrollText {...props} />;
     case 'navigation': return <Compass {...props} />;
+    case 'crypt': return <Bone {...props} />;
+    case 'tyranny': return <Crown {...props} />;
     default: return <Sparkles {...props} />;
   }
 };
