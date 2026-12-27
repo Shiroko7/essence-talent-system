@@ -4,7 +4,7 @@ The canonical catalog intended for V2 groups campaign-relevant paths into **Prim
 
 Each named spell or cantrip belongs to exactly one path. The generator rejects duplicate spell and cantrip titles and duplicate ability IDs. Spellcasting paths need at least one cantrip and one leveled spell; Heart is explicitly marked as a custom-talent path without a spell list.
 
-The catalog contains 333 custom talents (241 active and 92 passive), 50 cantrips, and 506 leveled spells, for 889 entries. Path totals range from 24 to 81 entries. These counts measure available choices; they do not rate mechanical power.
+The catalog contains 339 custom talents (247 active and 92 passive), 50 cantrips, and 506 leveled spells, for 895 entries. Path totals range from 24 to 81 entries. These counts measure available choices; they do not rate mechanical power.
 
 | Family | Path | Active / passive | Cantrips | Spells | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -20,13 +20,13 @@ The catalog contains 333 custom talents (241 active and 92 passive), 50 cantrips
 | Divine | Love | 2 / 0 | 2 | 20 | 24 |
 | Divine | Tempest | 11 / 1 | 1 | 18 | 31 |
 | Divine | Undertow | 7 / 3 | 2 | 20 | 32 |
-| Divine | Ruin | 14 / 3 | 1 | 27 | 45 |
-| Divine | Crypt | 7 / 2 | 3 | 24 | 36 |
+| Divine | Ruin | 16 / 3 | 1 | 27 | 47 |
+| Divine | Crypt | 9 / 2 | 3 | 24 | 38 |
 | Divine | Tyranny (sealed) | 6 / 2 | 2 | 23 | 33 |
 | Divine | Pestilence | 9 / 4 | 2 | 25 | 40 |
 | Divine | Shadow | 6 / 6 | 1 | 35 | 48 |
 | Immortal | Alchemy | 26 / 12 | 3 | 40 | 81 |
-| Immortal | Heart | 25 / 12 | 1 | 0 | 38 |
+| Immortal | Heart | 27 / 12 | 1 | 0 | 40 |
 | Immortal | Mysteries | 4 / 1 | 2 | 26 | 33 |
 | Immortal | Wisdom | 12 / 3 | 3 | 21 | 39 |
 
@@ -42,7 +42,7 @@ The catalog contains 333 custom talents (241 active and 92 passive), 50 cantrips
 - **Lunar and Shadow:** Lunar covers Selûne’s moon, stars, cycles, dreams, reflection, and celestial foresight. Shadow covers Shar’s darkness, concealment, absence, and the Shadow Weave. Neither path absorbs the other.
 - **Love and Providence:** Love concerns affection, attraction, beauty, devotion, and emotional bonds, including kinship with beasts (Animal Friendship, Speak with Animals, Dominate Beast). Providence concerns endurance, hope, martyrdom, protection, and freedom from restraint.
 - **Love and Heart:** Love is about bonds between people, and between people and beasts. Heart is personal discipline made physical through martial arts, unarmed practice, weapon technique, and trained movement. Heart Exchange, taught by Ha Yeon-ae in Sirius, is a Heart technique even though it binds two people. Techniques may channel Essence without becoming spells.
-- **Immortal paths:** Alchemy is a learned craft of formulas and material transformation, so it stays distinct from the Primordial and Divine families. Its alchemical spells remain with Alchemy, along with transformation spells such as Enlarge/Reduce, Animal Shapes, True Polymorph, and Mass Polymorph, and volatile reactions such as Chromatic Orb and Chaos Bolt. Heart contains Stone Fist I–V (d4 through d12), Radiant Vein Blade I–III (Kelemvor's three sequential forms), and other martial talents, along with True Strike as an exceptional strike cantrip; it has no leveled spells.
+- **Immortal paths:** Alchemy is a learned craft of formulas and material transformation, so it stays distinct from the Primordial and Divine families. Its alchemical spells remain with Alchemy, along with transformation spells such as Enlarge/Reduce, Animal Shapes, True Polymorph, and Mass Polymorph, and volatile reactions such as Chromatic Orb and Chaos Bolt. Heart contains Stone Fist I–V (d4 through d12), Radiant Vein Blade I–V, and other martial talents, along with True Strike as an exceptional strike cantrip; it has no leveled spells.
 - **Mysteries:** Mysteries is the human grasp of what cannot be put into words: space folded, time pried loose, and the illusory made real. It holds teleportation and planar travel (Dimension Door, Teleport, Plane Shift, Gate), extradimensional spaces (Rope Trick, Magnificent Mansion, Demiplane), gravity turned upside down (Reverse Gravity), and time (Haste, Slow, Temporal Shunt, Time Stop, Paradox, Time Ravage). Its Grandmaster technique, Fishing the Moon from the Well, is inspired by Er Gen's novels, where a hand neither illusory nor real draws a soul out of its reflection. The talents below it each hold one part of that technique, following Xu Qing's breakdown of it: space (Mouth of the Well), illusory reality (Illusory and Real), and conviction (Unshaken Conviction). All four are taught by the Shadow Sect in Sirius.
 - **Mysteries and Lunar:** Lunar keeps Selûne's real moon, stars, dreams, and foresight, including Foresight, Moment of Prescience, and Dream of the Blue Veil. Mysteries takes the moon only as a reflection in a well. Teleport, Time Stop, and Paradox moved from Lunar to Mysteries.
 - **Mysteries and Sky:** Sky keeps flight and moving through the air, including Misty Step, which carries you on silvery mist. Haste moved to Mysteries, because speeding up time is not about air.
@@ -237,7 +237,9 @@ series: stone_fist
 stages: replace        # or add
 ```
 
-Stages number themselves in tier order, one per tier with no gaps. Each stage needs the one before it: a later stage stays locked until the earlier one is learned, and unlearning a stage also removes every stage after it. A series is one technique, so only its highest learned stage costs points: Stone Fist I, II and III cost 3 together, not 6, and so do Radiant Vein Blade I, II and III. Every active stage still adds its own cost to the Essence pool, because each is still used, so Radiant Vein Blade I to III adds 6. Only the highest stage holds Essence, and only if it is a passive. With `stages: replace`, each stage is a stronger copy of the one before (Stone Fist, Toxic Skin Secretion), so the character sheet shows only the highest learned stage. With `stages: add`, each stage is its own ability (Netherdark Fist, Radiant Vein Blade, Tide's Reflection Art, Vital Essence Sublimation I–IV), and the sheet shows them all. On the talent tree, each series gets its own row, so its stages line up across the tier columns. The generator rejects a series with one stage, a gap between tiers, a series id used in two paths, and stages that mix `replace` and `add`. A saved build holding a stage without the ones before it gets them added if it can afford them; otherwise the later stages are removed with a notice.
+Stages number themselves in tier order, one per tier with no gaps. Each stage needs the one before it: a later stage stays locked until the earlier one is learned, and unlearning a stage also removes every stage after it. A series is one technique, so only its highest learned stage costs points: Stone Fist I through III cost 3 together. Learning Radiant Vein Blade IV raises the series cost from 3 to 4. Each active stage adds its own cost to the Essence pool. Radiant Vein Blade I through IV contribute 10 Immortal Essence, and learning V brings the total to 15. Only the highest stage holds Essence, and only if it is a passive. With `stages: replace`, each stage is a stronger copy of the one before (Stone Fist, Toxic Skin Secretion), so the character sheet shows only the highest learned stage. With `stages: add`, each stage is its own ability (Netherdark Fist, Radiant Vein Blade, Tide's Reflection Art, Vital Essence Sublimation I–IV), and the sheet shows them all. On the talent tree, each series gets its own row, so its stages line up across the tier columns. The generator rejects a series with one stage, a gap between tiers, a series id used in two paths, and stages that mix `replace` and `add`. A saved build holding a stage without the ones before it gets them added if it can afford them; otherwise the later stages are removed with a notice.
+
+For a sequence of weapon attacks, `play.strike.chain` lists the ordered IDs. A hit opens the next stage on the next turn. Set `chainTiming` to `attack` for sequences that may also advance on the same turn. Each stage costs one existing attack and its own Essence. A miss or a skipped turn breaks the sequence. Extra saves never decide which form opens.
 
 ## Domain lines
 

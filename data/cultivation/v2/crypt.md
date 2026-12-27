@@ -194,6 +194,33 @@ As an action, the dead claw their way up through the ground in a 20-foot-radius 
 
 ---
 
+### Marrow Lance
+
+```yaml
+id: crypt_master_marrow_lance
+tier: master
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Song Tae-eun
+location: Sirius
+activation: action
+use: attack
+toHit: 1d20 + @spellAttack
+range: 60
+damage: 6d10
+damageType: piercing
+play: {"drain":"heal"}
+icon: barbed-spear
+```
+
+You draw a hollow lance of bone from your forearm. A red thread runs down its length, tying the point to your pulse.
+
+As an action, make a ranged Essence attack against one creature you can see within 60 feet. On a hit, the lance deals 6d10 piercing damage. As you draw it back, the thread stitches your wounds closed. You regain hit points equal to half the damage dealt, rounded down.
+
+---
+
 ### Body of the Barrow
 
 ```yaml
@@ -236,6 +263,95 @@ icon: crypt-entrance
 ```
 
 As a bonus action on your Consecrated Ground, you bring the long night of the grave for 1 minute. Living creatures of your choice anywhere on your Consecrated Ground regain only half the hit points from any healing, and they make death saving throws with disadvantage.
+
+---
+
+### Ossuary Queen
+
+```yaml
+id: crypt_grandmaster_ossuary_queen
+tier: grandmaster
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Song Tae-eun
+location: Sirius
+activation: action
+icon: skull-signet
+use: effect
+self: true
+toggleCondition: true
+condition: Ossuary Queen 10
+modifiers: {"appearance":"skull-signet","sightFeet":120}
+note: Once per long rest. Take a 15-foot square. Use again to revert as a bonus action. Only this form’s actions and Crypt abilities remain available.
+play:
+  form:
+    ac: 14 + @prof
+    maxHp: 8 * @level
+    size: 3
+    sizeFeet: 15
+    speed: 30
+    strength: 24
+    values: { str: 24, dex: 12, con: 24 }
+    actions:
+      - id: queen-hook
+        name: Rib Hook
+        kind: attack
+        range: 20
+        roll: 1d20 + @prof + max(@strMod, @castMod)
+        amount: 2d8 + max(@strMod, @castMod)
+        damageType: piercing
+        traits: [weapon, melee]
+        condition: { name: Hooked, rounds: 1, endsOn: source, modifiers: { speedCap: 0 } }
+        note: Multiattack includes one Rib Hook and one Marrow Scythe. The hook pins the target until your next turn starts.
+        icon: meat-hook
+      - id: queen-scythe
+        name: Marrow Scythe
+        kind: attack
+        range: 15
+        roll: 1d20 + @prof + max(@strMod, @castMod)
+        amount: 3d8 + max(@strMod, @castMod)
+        damageType: slashing
+        traits: [weapon, melee]
+        icon: scythe
+      - id: queen-bell
+        name: Grave Bell
+        activation: bonus action
+        kind: save
+        save: conSave
+        dc: "@spellDc"
+        amount: 5d8
+        damageType: necrotic
+        onSave: half
+        area: { shape: circle, size: 30 }
+        transientArea: true
+        chooseTargets: 100
+        condition: { name: Grave Bell, rounds: 1, endsOn: source, modifiers: { noHealing: true } }
+        note: Once per transformation. A failed save prevents healing until the start of your next turn.
+        icon: gong
+```
+
+A crown of vertebrae rises from your shoulders. Your ribs open like the gates of a tomb. As an action, you become a Huge skeleton occupying a 15-foot square for 1 minute. You retain your Intelligence, Wisdom, Charisma, personality and memories. Once you take this form, you must finish a long rest before taking it again.
+
+| AC | Hit Points | Speed | Str | Dex | Con |
+|---|---|---|---|---|---|
+| 14 + your PB | 8 × your level | 30 ft. | 24 | 12 | 24 |
+
+**Senses.** Darkvision 120 ft.
+
+**Multiattack.** As an action, make one Rib Hook attack and one Marrow Scythe attack. Both are melee weapon attacks. Use the higher of your Strength and Essence ability modifiers for attack and damage rolls.
+
+| Attack | Reach | Damage | On a hit |
+|---|---|---|---|
+| Rib Hook | 20 ft. | 2d8 piercing + modifier | A curved rib pins the creature in place. Its speed is 0 until the start of your next turn. |
+| Marrow Scythe | 15 ft. | 3d8 slashing + modifier | You sweep a blade of bone through the target. |
+
+**Grave Bell (once per transformation).** As a bonus action, strike the hollow of your chest. Creatures of your choice within 30 feet make a Constitution save against your Essence save DC. On a failure, a creature takes 5d8 necrotic damage and cannot regain hit points until the start of your next turn. On a success, it takes half damage only.
+
+**Reverting.** You can return to your body as a bonus action. You also revert when the minute ends, the skeleton reaches 0 hit points, you fall unconscious or you die. Your previous hit points return and any excess damage carries over.
+
+**Limits.** While transformed, you can use only the form’s actions and your Crypt abilities, including passives.
 
 ---
 

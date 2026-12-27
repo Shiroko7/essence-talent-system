@@ -12,7 +12,7 @@ const rows = SECTIONS.flatMap(section => section.rows);
 const summary = [
   [2, 'new paths'],
   [rows.filter(row => !row.updated).flatMap(r => r.names).length, 'new techniques'],
-  [rows.filter(row => row.updated).flatMap(r => r.names).length, 'spells moved to Crypt']
+  [rows.filter(row => row.updated && row.path === 'crypt').flatMap(r => r.names).length, 'spells moved to Crypt']
 ] as const;
 
 export default function PatchV2_2_5() {

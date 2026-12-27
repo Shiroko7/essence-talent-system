@@ -167,7 +167,10 @@ export interface AbilityTable {
     execute?: number; executeBloodied?: boolean; hpLimit?: number; otherwiseSlow?: string;
     woundedDie?: number; walkRange?: boolean; blink?: boolean; splitAmount?: boolean;
     firstDisadvantage?: boolean; rollAdvantage?: boolean;
-    strike?: { trait: string; advantage?: boolean; rush?: number; chain?: string[]; cone?: boolean };
+    strike?: { trait: string; advantage?: boolean; rush?: number; chain?: string[]; chainTiming?: 'attack' | 'turn'; cone?: boolean; slam?: number;
+      doubleTempDamage?: boolean; dispelOnFail?: boolean;
+      onHit?: { name: string; rounds: number; endsOn?: 'source' | 'sourceEnd'; suppressResistance?: string[]; maxAc?: string }; };
+    burst?: { radius: number; save: string; dc: string; condition: string; onHit?: boolean; othersOnly?: boolean };
     push?: { feet: number; choose?: boolean; pull?: boolean; maxSize?: number };
     /** Each additional target must be in range of the first creature. */
     bounces?: { range: number; count: number };
@@ -264,6 +267,9 @@ export interface TableModifiers {
   mirrorDamage?: boolean;
   firstAdvantage?: boolean;
   attackDisadvantage?: string;
+  concentrationDisadvantage?: boolean;
+  noOpportunities?: boolean;
+  attackDisadvantageAgainst?: 'source' | 'others';
   recoverOne?: boolean;
   singleDamage?: { faces: number; type: string; cost: { name: string; stacks: number; die: number; type: string } };
   attackDie?: string;
@@ -280,6 +286,7 @@ export interface TableModifiers {
   speedDelta?: number;
   speedFactor?: number;
   speedCap?: number;
+  lift?: number;
   swimAsWalk?: true;
   swimSpeed?: number;
   flySpeed?: number;
