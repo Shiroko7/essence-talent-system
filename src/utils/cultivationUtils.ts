@@ -363,6 +363,7 @@ export function reconcileCultivationCharacter(
  * leave unaffordable, is dropped.
  */
 export const RETIERED_TALENT_IDS = [
+  'ruin_grandmaster_seven_black_spears',
   'water_master_moonfall_condemnation',
   'wind_master_essence_lunar_wind_spiral',
   'water_master_lunar_tide',
@@ -464,15 +465,21 @@ export function settleRetieredTalents(
   }
 
   const removed = character.selectedAbilities.filter(id => !selected.includes(id));
-  if (!removed.length && !added.length) return character;
-
+  // A lower tier can reduce pool capacity even if the build keeps every talent.
   const activeEssenceByPath = { ...character.activeEssenceByPath };
+  let capped = false;
   for (const path of affected) {
+    const current = activeEssenceByPath[path.id] || 0;
+    if (!current) continue;
     const available = pathAbilities(path.id)
       .filter(a => selected.includes(a.id) && (a.isActive || a.isSpell))
       .reduce((total, a) => total + getTierCost(a.tier), 0);
-    activeEssenceByPath[path.id] = Math.min(activeEssenceByPath[path.id] || 0, available);
+    if (current > available) {
+      activeEssenceByPath[path.id] = available;
+      capped = true;
+    }
   }
+  if (!removed.length && !added.length) return capped ? { ...character, activeEssenceByPath } : character;
   const nameOf = (id: string) => all.find(a => a.id === id)?.name ?? RETIRED_ABILITY_NAMES.get(id) ?? id;
   const notices: string[] = [];
   if (added.length) {

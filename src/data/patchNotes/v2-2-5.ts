@@ -4,7 +4,7 @@ export const PATCH = {
   name: 'Gyeongju',
   date: '2026-12-21',
   title: 'Crypt, Tyranny and the Sects of Gyeongju',
-  summary: 'Two new Divine paths, Crypt and the sealed Tyranny, and twelve Grandmaster and Great Grandmaster techniques from Gyeongju.',
+  summary: 'Radiant Vein Blade links five attacks in a single turn, breaking concentration defenses, magical protections, resistances and armor. Gyeongju also introduces four signature techniques from Song Tae-eun and Damian, Crypt, the sealed Tyranny path and twelve techniques from Jun and the sects.',
   image: '/og/patch-notes-v2-2-5.png'
 };
 
@@ -18,6 +18,38 @@ type PatchSection = {
 };
 
 export const SECTIONS: PatchSection[] = [
+  {
+    id: 'song-tae-eun', kicker: 'Crypt · Master and Grandmaster', title: 'Song Tae-eun',
+    intro: 'Song draws a hollow lance from her forearm. The thread inside it carries the life of her victim back to her. As the Ossuary Queen, she strikes her breastbone and the living hear a funeral bell.',
+    rows: [
+      { path: 'crypt', names: ['Marrow Lance', 'Ossuary Queen'],
+        note: 'Both techniques count toward Song’s learning limit and her maximum Divine Essence. At Master, Marrow Lance costs 3 Divine Essence. Make one ranged attack and heal for half the damage dealt. The Grandmaster form costs 4 Divine Essence and lasts up to 1 minute, once per long rest.' }
+    ]
+  },
+  {
+    id: 'damian', kicker: 'Ruin · Master and Grandmaster', title: 'Damian',
+    intro: 'Damian opens a wound with his blade and calls seven black spears through it. As the Slayer he can make the same opening with his teeth.',
+    rows: [
+      { path: 'ruin', names: ['Seven Black Spears', 'Slayer Form'],
+        note: 'Both techniques count toward Damian’s learning limit and his maximum Divine Essence. Seven Black Spears is now Master and costs 3 Divine Essence. When a weapon hit leaves the target alive at half HP or less, one Dexterity save avoids all 7d6 force damage. The Grandmaster form costs 4 Divine Essence and lasts up to 1 minute, once per long rest.' }
+    ]
+  },
+  {
+    id: 'elandor', kicker: 'Heart · Initiate to Great Grandmaster', title: 'Radiant Vein Blade',
+    intro: 'Each form costs one attack and its own Essence. Roll normally. A hit opens the next form this turn or next, even on a successful save. A miss or skipped turn resets the sequence. Repeating a form never stacks its effect. Five hits in one turn cost 15 Immortal Essence.',
+    rows: [
+      { path: 'heart', updated: true, heading: 'I · Courage', names: ['Radiant Vein Blade I: First Light'],
+        note: '+1d4. The target has disadvantage on concentration saves from this hit until your next turn starts.' },
+      { path: 'heart', updated: true, heading: 'II · Righteousness', names: ['Radiant Vein Blade II: Aegis of the Righteous'],
+        note: '+2d6. Double damage to temporary HP only. A failed Charisma save ends one chosen magical effect.' },
+      { path: 'heart', updated: true, heading: 'III · Hope', names: ['Radiant Vein Blade III: Pierce the Horizon'],
+        note: '+3d8. Break one damage resistance for 1 minute, starting with this hit. A failed Strength save pushes the target 15 feet.' },
+      { path: 'heart', heading: 'IV · Gratitude', names: ['Radiant Vein Blade IV: Split the Lightning'],
+        note: '+4d10. Rush up to 30 feet. On a hit, cap AC at 10 + DEX modifier through your next turn. A failed Strength save also lifts the target 20 feet.' },
+      { path: 'heart', heading: 'V · Judgment', names: ['Radiant Vein Blade V: Judgment from Heaven'],
+        note: '+5d12. Slam the target prone. Others within 15 feet, except you, save Strength or fall prone. Requires level 17.' }
+    ]
+  },
   {
     id: 'crypt', kicker: 'Divine · A new path', title: 'Crypt',
     intro: 'Myrkul’s death as an ending: corpses, bones, the dead who serve, decay and the weariness of the grave. Song Tae-eun teaches its techniques in Sirius. Its domain is Places of the Dead.',

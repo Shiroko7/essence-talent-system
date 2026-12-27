@@ -27,7 +27,7 @@ Your unarmed strikes deal 1d4 bludgeoning damage and count as magical for overco
 
 ---
 
-### Radiant Vein Blade I: Twin Strike of Conviction
+### Radiant Vein Blade I: First Light
 
 ```yaml
 id: heart_initiate_radiant_vein_blade_form_1
@@ -42,20 +42,21 @@ isCantrip: false
 author: Kelemvor
 location: Leatrux
 activation: attack
-damage: 1d6
-damageType: radiant
-icon: sword-brandish
 use: attack
 toHit: 1d20 + @meleeAttack
-play: {"strike":{"trait":"weapon","advantage":true,"chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"]}}
-note: Choose a weapon. Roll with advantage and add 1d6 on a hit.
+damage: 1d4
+damageType: radiant
+condition: Courage 1
+modifiers: {"concentrationDisadvantage":true}
+endsOn: source
+icon: sword-brandish
+play: {"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3","heart_grandmaster_radiant_vein_blade_form_4","heart_greatgrandmaster_radiant_vein_blade_form_5"],"chainTiming":"attack"}}
+note: Disadvantage on concentration saves from this hit until your next turn starts.
 ```
 
-**Weapon Requirement:** Any weapon.
+**Courage.** Your hand trembles. The light you draw from left to right holds steady.
 
-**Attack replacement:** Replace one weapon attack you make as part of the Attack action, including an attack granted by Extra Attack. Make that attack with advantage. On a hit, it deals an extra 1d6 damage of a type you choose: radiant, or your weapon's damage type.
-
-**Flow:** You can use only one Radiant Vein Blade form per turn. If this attack misses, or you don't use Radiant Vein Blade II on your next turn, the flow breaks and you must start again with Radiant Vein Blade I.
+Replace one weapon attack. On a hit, add **1d4** radiant or weapon damage. The target has disadvantage on all concentration saves until your next turn starts, including the save from this hit. Each hit opens the next form this turn or next. A miss resets the sequence.
 
 ---
 
@@ -96,25 +97,19 @@ isCantrip: false
 author: Kelemvor
 location: Leatrux
 activation: attack
-damage: 2d6
-damageType: radiant
-condition: AC -2 1
-icon: cross-shield
-modifiers: {"acBonus":-2}
-endsOn: sourceEnd
 use: attack
 toHit: 1d20 + @meleeAttack
-play: {"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"]}}
-note: After the first form hits, strike with a weapon for an extra 2d6 and lower AC by 2.
+damage: 2d6
+damageType: radiant
+save: chaSave
+icon: cross-shield
+play: {"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3","heart_grandmaster_radiant_vein_blade_form_4","heart_greatgrandmaster_radiant_vein_blade_form_5"],"chainTiming":"attack","doubleTempDamage":true,"dispelOnFail":true}}
+note: Double damage to temporary HP only. On a failed Charisma save, end one chosen magical effect.
 ```
 
-*Prerequisite: Radiant Vein Blade I*
+**Righteousness.** You turn the blade back to the left. False blessings unravel like silk.
 
-**Weapon Requirement:** Any weapon.
-
-**Attack replacement:** On the turn immediately after a hit with Radiant Vein Blade I, replace one weapon attack you make as part of the Attack action, including an attack granted by Extra Attack. On a hit, the attack deals an extra 2d6 damage of a type you choose (radiant, or your weapon's damage type), and the target's AC is reduced by 2 until the end of your next turn.
-
-**Flow:** You can use only one Radiant Vein Blade form per turn. If this attack misses, or you don't use Radiant Vein Blade III on your next turn, the flow breaks and you must start again with Radiant Vein Blade I.
+After I hits, replace one weapon attack. On a hit, add **2d6** radiant or weapon damage. Each point removes up to 2 temporary HP. Overflow applies normally. A failed Charisma save ends one ongoing magical effect you choose.
 
 ---
 
@@ -140,7 +135,7 @@ Your unarmed strikes deal 1d8 bludgeoning damage and count as magical for overco
 
 ---
 
-### Radiant Vein Blade III: Cascading Judgment
+### Radiant Vein Blade III: Pierce the Horizon
 
 ```yaml
 id: heart_master_radiant_vein_blade_form_3
@@ -155,27 +150,85 @@ isCantrip: false
 author: Kelemvor
 location: Leatrux
 activation: attack
-use: save
-save: dexSave
+use: attack
+toHit: 1d20 + @meleeAttack
 damage: 3d8
 damageType: radiant
-onSave: half
-area: cone 15
-icon: sword-wound
-transientArea: true
-play: {"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3"],"cone":true},"push":{"feet":10}}
-note: Strike with your weapon. Hit or miss, the cone follows the target. It saves with disadvantage.
+save: strSave
+icon: piercing-sword
+play: {"strike":{"trait":"weapon","chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3","heart_grandmaster_radiant_vein_blade_form_4","heart_greatgrandmaster_radiant_vein_blade_form_5"],"chainTiming":"attack","onHit":{"name":"Hope","rounds":10,"suppressResistance":["acid","bludgeoning","cold","fire","force","lightning","necrotic","piercing","poison","psychic","radiant","slashing","thunder"]}},"push":{"feet":15}}
+note: Suppress one resistance for 1 minute, including this hit. Failed Strength save pushes 15 feet.
 ```
 
-*Prerequisite: Radiant Vein Blade II*
+**Hope.** You thrust straight ahead. A thread of dawn shines through the opening.
 
-**Weapon Requirement:** Any weapon.
+After II hits, replace one weapon attack. On a hit, suppress one chosen damage resistance for 1 minute before dealing damage. Add **3d8** radiant or weapon damage. A failed Strength save also pushes the target 15 feet.
 
-**Attack replacement:** On the turn immediately after a hit with Radiant Vein Blade II, replace one weapon attack you make as part of the Attack action, including an attack granted by Extra Attack. Make one weapon attack against the primary target. Hit or miss, you unleash a 15-foot cone of blade energy from yourself toward that target. The primary target and each creature in the cone must make a Dexterity saving throw against your essence ability save DC, and the primary target makes it with disadvantage:
-- **On a failed save:** The creature takes 3d8 damage of a type you choose (radiant, or your weapon's damage type) and is pushed 10 feet away from you.
-- **On a successful save:** The creature takes half damage and is not pushed.
+---
 
-**Flow:** You can use only one Radiant Vein Blade form per turn. The sequence ends after this form. If its weapon attack misses, the flow breaks; otherwise, you can begin again with Radiant Vein Blade I on a later turn.
+### Radiant Vein Blade IV: Split the Lightning
+
+```yaml
+id: heart_grandmaster_radiant_vein_blade_form_4
+tier: grandmaster
+series: radiant_vein_blade
+stages: add
+facets: blades
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Elandor
+location: Sirius
+activation: attack
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 4d10
+damageType: radiant
+range: 35
+save: strSave
+condition: Suspended 1
+modifiers: {"lift":20,"speedCap":0}
+endsOn: sourceEnd
+icon: lightning-saber
+play: {"strike":{"trait":"slashing","rush":30,"chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3","heart_grandmaster_radiant_vein_blade_form_4","heart_greatgrandmaster_radiant_vein_blade_form_5"],"chainTiming":"attack","onHit":{"name":"Gratitude","rounds":1,"endsOn":"sourceEnd","maxAc":"10 + @dexMod"}}}
+note: Rush up to 30 feet. On hit, cap AC at 10 + DEX modifier through your next turn. Failed Strength save lifts 20 feet.
+```
+
+**Gratitude.** You bow to your teacher, then sweep the blade upward to split the lightning.
+
+After III hits, replace one slashing melee attack. You may first rush up to 30 feet into reach without provoking. On a hit, add **4d10** radiant or weapon damage and cap AC at 10 + DEX modifier until your next turn ends. A failed Strength save also suspends the target 20 feet up with speed 0 until then.
+
+---
+
+### Radiant Vein Blade V: Judgment from Heaven
+
+```yaml
+id: heart_greatgrandmaster_radiant_vein_blade_form_5
+tier: greatgrandmaster
+series: radiant_vein_blade
+stages: add
+facets: blades
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Kelemvor
+location: Leatrux
+activation: attack
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 5d12
+damageType: radiant
+condition: Prone
+icon: sword-altar
+play: {"strike":{"trait":"weapon","slam":30,"chain":["heart_initiate_radiant_vein_blade_form_1","heart_adept_radiant_vein_blade_form_2","heart_master_radiant_vein_blade_form_3","heart_grandmaster_radiant_vein_blade_form_4","heart_greatgrandmaster_radiant_vein_blade_form_5"],"chainTiming":"attack"},"burst":{"radius":15,"save":"strSave","dc":"@spellDc","condition":"Prone","onHit":true,"othersOnly":true}}
+note: Slam the target prone. Other creatures within 15 feet of impact, except you, save Strength or fall prone.
+```
+
+**Judgment.** You bring the blade down from the heavens. Thunder follows it to earth.
+
+After IV hits, replace one melee attack. You can reach up to 30 feet overhead. On a hit, add **5d12** radiant or weapon damage and slam the target prone. Other creatures within 15 feet of impact, except you, must save Strength or fall prone.
 
 ---
 

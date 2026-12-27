@@ -4,7 +4,7 @@ import { expect, test } from 'bun:test'
 import { buildCatalog } from './catalog'
 import { validateExtensions } from './shared/table-fields.js'
 import { importCultivationData } from '../src/utils/cultivationData'
-import { calculatePathEssenceStatus } from '../src/utils/cultivationUtils'
+import { calculatePathEssenceStatus, calculateTotalPointsSpent, settleRetieredTalents } from '../src/utils/cultivationUtils'
 
 const catalog = buildCatalog('https://example.test')
 test('the path and independent versions share current cantrip mechanics', () => {
@@ -45,6 +45,134 @@ test('the Great Wolf occupies 50 feet at any grid scale and has its own attacks'
     ] } },
     action: { toggleCondition: true, condition: { rounds: 600, modifiers: { sightFeet: 120 } } },
   })
+})
+
+test('Radiant Vein Blade advances on hits and keeps five distinct attacks in order', () => {
+  const ids = [
+    'heart_initiate_radiant_vein_blade_form_1', 'heart_adept_radiant_vein_blade_form_2',
+    'heart_master_radiant_vein_blade_form_3', 'heart_grandmaster_radiant_vein_blade_form_4',
+    'heart_greatgrandmaster_radiant_vein_blade_form_5',
+  ]
+  const forms = ids.map(id => catalog.abilities.find(a => a.id === id)!)
+  for (const [i, form] of forms.entries()) {
+    expect(form).toMatchObject({
+      group: 'heart', kind: 'active', series: 'radiant_vein_blade', cost: i + 1, minLevel: 1 + 4*i,
+      pool: { stat: 'pool_human', contribution: i + 1, cost: i + 1 },
+      play: { strike: { chain: ids, chainTiming: 'attack' } }, activation: 'part of an attack',
+      action: { kind: 'attack', amount: ['1d4','2d6','3d8','4d10','5d12'][i], damageType: 'radiant' },
+    })
+    expect(form.action?.area).toBeUndefined()
+    expect(form.afterHit).toBeUndefined()
+    expect(form.play?.strike?.advantage).toBeUndefined()
+    expect(form.text).not.toMatch(/\+\d+ to hit/)
+    const paragraphs = form.text!.trim().split(/\n\s*\n/)
+    expect(paragraphs).toHaveLength(2)
+    expect(paragraphs[0]).toStartWith('**' + ['Courage','Righteousness','Hope','Gratitude','Judgment'][i] + '.**')
+    expect(paragraphs[0]).not.toMatch(/\bdamage\b|\d+d\d+|\bsave\b|\bHP\b/)
+    expect(paragraphs[1]).toContain(form.action!.amount!)
+    if (i) expect(form.requires).toContainEqual([ids[i - 1]])
+  }
+  expect(forms[0].action?.condition).toMatchObject({ rounds: 1, endsOn: 'source', modifiers: { concentrationDisadvantage: true } })
+  expect(forms[0].action?.condition?.modifiers).not.toHaveProperty('noOpportunities')
+  expect(forms[1]).toMatchObject({ play: { strike: { doubleTempDamage: true, dispelOnFail: true } }, action: { save: 'chaSave', dc: '@spellDc' } })
+  expect(forms[1].action?.condition).toBeUndefined()
+  expect(forms[2].play?.strike?.onHit).toMatchObject({ name: 'Hope', rounds: 10, suppressResistance: expect.arrayContaining(['cold', 'slashing', 'radiant']) })
+  expect(forms[3].play?.strike?.onHit).toEqual({ name: 'Gratitude', rounds: 1, endsOn: 'sourceEnd', maxAc: '10 + @dexMod' })
+  expect(forms[2]).toMatchObject({ play: { push: { feet: 15 } }, action: { save: 'strSave', dc: '@spellDc' } })
+  expect(forms[3]).toMatchObject({
+    source: 'Elandor, Sirius', play: { strike: { trait: 'slashing', rush: 30 } },
+    action: { save: 'strSave', dc: '@spellDc', condition: { endsOn: 'sourceEnd', rounds: 1, modifiers: { lift: 20, speedCap: 0 } } },
+  })
+  expect(forms[4]).toMatchObject({
+    play: { strike: { trait: 'weapon', slam: 30 }, burst: { radius: 15, onHit: true, othersOnly: true, save: 'strSave', dc: '@spellDc', condition: 'Prone' } },
+    action: { condition: { name: 'Prone' } },
+  })
+  const data = importCultivationData('v2')
+  for (const [size, level, cap] of [[3, 12, 6], [4, 16, 10], [5, 17, 15]] as const) {
+    const selectedAbilities = ids.slice(0, size)
+    const build = { selectedAbilities, activeEssenceByPath: { heart: cap }, level }
+    expect(settleRetieredTalents(build, data, data.paths).selectedAbilities).toEqual(selectedAbilities)
+    expect(calculateTotalPointsSpent(selectedAbilities, data.abilities.heart)).toBe(size)
+    expect(calculatePathEssenceStatus('heart', build, data.abilities, data.cantrips, data.spells))
+      .toMatchObject({ available: cap, passiveReduction: 0 })
+  }
+})
+
+test('the Gyeongju signatures use the Divine costs and prerequisites for their respective tiers', () => {
+  const signatures = [
+    ['crypt_master_marrow_lance', 'crypt', 'Song Tae-eun', 'crypt_adept_ossuary_cage', 9, 3],
+    ['ruin_grandmaster_seven_black_spears', 'ruin', 'Damian', 'ruin_adept_mark_for_death', 9, 3],
+    ['crypt_grandmaster_ossuary_queen', 'crypt', 'Song Tae-eun', 'crypt_master_marrow_lance', 13, 4],
+    ['ruin_grandmaster_slayer_form', 'ruin', 'Damian', 'ruin_grandmaster_seven_black_spears', 13, 4],
+  ] as const
+  for (const [id, group, author, prerequisite, minLevel, cost] of signatures) {
+    const entry = catalog.abilities.find(a => a.id === id)
+    expect(entry?.requires?.[0]).toContain(prerequisite)
+    expect(entry).toMatchObject({
+      group, kind: 'active', source: author + ', Sirius', minLevel, cost,
+      pool: { stat: 'pool_divine', cost, contribution: cost },
+    })
+  }
+})
+
+test('Seven Black Spears offers one save for no damage and Marrow Lance drains a single target', () => {
+  const spears = catalog.abilities.find(a => a.id === 'ruin_grandmaster_seven_black_spears')!
+  expect(spears).toMatchObject({
+    activation: 'on hit', tags: ['on hit', 'once per turn'],
+    action: { kind: 'save', save: 'dexSave', dc: '@spellDc', onSave: 'none', amount: '7d6', damageType: 'force' },
+  })
+  // A prepared damage boost would spend Essence before the hit's HP threshold is known.
+  expect(spears.afterHit).toBeUndefined()
+  expect(spears.text).toContain('no more than half')
+  const lance = catalog.abilities.find(a => a.id === 'crypt_master_marrow_lance')!
+  expect(lance).toMatchObject({
+    activation: 'action', play: { drain: 'heal' },
+    action: { kind: 'attack', range: 60, roll: '1d20 + @spellAttack', amount: '6d10', damageType: 'piercing' },
+  })
+  expect(lance.action?.area).toBeUndefined()
+  expect(catalog.abilities.find(a => a.id === 'crypt_initiate_bone_spear')).toMatchObject({
+    cost: 1, action: { kind: 'save', area: { shape: 'line', size: 30 }, amount: '2d10', onSave: 'half' },
+  })
+})
+
+test('the cheaper Spears keep their old ID and cannot leave a full Ruin pool over capacity', () => {
+  const data = importCultivationData('v2')
+  const selectedAbilities = ['ruin_initiate_blood_scent', 'ruin_adept_mark_for_death',
+    'ruin_master_mass_inflict_wounds', 'ruin_grandmaster_seven_black_spears']
+  const old = { level: 14, selectedAbilities, activeEssenceByPath: { ruin: 9 } }
+  const migrated = settleRetieredTalents(old, data, data.paths)
+  expect(migrated.selectedAbilities).toEqual(selectedAbilities)
+  expect(migrated.activeEssenceByPath.ruin).toBe(8)
+  expect(settleRetieredTalents(migrated, data, data.paths)).toBe(migrated)
+  const spent = { ...old, activeEssenceByPath: { ruin: 5 } }
+  expect(settleRetieredTalents(spent, data, data.paths)).toBe(spent)
+})
+
+test('the Ossuary Queen and Slayer use separate pools, fixed footprints and their own actions', () => {
+  const queen = catalog.abilities.find(a => a.id === 'crypt_grandmaster_ossuary_queen')
+  const slayer = catalog.abilities.find(a => a.id === 'ruin_grandmaster_slayer_form')
+  for (const entry of [queen, slayer]) {
+    expect(entry?.text).toContain('excess damage carries over')
+    expect(entry).toMatchObject({
+      activation: 'action', action: { self: true, toggleCondition: true, condition: { rounds: 10 } },
+    })
+  }
+  expect(queen?.play).toMatchObject({ form: {
+    size: 3, sizeFeet: 15, maxHp: '8 * @level', ac: '14 + @prof', speed: 30,
+    actions: [
+      { id: 'queen-hook', condition: { endsOn: 'source', modifiers: { speedCap: 0 } } },
+      { id: 'queen-scythe', range: 15 },
+      { id: 'queen-bell', activation: 'bonus action', save: 'conSave', onSave: 'half', condition: { modifiers: { noHealing: true } } },
+    ],
+  } })
+  expect(slayer?.play).toMatchObject({ form: {
+    size: 2, sizeFeet: 10, maxHp: '7 * @level', ac: '13 + @prof', speed: 50,
+    actions: [
+      { id: 'slayer-bite', condition: { endsOn: 'targetEnd', modifiers: { startDamage: { dice: '2d6' } } } },
+      { id: 'slayer-claw', traits: ['weapon', 'melee'] },
+      { id: 'slayer-leap', activation: 'bonus action', save: 'strSave', condition: { name: 'Prone' } },
+    ],
+  } })
 })
 
 test('path groups carry the same accent colours as the talent system', () => {
@@ -363,7 +491,7 @@ test('reject invalid learned upgrades, volleys and strike modifiers', () => {
 })
 
 test('Earth, Wisdom and Heart have complete books and publish their play rules', () => {
-  for (const [group, count] of [['earth',49],['wisdom',39],['heart',38]] as const) {
+  for (const [group, count] of [['earth',49],['wisdom',39],['heart',40]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const entry of entries) {
@@ -384,7 +512,6 @@ test('Earth, Wisdom and Heart have complete books and publish their play rules',
   expect(entry('Rush Attack')).toMatchObject({play:{strike:{rush:30}}})
   expect(entry('Gale Force Strike')).toMatchObject({play:{push:{feet:10,choose:true}}})
   expect(entry('Azure Dragon Ascending the Waves')).toMatchObject({action:{area:{shape:'line',width:20}},play:{travel:{fallDice:'2d6',follow:{types:['thunder','cold']}}}})
-  expect(entry('Radiant Vein Blade I: Twin Strike of Conviction')?.afterHit).toBeUndefined()
 })
 
 test('only spells and cantrips offer a distinct, stable independent learning ID', () => {
@@ -402,7 +529,7 @@ test('only spells and cantrips offer a distinct, stable independent learning ID'
 })
 
 test('the four divine paths publish complete books and preserve mechanical rules', () => {
-  for (const [group, count] of [['providence',41],['ruin',45],['tempest',31],['navigation',33]] as const) {
+  for (const [group, count] of [['providence',41],['ruin',47],['tempest',31],['navigation',33]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const item of entries) {
@@ -452,7 +579,7 @@ test('Sky and Wood publish complete books and their movement and turn effects', 
 })
 
 test('the remaining paths export complete books with explicit manual entries', () => {
-  for (const [group, count] of Object.entries({undertow:32, mysteries:33, shadow:48, pestilence:40, love:24, crypt:36, tyranny:33})) {
+  for (const [group, count] of Object.entries({undertow:32, mysteries:33, shadow:48, pestilence:40, love:24, crypt:38, tyranny:33})) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const item of entries) {

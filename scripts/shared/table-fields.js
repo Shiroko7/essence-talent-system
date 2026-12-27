@@ -21,6 +21,7 @@ function validateModifiers(data, fail) {
     damageWard: v => count(v?.range) && text(v.amount),
     noHealing: flag, noTempHp: flag, maxHealing: flag, survive: flag, mirrorDamage: flag, firstAdvantage: flag,
     hpBonus: v => count(v,1000), healingBonus: dice, mend: v => text(v), mendCharges: v => count(v,20), mendRange: v => count(v,1000), attackDisadvantage: v => text(v,40),
+    concentrationDisadvantage: flag, noOpportunities: v => v === true, attackDisadvantageAgainst: v => ['source','others'].includes(v),
     recoverOne: flag,
     singleDamage: v => key(v?.type) && [4,6,8,10,12].includes(v?.faces) && validMark(v.cost),
     attackDie: dice, nextSavePenalty: dice, saveDie: v => dice(v?.die) && (!v.against || words(v.against)),
@@ -60,6 +61,7 @@ function validateModifiers(data, fail) {
     speedDelta: value => Number.isFinite(value) && Math.abs(value) <= 10000,
     speedFactor: value => Number.isFinite(value) && value >= 0 && value <= 10,
     speedCap: value => Number.isFinite(value) && value >= 0 && value <= 10000,
+    lift: value => count(value, 1000),
     swimSpeed: value => Number.isFinite(value) && value >= 0 && value <= 10000,
     swimAsWalk: value => value === true,
     flySpeed: v => count(v), startHeal: v => dice(v) || /^[1-9]\d?$/.test(v),
@@ -199,8 +201,24 @@ export function validateExtensions(table, fail) {
     if (play.summonCount && !count(play.summonCount,table.summon?.max)) fail('too many summons.');
     if (play.secondDamage && (!count(play.secondDamage.lastDice,100) || !text(play.secondDamage.type,24) || table.use !== 'save')) fail('check typed damage.');
     if (play.training && (!table.self || !table.options?.every(o => Object.keys(o.modifiers?.statDelta ?? {}).length === 1))) fail('training needs a self effect with skill choices.');
+    const strike = play.strike, hit = strike?.onHit;
+    if (strike && ((strike.doubleTempDamage !== undefined && (strike.doubleTempDamage !== true || strike.cone)) ||
+        (strike.dispelOnFail !== undefined && (strike.dispelOnFail !== true || !table.save || strike.cone || condition || hit)) ||
+        (hit !== undefined && (strike.cone || !text(hit?.name,40) || !count(hit.rounds) ||
+          (hit.endsOn !== undefined && !['source','sourceEnd'].includes(hit.endsOn)) ||
+          (hit.maxAc !== undefined) === (hit.suppressResistance !== undefined) ||
+          (hit.maxAc !== undefined && !text(hit.maxAc)) ||
+          (hit.suppressResistance !== undefined && (!words(hit.suppressResistance,24) || hit.suppressResistance.includes('*')))))))
+      fail('check the effects of a weapon hit and its saving throw.');
     if (play.strike && (!key(play.strike.trait) || (play.strike.cone ? table.use !== 'save' || table.area?.shape !== 'cone' : table.use !== 'attack') ||
-        (play.strike.chain && !play.strike.chain.every(k => key(k))) || (play.strike.rush && !count(play.strike.rush)))) fail('check weapon and sequence.');
+        (play.strike.chain && (!list(play.strike.chain) || play.strike.chain.length < 2 ||
+          !play.strike.chain.every(key) || new Set(play.strike.chain).size !== play.strike.chain.length)) ||
+        (play.strike.chainTiming !== undefined && (!play.strike.chain || !['turn','attack'].includes(play.strike.chainTiming))) ||
+        (play.strike.slam !== undefined && (!count(play.strike.slam, 1000) || play.strike.rush || play.strike.cone)) ||
+        (play.strike.rush && !count(play.strike.rush, 1000)))) fail('check weapon and sequence.');
+    if (play.burst && (!count(play.burst.radius, 1000) || !key(play.burst.save) || !text(play.burst.dc) ||
+        !text(play.burst.condition, 40) || (play.burst.onHit !== undefined && typeof play.burst.onHit !== 'boolean') ||
+        (play.burst.othersOnly !== undefined && typeof play.burst.othersOnly !== 'boolean'))) fail('check the secondary save and condition.');
     if (play.drain && (!['heal','tempHp'].includes(play.drain) || !table.damage)) fail('check drain amount and type.');
     if (play.atZero && (!play.sacrifice || !words(play.atZero))) fail('provide the effects of a lethal sacrifice.');
     if (play.otherwiseSlow && (!count(play.hpLimit) || !text(play.otherwiseSlow,40))) fail('provide a threshold and condition.');

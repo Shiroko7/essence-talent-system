@@ -18,6 +18,14 @@ export const makeLookup = (system: TalentSystem) => {
       if (!any.has(normalize(ability.name))) any.set(normalize(ability.name), { ability, path });
     }
   }
+  // Earlier notes keep the names these techniques had at release.
+  for (const [oldName, current] of [
+    ['Radiant Vein Blade I: Twin Strike of Conviction', 'Radiant Vein Blade I: First Light'],
+    ['Radiant Vein Blade III: Cascading Judgment', 'Radiant Vein Blade III: Pierce the Horizon'],
+  ] as const) {
+    const found = index.get('heart|' + normalize(current));
+    if (found) index.set('heart|' + normalize(oldName), found);
+  }
   return (pathId: string, name: string) => index.get(`${pathId}|${normalize(name)}`) ?? any.get(normalize(name));
 };
 

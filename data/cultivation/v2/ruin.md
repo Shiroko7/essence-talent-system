@@ -165,6 +165,35 @@ As an action, you release a wave of necrotic energy from a point you can see wit
 
 ---
 
+### Seven Black Spears
+
+```yaml
+id: ruin_grandmaster_seven_black_spears
+tier: master
+facets: murder
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Damian
+location: Sirius
+activation: on hit
+oncePerTurn: true
+icon: spears
+use: save
+save: dexSave
+damage: 7d6
+damageType: force
+onSave: none
+note: Once on your turn, after your weapon deals damage. Select the creature you hit only if it has at least 1 HP and at most half its maximum. One save for all seven spears.
+```
+
+Once on your turn, immediately after you deal damage to a creature with a weapon attack, you can call seven black spears into the wound. The creature must have at least 1 hit point and no more than half its hit point maximum after the hit.
+
+The spears converge from seven directions, leaving a single opening. The creature makes one Dexterity saving throw against your Essence save DC. It takes 7d6 force damage on a failure or no damage on a success. A critical hit with the weapon does not double the spear dice.
+
+---
+
 ## Grandmaster Tier
 
 ---
@@ -251,6 +280,93 @@ icon: folded-paper
 ```
 
 When an attack would hit you, you can use your reaction to fold yourself into a creature within 60 feet of you that is charmed by you or willing. You and it swap places, and the attack hits it instead of you.
+
+---
+
+### Slayer Form
+
+```yaml
+id: ruin_grandmaster_slayer_form
+tier: grandmaster
+facets: murder
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Damian
+location: Sirius
+activation: action
+icon: skull-sabertooth
+use: effect
+self: true
+toggleCondition: true
+condition: Slayer Form 10
+modifiers: {"appearance":"skull-sabertooth","sightFeet":60}
+note: Once per long rest. Take a 10-foot square. Use again to revert as a bonus action. Only this form’s actions and Ruin abilities remain available.
+play:
+  form:
+    ac: 13 + @prof
+    maxHp: 7 * @level
+    size: 2
+    sizeFeet: 10
+    speed: 50
+    strength: 24
+    values: { str: 24, dex: 18, con: 22 }
+    actions:
+      - id: slayer-bite
+        name: Goring Bite
+        kind: attack
+        range: 5
+        roll: 1d20 + @prof + max(@strMod, @castMod)
+        amount: 2d8 + max(@strMod, @castMod)
+        damageType: piercing
+        traits: [weapon, melee]
+        condition: { name: Bleeding, rounds: 1, endsOn: targetEnd, modifiers: { startDamage: { dice: 2d6, damageType: slashing } } }
+        note: Multiattack includes one Goring Bite and two Rending Claws. Bleeding deals 2d6 slashing at the start of the target’s next turn.
+        icon: bestial-fangs
+      - id: slayer-claw
+        name: Rending Claw
+        kind: attack
+        range: 10
+        roll: 1d20 + @prof + max(@strMod, @castMod)
+        amount: 1d8 + max(@strMod, @castMod)
+        damageType: slashing
+        traits: [weapon, melee]
+        note: Make two claw attacks as part of Multiattack.
+        icon: triple-scratches
+      - id: slayer-leap
+        name: Pouncing Leap
+        activation: bonus action
+        kind: save
+        range: 5
+        save: strSave
+        dc: "@spellDc"
+        onSave: none
+        condition: { name: Prone }
+        note: First move up to 30 feet in a clear leap to an open landing. One adjacent creature makes the save.
+        icon: jumping-dog
+```
+
+As an action, you take the shape of a Large, wingless hunter for 1 minute. Horns grow forward over your eyes and long talons touch the ground on either side of your feet. You occupy a 10-foot square and retain your Intelligence, Wisdom, Charisma, personality and memories. Once you take this form, you must finish a long rest before taking it again.
+
+| AC | Hit Points | Speed | Str | Dex | Con |
+|---|---|---|---|---|---|
+| 13 + your PB | 7 × your level | 50 ft. | 24 | 18 | 22 |
+
+**Senses.** Darkvision 60 ft.
+
+**Pouncing Leap.** As a bonus action, leap up to 30 feet along a clear path to an unoccupied space you can see. On landing, one creature of your choice within 5 feet must succeed on a Strength save against your Essence save DC or fall prone.
+
+**Multiattack.** As an action, make one Goring Bite and two Rending Claw attacks. All three are melee weapon attacks. Use the higher of your Strength and Essence ability modifiers for attack and damage rolls.
+
+| Attack | Reach | Damage | On a hit |
+|---|---|---|---|
+| Goring Bite | 5 ft. | 2d8 piercing + modifier | The wound bleeds for 2d6 slashing damage at the start of the target’s next turn. |
+| Rending Claw | 10 ft. | 1d8 slashing + modifier | Each claw can strike a different creature. |
+
+**Reverting.** You can return to your body as a bonus action. You also revert when the minute ends, the Slayer reaches 0 hit points, you fall unconscious or you die. Your previous hit points return and any excess damage carries over.
+
+**Limits.** While transformed, you can use only the form’s actions and your Ruin abilities, including passives. Your bite and claws can trigger Seven Black Spears if you know it.
 
 ---
 
