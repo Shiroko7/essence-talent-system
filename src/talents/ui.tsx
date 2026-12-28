@@ -493,7 +493,7 @@ export const DomainLine: React.FC<{ ability: Ability; path: SystemPath; searchTe
   if (!ability.domain) return null;
   const label = DOMAIN_LABELS[path.groupId] ?? 'Domain';
   const content = ability.domain === 'bound'
-    ? `**Domain-bound.** You can use it only on your ${label}.`
+    ? `**Domain-bound.** You can use it only ${path.groupId === 'divine' ? 'on' : 'in'} your ${label}.`
     : `**${label}.** ${ability.domainText ?? ''}`;
   return (
     <div className="border-l-2 pl-3" style={{ borderColor: tint(path.accent, 0.7) }}>

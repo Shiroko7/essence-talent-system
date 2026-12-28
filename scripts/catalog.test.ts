@@ -491,7 +491,7 @@ test('reject invalid learned upgrades, volleys and strike modifiers', () => {
 })
 
 test('Earth, Wisdom and Heart have complete books and publish their play rules', () => {
-  for (const [group, count] of [['earth',49],['wisdom',39],['heart',40]] as const) {
+  for (const [group, count] of [['earth',49],['wisdom',39],['heart',41]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const entry of entries) {
@@ -614,8 +614,8 @@ test('the domain catalog carries the rules, pairings and ability overrides', () 
   expect(catalog.domains.levels.at(-1)).toMatchObject({level:20, bonus:7, die:'d10', stronger:'d12'})
   expect(catalog.domains.pairs).toContainEqual(expect.objectContaining({a:'sky',b:'fire',kind:'coexist'}))
   const entries = catalog.abilities.filter(a => a.domain)
-  expect(entries).toHaveLength(84)
-  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(15)
+  expect(entries).toHaveLength(97)
+  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(16)
   expect(entries.find(a => a.name === 'Grasping Tentacle')?.domain).toMatchObject({kind:'expansion',bonus:expect.any(Object)})
 })
 
@@ -662,6 +662,34 @@ test('self forms, granted actions, detection and barriers are authored in the ca
   expect(entry('Greater Invisibility').action).toMatchObject({condition:{modifiers:{invisible:'always'}}})
   expect(entry('True Seeing').action).toMatchObject({condition:{modifiers:{detectInvisible:120}}})
   expect(entry('Faerie Fire').action).toMatchObject({condition:{modifiers:{revealInvisible:true}}})
+})
+
+test('the Training Hall enhances lower Heart techniques and gates one Grandmaster stroke', () => {
+  const heart = catalog.abilities.filter(a => a.group === 'heart')
+  const lower = heart.filter(a => ['active', 'passive'].includes(String(a.kind)) && Number(a.cost) < 4)
+  const expanded = lower.filter(a => a.domain)
+  expect(expanded).toHaveLength(12)
+  expect(expanded.length).toBeGreaterThanOrEqual(Math.ceil(lower.length * 0.4))
+  for (const a of expanded) {
+    expect(a.domain).toMatchObject({kind:'expansion', text:expect.any(String), bonus:expect.any(Object)})
+  }
+  const get = (name:string) => heart.find(a => a.name === name)!
+  expect(get('True Strike').domain).toBeUndefined()
+  expect(get('Radiant Vein Blade I: First Light')).toMatchObject({
+    domain:{bonus:{advantage:true}}, play:{strike:{chainTiming:'attack'}}, action:{amount:'1d4'},
+  })
+  expect(get('Gale Force Strike')).toMatchObject({play:{push:{feet:10}}, domain:{bonus:{push:20}}})
+  expect(get('Tendon Sever (Maiming Strike)')).toMatchObject({action:{amount:'2d8'}, domain:{bonus:{amount:'3d8'}}})
+  expect(get('Lacerating Edge').domain).toMatchObject({bonus:{modifiers:{startDamage:{dice:'1d6', damageType:'necrotic'}}}})
+  expect(get('Empty Palm').domain).toMatchObject({bonus:{modifiers:{nextHit:{trait:'weapon',alsoTrait:'unarmed',damage:'3d8'}}}})
+  const bound = heart.filter(a => a.domain && !lower.includes(a))
+  expect(bound).toHaveLength(1)
+  expect(bound[0]).toMatchObject({
+    id:'heart_grandmaster_one_heart_one_stroke', cost:4, minLevel:13, activation:'action',
+    domain:{kind:'bound'}, pool:{stat:'pool_human',cost:4,contribution:4},
+    action:{kind:'attack',amount:'12d10',damageType:'slashing',range:65},
+    play:{strike:{trait:'slashing',rush:60,advantage:true}},
+  })
 })
 
 test('Earth expands at least 40% of its lower techniques and gates the three mountain techniques', () => {

@@ -41,6 +41,9 @@ isSpell: false
 isCantrip: false
 author: Kelemvor
 location: Leatrux
+domain: expansion
+domainText: You have advantage on the attack roll.
+domainBonus: {"advantage":true}
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack
@@ -244,6 +247,9 @@ isSpell: false
 isCantrip: false
 author: Yoo Tae-yang
 location: Sirius
+domain: expansion
+domainText: The extra thunder damage is 5d10.
+domainBonus: {"amount":"5d10"}
 activation: reaction
 use: effect
 save: strSave
@@ -368,6 +374,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You can reach creatures within 180 feet.
+domainBonus: {"size":180}
 activation: action
 use: save
 save: strSave
@@ -423,6 +432,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You have advantage on the attack roll.
+domainBonus: {"advantage":true}
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack
@@ -450,6 +462,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You have advantage on the attack roll.
+domainBonus: {"advantage":true}
 activation: bonus action
 use: attack
 toHit: 1d20 + @meleeAttack
@@ -479,6 +494,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: At the start of each of its turns, the bleeding creature takes 1d6 necrotic damage instead of 1d4.
+domainBonus: {"modifiers":{"startDamage":{"dice":"1d6","damageType":"necrotic"}},"note":"After your slashing hit. 1d6 necrotic at the start of each of its turns."}
 activation: on hit
 use: save
 save: conSave
@@ -535,6 +553,9 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+domain: expansion
+domainText: You can push the target 20 feet instead of 10.
+domainBonus: {"push":20,"note":"After your hit, pick the target and click in the push direction. A failed save moves it 20 feet."}
 activation: on hit
 use: save
 save: strSave
@@ -619,6 +640,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: The extra damage is 2d8.
+domainBonus: {"amount":"2d8"}
 activation: attack
 use: effect
 save: conSave
@@ -649,6 +673,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You have advantage on your attack roll in the contest.
+domainBonus: {"advantage":true}
 activation: attack
 use: roll
 toHit: 1d20 + @finesseAttack
@@ -673,6 +700,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You have advantage on the attack roll.
+domainBonus: {"advantage":true}
 activation: bonus action
 use: attack
 toHit: 1d20 + @finesseAttack
@@ -744,6 +774,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: The extra damage is 3d8.
+domainBonus: {"amount":"3d8"}
 activation: attack
 use: effect
 save: conSave
@@ -853,6 +886,36 @@ passive: {"statDelta":{"strSaveProf":1,"dexSaveProf":1,"conSaveProf":1,"intSaveP
 ```
 
 You gain proficiency in all saving throws.
+
+---
+
+### One Heart, One Stroke
+
+```yaml
+id: heart_grandmaster_one_heart_one_stroke
+tier: grandmaster
+facets: blades
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Elandor
+location: Sirius
+domain: bound
+activation: action
+use: attack
+toHit: 1d20 + @meleeAttack
+damage: 12d10
+damageType: slashing
+range: 65
+icon: two-handed-sword
+play: {"strike":{"trait":"slashing","rush":60,"advantage":true}}
+note: Use your action. Rush up to 60 feet into reach and make one slashing melee weapon attack with advantage.
+```
+
+A thousand practice cuts have worn a groove in the floor of your training hall. For one heartbeat, you see it beneath your opponent’s feet.
+
+As an action in your Sanctum, you can rush up to 60 feet toward a creature without provoking opportunity attacks. Make one melee attack against that creature with a slashing weapon. You have advantage on the attack roll. On a hit, the attack deals an extra **12d10 slashing damage**.
 
 ---
 
@@ -1050,6 +1113,9 @@ isSpell: false
 isCantrip: false
 author: Ji Hyun
 location: Sirius
+domain: expansion
+domainText: The first hit deals 3d8 extra damage instead of 2d8.
+domainBonus: {"modifiers":{"nextHit":{"trait":"weapon","alsoTrait":"unarmed","damage":"3d8"}},"note":"Meditate for at least 10 minutes before combat. In round one, your first weapon or unarmed hit deals 3d8 extra damage."}
 icon: open-palm
 activation: ritual
 ritual: true

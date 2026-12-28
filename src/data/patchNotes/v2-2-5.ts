@@ -3,8 +3,8 @@ export const PATCH = {
   version: 'V2.2.5',
   name: 'Gyeongju',
   date: '2026-12-21',
-  title: 'Crypt, Tyranny and the Sects of Gyeongju',
-  summary: 'Radiant Vein Blade links five attacks in a single turn, breaking concentration defenses, magical protections, resistances and armor. Gyeongju also introduces four signature techniques from Song Tae-eun and Damian, Crypt, the sealed Tyranny path and twelve techniques from Jun and the sects.',
+  title: 'The Heart Sanctum, Crypt, Tyranny and the Sects of Gyeongju',
+  summary: 'The Training Hall strengthens twelve Heart techniques. Elandor teaches One Heart, One Stroke, a Grandmaster technique you can use only in your Sanctum. Radiant Vein Blade now links five forms. Gyeongju also introduces four signature techniques from Song Tae-eun and Damian, Crypt, the sealed Tyranny path and twelve techniques from Jun and the sects.',
   image: '/og/patch-notes-v2-2-5.png'
 };
 
@@ -36,10 +36,10 @@ export const SECTIONS: PatchSection[] = [
   },
   {
     id: 'elandor', kicker: 'Heart · Initiate to Great Grandmaster', title: 'Radiant Vein Blade',
-    intro: 'Each form costs one attack and its own Essence. Roll normally. A hit opens the next form this turn or next, even on a successful save. A miss or skipped turn resets the sequence. Repeating a form never stacks its effect. Five hits in one turn cost 15 Immortal Essence.',
+    intro: 'Each form costs one attack and its own Essence. A hit opens the next form this turn or next, even on a successful save. A miss or skipped turn resets the sequence. Repeating a form never stacks its effect. Five hits in one turn cost 15 Immortal Essence.',
     rows: [
       { path: 'heart', updated: true, heading: 'I · Courage', names: ['Radiant Vein Blade I: First Light'],
-        note: '+1d4. The target has disadvantage on concentration saves from this hit until your next turn starts.' },
+        note: '+1d4. The target has disadvantage on concentration saves from this hit until your next turn starts. In your Sanctum, you have advantage on the attack roll.' },
       { path: 'heart', updated: true, heading: 'II · Righteousness', names: ['Radiant Vein Blade II: Aegis of the Righteous'],
         note: '+2d6. Double damage to temporary HP only. A failed Charisma save ends one chosen magical effect.' },
       { path: 'heart', updated: true, heading: 'III · Hope', names: ['Radiant Vein Blade III: Pierce the Horizon'],
@@ -48,6 +48,22 @@ export const SECTIONS: PatchSection[] = [
         note: '+4d10. Rush up to 30 feet. On a hit, cap AC at 10 + DEX modifier through your next turn. A failed Strength save also lifts the target 20 feet.' },
       { path: 'heart', heading: 'V · Judgment', names: ['Radiant Vein Blade V: Judgment from Heaven'],
         note: '+5d12. Slam the target prone. Others within 15 feet, except you, save Strength or fall prone. Requires level 17.' }
+    ]
+  },
+  {
+    id: 'heart-sanctum', kicker: 'Heart · Domain Expansions', title: 'The Training Hall',
+    intro: 'Attune to Heart to gain these benefits in your Sanctum. Your training hall, a dueling ground where you train and any ground where you face a worthy opponent all count. At Grandmaster, Dao Domain lets you enter your Sanctum anywhere for an hour once a day.',
+    rows: [
+      { path: 'heart', heading: 'Elandor’s Grandmaster technique', names: ['One Heart, One Stroke'],
+        note: 'Only in your Sanctum. Spend an action and 4 Immortal Essence to rush up to 60 feet and make one slashing melee weapon attack with advantage. A hit deals an extra 12d10 slashing damage.' },
+      { path: 'heart', updated: true, heading: 'Advantage on the attack roll',
+        names: ['Rush Attack', 'Pommel Strike', 'Disarming Feint', 'Skirmisher’s Volley (Mobile Shot)'],
+        note: 'First Light gains the same benefit. For Disarming Feint, roll with advantage against the defender’s check.' },
+      { path: 'heart', updated: true, heading: 'Reach and control', names: ['Entangling Reach', 'Gale Force Strike'],
+        note: 'Entangling Reach extends to 180 feet. Gale Force Strike pushes the target 20 feet.' },
+      { path: 'heart', updated: true, heading: 'Deeper cuts and heavier blows',
+        names: ['Lacerating Edge', 'Concussive Smash', 'Empty Palm', 'Tendon Sever (Maiming Strike)', 'Sky-Piercing Execution'],
+        note: 'Bleeding deals 1d6 on the target’s turn. Concussive Smash adds 2d8, Empty Palm and Tendon Sever each add 3d8, and Sky-Piercing Execution adds 5d10 thunder damage.' }
     ]
   },
   {
