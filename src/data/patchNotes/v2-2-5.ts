@@ -3,8 +3,8 @@ export const PATCH = {
   version: 'V2.2.5',
   name: 'Gyeongju',
   date: '2026-12-21',
-  title: 'The Heart Sanctum, Crypt, Tyranny and the Sects of Gyeongju',
-  summary: 'Twelve Heart techniques gain a benefit in your Sanctum. Elandor teaches One Heart, One Stroke, a Grandmaster technique you can use only in your Sanctum. Radiant Vein Blade now links five forms. Gyeongju also introduces four signature techniques from Song Tae-eun and Damian, Crypt, the sealed Tyranny path and twelve techniques from Jun and the sects.',
+  title: 'Heart Domain Expansions, two new paths and Grandmaster techniques',
+  summary: 'Twelve Heart techniques gain Sanctum bonuses. One Heart, One Stroke adds damage based on the attack roll. Radiant Vein Blade now has five linked attacks. Crypt is available, eight spells move to it, and Tyranny is visible but locked.',
   image: '/og/patch-notes-v2-2-5.png'
 };
 
@@ -19,58 +19,62 @@ type PatchSection = {
 
 export const SECTIONS: PatchSection[] = [
   {
-    id: 'song-tae-eun', kicker: 'Crypt · Master and Grandmaster', title: 'Song Tae-eun',
-    intro: 'Song draws a hollow lance from her forearm. The thread inside it carries the life of her victim back to her. As the Ossuary Queen, she strikes her breastbone and the living hear a funeral bell.',
+    id: 'song-tae-eun', kicker: 'Crypt · Song Tae-eun', title: 'Self-healing and transformation',
+    intro: 'Both techniques count toward the learning limit and maximum Divine Essence.',
     rows: [
-      { path: 'crypt', names: ['Marrow Lance', 'Ossuary Queen'],
-        note: 'Both techniques count toward Song’s learning limit and her maximum Divine Essence. At Master, Marrow Lance costs 3 Divine Essence. Make one ranged attack and heal for half the damage dealt. The Grandmaster form costs 4 Divine Essence and lasts up to 1 minute, once per long rest.' }
+      { path: 'crypt', heading: 'Master · 3 Divine Essence', names: ['Marrow Lance'],
+        note: 'As an action, make a ranged Essence attack within 60 feet. On a hit, deal 6d10 piercing damage and regain half the damage dealt as HP, rounded down.' },
+      { path: 'crypt', heading: 'Grandmaster · 4 Divine Essence', names: ['Ossuary Queen'],
+        note: 'Once per long rest, use an action to transform for up to 1 minute. The form has AC 14 + proficiency bonus, 8 HP per level, two attacks and one use of Grave Bell. You can use only the form’s actions and Crypt abilities.' }
     ]
   },
   {
-    id: 'damian', kicker: 'Ruin · Master and Grandmaster', title: 'Damian',
-    intro: 'Damian opens a wound with his blade and calls seven black spears through it. As the Slayer he can make the same opening with his teeth.',
+    id: 'damian', kicker: 'Ruin · Damian', title: 'Damage at half HP and transformation',
+    intro: 'Both techniques count toward the learning limit and maximum Divine Essence.',
     rows: [
-      { path: 'ruin', names: ['Seven Black Spears', 'Slayer Form'],
-        note: 'Both techniques count toward Damian’s learning limit and his maximum Divine Essence. Seven Black Spears is now Master and costs 3 Divine Essence. When a weapon hit leaves the target alive at half HP or less, one Dexterity save avoids all 7d6 force damage. The Grandmaster form costs 4 Divine Essence and lasts up to 1 minute, once per long rest.' }
+      { path: 'ruin', heading: 'Master · 3 Divine Essence', names: ['Seven Black Spears'],
+        note: 'Once on your turn, after a weapon hit leaves a target alive at half HP or less, force a Dexterity save. The target takes 7d6 force damage on a failure and none on a success. A critical hit does not double these dice.' },
+      { path: 'ruin', heading: 'Grandmaster · 4 Divine Essence', names: ['Slayer Form'],
+        note: 'Once per long rest, use an action to transform for up to 1 minute. The form has AC 13 + proficiency bonus, 7 HP per level and three attacks. You can use only the form’s actions and Ruin abilities. Its bite and claws can trigger Seven Black Spears.' }
     ]
   },
   {
-    id: 'elandor', kicker: 'Heart · Initiate to Great Grandmaster', title: 'Radiant Vein Blade',
-    intro: 'Each form costs one attack and its own Essence. A hit opens the next form this turn or next, even on a successful save. A miss or skipped turn resets the sequence. Repeating a form never stacks its effect. Five hits in one turn cost 15 Immortal Essence.',
+    id: 'elandor', kicker: 'Heart · Initiate to Great Grandmaster', title: 'Radiant Vein Blade sequence',
+    intro: 'Each form replaces one attack and costs its tier’s Immortal Essence. A hit unlocks the next form this turn or next, even if the target succeeds on its save. A miss or a skipped turn resets the sequence. Repeating a form does not stack its effect. All five forms cost 15 Immortal Essence in total. The extra damage can be radiant or the weapon’s damage type.',
     rows: [
-      { path: 'heart', updated: true, heading: 'I · Courage', names: ['Radiant Vein Blade I: First Light'],
-        note: '+1d4. The target has disadvantage on concentration saves from this hit until your next turn starts. In your Sanctum, a miss deals half the weapon’s normal damage and still resets the sequence.' },
-      { path: 'heart', updated: true, heading: 'II · Righteousness', names: ['Radiant Vein Blade II: Aegis of the Righteous'],
-        note: '+2d6. Double damage to temporary HP only. A failed Charisma save ends one chosen magical effect.' },
-      { path: 'heart', updated: true, heading: 'III · Hope', names: ['Radiant Vein Blade III: Pierce the Horizon'],
-        note: '+3d8. Break one damage resistance for 1 minute, starting with this hit. A failed Strength save pushes the target 15 feet.' },
-      { path: 'heart', heading: 'IV · Gratitude', names: ['Radiant Vein Blade IV: Split the Lightning'],
-        note: '+4d10. Rush up to 30 feet. On a hit, cap AC at 10 + DEX modifier through your next turn. A failed Strength save also lifts the target 20 feet.' },
-      { path: 'heart', heading: 'V · Judgment', names: ['Radiant Vein Blade V: Judgment from Heaven'],
-        note: '+5d12. Slam the target prone. Others within 15 feet, except you, save Strength or fall prone. Requires level 17.' }
+      { path: 'heart', updated: true, heading: 'I · Concentration saves', names: ['Radiant Vein Blade I: First Light'],
+        note: 'Add 1d4 damage. The target has disadvantage on concentration saves until your next turn, including the save from this hit. In your Sanctum, a miss deals half the weapon’s normal damage and still resets the sequence.' },
+      { path: 'heart', updated: true, heading: 'II · Temporary HP and dispelling', names: ['Radiant Vein Blade II: Aegis of the Righteous'],
+        note: 'Add 2d6 damage. Each point of damage removes up to 2 temporary HP. Apply any remaining damage normally. On a failed Charisma save, end one magical effect of your choice.' },
+      { path: 'heart', updated: true, heading: 'III · Damage resistance and push', names: ['Radiant Vein Blade III: Pierce the Horizon'],
+        note: 'Suppress one damage resistance for 1 minute before dealing damage. Add 3d8 damage. On a failed Strength save, push the target 15 feet.' },
+      { path: 'heart', heading: 'IV · AC cap and suspension', names: ['Radiant Vein Blade IV: Split the Lightning'],
+        note: 'Rush up to 30 feet without provoking opportunity attacks. On a hit, add 4d10 damage and cap the target’s AC at 10 + its Dexterity modifier until the end of your next turn. On a failed Strength save, the target also hangs 20 feet up with speed 0 until then.' },
+      { path: 'heart', heading: 'V · Prone in a 15-foot radius', names: ['Radiant Vein Blade V: Judgment from Heaven'],
+        note: 'Requires level 17. You can reach up to 30 feet overhead. On a hit, add 5d12 damage and knock the target prone. Other creatures within 15 feet of impact, except you, must succeed on a Strength save or fall prone.' }
     ]
   },
   {
-    id: 'heart-sanctum', kicker: 'Heart · Domain Expansions', title: 'The Training Hall',
-    intro: 'Attune to Heart to gain these benefits in your Sanctum. Your training hall, a dueling ground where you train and any ground where you face a worthy opponent all count. At Grandmaster, Dao Domain lets you enter your Sanctum anywhere for an hour once a day.',
+    id: 'heart-sanctum', kicker: 'Heart · Domain Expansions', title: 'Sanctum bonuses',
+    intro: 'With Heart attuned, 12 techniques gain bonuses in your Sanctum, including First Light above. A training hall or dueling ground where you train counts, as does any ground where you face a worthy opponent. At Grandmaster, Dao Domain lets you enter your Sanctum anywhere for 1 hour once per day.',
     rows: [
-      { path: 'heart', heading: 'Elandor’s Grandmaster technique', names: ['One Heart, One Stroke'],
-        note: 'As a bonus action, spend 4 Immortal Essence to read every opening across your Sanctum for 1 minute. Each weapon or unarmed hit deals extra damage equal to the amount by which your attack roll exceeds the target’s AC. A 27 against AC 18 deals 9 extra damage.' },
-      { path: 'heart', updated: true, heading: 'Footwork', names: ['Rush Attack', 'Cyclone Step', 'Iron Stance (Brace)'],
-        note: 'Rush up to 60 feet. Cyclone Step reaches 15 feet to either side of your path. Planting Iron Stance costs no movement.' },
-      { path: 'heart', updated: true, heading: 'An opening in the guard', names: ['Pommel Strike', 'Disarming Feint', 'Skirmisher’s Volley (Mobile Shot)'],
-        note: 'Roll the attack with advantage. For Disarming Feint, this applies to your side of the contest.' },
-      { path: 'heart', updated: true, heading: 'Bleeding', names: ['Lacerating Edge'],
+      { path: 'heart', heading: 'Grandmaster · Extra damage above AC', names: ['One Heart, One Stroke'],
+        note: 'In your Sanctum, spend a bonus action and 4 Immortal Essence to gain this benefit for 1 minute without concentration. Each weapon or unarmed hit deals extra damage of the same type equal to the amount by which the attack roll exceeds AC. A roll of 27 against AC 18 adds 9 damage. Critical hits do not double the bonus.' },
+      { path: 'heart', updated: true, heading: 'Movement costs and distances', names: ['Rush Attack', 'Cyclone Step', 'Iron Stance (Brace)'],
+        note: 'Rush Attack increases from 30 to 60 feet. Cyclone Step affects creatures within 15 feet of your path, up from 10. Iron Stance no longer costs 15 feet of movement.' },
+      { path: 'heart', updated: true, heading: 'Advantage on attack rolls', names: ['Pommel Strike', 'Disarming Feint', 'Skirmisher’s Volley (Mobile Shot)'],
+        note: 'Each of these techniques gives you advantage on its attack roll. For Disarming Feint, only your side of the contest gains advantage.' },
+      { path: 'heart', updated: true, heading: 'Bleeding damage', names: ['Lacerating Edge'],
         note: 'At the start of each of its turns, a bleeding creature takes 1d6 necrotic damage instead of 1d4.' },
-      { path: 'heart', updated: true, heading: 'Reach and control', names: ['Gale Force Strike', 'Sky-Piercing Execution'],
-        note: 'Gale Force Strike pushes a foe 20 feet. Sky-Piercing Execution reaches an airborne foe 120 feet away. The fall still stops at 60 feet.' },
-      { path: 'heart', updated: true, heading: 'Body and mind', names: ['Frozen Insight', 'Heart Exchange'],
-        note: 'Frozen Insight grants advantage on all Intelligence checks. You can form a Heart Exchange bond from 300 feet away.' }
+      { path: 'heart', updated: true, heading: 'Push distance and reaction range', names: ['Gale Force Strike', 'Sky-Piercing Execution'],
+        note: 'Gale Force Strike pushes 20 feet instead of 10 on a failed save. Sky-Piercing Execution reaches airborne or suspended targets within 120 feet instead of 60. The maximum fall stays at 60 feet.' },
+      { path: 'heart', updated: true, heading: 'Intelligence checks and bond range', names: ['Frozen Insight', 'Heart Exchange'],
+        note: 'Frozen Insight grants advantage on all Intelligence checks. Heart Exchange can form a bond with a willing creature within 300 feet instead of 60.' }
     ]
   },
   {
-    id: 'crypt', kicker: 'Divine · A new path', title: 'Crypt',
-    intro: 'Myrkul’s death as an ending: corpses, bones, the dead who serve, decay and the weariness of the grave. Song Tae-eun teaches its techniques in Sirius. Its domain is Places of the Dead.',
+    id: 'crypt', kicker: 'Divine · New path', title: 'Crypt',
+    intro: 'Crypt adds nine techniques alongside Marrow Lance and Ossuary Queen. On its Consecrated Ground, Places of the Dead, Necropolis halves healing and imposes disadvantage on death saves for living creatures you choose for 1 minute.',
     rows: [
       { path: 'crypt', names: ['Gravekeeper’s Sense', 'Grave Weariness', 'Bone Spear', 'Ossuary Cage', 'Claim the Fallen', 'Marrow Armor', 'Charnel Tide', 'Body of the Barrow', 'Necropolis'] },
       { path: 'crypt', updated: true, heading: 'Moved to Crypt',
@@ -79,15 +83,15 @@ export const SECTIONS: PatchSection[] = [
     ]
   },
   {
-    id: 'tyranny', kicker: 'Divine · A sealed path', title: 'Tyranny',
-    intro: 'Bane’s rule by fear and one iron will: commands, chains, dread and the obedience of many. Tyranny is sealed. You can read it on the tree, but no one can learn it until it opens in the campaign. Its domain is Places of Dominion.',
+    id: 'tyranny', kicker: 'Divine · Locked path', title: 'Tyranny',
+    intro: 'You can inspect all eight techniques, but you cannot learn them yet. The path grants bonuses against frightened targets. Its Consecrated Ground is Places of Dominion.',
     rows: [
       { path: 'tyranny', names: ['Black Hand', 'Chains of the Black Lord', 'Dread Gaze', 'Make an Example', 'Tribute of Fear', 'Iron Command', 'Iron Legion', 'Throne of Dread'] }
     ]
   },
   {
-    id: 'gyeongju', kicker: 'Ten paths · Grandmaster techniques', title: 'The sects of Gyeongju',
-    intro: 'The grandmasters of the Gyeongju sects each mastered one path. Every technique costs 4 Essence.',
+    id: 'gyeongju', kicker: 'Grandmaster · 4 Essence each', title: 'New techniques by path',
+    intro: 'Ten paths each gain a technique at level 13. Shockwave Palm and Unmaking Blow replace one attack. The other eight take an action.',
     rows: [
       { path: 'fire', names: ['Pyre Bloom'] },
       { path: 'water', names: ['Drowning Grasp'] },
@@ -102,10 +106,13 @@ export const SECTIONS: PatchSection[] = [
     ]
   },
   {
-    id: 'jun', kicker: 'Ruin · Two techniques', title: 'Jun, the Soul Rider',
-    intro: 'Jun’s Ruin techniques: Soul Fold at Grandmaster and Yoke of Ruin at Great Grandmaster.',
+    id: 'jun', kicker: 'Ruin · Jun', title: 'Attack redirection and area damage',
+    intro: 'Soul Fold uses your reaction. Yoke of Ruin takes an action and affects every other creature within 40 feet.',
     rows: [
-      { path: 'ruin', names: ['Soul Fold', 'Yoke of Ruin'] }
+      { path: 'ruin', heading: 'Grandmaster · 4 Divine Essence', names: ['Soul Fold'],
+        note: 'When an attack would hit you, swap places with a creature within 60 feet that is willing or charmed by you. The attack hits that creature instead.' },
+      { path: 'ruin', heading: 'Great Grandmaster · 5 Divine Essence', names: ['Yoke of Ruin'],
+        note: 'On a failed Wisdom save, a creature takes 12d10 necrotic damage and falls prone. Until the end of its next turn, its speed is 0 and it cannot take reactions or regain HP. A successful save halves the damage and prevents the other effects.' }
     ]
   }
 ];
