@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "commit": "e65befdfafbda8e3f5032957a9c4f5d94266ecc7",
+      "date": "2026-12-29T15:27:48-03:00",
+      "message": "Read the future through eight mysteries and decide when to deepen your curse",
+      "slug": "oracle",
+      "kind": "class",
+      "id": "e65befdfafbda8e3f5032957a9c4f5d94266ecc7-oracle",
+      "event": "class-added",
+      "changes": []
+    },
+    {
       "commit": "eda1fc1d74bd44563c0c201e09ee04ac11d64d4a",
       "date": "2026-12-20T18:23:40-03:00",
       "message": "Give the Great Wolf a 50-foot footprint and clarify Dharma form and reaction rules",
