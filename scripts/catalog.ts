@@ -13,7 +13,7 @@
  * An ability with table fields (data/cultivation/README.md) also carries the action the table resolves.
  */
 import { classBooks } from './class-catalog'
-import { ATTUNEMENTS, DOMAIN_CLASH, matchup } from '../src/data/attunementRules'
+import { ATTUNEMENTS, DOMAIN_PATH_IDS, DOMAIN_CLASH, matchup } from '../src/data/attunementRules'
 import { TIERS, calculateEssencePoints, getTierCost, type Ability, type SpellLevel, type TierId } from '../src/types/essence'
 import { importCultivationData } from '../src/utils/cultivationData'
 import { waterArt } from './water-art'
@@ -121,6 +121,11 @@ function castLevels(ability: Ability) {
     const amounts = [...(table?.distanceAmounts ?? []).map(band => band.amount), ...(table?.damage ? [table.damage] : [])]
     const attacks = upcast.attacks && upcast.attacks + i
     const speed = upcast.speedStep && (table?.condition?.modifiers?.speedDelta ?? 0) + i * upcast.speedStep
+    if (table?.summon?.op === 'create' && upcast.summonStep) {
+      const summons = (table.summon.count ?? 1) + i * upcast.summonStep
+      return { detail: summons + (summons === 1 ? ' servant' : ' servants'), summons }
+    }
+    if (upcast.summonDice) return { detail: i ? '+' + i * upcast.summonDice + (i * upcast.summonDice === 1 ? ' damage die' : ' damage dice') : 'Base damage', ...(i && { moreDice: i * upcast.summonDice }) }
     const detail = upcast.details?.[i] ?? (attacks ? attacks + ' × ' : '') + amounts.map(amount).join(' / ')
     return { detail, ...(bonusDice && { bonusDice }), ...(attacks && { attacks }), ...(speed && { speedDelta: speed }) }
   })
@@ -128,6 +133,7 @@ function castLevels(ability: Ability) {
 
 export function buildCatalog(site: string) {
   const data = importCultivationData('v2')
+  const domainPaths = data.paths.filter(path => DOMAIN_PATH_IDS.has(path.id))
   const domains = {
     ranks: ['cr', 'level'], duration: 600, minimum: DOMAIN_CLASH.levels[0].level,
     levels: DOMAIN_CLASH.levels.map(({level, clash, overcome}) => ({
@@ -143,7 +149,7 @@ export function buildCatalog(site: string) {
       ...(domain.path === 'water' && {movement:'swim'}),
       ...(domain.path === 'sky' && {movement:'fly'}),
     }))),
-    pairs: data.paths.flatMap(a => data.paths.flatMap(b => {
+    pairs: domainPaths.flatMap(a => domainPaths.flatMap(b => {
       const {kind, why} = matchup(a.id,b.id)
       return kind === 'clash' || kind === 'overcome-by' ? [] : [{a:a.id,b:b.id,kind,why}]
     })),
@@ -206,7 +212,14 @@ export function buildCatalog(site: string) {
       for (const key of ['attacks', 'upgrades', 'afterHit', 'weaponCast', 'options', 'sustain', 'sustainStatus', 'movementTrail', 'areaColor', 'scaling', 'zoneTrigger', 'menu', 'halfOnMiss', 'growthDie', 'zeroBurst', 'play'] as const) {
         if (ability.table?.[key]) out[key] = ability.table[key]
       }
+      // A table that predates selectable summons can still use the base creature.
+      // Sending a summon as an ordinary roll choice would make it reject the entire catalog.
+      if (ability.table?.options?.some(option => option.summon)) {
+        out.summonOptions = out.options
+        delete out.options
+      }
       if (ability.series) out.series = ability.series
+      if (ability.stages === 'replace' && freeWith.length) out.replacedBy = freeWith
       if (ability.concentration) {
         const rounds = ability.table?.focusRounds ?? ability.table?.duration ?? ability.table?.condition?.rounds
         out.concentration = { check: { save: 'conSave', minimum: 10, divisor: 2, maximum: 30 }, ...(rounds && { rounds }) }

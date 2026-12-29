@@ -5,6 +5,7 @@ import {
   Shield,
   Droplet,
   Wind,
+  Anvil,
   Beaker,
   Moon,
   Heart,
@@ -35,6 +36,7 @@ export const getCultivationPathIcon = (id: CultivationPathId, color: string, siz
     case 'water': return <Droplet {...props} />;
     case 'sky': return <Wind {...props} />;
     case 'alchemy': return <Beaker {...props} />;
+    case 'crafting': return <Anvil {...props} />;
     case 'heart': return <Swords {...props} />;
     case 'mysteries': return <Orbit {...props} />;
     case 'lunar': return <Moon {...props} />;

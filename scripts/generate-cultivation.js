@@ -118,12 +118,15 @@ function tableOf(metadata) {
 function validateTable(ability, where) {
   const table = ability.table;
   if (ability.upcast !== undefined) {
-    const { dice, details, attacks, speedStep } = ability.upcast ?? {};
+    const { dice, details, attacks, speedStep, summonStep, summonDice } = ability.upcast ?? {};
     const level = parseInt(ability.tier, 10);
     if (!ability.isSpell || level < 1 || level >= 9 || !Number.isInteger(level) || table?.resource ||
         (attacks !== undefined && (table?.use !== 'attack' || !Number.isInteger(attacks) || attacks < 1 || attacks > 10)) ||
         (speedStep !== undefined && (!Number.isInteger(speedStep) || !table?.condition?.modifiers?.speedDelta)) ||
-        (!dice && !details && !attacks) || (dice && (!table?.damage || !/^[1-9]d(?:4|6|8|10|12|20)$/.test(dice))) ||
+        (summonStep !== undefined && (table?.summon?.op !== 'create' || !Number.isInteger(summonStep) || summonStep < 1 ||
+          (table.summon.count ?? 1) + (9 - level) * summonStep > table.summon.max)) ||
+        (summonDice !== undefined && (table?.summon?.op !== 'create' || !table.summon.attacks?.length || !Number.isInteger(summonDice) || summonDice < 1 || summonDice > 10)) ||
+        (!dice && !details && !attacks && !summonStep && !summonDice) || (dice && (!table?.damage || !/^[1-9]d(?:4|6|8|10|12|20)$/.test(dice))) ||
         (details && (!Array.isArray(details) || details.length !== 10 - level ||
           details.some(text => typeof text !== 'string' || !text.trim() || text.length > 90)))) {
       throw new Error(`Invalid upcast progression for ${ability.name} in ${where}.`);

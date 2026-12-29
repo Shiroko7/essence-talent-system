@@ -1226,30 +1226,6 @@ Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#invest
 
 ---
 
-### Mighty Fortress
-
-```yaml
-id: v2_earth_mighty_fortress
-tier: 8th
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-activation: extended
-author: D&D 5e (XGE)
-icon: castle
-use: effect
-range: 5280
-area: cube 120
-note: Mark the footprint. Place towers and servants separately.
-```
-
-A stone fortress 120 feet on a side rises within 1 mile, complete with towers and servants. It becomes permanent if cast every 7 days for a year.
-
-Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#mighty%20fortress_xge).
-
----
-
 ### Invulnerability
 
 ```yaml

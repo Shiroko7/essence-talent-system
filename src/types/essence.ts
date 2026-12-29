@@ -52,7 +52,7 @@ export interface Ability {
   /** The technique's effect needs concentration, shown as a tag. */
   concentration?: boolean;
   /** Extra primary damage dice per level, or explicit per-level notes for manual effects. */
-  upcast?: { dice?: string; details?: string[]; attacks?: number; speedStep?: number };
+  upcast?: { dice?: string; details?: string[]; attacks?: number; speedStep?: number; summonStep?: number; summonDice?: number };
   /** The technique can be used only once per turn, shown as a tag. */
   oncePerTurn?: boolean;
   /** It can be performed as a ritual, shown as a tag. */
@@ -192,7 +192,7 @@ export interface AbilityTable {
   zoneTrigger?: 'later' | 'again' | 'detonate';
   focusRounds?: number;
   afterHit?: { trait: string; adjacent?: boolean; enchantment?: string };
-  options?: { name: string; criticalDiceIncluded?: boolean; preparedForm?: boolean; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
+  options?: { name: string; detail?: string; summon?: Extract<TableSummon, { op: 'create' }>; criticalDiceIncluded?: boolean; preparedForm?: boolean; form?: NonNullable<AbilityTable['play']>['form']; advantage?: boolean; modifiers?: TableModifiers; condition?: string; amount?: string; roll?: string; save?: string }[];
   attacks?: number;
   upgrades?: { learned: string; radius?: number; rangeFactor?: number; bonusDice?: string }[];
   sustain?: true;
@@ -220,6 +220,10 @@ export interface AbilityTable {
 }
 
 export interface TableModifiers {
+  repairHealing?: number;
+  craftCreation?: 'melee' | 'armor' | 'ranged' | 'spell' | 'vehicle' | 'construct';
+  craftEnhancement?: { kind: 'melee' | 'armor' | 'ranged' | 'spell'; max: number; atLevel?: { level: number; max: number } };
+  light?: { bright: number; dim: number };
   statSet?: Record<string, number>;
   walkSpeed?: number;
   invisible?: 'always' | 'turn' | 'untilAction';
@@ -318,6 +322,24 @@ export type TableSummon =
       rounds: number;
       max: number;
       replaceExisting?: true;
+      count?: number;
+      limit?: { stat: string; units: number };
+      strength?: number;
+      stats?: Record<string, number>;
+      description?: string;
+      boundToLife?: true;
+      lasting?: true;
+      appearance?: string;
+      sizeFeet?: number;
+      sightFeet?: number;
+      blockConditions?: string[];
+      mount?: { sizeFeet: number; timed?: true; strength?: number; stats?: Record<string, number>;
+        flightRank?: number; flightSpeed?: number; shareHealing?: number;
+        bonus?: { id: string; name: string; icon?: string; range: number; note?: string } & (
+          | { kind: 'heal'; amount: string } | { kind: 'teleport' }
+          | { kind: 'save'; save: string; dc: string; condition: NonNullable<AbilityTable['condition']> }) };
+      extras?: { id: string; name: string; icon?: string; activation?: string; note?: string; kind: 'effect'|'save'; range?: number;
+        save?: string; dc?: string; onSave?: 'half'|'none'; amount?: string; damageType?: string; condition?: AbilityTable['condition'] }[];
       movement?: { fly?: number; swim?: number };
       helper?: { appearance: string; leash: number; carry: number };
       projection?: { sizeFeet: number; sounds?: boolean };
@@ -328,7 +350,7 @@ export type TableSummon =
       immune?: string[];
       resist?: string[];
       vulnerable?: string[];
-      attacks: { id: string; name: string; range: number; roll: string; amount: string; damageType?: string }[];
+      attacks: { id: string; name: string; range: number; attacks?: string; roll: string; amount: string; damageType?: string }[];
       pulse?: { id: string; name: string; radius: string; icon: string; activation: string; note: string;
         mode: 'attack'|'save'|'heal'|'tempHp'|'equalize'|'cleanse'|'grant'|'absorb';
         amount?: string; roll?: string; damageType?: string; save?: string; dc?: string;

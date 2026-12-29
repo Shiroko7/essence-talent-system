@@ -8,7 +8,7 @@
 | Fire | Navigation (Selûne) | Heart |
 | Earth | Love (Sune) | Mysteries |
 | Metal | Ruin (Bhaal, Cyric, Loviatar) | Wisdom |
-| Water | Pestilence (Talona) | |
+| Water | Pestilence (Talona) | Crafting |
 | Sky | Shadow (Shar) | |
 | | Tempest (Umberlee) | |
 | | Providence (Ilmater) | |
@@ -16,7 +16,7 @@
 | | Crypt (Myrkul) | |
 | | Tyranny (Bane), sealed | |
 
-The six Primordial paths cover the five classical elements plus Sky, which houses air and lightning. The eleven Divine portfolios preserve the deity themes most important to the setting; Selûne holds two of them, Lunar for the moon and stars themselves and Navigation for the reading of them; Undertow belongs to Yhal'etsu, a god candidate beneath the Forbidden Sea in Sirius rather than an established deity. Immortal holds Alchemy as a learned craft, Heart as martial discipline and embodied mastery, Mysteries as the grasp of space, time, and the illusory made real, and Wisdom as memory, names, and deduction. Pain is part of Ruin; venom, disease, and curses are part of Pestilence, and crafted poisons are part of Alchemy. Abilities without a useful campaign home were pruned rather than kept to fill a quota.
+The six Primordial paths cover the five classical elements plus Sky, which houses air and lightning. The eleven Divine portfolios preserve the deity themes most important to the setting; Selûne holds two of them, Lunar for the moon and stars themselves and Navigation for the reading of them; Undertow belongs to Yhal'etsu, a god candidate beneath the Forbidden Sea in Sirius rather than an established deity. Immortal holds Alchemy as refinement, Crafting as the skill of a maker or operator, Heart as martial discipline and embodied mastery, Mysteries as the grasp of space, time, and the illusory made real, and Wisdom as memory, names, and deduction. Pain is part of Ruin; venom, disease, and curses are part of Pestilence, and crafted poisons are part of Alchemy. Abilities without a useful campaign home were pruned rather than kept to fill a quota.
 
 ## Which family a path belongs to
 
@@ -63,6 +63,8 @@ These novels are general references for every path. Their cultivation systems, t
 - *A Regressor's Tale of Cultivation*.
 - *Lord of the Mysteries* and *Circle of Inevitability* (Cuttlefish That Loves Diving).
 
+Crafting follows the campaign’s item enhancement and tool repair rules. Each of its six lines teaches creation at the learned tier and below. A maker can also enhance an individual weapon, suit of armor or spell item within the corresponding limit. That bonus belongs to the item. The 5e printings for spells are linked on their cards.
+
 ## Facets
 
 A path can split into **facets**: sub-themes that stay one path but give the talent tree a filter row (All, then one chip per facet). They are a UI and tagging aid, not a rule: they never change cost, tiers, or Essence.
@@ -70,6 +72,7 @@ A path can split into **facets**: sub-themes that stay one path but give the tal
 | Path | Facets |
 | --- | --- |
 | Alchemy | Acid, Medicine, Poison, Explosives, Transmutation |
+| Crafting | Magic Items, Buildings, Constructs, Mounts, Vehicles |
 | Water | Water, Ice |
 | Wisdom | Memory, Names, Knowledge, Thoughts & Deduction |
 | Lunar | Moonlight, Stars, Visions, Lycanthropy |
@@ -95,8 +98,9 @@ Essence is shared within a family. Every learned path in a family adds its Essen
 - **Tempest, Water, and Undertow:** Tempest is the sea you can see: weather, waves, and Umberlee's wrath at the surface. Undertow is the sea that takes you: the lightless deep below the last light, with ink, crushing pressure, tentacles, and drowning. Water is the element through both, so conjured or shaped water stays in Water, while Maelstrom stays in Tempest with the sea in upheaval. Undertow's darkness is ink that blinds a predator's prey; Shadow keeps darkness as absence.
 - **Earth and Metal:** Earth governs mass, stone, soil, terrain, and stability. Metal governs ore, metal objects, magnetism, weapons, armor, and refinement.
 - **Poison and venom:** if it grows in a body or spreads like a sickness, it is Pestilence's **venom** (Toxic Skin Secretion, Venomous Touch, contagion). If it was brewed, measured, and delivered by needle, vial, or a dose in food, it is Alchemy's **poison** (Lethargy Draught, Mindfog, Purple Worm Extract). Its Grandmaster poison, Myriad Poison Sanctum, works only in the Sanctum.
+- **Crafting** teaches creation of melee weapons, armor, ranged weapons, spell items, vehicles and Constructs separately. Each line advances through Great Grandmaster. Equipment enhancement limits run from +1 through +5 and reach +6 at level 20. Winch Bolt pulls enemies into reach, Overclock powers an attack and Interceptor Array shields a group. Ablative Plating, Field Repair, Breach Charge and Rekindle the Rune cover defense, repair, offense and magic item upkeep through Master. Spells reach 9th level with Awaken Construct. Crafting builds, maintains and operates finished items, structures, constructs, mounts and vehicles. Navigation handles steering and route finding. Metal and Wood keep their tool proficiencies and direct control of those materials. Alchemy handles substances, potions and transformations of living flesh.
 - **Alchemy and Pestilence:** Alchemy changes substances through formulas, acids, crafted poisons, medicines, body grafts, and refinement. Pestilence afflicts living bodies through venom, disease, contagion, and curses, and includes resistance or remedies tied directly to those afflictions.
-- **Lunar and Navigation:** Both belong to Selûne. Lunar holds moonlight, falling stars, tides, dreams, and foresight. Navigation uses constellations to find routes, steer vehicles, and help travelers cross difficult terrain on land, at sea, in the air, or underground. Locate Creature and Storm Navigator moved to Navigation.
+- **Lunar and Navigation:** Both belong to Selûne. Lunar holds moonlight, falling stars, tides, dreams, and foresight. Navigation uses constellations to find routes and help travelers cross difficult terrain on land, at sea, in the air, or underground. Locate Creature and Storm Navigator moved to Navigation.
 - **Navigation, Tempest, and Water:** Tempest raises the storm and Water is the sea itself; Navigation holds the course through both. Water Walk stays in Water, Wind Walk in Sky, and Phantom Steed in Shadow, and Tempest keeps Lightning Insight, because weather-sense is its own portfolio.
 - **Lunar and Shadow:** Lunar is Selûne’s moonlight, starfire, cycles, dreams, reflection, and celestial foresight. Shadow is Shar’s darkness, concealment, absence, and Shadow Weave. They remain separate; the model does not combine Light and Void as a twilight portfolio.
 - **Love and Providence:** Love is affection, beauty, attraction, devotion, empathy, and emotional bonds. Providence is endurance, hope, martyrdom, protection, and liberation from debilitating bonds.
@@ -119,8 +123,8 @@ The archived sixteen-path source remains under [`data/cultivation/archive/v2.2/`
 
 ## Balance and implementation
 
-The current roster has 339 custom talents (247 active, 92 passive), 50 cantrips, and 506 leveled spells, for 895 total entries. Its path totals range from 24 to 81 entries; the detailed table is in [`data/cultivation/README.md`](../data/cultivation/README.md). The lower totals belong to focused paths such as Love and Tempest, while Sky and Alchemy cover wider sets of effects. Counts help expose where choices concentrate; they do not measure power. Review damage, control, defense, healing, mobility, and action economy in play.
+The current roster has 352 custom talents (258 active, 94 passive), 51 cantrips, and 519 leveled spells, for 922 total entries. Its path totals range from 24 to 78 entries. the detailed table is in [`data/cultivation/README.md`](../data/cultivation/README.md). The lower totals belong to focused paths such as Love and Tempest, while Sky and Alchemy cover wider sets of effects. Counts help expose where choices concentrate; they do not measure power. Review damage, control, defense, healing, mobility, and action economy in play.
 
-At least 40% of a path's techniques below Grandmaster answer its domain: weaker ones gain a one-line Domain Expansion there. In every family, the strongest one or two Grandmaster or higher techniques work only there, and are strong enough to be worth that limit. Spells and cantrips never get a domain line. Undertow was the first path built this way; the reasoning, rules, and modifier catalogue are in [`domain-expansion-design.md`](domain-expansion-design.md).
+Crafting has no domain. For paths with a domain, at least 40% of techniques below Grandmaster gain a one-line Domain Expansion there. In every family, the strongest one or two Grandmaster or higher techniques work only there, and are strong enough to be worth that limit. Spells and cantrips never get a domain line. Undertow was the first path built this way; the reasoning, rules, and modifier catalogue are in [`domain-expansion-design.md`](domain-expansion-design.md).
 
 Source Markdown lives in `data/cultivation/v2/`; `scripts/generate-cultivation.js` enforces unique IDs and one owner per spell/cantrip. Spellcasting paths require cantrips and leveled spells; Heart is a martial-discipline path with True Strike as its only cantrip and no leveled spells. Path labels, families, colors, and descriptions live in `src/types/cultivation.ts`; the family keeps the internal ID `human` for Immortal so saved builds keep loading. The `/v2` page uses a separate local-save key and reconciles older V2.3 selections by stable ability IDs.

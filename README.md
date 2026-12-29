@@ -31,9 +31,10 @@ pool each.
 ## Cultivation paths
 
 `/` contains the canonical campaign-focused catalog for V2: six Primordial
-foundations (Wood, Fire, Earth, Metal, Water, and Sky), nine Divine portfolios
-(Lunar, Navigation, Love, Ruin, Pestilence, Shadow, Tempest, Undertow, and
-Providence), and four Immortal paths (Alchemy, Heart, Mysteries, and Wisdom). Each family shares one Essence
+foundations (Wood, Fire, Earth, Metal, Water, and Sky), eleven Divine portfolios
+(Lunar, Navigation, Love, Ruin, Pestilence, Shadow, Tempest, Undertow, Providence,
+Crypt, and the sealed Tyranny), and five Immortal paths (Alchemy, Crafting,
+Heart, Mysteries, and Wisdom). Each family shares one Essence
 pool: every path in it adds to the pool, and any learned ability in the family
 spends from it. The older nine-element tree, with one pool per essence, remains
 at `/v1`.

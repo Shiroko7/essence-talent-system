@@ -3,8 +3,8 @@ export const PATCH = {
   version: 'V2.2.5',
   name: 'Gyeongju',
   date: '2026-12-21',
-  title: 'Crypt, Tyranny and the Sects of Gyeongju',
-  summary: 'You can now learn Crypt techniques and preview the sealed Tyranny path. Heart gains two Radiant Vein Blade forms, Elandor’s Grandmaster defense and 12 Sanctum bonuses.',
+  title: 'Crafting, Crypt, Tyranny and the Sects of Gyeongju',
+  summary: 'Learn Crafting through Great Grandmaster, study Crypt techniques and preview the sealed Tyranny path. Heart gains two Radiant Vein Blade forms, Elandor’s Grandmaster defense and 12 Sanctum bonuses.',
   image: '/og/patch-notes-v2-2-5.png'
 };
 
@@ -16,6 +16,24 @@ type PatchSection = {
   navTitle?: string;
   intro?: string;
   rows: PathChanges[];
+};
+
+const ranks = (name: string) => ['I', 'II', 'III', 'IV', 'V'].map(rank => name + ' ' + rank);
+const equipment = (kind: string) => ranks(kind + ' Creation and Enhancement');
+
+export const CRAFTING: PatchSection = {
+  id: 'crafting', kicker: 'Immortal · Initiate to Great Grandmaster', title: 'Crafting',
+  intro: 'Learn to create melee weapons, armor, ranged weapons, spell items, vehicles and Constructs. Each line advances independently through Great Grandmaster. Equipment enhancements reach +6 at level 20. Pull a foe into reach with Winch Bolt, power a puppet’s strike with Overclock or shield a group with Interceptor Array. Awaken Construct gives a creation a mind of its own.',
+  rows: [
+    { path: 'crafting', heading: 'Hwang Da-bo',
+      names: [...equipment('Melee Weapon'), ...equipment('Armor'), ...ranks('Construct Creation'), 'Ablative Plating', 'Field Repair', 'Overclock', 'Interceptor Array'] },
+    { path: 'crafting', heading: 'Marcus Marpheus',
+      names: [...equipment('Ranged Weapon'), ...equipment('Spell Item'), ...ranks('Vehicle Creation'), 'Winch Bolt', 'Breach Charge', 'Rekindle the Rune'] },
+    { path: 'crafting', heading: 'New cantrip and spells',
+      names: ['Light', 'Alarm', "Tenser's Floating Disk", 'Arcane Lock', 'Magic Mouth', 'Immovable Object', 'Find Steed', 'Homunculus Servant', 'Tiny Servant', "Galder's Tower", 'Summon Construct', 'Create Spelljamming Helm', 'Guards and Wards', "Drawmij's Instant Summons", 'Simulacrum', 'Awaken Construct'] },
+    { path: 'crafting', heading: 'Moved to Crafting', updated: true,
+      names: ['Mending', 'Magic Weapon', 'Elemental Weapon', 'Fabricate', 'Ghostly Crew', 'Animate Objects', 'Create Homunculus', 'Mighty Fortress'] },
+  ],
 };
 
 export const SECTIONS: PatchSection[] = [
@@ -94,5 +112,6 @@ export const SECTIONS: PatchSection[] = [
     rows: [
       { path: 'ruin', names: ['Soul Fold', 'Yoke of Ruin'] }
     ]
-  }
+  },
+  CRAFTING
 ];

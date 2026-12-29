@@ -18,6 +18,11 @@ function validateModifiers(data, fail) {
     hitResponse: v => count(v?.charges,100) && dice(v.dice) && (!v.damageType || text(v.damageType,24)) && (v.meleeOnly === undefined || typeof v.meleeOnly === 'boolean'),
     retaliate: v => dice(v?.dice) && text(v.damageType,24),
     nextHit: v => bonus(v) && (v.alsoTrait === undefined || text(v.alsoTrait,40)), bloodiedBonus: bonus, advantageAgainst: v => text(v,40),
+    light: v => count(v?.bright) && count(v.dim) && v.bright <= v.dim,
+    repairHealing: v => count(v, 10),
+    craftCreation: v => ['melee', 'armor', 'ranged', 'spell', 'vehicle', 'construct'].includes(v),
+    craftEnhancement: v => ['melee', 'armor', 'ranged', 'spell'].includes(v?.kind) && count(v.max, 6) &&
+      (v.atLevel === undefined || (count(v.atLevel?.level, 20) && count(v.atLevel.max, 6) && v.atLevel.max > v.max)),
     damageWard: v => count(v?.range) && text(v.amount),
     noHealing: flag, noTempHp: flag, maxHealing: flag, survive: flag, mirrorDamage: flag, firstAdvantage: flag,
     hpBonus: v => count(v,1000), healingBonus: dice, mend: v => text(v), mendCharges: v => count(v,20), mendRange: v => count(v,1000), attackDisadvantage: v => text(v,40),
@@ -86,11 +91,34 @@ function validateSummon(table, fail) {
   }
   if (table.use !== 'effect' || table.area || table.self) fail('create and swap are targeted effects.');
   if (summon.op === 'swap') return;
-  if (!table.range || !text(summon.name, 40) || !count(summon.rounds) || !count(summon.max, 20)
+  if (!table.range || !text(summon.name, 40) || !count(summon.rounds, 14400) || !count(summon.max, 20)
       || (summon.replaceExisting !== undefined && (summon.replaceExisting !== true || summon.max !== 1))
       || ![summon.ac, summon.maxHp, summon.speed].every(value => text(value))) fail('check summon range, name, rounds, max and stat formulas.');
   for (const field of ['immune', 'resist', 'vulnerable']) {
     if (summon[field] !== undefined && !words(summon[field], 24)) fail(`invalid summon ${field} damage types.`);
+  }
+  if (summon.strength !== undefined && !count(summon.strength,30)) fail('check the summon’s Strength.');
+  if (summon.stats !== undefined && (!statChanges(summon.stats) || Object.values(summon.stats).some(n => n < 0 || n > 30)))
+    fail('provide sheet stats between 0 and 30.');
+  if (summon.blockConditions !== undefined && !words(summon.blockConditions,24)) fail('check the list of condition immunities.');
+  if (summon.description !== undefined && !text(summon.description,500)) fail('check the summon description.');
+  if (summon.boundToLife !== undefined && summon.boundToLife !== true) fail('boundToLife must be true or omitted.');
+  if (summon.sightFeet !== undefined && !count(summon.sightFeet,1000)) fail('check the sight range.');
+  if (summon.sizeFeet !== undefined && !(Number.isFinite(summon.sizeFeet) && summon.sizeFeet > 0 && summon.sizeFeet <= 100))
+    fail('check the summon’s footprint.');
+  if (summon.count !== undefined && (!count(summon.count, summon.max) || summon.replaceExisting)) fail('a group must fit its summon limit.');
+  if (summon.limit !== undefined && (!key(summon.limit?.stat) || !count(summon.limit.units, 20))) fail('specify a stat and a positive cost per summon.');
+  if (summon.lasting !== undefined && summon.lasting !== true) fail('lasting must be true or omitted.');
+  if (summon.appearance !== undefined && !/^[a-z0-9-]{1,64}$/.test(summon.appearance)) fail('invalid summon icon.');
+  if (summon.mount !== undefined) {
+    const mount = summon.mount;
+    if (!summon.replaceExisting || summon.helper || summon.projection || !count(mount?.sizeFeet,100) ||
+        (mount.strength !== undefined && !count(mount.strength,30)) || (mount.stats && !statChanges(mount.stats)) ||
+        (mount.flightRank && (!count(mount.flightRank,9) || !count(mount.flightSpeed,1000)))) fail('check the mount and its size, scores and flight.');
+    const bonus = mount.bonus;
+    if (bonus && (!key(bonus.id) || !text(bonus.name,50) || !count(bonus.range) || !['heal','teleport','save'].includes(bonus.kind) ||
+      (bonus.kind === 'save' && (!key(bonus.save) || !text(bonus.dc) || !text(bonus.condition?.name,40))) ||
+      (bonus.kind === 'heal' && !text(bonus.amount)))) fail('invalid mount bonus action.');
   }
   if (summon.channel !== undefined && !(list(summon.channel, 4) && summon.channel.every(kind => ['spell', 'cantrip', 'active', 'passive'].includes(kind)))) {
     fail('channel must list ability kinds.');
@@ -102,6 +130,14 @@ function validateSummon(table, fail) {
         || !text(attack.name, 50) || !count(attack.range) || !text(attack.roll) || !text(attack.amount)
         || (attack.damageType !== undefined && !text(attack.damageType, 24))) fail('check summon attack IDs, names, ranges, rolls and damage.');
     seen.add(attack.id);
+  }
+  if (summon.extras !== undefined && !list(summon.extras,12)) fail('provide up to 12 additional actions.');
+  for (const extra of summon.extras ?? []) {
+    if (!key(extra?.id) || extra.id.length > 50 || seen.has(extra.id) || !text(extra.name,50) ||
+        !['effect','save'].includes(extra.kind) || (extra.range !== undefined && !count(extra.range)) ||
+        (extra.kind === 'save' && (!key(extra.save) || !text(extra.dc))) ||
+        (extra.amount !== undefined && !text(extra.amount))) fail('check the summon’s additional actions.');
+    seen.add(extra.id);
   }
   if (summon.projection !== undefined) {
     const p = summon.projection;
@@ -279,10 +315,12 @@ export function validateExtensions(table, fail) {
   if (table.afterHit && (!text(table.afterHit.trait, 40) || table.use !== 'effect' || table.self || table.area)) fail('afterHit requires a trait and targeted effect.');
   if (table.options) {
     if (!list(table.options, 64) || table.options.length < 2) fail('provide at least two choices.');
+    if (table.options.some(o => o?.summon) && !table.options.every(o => o?.summon)) fail('separate summon choices from other choices.');
     for (const option of table.options) {
       if (option.advantage !== undefined && (typeof option.advantage !== 'boolean' || table.use !== 'roll')) fail('advantage needs a check.');
       if ((option.form || option.preparedForm) && (table.play?.interaction?.kind !== 'form' || !condition ||
         (option.form && (!list(option.form.actions) || option.preparedForm)))) fail('invalid form choice.');
+      if (option.detail !== undefined && !text(option.detail,80)) fail('keep the option detail under 81 characters.');
       if (!text(option.name, 36)) fail('name each option.');
       if ((option.modifiers || option.condition) && !condition) fail('a condition choice needs a condition.');
       if (option.modifiers) validateModifiers(option.modifiers, fail);
@@ -291,7 +329,11 @@ export function validateExtensions(table, fail) {
       for (const [field,base] of [['amount','damage'],['roll','toHit']])
         if (option[field] && (!table[base] || !text(option[field]))) fail('check the dice choice.');
       if (option.criticalDiceIncluded !== undefined && (option.criticalDiceIncluded !== true || table.use !== 'attack' || !option.amount)) fail('Precomputed critical dice need an attack damage option.');
-      if (!(option.modifiers || option.condition || option.save || option.amount || option.roll)) fail('empty choice.');
+      if (option.summon !== undefined) {
+        if (table.summon?.op !== 'create' || option.summon?.op !== 'create' || option.summon.key !== table.summon.key) fail('a summon choice needs the same creation key.');
+        validateSummon({ ...table, summon: option.summon }, fail);
+      }
+      if (!(option.summon || option.modifiers || option.condition || option.save || option.amount || option.roll)) fail('empty choice.');
     }
   }
   if (table.areaColor !== undefined && (!table.area || !/^#[0-9a-f]{6}$/i.test(table.areaColor))) fail('areaColor needs an area and a hex colour.');
