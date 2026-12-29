@@ -202,6 +202,8 @@ export function validateExtensions(table, fail) {
     if (play.secondDamage && (!count(play.secondDamage.lastDice,100) || !text(play.secondDamage.type,24) || table.use !== 'save')) fail('check typed damage.');
     if (play.training && (!table.self || !table.options?.every(o => Object.keys(o.modifiers?.statDelta ?? {}).length === 1))) fail('training needs a self effect with skill choices.');
     const strike = play.strike, hit = strike?.onHit;
+    if (strike?.intercept !== undefined && (strike.intercept !== true || !table.range || strike.rush || strike.slam || strike.cone || strike.chain))
+      fail('an intercepting strike needs a fixed reach and a single attack.');
     if (strike && ((strike.doubleTempDamage !== undefined && (strike.doubleTempDamage !== true || strike.cone)) ||
         (strike.dispelOnFail !== undefined && (strike.dispelOnFail !== true || !table.save || strike.cone || condition || hit)) ||
         (hit !== undefined && (strike.cone || !text(hit?.name,40) || !count(hit.rounds) ||

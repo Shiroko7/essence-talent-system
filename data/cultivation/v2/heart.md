@@ -19,6 +19,9 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+domain: expansion
+domainText: Your unarmed strikes use a d6 instead of a d4.
+domainBonus: {"passive":{"strikeBase":{"trait":"unarmed","die":6,"addTrait":"magical"}}}
 icon: brass-knuckles
 passive: {"strikeBase":{"trait":"unarmed","die":4,"addTrait":"magical"}}
 ```
@@ -42,8 +45,8 @@ isCantrip: false
 author: Kelemvor
 location: Leatrux
 domain: expansion
-domainText: You have advantage on the attack roll.
-domainBonus: {"advantage":true}
+domainText: On a miss, deal half the weapon’s normal damage. The sequence still resets.
+domainBonus: {"halfOnMiss":true}
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack
@@ -77,6 +80,9 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+domain: expansion
+domainText: Your unarmed strikes use a d8 instead of a d6.
+domainBonus: {"passive":{"strikeBase":{"trait":"unarmed","die":8,"addTrait":"magical"}}}
 icon: mailed-fist
 passive: {"strikeBase":{"trait":"unarmed","die":6,"addTrait":"magical"}}
 ```
@@ -130,6 +136,9 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
+domain: expansion
+domainText: Your unarmed strikes use a d10 instead of a d8.
+domainBonus: {"passive":{"strikeBase":{"trait":"unarmed","die":10,"addTrait":"magical"}}}
 icon: gauntlet
 passive: {"strikeBase":{"trait":"unarmed","die":8,"addTrait":"magical"}}
 ```
@@ -248,8 +257,8 @@ isCantrip: false
 author: Yoo Tae-yang
 location: Sirius
 domain: expansion
-domainText: The extra thunder damage is 5d10.
-domainBonus: {"amount":"5d10"}
+domainText: You can reach an airborne or suspended creature within 120 feet.
+domainBonus: {"range":120,"note":"When a creature within 120 feet is airborne or suspended, make one piercing melee weapon attack against it. On a failed save it falls up to 60 feet."}
 activation: reaction
 use: effect
 save: strSave
@@ -374,9 +383,6 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
-domain: expansion
-domainText: You can reach creatures within 180 feet.
-domainBonus: {"size":180}
 activation: action
 use: save
 save: strSave
@@ -433,8 +439,8 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 domain: expansion
-domainText: You have advantage on the attack roll.
-domainBonus: {"advantage":true}
+domainText: You can rush up to 60 feet.
+domainBonus: {"rush":60,"range":65,"note":"Choose a piercing weapon and rush up to 60 feet into reach."}
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack
@@ -494,9 +500,6 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
-domain: expansion
-domainText: At the start of each of its turns, the bleeding creature takes 1d6 necrotic damage instead of 1d4.
-domainBonus: {"modifiers":{"startDamage":{"dice":"1d6","damageType":"necrotic"}},"note":"After your slashing hit. 1d6 necrotic at the start of each of its turns."}
 activation: on hit
 use: save
 save: conSave
@@ -640,9 +643,6 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
-domain: expansion
-domainText: The extra damage is 2d8.
-domainBonus: {"amount":"2d8"}
 activation: attack
 use: effect
 save: conSave
@@ -673,9 +673,6 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
-domain: expansion
-domainText: You have advantage on your attack roll in the contest.
-domainBonus: {"advantage":true}
 activation: attack
 use: roll
 toHit: 1d20 + @finesseAttack
@@ -774,9 +771,6 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
-domain: expansion
-domainText: The extra damage is 3d8.
-domainBonus: {"amount":"3d8"}
 activation: attack
 use: effect
 save: conSave
@@ -902,20 +896,22 @@ isCantrip: false
 author: Elandor
 location: Sirius
 domain: bound
-activation: action
+activation: reaction
 use: attack
 toHit: 1d20 + @meleeAttack
-damage: 12d10
+damage: 8d10
 damageType: slashing
-range: 65
+range: 60
 icon: two-handed-sword
-play: {"strike":{"trait":"slashing","rush":60,"advantage":true}}
-note: Use your action. Rush up to 60 feet into reach and make one slashing melee weapon attack with advantage.
+play: {"strike":{"trait":"slashing","intercept":true}}
+note: Answer a hit against you or an ally. Strike the attacker within 60 feet. Only a hit turns its attack into a miss.
 ```
 
-A thousand practice cuts have worn a groove in the floor of your training hall. For one heartbeat, you see it beneath your opponent’s feet.
+Elandor sets a little brass bell on a stool and takes his seat at the far end of the training hall. The lesson ends when a student rings it with the tip of a sword.
 
-As an action in your Sanctum, you can rush up to 60 feet toward a creature without provoking opportunity attacks. Make one melee attack against that creature with a slashing weapon. You have advantage on the attack roll. On a hit, the attack deals an extra **12d10 slashing damage**.
+When an enemy you can see within 60 feet of you hits you or an ally with an attack, you can use your reaction in your Sanctum to make one melee attack against the attacker with a slashing weapon. Your blade reaches the attacker from where you stand.
+
+On a hit, your cut lands first. It deals the weapon’s normal damage plus **8d10 slashing damage**, and the triggering attack misses instead. If you miss, the triggering hit stands.
 
 ---
 
@@ -1084,6 +1080,9 @@ isSpell: false
 isCantrip: false
 author: Ji Hyun
 location: Sirius
+domain: expansion
+domainText: One ally who meditates with you within 30 feet can gain the same benefit.
+domainBonus: {"radius":30,"includeSelf":true,"allies":true,"choose":2,"note":"Choose yourself and up to one ally who meditates with you for 10 minutes. Each gains advantage on their first attack roll in round one."}
 icon: steady-breath
 activation: ritual
 ritual: true
@@ -1145,6 +1144,9 @@ isSpell: false
 isCantrip: false
 author: Ji Hyun
 location: Sirius
+domain: expansion
+domainText: Everyone who meditates with you, including you, triples their speed instead of doubling it.
+domainBonus: {"modifiers":{"speedFactor":3},"note":"Meditate together for 10 minutes within 60 feet. You and the participating allies triple your speeds in round one."}
 icon: windy-stripes
 activation: ritual
 ritual: true

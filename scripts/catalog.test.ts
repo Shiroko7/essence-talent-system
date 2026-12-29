@@ -676,19 +676,28 @@ test('the Training Hall enhances lower Heart techniques and gates one Grandmaste
   const get = (name:string) => heart.find(a => a.name === name)!
   expect(get('True Strike').domain).toBeUndefined()
   expect(get('Radiant Vein Blade I: First Light')).toMatchObject({
-    domain:{bonus:{advantage:true}}, play:{strike:{chainTiming:'attack'}}, action:{amount:'1d4'},
+    domain:{bonus:{halfOnMiss:true}}, play:{strike:{chainTiming:'attack'}}, action:{amount:'1d4'},
   })
+  for (const [i, stage] of ['I','II','III'].entries()) {
+    expect(get('Stone Fist ' + stage)).toMatchObject({
+      passive:{strikeBase:{die:4 + 2*i}}, domain:{bonus:{passive:{strikeBase:{trait:'unarmed',die:6 + 2*i,addTrait:'magical'}}}},
+    })
+  }
+  expect(get('Rush Attack')).toMatchObject({play:{strike:{rush:30}}, domain:{bonus:{rush:60,range:65}}})
   expect(get('Gale Force Strike')).toMatchObject({play:{push:{feet:10}}, domain:{bonus:{push:20}}})
-  expect(get('Tendon Sever (Maiming Strike)')).toMatchObject({action:{amount:'2d8'}, domain:{bonus:{amount:'3d8'}}})
-  expect(get('Lacerating Edge').domain).toMatchObject({bonus:{modifiers:{startDamage:{dice:'1d6', damageType:'necrotic'}}}})
+  expect(get('Sky-Piercing Execution')).toMatchObject({action:{range:60},domain:{bonus:{range:120}}})
+  expect(get('First Breath').domain).toMatchObject({bonus:{radius:30,includeSelf:true,allies:true,choose:2}})
   expect(get('Empty Palm').domain).toMatchObject({bonus:{modifiers:{nextHit:{trait:'weapon',alsoTrait:'unarmed',damage:'3d8'}}}})
+  expect(get('One Breath').domain).toMatchObject({bonus:{modifiers:{speedFactor:3}}})
+  for (const name of ['Pommel Strike', "Skirmisher's Volley (Mobile Shot)"]) expect(get(name).domain).toMatchObject({bonus:{advantage:true}})
+  for (const name of ['Concussive Smash','Tendon Sever (Maiming Strike)','Lacerating Edge','Entangling Reach']) expect(get(name).domain).toBeUndefined()
   const bound = heart.filter(a => a.domain && !lower.includes(a))
   expect(bound).toHaveLength(1)
   expect(bound[0]).toMatchObject({
-    id:'heart_grandmaster_one_heart_one_stroke', cost:4, minLevel:13, activation:'action',
+    id:'heart_grandmaster_one_heart_one_stroke', cost:4, minLevel:13, activation:'reaction',
     domain:{kind:'bound'}, pool:{stat:'pool_human',cost:4,contribution:4},
-    action:{kind:'attack',amount:'12d10',damageType:'slashing',range:65},
-    play:{strike:{trait:'slashing',rush:60,advantage:true}},
+    action:{kind:'attack',amount:'8d10',damageType:'slashing',range:60},
+    play:{strike:{trait:'slashing',intercept:true}},
   })
 })
 

@@ -39,7 +39,7 @@ export const SECTIONS: PatchSection[] = [
     intro: 'Each form costs one attack and its own Essence. A hit opens the next form this turn or next, even on a successful save. A miss or skipped turn resets the sequence. Repeating a form never stacks its effect. Five hits in one turn cost 15 Immortal Essence.',
     rows: [
       { path: 'heart', updated: true, heading: 'I · Courage', names: ['Radiant Vein Blade I: First Light'],
-        note: '+1d4. The target has disadvantage on concentration saves from this hit until your next turn starts. In your Sanctum, you have advantage on the attack roll.' },
+        note: '+1d4. The target has disadvantage on concentration saves from this hit until your next turn starts. In your Sanctum, a miss deals half the weapon’s normal damage and still resets the sequence.' },
       { path: 'heart', updated: true, heading: 'II · Righteousness', names: ['Radiant Vein Blade II: Aegis of the Righteous'],
         note: '+2d6. Double damage to temporary HP only. A failed Charisma save ends one chosen magical effect.' },
       { path: 'heart', updated: true, heading: 'III · Hope', names: ['Radiant Vein Blade III: Pierce the Horizon'],
@@ -55,15 +55,15 @@ export const SECTIONS: PatchSection[] = [
     intro: 'Attune to Heart to gain these benefits in your Sanctum. Your training hall, a dueling ground where you train and any ground where you face a worthy opponent all count. At Grandmaster, Dao Domain lets you enter your Sanctum anywhere for an hour once a day.',
     rows: [
       { path: 'heart', heading: 'Elandor’s Grandmaster technique', names: ['One Heart, One Stroke'],
-        note: 'Only in your Sanctum. Spend an action and 4 Immortal Essence to rush up to 60 feet and make one slashing melee weapon attack with advantage. A hit deals an extra 12d10 slashing damage.' },
-      { path: 'heart', updated: true, heading: 'Advantage on the attack roll',
-        names: ['Rush Attack', 'Pommel Strike', 'Disarming Feint', 'Skirmisher’s Volley (Mobile Shot)'],
-        note: 'First Light gains the same benefit. For Disarming Feint, roll with advantage against the defender’s check.' },
-      { path: 'heart', updated: true, heading: 'Reach and control', names: ['Entangling Reach', 'Gale Force Strike'],
-        note: 'Entangling Reach extends to 180 feet. Gale Force Strike pushes the target 20 feet.' },
-      { path: 'heart', updated: true, heading: 'Deeper cuts and heavier blows',
-        names: ['Lacerating Edge', 'Concussive Smash', 'Empty Palm', 'Tendon Sever (Maiming Strike)', 'Sky-Piercing Execution'],
-        note: 'Bleeding deals 1d6 on the target’s turn. Concussive Smash adds 2d8, Empty Palm and Tendon Sever each add 3d8, and Sky-Piercing Execution adds 5d10 thunder damage.' }
+        note: 'When an enemy you can see within 60 feet hits you or an ally, spend your reaction and 4 Immortal Essence in your Sanctum. Make one melee attack with a slashing weapon from where you stand. A hit adds 8d10 slashing damage and turns the incoming hit into a miss. A miss leaves the original hit in place.' },
+      { path: 'heart', updated: true, heading: 'Unarmed training', names: ['Stone Fist I', 'Stone Fist II', 'Stone Fist III'],
+        note: 'Your unarmed damage die rises one step. The first three forms use a d6, d8 and d10 respectively.' },
+      { path: 'heart', updated: true, heading: 'Closing the gap', names: ['Rush Attack', 'Gale Force Strike', 'Sky-Piercing Execution'],
+        note: 'Rush up to 60 feet, push a foe 20 feet with Gale Force Strike, or reach an airborne foe 120 feet away. The fall still stops at 60 feet.' },
+      { path: 'heart', updated: true, heading: 'A clean opening', names: ['Pommel Strike', 'Skirmisher’s Volley (Mobile Shot)'],
+        note: 'These two bonus action attacks have advantage. First Light deals half the weapon’s normal damage on a miss, as described under Radiant Vein Blade.' },
+      { path: 'heart', updated: true, heading: 'Meditating together', names: ['First Breath', 'Empty Palm', 'One Breath'],
+        note: 'First Breath can include one ally within 30 feet. Empty Palm adds 3d8 to the first hit. One Breath triples the group’s speeds in the opening round.' }
     ]
   },
   {
