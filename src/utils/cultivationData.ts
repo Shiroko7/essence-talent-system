@@ -1,4 +1,5 @@
 import { alchemyAbilities as v2_alchemyAbilities, alchemyCantrips as v2_alchemyCantrips, alchemySpells as v2_alchemySpells, alchemyFacets as v2_alchemyFacets } from '../components/cultivation/consts/v2/alchemy';
+import { craftingAbilities as v2_craftingAbilities, craftingCantrips as v2_craftingCantrips, craftingSpells as v2_craftingSpells, craftingFacets as v2_craftingFacets } from '../components/cultivation/consts/v2/crafting';
 import { cryptAbilities as v2_cryptAbilities, cryptCantrips as v2_cryptCantrips, cryptSpells as v2_cryptSpells, cryptFacets as v2_cryptFacets } from '../components/cultivation/consts/v2/crypt';
 import { earthAbilities as v2_earthAbilities, earthCantrips as v2_earthCantrips, earthSpells as v2_earthSpells, earthFacets as v2_earthFacets } from '../components/cultivation/consts/v2/earth';
 import { fireAbilities as v2_fireAbilities, fireCantrips as v2_fireCantrips, fireSpells as v2_fireSpells, fireFacets as v2_fireFacets } from '../components/cultivation/consts/v2/fire';
@@ -38,6 +39,7 @@ export interface CultivationData {
 const dataByVersion: Record<CultivationVersion, Record<string, PathData>> = {
   v2: {
     "alchemy": { abilities: v2_alchemyAbilities as Ability[], cantrips: v2_alchemyCantrips as Ability[], spells: v2_alchemySpells as Ability[], facets: v2_alchemyFacets as PathFacet[] },
+    "crafting": { abilities: v2_craftingAbilities as Ability[], cantrips: v2_craftingCantrips as Ability[], spells: v2_craftingSpells as Ability[], facets: v2_craftingFacets as PathFacet[] },
     "crypt": { abilities: v2_cryptAbilities as Ability[], cantrips: v2_cryptCantrips as Ability[], spells: v2_cryptSpells as Ability[], facets: v2_cryptFacets as PathFacet[] },
     "earth": { abilities: v2_earthAbilities as Ability[], cantrips: v2_earthCantrips as Ability[], spells: v2_earthSpells as Ability[], facets: v2_earthFacets as PathFacet[] },
     "fire": { abilities: v2_fireAbilities as Ability[], cantrips: v2_fireCantrips as Ability[], spells: v2_fireSpells as Ability[], facets: v2_fireFacets as PathFacet[] },

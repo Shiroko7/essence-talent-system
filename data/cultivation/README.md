@@ -4,18 +4,18 @@ The canonical catalog intended for V2 groups campaign-relevant paths into **Prim
 
 Each named spell or cantrip belongs to exactly one path. The generator rejects duplicate spell and cantrip titles and duplicate ability IDs. Spellcasting paths need at least one cantrip and one leveled spell; Heart is explicitly marked as a custom-talent path without a spell list.
 
-The catalog contains 339 custom talents (247 active and 92 passive), 50 cantrips, and 506 leveled spells, for 895 entries. Path totals range from 24 to 81 entries. These counts measure available choices; they do not rate mechanical power.
+The catalog contains 377 custom talent entries (254 active and 123 passive), 51 cantrips, and 521 leveled spells, for 949 entries. Path totals range from 24 to 78 entries. These counts measure available choices; they do not rate mechanical power.
 
 | Family | Path | Active / passive | Cantrips | Spells | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Primordial | Wood | 6 / 5 | 4 | 31 | 46 |
 | Primordial | Fire | 11 / 5 | 5 | 27 | 48 |
-| Primordial | Earth | 14 / 9 | 2 | 24 | 49 |
-| Primordial | Metal | 15 / 1 | 2 | 18 | 36 |
+| Primordial | Earth | 14 / 9 | 2 | 23 | 48 |
+| Primordial | Metal | 15 / 1 | 2 | 15 | 33 |
 | Primordial | Water | 17 / 6 | 3 | 32 | 58 |
 | Primordial | Sky | 16 / 5 | 4 | 29 | 54 |
 | Divine | Lunar | 13 / 4 | 3 | 24 | 44 |
-| Divine | Navigation | 12 / 6 | 1 | 14 | 33 |
+| Divine | Navigation | 12 / 6 | 1 | 13 | 32 |
 | Divine | Providence | 8 / 2 | 3 | 28 | 41 |
 | Divine | Love | 2 / 0 | 2 | 20 | 24 |
 | Divine | Tempest | 11 / 1 | 1 | 18 | 31 |
@@ -25,8 +25,9 @@ The catalog contains 339 custom talents (247 active and 92 passive), 50 cantrips
 | Divine | Tyranny (sealed) | 6 / 2 | 2 | 23 | 33 |
 | Divine | Pestilence | 9 / 4 | 2 | 25 | 40 |
 | Divine | Shadow | 6 / 6 | 1 | 35 | 48 |
-| Immortal | Alchemy | 26 / 12 | 3 | 40 | 81 |
-| Immortal | Heart | 27 / 12 | 1 | 0 | 40 |
+| Immortal | Alchemy | 26 / 12 | 2 | 38 | 78 |
+| Immortal | Crafting | 6 / 31 | 2 | 22 | 61 |
+| Immortal | Heart | 28 / 12 | 1 | 0 | 41 |
 | Immortal | Mysteries | 4 / 1 | 2 | 26 | 33 |
 | Immortal | Wisdom | 12 / 3 | 3 | 21 | 39 |
 
@@ -35,6 +36,7 @@ The catalog contains 339 custom talents (247 active and 92 passive), 50 cantrips
 - **Sky and Tempest:** Sky governs local air, pressure, flight, mist, sound carried through air, and direct lightning such as Lightning Bolt and Chain Lightning. Tempest governs weather systems, storm fronts, rain, thunder, dangerous seas, and lightning channeled as a storm’s strike, such as Call Lightning, Stormshot, and Ride the Lightning.
 - **Tempest, Water, and Undertow:** Tempest is the sea you can see: Umberlee's weather, waves, and wrath at the surface. Undertow is the sea that takes you: Yhal'etsu's lightless deep below the last light, with ink, crushing pressure, tentacles, and drowning. Water is the element that runs through both, so water that is simply conjured or shaped stays in Water (Control Water, Watery Sphere, Wall of Water), and Maelstrom stays in Tempest with the sea in upheaval.
 - **Shadow and Undertow:** Shadow's darkness is absence and the Shadow Weave, so Hunger of Hadar stays there. Undertow's darkness is ink: it blinds, stains, and hides a predator.
+- **Crafting** teaches six independent lines of creation from Initiate to Great Grandmaster. Each rank lets a maker build projects of that tier or lower with the appropriate tools and materials. Melee weapons, armor, ranged weapons and spell items also gain enhancement limits of +1 through +5, rising to +6 at level 20. Vehicles and Constructs have their own lines. The six lines, Field Repair and six active techniques occupy 37 cards. Field Repair doubles only HP restored by a repair tool check. Steady Hand stays in Navigation. Metalcrafting and Woodcraft stay with their elements. Crafting shares the Immortal pool and has no domain.
 - **Alchemy and Pestilence:** Alchemy transforms and refines substances, including acids, medicines, crafted poisons, and body grafts; restorative cures such as Lesser and Greater Restoration live here. Pestilence governs venom, disease, contagion, curses, and resistance to them.
 - **Poison and venom:** if it grows in a body or spreads like a sickness, it is Pestilence's **venom** (Toxic Skin Secretion, Venomous Touch, contagion). If it was brewed, measured, and delivered by needle, vial, or a dose in food, it is Alchemy's **poison** (Lethargy Draught, Mindfog, Purple Worm Extract).
 - **Lunar and Navigation:** Both belong to Selûne. Lunar holds moonlight, falling stars, tides, dreams, and foresight. Navigation reads constellations, charts routes, and guides travelers and vehicles across land, sea, sky, and underground. Its Great Grandmaster ritual guides a vehicle through open space and across existing Astral crossings. Locate Creature moved from Lunar and Storm Navigator from Tempest.
@@ -194,6 +196,8 @@ resource:
 ```
 
 - An attack's `distanceAmounts` is a list of `{range: 10, amount: 5d6}` entries in increasing range order. The first band containing the target wins. Beyond the last band use the normal `damage`.
+- A creation can include `strength`, writable `stats`, condition immunities in `blockConditions` and a short `description`. Set `boundToLife` for a companion that vanishes if its maker dies. A `mount` uses the board’s riding rules and `mount.timed` makes its duration apply.
+- To offer different bodies, give each option a name and a complete `summon` with the same key. The catalog publishes them as `summonOptions`, leaving the base creature usable on older tables. For groups, `count` pieces cost `count × limit.units` against `limit.stat`. Puzzle Slop can combine up to three different weights from the same summon, such as one Large and one smaller object for a modifier of +3. The normal simultaneous maximum still applies. Use `upcast.summonStep` to add creatures per slot level or `upcast.summonDice` to add damage dice.
 - For a `summon`, reuse a `key` across `op: create`, `op: swap` and `op: burst`. Creation takes a name, rounds, simultaneous maximum (`max`), formulas for `ac`, `maxHp` and `speed`, and an `attacks` list. Optional `utilities` give the summon self effects with an ID, name and nested condition. Set damage types in `immune`, `resist` and `vulnerable`. `channel` lists the kinds of learned abilities usable through the summon. An upgrade names a `learned` ID and can change `max`, `rounds`, add `paired` attacks or a `dim` radius. A burst uses an area save with an `amount` formula evaluated on the consumed summon. See [Tide's Reflection Art](v2/water.md#tides-reflection-art-i-thalassios) for all three operations.
 
 [Water testing checklist and rules questions](../../docs/water-table.md)
@@ -243,7 +247,7 @@ For a sequence of weapon attacks, `play.strike.chain` lists the ordered IDs. A h
 
 ## Domain lines
 
-At least 40% of each path's techniques below Grandmaster answer its domain (Favored Domain, Consecrated Ground, or Sanctum). Two optional fields in an entry's YAML block mark them:
+For paths that have a domain, at least 40% of techniques below Grandmaster answer it (Favored Domain, Consecrated Ground, or Sanctum). Two optional fields in an entry's YAML block mark them:
 
 ```yaml
 domain: expansion      # or: restore, bound

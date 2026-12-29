@@ -6,7 +6,7 @@ _Design rationale for Essence Dao paths, with Undertow as the worked example._
 
 ## In short
 
-Every path has a domain: a Favored Domain (Primordial), Consecrated Ground (Divine) or Sanctum (Immortal). At least 40% of a path's techniques below Grandmaster (actives and passives) should behave differently there. Spells and cantrips never do.
+Crafting has no domain and takes no part in domain clashes. The other paths have a Favored Domain (Primordial), Consecrated Ground (Divine) or Sanctum (Immortal). At least 40% of a path's techniques below Grandmaster (actives and passives) should behave differently there. Spells and cantrips never do.
 
 - The **weaker** ones get a **Domain Expansion**. They work everywhere, and on the domain they add one thing.
 - Techniques **too strong for their tier** get a **restore**: nerfed everywhere, full strength on the domain.
@@ -315,7 +315,7 @@ Maelstrom stays in Tempest. It's a spell, so it gets no domain line.
 
 ## Navigation and Lunar, worked
 
-**Navigation:** 14 techniques below Grandmaster, 6 with a Domain Expansion (43%, target 40%). At Grandmaster, Tears of Selûne is domain-bound and Silver Lady's Ward has a Domain Expansion. Its 15 spells and cantrips have no domain lines. Its Consecrated Ground is The Charted Way.
+**Navigation:** 14 techniques below Grandmaster, 6 with a Domain Expansion (43%, target 40%). At Grandmaster, Tears of Selûne is domain-bound and Silver Lady's Ward has a Domain Expansion. Its 14 spells and cantrips have no domain lines. Its Consecrated Ground is The Charted Way.
 
 | Tier | Technique | Kind | On Consecrated Ground | Weight |
 | --- | --- | --- | --- | :-: |

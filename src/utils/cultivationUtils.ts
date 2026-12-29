@@ -363,6 +363,7 @@ export function reconcileCultivationCharacter(
  * leave unaffordable, is dropped.
  */
 export const RETIERED_TALENT_IDS = [
+  'crafting_initiate_field_repair',
   'ruin_grandmaster_seven_black_spears',
   'water_master_moonfall_condemnation',
   'wind_master_essence_lunar_wind_spiral',
@@ -389,6 +390,15 @@ export const MOVED_TALENT_IDS = [
   'v2_lunar_paradox',
   'v2_pestilence_time_ravage',
   'wood_master_heart_exchange',
+  // To Crafting
+  'v2_alchemy_mending',
+  'v2_metal_magic_weapon',
+  'acid_3rd_level_elemental_weapon',
+  'metal_4th_level_fabricate',
+  'v2_navigation_ghostly_crew',
+  'metal_5th_level_animate_objects',
+  'v2_alchemy_create_homunculus',
+  'v2_earth_mighty_fortress',
   // To Crypt
   'ruin_cantrip_chill_touch',
   'ruin_cantrip_toll_the_dead',
@@ -411,7 +421,20 @@ export const MOVED_TALENT_IDS = [
 const RETIRED_ABILITY_NAMES: ReadonlyMap<string, string> = new Map([
   ['lightning_3rd_level_lightning_arrow', 'Lightning Arrow'],
   ['water_adept_rain_of_revelation', 'Rain of Revelation'],
-  ['v2_lunar_wyrd_sight', 'Wyrd Sight']
+  ['v2_lunar_wyrd_sight', 'Wyrd Sight'],
+  // Earlier local Crafting builds may still carry these choices.
+  ['crafting_initiate_makers_mark', 'Maker’s Mark'],
+  ['crafting_initiate_fitted_harness', 'Fitted Harness'],
+  ['crafting_initiate_shore_up', 'Shore Up'],
+  ['crafting_9th_wish', 'Wish'],
+  ['crafting_adept_set_the_matrix', 'Set the Matrix'],
+  ['crafting_adept_lay_the_keel', 'Lay the Keel'],
+  ['crafting_adept_running_repairs', 'Running Repairs'],
+  ['crafting_adept_flying_start', 'Flying Start'],
+  ['crafting_adept_journeymans_eye', 'Journeyman’s Eye'],
+  ['crafting_master_borrowed_hands', 'Borrowed Hands'],
+  ['crafting_master_clockwork_courser', 'Clockwork Courser'],
+  ['crafting_master_the_last_support', 'The Last Support']
 ]);
 
 export function settleRetieredTalents(

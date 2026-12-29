@@ -122,6 +122,9 @@ export const ATTUNEMENTS: Attunement[] = [
 ];
 
 /** What a domain is called in each family, as it labels a domain line. */
+// Some paths share a family pool without granting an attunement of their own.
+export const DOMAIN_PATH_IDS = new Set(ATTUNEMENTS.flatMap(a => a.domains.map(d => d.path)));
+
 export const DOMAIN_LABELS: Record<string, string> = Object.fromEntries(ATTUNEMENTS.map(a => [a.family, a.domainLabel]));
 
 export const GENERAL_RULES = [

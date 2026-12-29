@@ -1,7 +1,7 @@
 # Navigation Cultivation Path
 
 Tradition: Divine
-Concept: Reading Selûne's stars, piloting vehicles, and finding a way through land, sea, sky, the depths, and the Astral Plane.
+Concept: Reading Selûne's stars and finding a way through land, sea, sky, the depths, and the Astral Plane.
 Facets: Travel, Vehicles, Wayfinding, Starlight
 
 ### True Bearing
@@ -690,31 +690,6 @@ icon: crosshair
 For up to 1 hour you sense the direction of a creature you know within 1,000 feet.
 
 Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#locate%20creature_xphb).
-
----
-
-### Ghostly Crew
-
-```yaml
-id: v2_navigation_ghostly_crew
-tier: 4th
-facets: vehicles
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: Kobold Press Northlands Worldbook
-activation: action
-concentration: true
-use: effect
-condition: Ghostly Crew 4800
-range: 5
-icon: floating-ghost
-```
-
-For up to 8 hours spirits crew a vessel you touch, as long as you stay within 30 feet of it.
-
-Source reference: [Kobold Press Northlands Worldbook on 5e.tools](https://5e.tools/spells.html#ghostly%20crew_northlandsworldbook).
 
 ---
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { ATTUNEMENTS, DOMAIN_CLASH, GENERAL_RULES } from '../src/data/attunementRules'
+import { ATTUNEMENTS, DOMAIN_PATH_IDS, DOMAIN_CLASH, GENERAL_RULES } from '../src/data/attunementRules'
 import { calculateEssencePoints } from '../src/types/essence'
 import { importCultivationData } from '../src/utils/cultivationData'
 
@@ -77,7 +77,8 @@ for (const text of [...GENERAL_RULES, ...DOMAIN_CLASH.steps, DOMAIN_CLASH.sovere
   assert(rules.includes(text) && full.includes(text), `Missing rule text: ${text}`)
 }
 for (let level = 1; level <= 20; level++) assert(rules.includes(`| ${level} | ${calculateEssencePoints(level)} |`))
-for (const path of data.paths) for (const enemy of data.paths) {
+const domainPaths = data.paths.filter(path => DOMAIN_PATH_IDS.has(path.id))
+for (const path of domainPaths) for (const enemy of domainPaths) {
   assert(rules.includes(`| [${path.name}](${base}paths/${path.id}/) | [${enemy.name}](${base}paths/${enemy.id}/) |`), `Missing matchup ${path.id}/${enemy.id}`)
 }
-console.log(`Verified ${routes.length} static pages, ${data.paths.length} paths, ${count} complete abilities, all rules, ${data.paths.length ** 2} domain matchups, discovery files, and internal links.`)
+console.log(`Verified ${routes.length} static pages, ${data.paths.length} paths, ${count} complete abilities, all rules, ${domainPaths.length ** 2} domain matchups, discovery files, and internal links.`)
