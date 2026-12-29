@@ -4,6 +4,8 @@
 
 The reference build publishes `/reference/v2/catalog.json`. Its optional `classBooks` field lists each current class and prestige class under `data/`, excluding the archive. Each book gives its Hit Die, maximum level, shared spellcasting progression where applicable, and features with level and links to the class page. Subclass options remain separate. Entries marked `choice` are alternatives such as Discoveries and Apparitions. They never cost cultivation points.
 
+To offer optional class features with their own links, group level headings under a heading ending in `(Choices)`. For example, `## Foretell Harm (1st Level)` under `# Cursebound Gifts (Choices)` appears as a level 1 choice in Cursebound Gifts. The tabletop excludes these options from automatic grants and the subclass picker.
+
 An independent spell's `spellLink` identifies its original printing on 5e.tools even when the path uses a shorter name. The existing path ID and independent ID still determine how the table learns and uses it. `iconPalette` gives healing, temporary HP, maximum HP and protection separate colors.
 
 Run `bun test`, `bun run build`, and `bun run check:reference` to verify the generated catalog.
