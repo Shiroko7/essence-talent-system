@@ -71,20 +71,26 @@ test('V2.2.4 introduces new techniques in actor order with their catalog authors
 test('V2.2.5 links every new technique and moved spell to its path and teacher', () => {
   const lookup = makeLookup(system)
   expect(V2_2_5.slice(0, 3).map(section => section.id)).toEqual(['song-tae-eun', 'damian', 'elandor'])
-  const authors: Record<string, string> = { 'song-tae-eun': 'Song Tae-eun', damian: 'Damian', elandor: 'Elandor', 'heart-sanctum': 'Elandor', crypt: 'Song Tae-eun', tyranny: 'Bane / Portfolio (Tyranny)', gyeongju: 'The sects of Gyeongju', jun: 'Jun, the Soul Rider' }
+  const creditedRows = new Set(['radiant-vein-blade', 'heart-sanctum', 'crypt', 'tyranny'])
+  const expansions = new Set<string>()
   const ids = new Set<string>()
   for (const section of V2_2_5) {
     for (const row of section.rows) {
       for (const name of row.names) {
         const found = lookup(row.path, name)
         expect(found?.path.id, name).toBe(row.path)
-        if (section.id === 'elandor') expect(found?.ability.author, name).toBe(name.startsWith('Radiant Vein Blade IV:') ? 'Elandor' : 'Kelemvor')
-        else if (!row.updated) expect(found?.ability.author, name).toBe(authors[section.id])
-        if (section.id === 'heart-sanctum') expect(found?.ability.domain, name).toBe(row.updated ? 'expansion' : 'bound')
+        if (!found?.ability.isSpell && !found?.ability.isCantrip) {
+          const teacher = creditedRows.has(section.id) ? row.heading : section.title
+          expect(found?.ability.author?.split(' / ')[0], name).toBe(teacher)
+        }
+        if (section.id === 'elandor') expect(found?.ability.domain, name).toBe('bound')
+        if (section.id === 'heart-sanctum') expect(found?.ability.domain, name).toBe('expansion')
+        if (row.path === 'heart' && found?.ability.domain === 'expansion') expansions.add(found.ability.id)
         ids.add(found!.ability.id)
       }
     }
   }
+  expect(expansions.size).toBe(12)
   expect(ids.size).toBe(58)
   expect(lookup('heart', 'Radiant Vein Blade I: Twin Strike of Conviction')?.ability.id).toBe('heart_initiate_radiant_vein_blade_form_1')
   expect(lookup('heart', 'Radiant Vein Blade III: Cascading Judgment')?.ability.id).toBe('heart_master_radiant_vein_blade_form_3')

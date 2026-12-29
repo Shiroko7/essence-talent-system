@@ -687,13 +687,16 @@ test('the Training Hall enhances lower Heart techniques and gates one Grandmaste
     expect(get(name).domain).toBeUndefined()
   }
   expect(get('Rush Attack')).toMatchObject({play:{strike:{rush:30}}, domain:{bonus:{rush:60,range:65}}})
-  expect(get('Gale Force Strike')).toMatchObject({play:{push:{feet:10}}, domain:{bonus:{push:20}}})
+  expect(get('Gale Force Strike')).toMatchObject({play:{push:{feet:10,choose:true}}, domain:{bonus:{pushUpTo:120}}})
   expect(get('Sky-Piercing Execution')).toMatchObject({action:{range:60},domain:{bonus:{range:120}}})
   for (const name of ['Pommel Strike', 'Disarming Feint', "Skirmisher's Volley (Mobile Shot)"]) expect(get(name).domain).toMatchObject({bonus:{advantage:true}})
   for (const name of ['Concussive Smash','Tendon Sever (Maiming Strike)','Entangling Reach']) expect(get(name).domain).toBeUndefined()
-  expect(get('Lacerating Edge').domain).toMatchObject({bonus:{modifiers:{startDamage:{dice:'1d6',damageType:'necrotic'}}}})
+  expect(get('Lacerating Edge')).toMatchObject({
+    action:{condition:{modifiers:{startDamage:{dice:'1d4',damageType:'necrotic'},repeatSave:'end'}}},
+    domain:{bonus:{modifiers:{startDamage:{dice:'1d8',damageType:'necrotic'}}}},
+  })
   expect(get('Heart Exchange').domain).toMatchObject({bonus:{range:300}})
-  expect(get('Cyclone Step').domain).toMatchObject({bonus:{size:15}})
+  expect(get('Cyclone Step')).toMatchObject({action:{area:{size:10}},movementTrail:true,domain:{bonus:{size:30}}})
   expect(get('Frozen Insight').domain).toMatchObject({
     bonus:{modifiers:{advantageStats:['int','intMod','arcana','history','investigation','nature','religion']}},
   })

@@ -495,8 +495,8 @@ isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
 domain: expansion
-domainText: The wound deals 1d6 necrotic damage each turn instead of 1d4.
-domainBonus: {"modifiers":{"startDamage":{"dice":"1d6","damageType":"necrotic"}},"note":"After your slashing hit. The wound deals 1d6 necrotic damage at the start of each of the target’s turns."}
+domainText: The wound deals 1d8 necrotic damage each turn instead of 1d4.
+domainBonus: {"modifiers":{"startDamage":{"dice":"1d8","damageType":"necrotic"}},"note":"After your slashing hit. The wound deals 1d8 necrotic damage at the start of each of the target’s turns."}
 activation: on hit
 use: save
 save: conSave
@@ -527,8 +527,8 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 domain: expansion
-domainText: The vortex reaches creatures within 15 feet of your path.
-domainBonus: {"size":15}
+domainText: The vortex reaches creatures within 30 feet of your path.
+domainBonus: {"size":30}
 activation: free
 use: save
 save: strSave
@@ -557,8 +557,8 @@ isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
 domain: expansion
-domainText: You can push the target 20 feet instead of 10.
-domainBonus: {"push":20,"note":"After your hit, pick the target and click in the push direction. A failed save moves it 20 feet."}
+domainText: Push the target up to 120 feet in any direction you choose.
+domainBonus: {"pushUpTo":120,"note":"After your hit, choose a destination up to 120 feet from the target. It moves there on a failed Strength save."}
 activation: on hit
 use: save
 save: strSave

@@ -6,7 +6,7 @@ import { PATCH, SECTIONS } from '../../data/patchNotes/v2-2-5';
 import { tint } from '../../talents/model';
 import { buildV2System } from '../../talents/systems';
 import { Found, makeLookup } from './lookup';
-import { AbilityDialog, Chips, PathChip, Prose, Section } from './shared';
+import { AbilityDialog, Chips, PathChip, Section } from './shared';
 
 const rows = SECTIONS.flatMap(section => section.rows);
 const summary = [
@@ -57,21 +57,19 @@ export default function PatchV2_2_5() {
           </ul>
         </nav>
 
-        <div className="space-y-14 min-w-0">
+        <div className="space-y-10 min-w-0">
           {SECTIONS.map(section => (
             <Section key={section.id} id={section.id} kicker={section.kicker} title={section.title}>
-              <Prose><p>{section.intro}</p></Prose>
               {section.rows.length > 0 && (
                 <div className="arcane-panel px-4">
-                  {section.rows.map(row => (
+                  {section.rows.map((row, index) => (
                     <div key={row.names[0]} className="py-4 border-t border-gold-subtle first:border-t-0 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         {row.heading ? <h3 className="font-display text-lg text-ivory">{row.heading}</h3> : <PathChip path={path(row.path)} />}
-                        <Link to={`/?path=${row.path}`} className="inline-flex items-center gap-1 text-xs font-display tracking-wide text-gold-dim hover:text-gold-bright">
+                        {section.rows[index - 1]?.path !== row.path && <Link to={`/?path=${row.path}`} className="inline-flex items-center gap-1 text-xs font-display tracking-wide text-gold-dim hover:text-gold-bright">
                           Open path <ArrowRight size={12} />
-                        </Link>
+                        </Link>}
                       </div>
-                      {row.note && <p className="text-sm text-parchment/85">{row.note}</p>}
                       <Chips pathId={row.path} names={row.names} lookup={find} onOpen={setOpen} />
                     </div>
                   ))}
