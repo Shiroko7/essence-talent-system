@@ -167,7 +167,7 @@ export interface AbilityTable {
     execute?: number; executeBloodied?: boolean; hpLimit?: number; otherwiseSlow?: string;
     woundedDie?: number; walkRange?: boolean; blink?: boolean; splitAmount?: boolean;
     firstDisadvantage?: boolean; rollAdvantage?: boolean;
-    strike?: { trait: string; intercept?: boolean; advantage?: boolean; rush?: number; chain?: string[]; chainTiming?: 'attack' | 'turn'; cone?: boolean; slam?: number;
+    strike?: { trait: string; advantage?: boolean; rush?: number; chain?: string[]; chainTiming?: 'attack' | 'turn'; cone?: boolean; slam?: number;
       doubleTempDamage?: boolean; dispelOnFail?: boolean;
       onHit?: { name: string; rounds: number; endsOn?: 'source' | 'sourceEnd'; suppressResistance?: string[]; maxAc?: string }; };
     burst?: { radius: number; save: string; dc: string; condition: string; onHit?: boolean; othersOnly?: boolean };

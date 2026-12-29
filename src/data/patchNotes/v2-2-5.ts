@@ -4,7 +4,7 @@ export const PATCH = {
   name: 'Gyeongju',
   date: '2026-12-21',
   title: 'The Heart Sanctum, Crypt, Tyranny and the Sects of Gyeongju',
-  summary: 'The Training Hall strengthens twelve Heart techniques. Elandor teaches One Heart, One Stroke, a Grandmaster technique you can use only in your Sanctum. Radiant Vein Blade now links five forms. Gyeongju also introduces four signature techniques from Song Tae-eun and Damian, Crypt, the sealed Tyranny path and twelve techniques from Jun and the sects.',
+  summary: 'Twelve Heart techniques gain a benefit in your Sanctum. Elandor teaches One Heart, One Stroke, a Grandmaster technique you can use only in your Sanctum. Radiant Vein Blade now links five forms. Gyeongju also introduces four signature techniques from Song Tae-eun and Damian, Crypt, the sealed Tyranny path and twelve techniques from Jun and the sects.',
   image: '/og/patch-notes-v2-2-5.png'
 };
 
@@ -55,15 +55,17 @@ export const SECTIONS: PatchSection[] = [
     intro: 'Attune to Heart to gain these benefits in your Sanctum. Your training hall, a dueling ground where you train and any ground where you face a worthy opponent all count. At Grandmaster, Dao Domain lets you enter your Sanctum anywhere for an hour once a day.',
     rows: [
       { path: 'heart', heading: 'Elandor’s Grandmaster technique', names: ['One Heart, One Stroke'],
-        note: 'When an enemy you can see within 60 feet hits you or an ally, spend your reaction and 4 Immortal Essence in your Sanctum. Make one melee attack with a slashing weapon from where you stand. A hit adds 8d10 slashing damage and turns the incoming hit into a miss. A miss leaves the original hit in place.' },
-      { path: 'heart', updated: true, heading: 'Unarmed training', names: ['Stone Fist I', 'Stone Fist II', 'Stone Fist III'],
-        note: 'Your unarmed damage die rises one step. The first three forms use a d6, d8 and d10 respectively.' },
-      { path: 'heart', updated: true, heading: 'Closing the gap', names: ['Rush Attack', 'Gale Force Strike', 'Sky-Piercing Execution'],
-        note: 'Rush up to 60 feet, push a foe 20 feet with Gale Force Strike, or reach an airborne foe 120 feet away. The fall still stops at 60 feet.' },
-      { path: 'heart', updated: true, heading: 'A clean opening', names: ['Pommel Strike', 'Skirmisher’s Volley (Mobile Shot)'],
-        note: 'These two bonus action attacks have advantage. First Light deals half the weapon’s normal damage on a miss, as described under Radiant Vein Blade.' },
-      { path: 'heart', updated: true, heading: 'Meditating together', names: ['First Breath', 'Empty Palm', 'One Breath'],
-        note: 'First Breath can include one ally within 30 feet. Empty Palm adds 3d8 to the first hit. One Breath triples the group’s speeds in the opening round.' }
+        note: 'As a bonus action, spend 4 Immortal Essence to read every opening across your Sanctum for 1 minute. Each weapon or unarmed hit deals extra damage equal to the amount by which your attack roll exceeds the target’s AC. A 27 against AC 18 deals 9 extra damage.' },
+      { path: 'heart', updated: true, heading: 'Footwork', names: ['Rush Attack', 'Cyclone Step', 'Iron Stance (Brace)'],
+        note: 'Rush up to 60 feet. Cyclone Step reaches 15 feet to either side of your path. Planting Iron Stance costs no movement.' },
+      { path: 'heart', updated: true, heading: 'An opening in the guard', names: ['Pommel Strike', 'Disarming Feint', 'Skirmisher’s Volley (Mobile Shot)'],
+        note: 'Roll the attack with advantage. For Disarming Feint, this applies to your side of the contest.' },
+      { path: 'heart', updated: true, heading: 'Bleeding', names: ['Lacerating Edge'],
+        note: 'At the start of each of its turns, a bleeding creature takes 1d6 necrotic damage instead of 1d4.' },
+      { path: 'heart', updated: true, heading: 'Reach and control', names: ['Gale Force Strike', 'Sky-Piercing Execution'],
+        note: 'Gale Force Strike pushes a foe 20 feet. Sky-Piercing Execution reaches an airborne foe 120 feet away. The fall still stops at 60 feet.' },
+      { path: 'heart', updated: true, heading: 'Body and mind', names: ['Frozen Insight', 'Heart Exchange'],
+        note: 'Frozen Insight grants advantage on all Intelligence checks. You can form a Heart Exchange bond from 300 feet away.' }
     ]
   },
   {

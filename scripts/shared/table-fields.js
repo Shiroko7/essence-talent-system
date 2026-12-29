@@ -51,7 +51,8 @@ function validateModifiers(data, fail) {
     strikeBase: v => text(v?.trait,40) && [4,6,8,10,12,20].includes(v.die) && text(v.addTrait,40),
     nextStrike: v => text(v?.trait,40) && /^[1-9]d(4|6|8|10|12|20)$/.test(v.damage),
     whileTempHp: flag,
-    strikeBonus: data => (data?.damageType === undefined || (data.damage && text(data.damageType,40))) && (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
+    strikeBonus: data => (data?.damageByMargin === undefined || flag(data.damageByMargin)) &&
+      (data?.alsoTrait === undefined || text(data.alsoTrait,40)) && (data?.damageType === undefined || (data.damage && text(data.damageType,40))) && (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
       && (data.damage === undefined || (typeof data.damage === 'string' && /^[1-9]\d?(?:d(?:4|6|8|10|12|20))?$/.test(data.damage))),
     attackAdvantage: value => text(value, 40),
     onDamage: value => text(value?.type, 40) && text(value.name, 40) && count(value.rounds, 14400)
@@ -202,8 +203,6 @@ export function validateExtensions(table, fail) {
     if (play.secondDamage && (!count(play.secondDamage.lastDice,100) || !text(play.secondDamage.type,24) || table.use !== 'save')) fail('check typed damage.');
     if (play.training && (!table.self || !table.options?.every(o => Object.keys(o.modifiers?.statDelta ?? {}).length === 1))) fail('training needs a self effect with skill choices.');
     const strike = play.strike, hit = strike?.onHit;
-    if (strike?.intercept !== undefined && (strike.intercept !== true || !table.range || strike.rush || strike.slam || strike.cone || strike.chain))
-      fail('an intercepting strike needs a fixed reach and a single attack.');
     if (strike && ((strike.doubleTempDamage !== undefined && (strike.doubleTempDamage !== true || strike.cone)) ||
         (strike.dispelOnFail !== undefined && (strike.dispelOnFail !== true || !table.save || strike.cone || condition || hit)) ||
         (hit !== undefined && (strike.cone || !text(hit?.name,40) || !count(hit.rounds) ||

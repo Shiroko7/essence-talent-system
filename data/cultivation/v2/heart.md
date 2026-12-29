@@ -19,9 +19,6 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
-domain: expansion
-domainText: Your unarmed strikes use a d6 instead of a d4.
-domainBonus: {"passive":{"strikeBase":{"trait":"unarmed","die":6,"addTrait":"magical"}}}
 icon: brass-knuckles
 passive: {"strikeBase":{"trait":"unarmed","die":4,"addTrait":"magical"}}
 ```
@@ -80,9 +77,6 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
-domain: expansion
-domainText: Your unarmed strikes use a d8 instead of a d6.
-domainBonus: {"passive":{"strikeBase":{"trait":"unarmed","die":8,"addTrait":"magical"}}}
 icon: mailed-fist
 passive: {"strikeBase":{"trait":"unarmed","die":6,"addTrait":"magical"}}
 ```
@@ -136,9 +130,6 @@ isSpell: false
 isCantrip: false
 author: Llamarada Tribe
 location: Phudara / Isle of Whispers
-domain: expansion
-domainText: Your unarmed strikes use a d10 instead of a d8.
-domainBonus: {"passive":{"strikeBase":{"trait":"unarmed","die":10,"addTrait":"magical"}}}
 icon: gauntlet
 passive: {"strikeBase":{"trait":"unarmed","die":8,"addTrait":"magical"}}
 ```
@@ -359,6 +350,9 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+domain: expansion
+domainText: The advantage applies to all Intelligence checks.
+domainBonus: {"modifiers":{"advantageStats":["int","intMod","arcana","history","investigation","nature","religion"]},"note":"For 1 hour, you have advantage on all Intelligence checks."}
 activation: action
 use: effect
 self: true
@@ -500,6 +494,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: The wound deals 1d6 necrotic damage each turn instead of 1d4.
+domainBonus: {"modifiers":{"startDamage":{"dice":"1d6","damageType":"necrotic"}},"note":"After your slashing hit. The wound deals 1d6 necrotic damage at the start of each of the target’s turns."}
 activation: on hit
 use: save
 save: conSave
@@ -529,6 +526,9 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+domain: expansion
+domainText: The vortex reaches creatures within 15 feet of your path.
+domainBonus: {"size":15}
 activation: free
 use: save
 save: strSave
@@ -615,6 +615,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: Planting your stance costs no movement.
+domainBonus: {"note":"You can plant your stance without spending the usual 15 feet of movement."}
 activation: bonus action
 use: effect
 self: true
@@ -673,6 +676,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You have advantage on your attack roll in the contest.
+domainBonus: {"advantage":true}
 activation: attack
 use: roll
 toHit: 1d20 + @finesseAttack
@@ -804,6 +810,9 @@ isSpell: false
 isCantrip: false
 author: Ha Yeon-ae
 location: Sirius
+domain: expansion
+domainText: You can form the bond with a willing creature within 300 feet.
+domainBonus: {"range":300}
 activation: action
 use: effect
 range: 60
@@ -888,7 +897,7 @@ You gain proficiency in all saving throws.
 ```yaml
 id: heart_grandmaster_one_heart_one_stroke
 tier: grandmaster
-facets: blades
+facets: unarmed, blades, spears, blunt, ranged, body-mind
 isActive: true
 isPassive: false
 isSpell: false
@@ -896,22 +905,20 @@ isCantrip: false
 author: Elandor
 location: Sirius
 domain: bound
-activation: reaction
-use: attack
-toHit: 1d20 + @meleeAttack
-damage: 8d10
-damageType: slashing
-range: 60
+activation: bonus action
+use: effect
+self: true
+condition: One Heart, One Stroke 10
 icon: two-handed-sword
-play: {"strike":{"trait":"slashing","intercept":true}}
-note: Answer a hit against you or an ally. Strike the attacker within 60 feet. Only a hit turns its attack into a miss.
+modifiers: {"strikeBonus":{"trait":"weapon","alsoTrait":"unarmed","damageByMargin":true}}
+note: Each weapon or unarmed hit deals extra damage equal to the amount by which your attack roll exceeds the target’s AC.
 ```
 
-Elandor sets a little brass bell on a stool and takes his seat at the far end of the training hall. The lesson ends when a student rings it with the tip of a sword.
+Elandor dusts his practice blade with chalk. At the end of the lesson, every student wears a white line in a gap between two plates of armor.
 
-When an enemy you can see within 60 feet of you hits you or an ally with an attack, you can use your reaction in your Sanctum to make one melee attack against the attacker with a slashing weapon. Your blade reaches the attacker from where you stand.
+As a bonus action in your Sanctum, you see the openings in every guard across the entire Sanctum. For 1 minute, whenever you hit with a weapon attack or an unarmed strike, the hit deals extra damage of the same type equal to **the amount by which your attack roll exceeds the target’s AC**.
 
-On a hit, your cut lands first. It deals the weapon’s normal damage plus **8d10 slashing damage**, and the triggering attack misses instead. If you miss, the triggering hit stands.
+For example, a 27 against AC 18 deals 9 extra damage. A critical hit doesn’t double this extra damage.
 
 ---
 
@@ -1080,9 +1087,6 @@ isSpell: false
 isCantrip: false
 author: Ji Hyun
 location: Sirius
-domain: expansion
-domainText: One ally who meditates with you within 30 feet can gain the same benefit.
-domainBonus: {"radius":30,"includeSelf":true,"allies":true,"choose":2,"note":"Choose yourself and up to one ally who meditates with you for 10 minutes. Each gains advantage on their first attack roll in round one."}
 icon: steady-breath
 activation: ritual
 ritual: true
@@ -1112,9 +1116,6 @@ isSpell: false
 isCantrip: false
 author: Ji Hyun
 location: Sirius
-domain: expansion
-domainText: The first hit deals 3d8 extra damage instead of 2d8.
-domainBonus: {"modifiers":{"nextHit":{"trait":"weapon","alsoTrait":"unarmed","damage":"3d8"}},"note":"Meditate for at least 10 minutes before combat. In round one, your first weapon or unarmed hit deals 3d8 extra damage."}
 icon: open-palm
 activation: ritual
 ritual: true
@@ -1144,9 +1145,6 @@ isSpell: false
 isCantrip: false
 author: Ji Hyun
 location: Sirius
-domain: expansion
-domainText: Everyone who meditates with you, including you, triples their speed instead of doubling it.
-domainBonus: {"modifiers":{"speedFactor":3},"note":"Meditate together for 10 minutes within 60 feet. You and the participating allies triple your speeds in round one."}
 icon: windy-stripes
 activation: ritual
 ritual: true

@@ -671,34 +671,44 @@ test('the Training Hall enhances lower Heart techniques and gates one Grandmaste
   expect(expanded).toHaveLength(12)
   expect(expanded.length).toBeGreaterThanOrEqual(Math.ceil(lower.length * 0.4))
   for (const a of expanded) {
-    expect(a.domain).toMatchObject({kind:'expansion', text:expect.any(String), bonus:expect.any(Object)})
+    const domain = a.domain as {kind:string, text:string, bonus:object}
+    expect(domain.kind).toBe('expansion')
+    expect(domain.text.length).toBeGreaterThan(0)
+    expect(domain.bonus).toBeObject()
   }
   const get = (name:string) => heart.find(a => a.name === name)!
   expect(get('True Strike').domain).toBeUndefined()
   expect(get('Radiant Vein Blade I: First Light')).toMatchObject({
     domain:{bonus:{halfOnMiss:true}}, play:{strike:{chainTiming:'attack'}}, action:{amount:'1d4'},
   })
-  for (const [i, stage] of ['I','II','III'].entries()) {
-    expect(get('Stone Fist ' + stage)).toMatchObject({
-      passive:{strikeBase:{die:4 + 2*i}}, domain:{bonus:{passive:{strikeBase:{trait:'unarmed',die:6 + 2*i,addTrait:'magical'}}}},
-    })
+  for (const name of ['Stone Fist I','Stone Fist II','Stone Fist III','Stone Fist IV','Stone Fist V',
+    'First Breath','Empty Palm','One Breath','Dual Cultivation']) {
+    expect(get(name)).toBeDefined()
+    expect(get(name).domain).toBeUndefined()
   }
   expect(get('Rush Attack')).toMatchObject({play:{strike:{rush:30}}, domain:{bonus:{rush:60,range:65}}})
   expect(get('Gale Force Strike')).toMatchObject({play:{push:{feet:10}}, domain:{bonus:{push:20}}})
   expect(get('Sky-Piercing Execution')).toMatchObject({action:{range:60},domain:{bonus:{range:120}}})
-  expect(get('First Breath').domain).toMatchObject({bonus:{radius:30,includeSelf:true,allies:true,choose:2}})
-  expect(get('Empty Palm').domain).toMatchObject({bonus:{modifiers:{nextHit:{trait:'weapon',alsoTrait:'unarmed',damage:'3d8'}}}})
-  expect(get('One Breath').domain).toMatchObject({bonus:{modifiers:{speedFactor:3}}})
-  for (const name of ['Pommel Strike', "Skirmisher's Volley (Mobile Shot)"]) expect(get(name).domain).toMatchObject({bonus:{advantage:true}})
-  for (const name of ['Concussive Smash','Tendon Sever (Maiming Strike)','Lacerating Edge','Entangling Reach']) expect(get(name).domain).toBeUndefined()
+  for (const name of ['Pommel Strike', 'Disarming Feint', "Skirmisher's Volley (Mobile Shot)"]) expect(get(name).domain).toMatchObject({bonus:{advantage:true}})
+  for (const name of ['Concussive Smash','Tendon Sever (Maiming Strike)','Entangling Reach']) expect(get(name).domain).toBeUndefined()
+  expect(get('Lacerating Edge').domain).toMatchObject({bonus:{modifiers:{startDamage:{dice:'1d6',damageType:'necrotic'}}}})
+  expect(get('Heart Exchange').domain).toMatchObject({bonus:{range:300}})
+  expect(get('Cyclone Step').domain).toMatchObject({bonus:{size:15}})
+  expect(get('Frozen Insight').domain).toMatchObject({
+    bonus:{modifiers:{advantageStats:['int','intMod','arcana','history','investigation','nature','religion']}},
+  })
+  expect(get('Iron Stance (Brace)').domain).toMatchObject({text:expect.stringContaining('no movement')})
   const bound = heart.filter(a => a.domain && !lower.includes(a))
   expect(bound).toHaveLength(1)
   expect(bound[0]).toMatchObject({
-    id:'heart_grandmaster_one_heart_one_stroke', cost:4, minLevel:13, activation:'reaction',
+    id:'heart_grandmaster_one_heart_one_stroke', cost:4, minLevel:13, activation:'bonus action',
     domain:{kind:'bound'}, pool:{stat:'pool_human',cost:4,contribution:4},
-    action:{kind:'attack',amount:'8d10',damageType:'slashing',range:60},
-    play:{strike:{trait:'slashing',intercept:true}},
+    action:{kind:'effect',self:true,condition:{name:'One Heart, One Stroke',rounds:10,
+      modifiers:{strikeBonus:{trait:'weapon',alsoTrait:'unarmed',damageByMargin:true}}}},
   })
+  expect(bound[0].action).not.toHaveProperty('range')
+  expect(bound[0].action).not.toHaveProperty('amount')
+  expect(bound[0].play).toBeUndefined()
 })
 
 test('Earth expands at least 40% of its lower techniques and gates the three mountain techniques', () => {
