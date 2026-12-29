@@ -472,27 +472,6 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#t
 
 ---
 
-### Fabricate
-
-```yaml
-id: metal_4th_level_fabricate
-tier: 4th
-facets: transmutation
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-activation: extended
-icon: hammer-nails
-shell: true
-```
-
-You turn raw materials within 120 feet into finished products of the same material, such as a bridge from trees or clothes from wool.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#fabricate_xphb).
-
----
-
 ### Grease
 
 ```yaml
@@ -550,31 +529,6 @@ Your teeth or nails sharpen for a melee spell attack against a creature within 5
 Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#primal%20savagery_xge).
 
 ## Spells
-
----
-
-### Mending
-
-```yaml
-id: v2_alchemy_mending
-tier: cantrip
-facets: transmutation
-isActive: false
-isPassive: false
-isSpell: false
-isCantrip: true
-activation: extended
-author: D&D 5e (PHB)
-icon: sewing-needle
-use: effect
-range: 5
-condition: Mending 1
-play: {"interaction":{"kind":"piece"}}
-```
-
-You repair a single break or tear up to 1 foot across in an object you touch.
-
-Source reference: [D&D 5e PHB on 5e.tools](https://5e.tools/spells.html#mending_phb).
 
 ---
 
@@ -1906,32 +1860,6 @@ iconRole: protection
 For 1 minute, you become a jelly of acid and poison: immune to acid and poison damage and to the poisoned and stunned conditions, resistant to nonmagical fire, piercing, and slashing damage, and able to squeeze through gaps. You can't speak, cast spells, or use objects, but your strike deals 4d6 acid or poison damage and can poison.
 
 Source reference: [Kobold Press Deep Magic on 5e.tools](https://5e.tools/spells.html#alchemical%20form_kpdm).
-
----
-
-### Create Homunculus
-
-```yaml
-id: v2_alchemy_create_homunculus
-tier: 6th
-facets: transmutation
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-activation: extended
-author: D&D 5e (XGE)
-icon: imp
-use: effect
-range: 5
-play: {"summonIcon":"imp","summonCount":1}
-note: Placeholder stats. Edit the summoned sheet and end it manually when appropriate.
-summon: {"op":"create","key":"imp","name":"Homunculus","rounds":10000,"max":1,"ac":"10","maxHp":"10","speed":"30","attacks":[{"id":"basic","name":"Bite","roll":"1d20 + 4","amount":"1d4","damageType":"piercing","range":5}]}
-```
-
-Over 1 hour, you bleed onto prepared components and turn them into a homunculus, a construct companion that dies if you die. After a long rest, you can give it some of your Hit Dice as hit points.
-
-Source reference: [D&D 5e (XGE) on 5e.tools](https://5e.tools/spells.html#create%20homunculus_xge).
 
 ---
 

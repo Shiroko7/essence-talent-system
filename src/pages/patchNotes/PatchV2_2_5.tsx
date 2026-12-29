@@ -10,10 +10,11 @@ import { AbilityChip, AbilityDialog, Chips, PathChip, Section } from './shared';
 
 const rows = SECTIONS.flatMap(section => section.rows);
 const summary = [
-  [2, 'new paths'],
-  [rows.filter(row => !row.updated).flatMap(r => r.names).length, 'new techniques'],
+  [3, 'new paths'],
+  [rows.filter(row => !row.updated).flatMap(r => r.names).length, 'new abilities'],
   [rows.filter(row => row.updated && row.path === 'heart').flatMap(r => r.names).length, 'updated techniques'],
-  [rows.filter(row => row.updated && row.path === 'crypt').flatMap(r => r.names).length, 'spells moved to Crypt']
+  [rows.filter(row => row.updated && row.path === 'crypt').flatMap(r => r.names).length, 'spells moved to Crypt'],
+  [rows.filter(row => row.updated && row.path === 'crafting').flatMap(r => r.names).length, 'abilities moved to Crafting']
 ] as const;
 
 export default function PatchV2_2_5() {

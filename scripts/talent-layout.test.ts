@@ -77,14 +77,15 @@ test('V2.2.5 links every new technique and moved spell to its path and teacher',
   const ids = new Set<string>()
   for (const section of V2_2_5) {
     for (const row of section.rows) {
-      if (row.heading) expect(row.heading).toMatch(/^(Updated · Forms|New · Forms|Moved to Crypt)/)
+      if (row.path === 'crafting') expect(row.heading).toMatch(/^(Hwang Da-bo|Marcus Marpheus|New cantrip and spells|Moved to Crafting)$/)
+      else if (row.heading) expect(row.heading).toMatch(/^(Updated · Forms|New · Forms|Moved to Crypt)/)
       for (const name of row.names) {
         const found = lookup(row.path, name)
         expect(found?.path.id, name).toBe(row.path)
         if (!found?.ability.isSpell && !found?.ability.isCantrip) {
           expect(found?.ability.author, name).toBeTruthy()
-          if (section.id !== 'heart-sanctum') {
-            const teacher = teachers.get(section.id) ?? section.title
+          if (section.id !== 'heart-sanctum' && !(row.path === 'crafting' && row.updated)) {
+            const teacher = row.path === 'crafting' ? row.heading : teachers.get(section.id) ?? section.title
             expect(found?.ability.author?.split(' / ')[0], name).toBe(teacher)
           }
         }
@@ -113,7 +114,7 @@ test('V2.2.5 links every new technique and moved spell to its path and teacher',
   expect(bonuses[0].names).toContain('Tendon Sever (Maiming Strike)')
   expect(bonuses[0].names).not.toContain('Sky-Piercing Execution')
   expect(forms.rows.map(row => [!!row.updated, row.names.length])).toEqual([[true, 3], [false, 2]])
-  expect(ids.size).toBe(58)
+  expect(ids.size).toBe(119)
   expect(lookup('heart', 'Radiant Vein Blade I: Twin Strike of Conviction')?.ability.id).toBe('heart_initiate_radiant_vein_blade_form_1')
   expect(lookup('heart', 'Radiant Vein Blade III: Cascading Judgment')?.ability.id).toBe('heart_master_radiant_vein_blade_form_3')
   expect(system.paths.find(path => path.id === 'tyranny')?.locked).toBeTrue()

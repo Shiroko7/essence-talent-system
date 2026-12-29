@@ -6,7 +6,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { Plugin } from 'vite'
 import { DAMAGE_CONDITIONS } from '../src/data/damageConditions'
-import { ATTUNEMENTS, DOMAIN_CLASH, DOMAIN_LABELS, GENERAL_RULES, VAULT_URL, matchup } from '../src/data/attunementRules'
+import { ATTUNEMENTS, DOMAIN_PATH_IDS, DOMAIN_CLASH, DOMAIN_LABELS, GENERAL_RULES, VAULT_URL, matchup } from '../src/data/attunementRules'
 import { TIERS, calculateEssencePoints, getTierCost, type SpellLevel } from '../src/types/essence'
 import type { CultivationPath } from '../src/types/cultivation'
 import { importCultivationData } from '../src/utils/cultivationData'
@@ -26,6 +26,7 @@ interface Document { route: string; title: string; description: string; intro: s
 
 export function referenceDocuments(): Document[] {
   const data = importCultivationData('v2')
+  const domainPaths = data.paths.filter(path => DOMAIN_PATH_IDS.has(path.id))
   const abilitiesOf = (path: CultivationPath) => [...data.abilities[path.id], ...data.cantrips[path.id], ...data.spells[path.id]]
   const pathRoute = (id: string) => `${BASE}paths/${id}/`
   const pathName = (id: string) => data.paths.find(path => path.id === id)?.name ?? id
@@ -133,8 +134,8 @@ export function referenceDocuments(): Document[] {
         `**Sovereign Domain.** ${DOMAIN_CLASH.sovereign}`,
         `Attunement is adapted from the [campaign vault](${VAULT_URL}).`
       ].join('\n\n') },
-      { id: 'matchups', title: 'All domain matchups', content: data.paths.map(path =>
-        `### ${path.name}\n\n${table(['Your path', 'Enemy path', 'Result', 'Reason'], data.paths.map(enemy => {
+      { id: 'matchups', title: 'All domain matchups', content: domainPaths.map(path =>
+        `### ${path.name}\n\n${table(['Your path', 'Enemy path', 'Result', 'Reason'], domainPaths.map(enemy => {
           const result = matchup(path.id, enemy.id)
           const verdict = { coexist: 'Both coexist', overcome: `${path.name} overcomes ${enemy.name}`, 'overcome-by': `${enemy.name} overcomes ${path.name}`, opposite: 'Both collapse before the roll', clash: 'Clash evenly' }[result.kind]
           return [pathLink(path.id), pathLink(enemy.id), verdict, result.why]

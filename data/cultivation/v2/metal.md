@@ -588,48 +588,6 @@ Source reference: [Belzor's Magical Manifesto on 5e.tools](https://5e.tools/spel
 
 ---
 
-### Animate Objects
-
-```yaml
-id: metal_5th_level_animate_objects
-tier: 5th
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-activation: action
-concentration: true
-icon: robot-golem
-traits: ["spell"]
-use: effect
-range: 120
-focusRounds: 10
-note: Choose a count and a free space. Animated objects appear together and act under your control.
-summon:
-  op: create
-  key: animated-object
-  name: Animated Object
-  rounds: 10
-  max: 10
-  ac: "15"
-  maxHp: "10"
-  speed: "30"
-  attacks:
-    - id: slam
-      name: Slam
-      range: 5
-      roll: 1d20 + @spellAttack
-      amount: 1d4 + 3
-      damageType: force
-play: {"summonGroup":true}
-```
-
-Up to ten nonmagical objects within 120 feet come to life and fight for you for up to 1 minute.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#animate%20objects_xphb).
-
----
-
 ### Blade Barrier
 
 ```yaml
@@ -691,61 +649,7 @@ Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#m
 
 ---
 
-### Magic Weapon
-
-```yaml
-id: v2_metal_magic_weapon
-tier: 2nd
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: D&D 5e (PHB)
-activation: bonus action
-concentration: true
-use: effect
-condition: Magic Weapon 600
-range: 5
-modifiers: {"strikeBonus":{"trait":"weapon","hit":1,"damage":"1"}}
-icon: rune-sword
-traits: ["spell"]
-iconRole: utility
-```
-
-A nonmagical weapon you touch becomes magic, with +1 to attack and damage rolls for 1 hour.
-
-Source reference: [D&D 5e PHB on 5e.tools](https://5e.tools/spells.html#magic%20weapon_phb).
-
----
-
 ## Spells restored from V1
-
----
-
-### Elemental Weapon
-
-```yaml
-id: acid_3rd_level_elemental_weapon
-tier: 3rd
-isActive: false
-isPassive: false
-isSpell: true
-isCantrip: false
-author: D&D 5e (PHB 2024)
-activation: action
-concentration: true
-use: effect
-condition: Elemental Weapon 600
-range: 5
-modifiers: {"strikeBonus":{"trait":"weapon","hit":1,"damage":"1d4"}}
-icon: lightning-bow
-traits: ["spell"]
-iconRole: utility
-```
-
-A weapon you touch gains +1 to attack rolls and an extra 1d4 damage of an element you choose for up to 1 hour.
-
-Source reference: [D&D 5e (PHB 2024) on 5e.tools](https://5e.tools/spells.html#elemental%20weapon_xphb).
 
 ---
 

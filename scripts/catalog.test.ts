@@ -458,7 +458,7 @@ test('invalid nested fields fail generation', () => {
 })
 
 test('Alchemy, Metal and Lunar publish all stages with an action or explicit manual card', () => {
-  for (const [group, count] of [['alchemy',81],['metal',36],['lunar',44]] as const) {
+  for (const [group, count] of [['alchemy',78],['metal',33],['lunar',44]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     expect(entries.every(item => item.icon && (item.art || item.iconColor))).toBeTrue()
@@ -491,7 +491,7 @@ test('reject invalid learned upgrades, volleys and strike modifiers', () => {
 })
 
 test('Earth, Wisdom and Heart have complete books and publish their play rules', () => {
-  for (const [group, count] of [['earth',49],['wisdom',39],['heart',41]] as const) {
+  for (const [group, count] of [['earth',48],['wisdom',39],['heart',41]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const entry of entries) {
@@ -529,7 +529,7 @@ test('only spells and cantrips offer a distinct, stable independent learning ID'
 })
 
 test('the four divine paths publish complete books and preserve mechanical rules', () => {
-  for (const [group, count] of [['providence',41],['ruin',47],['tempest',31],['navigation',33]] as const) {
+  for (const [group, count] of [['providence',41],['ruin',47],['tempest',31],['navigation',32]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const item of entries) {
