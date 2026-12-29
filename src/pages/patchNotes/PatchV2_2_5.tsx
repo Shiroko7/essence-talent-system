@@ -2,20 +2,54 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Megaphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { patchDate } from '../../data/patchNotes';
-import { PATCH, SECTIONS } from '../../data/patchNotes/v2-2-5';
+import { ORACLE, PATCH, SECTIONS } from '../../data/patchNotes/v2-2-5';
+import { classIdentity } from '../../data/classIdentity';
+import { slugify } from '../../utils/classHeadings';
 import { tint } from '../../talents/model';
 import { buildV2System } from '../../talents/systems';
 import { Found, makeLookup } from './lookup';
 import { AbilityChip, AbilityDialog, Chips, PathChip, Section } from './shared';
 
+const contents = [ORACLE, ...SECTIONS.map(({ id, title, navTitle }) => ({ id, title: navTitle ?? title }))];
 const rows = SECTIONS.flatMap(section => section.rows);
 const summary = [
+  [1, 'new class'],
   [3, 'new paths'],
   [rows.filter(row => !row.updated).flatMap(r => r.names).length, 'new abilities'],
   [rows.filter(row => row.updated && row.path === 'heart').flatMap(r => r.names).length, 'updated techniques'],
   [rows.filter(row => row.updated && row.path === 'crypt').flatMap(r => r.names).length, 'spells moved to Crypt'],
   [rows.filter(row => row.updated && row.path === 'crafting').flatMap(r => r.names).length, 'abilities moved to Crafting']
 ] as const;
+
+function OracleNotes() {
+  const { icon: Icon, accent } = classIdentity(ORACLE.id);
+  const href = '/classes/' + ORACLE.id;
+  return (
+    <Section id={ORACLE.id} kicker={ORACLE.kicker} title={ORACLE.title}>
+      <p className="max-w-3xl leading-relaxed text-parchment/90">{ORACLE.intro}</p>
+      <div className="arcane-panel p-4 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="inline-flex items-center gap-2 font-display text-lg text-ivory">
+            <Icon size={18} style={{ color: accent }} /> Choose a mystery
+          </h3>
+          <Link to={href} className="inline-flex items-center gap-1 text-sm text-gold hover:text-gold-bright">
+            Read the Oracle class <ArrowRight size={14} />
+          </Link>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {ORACLE.mysteries.map(name => (
+            <Link key={name} to={`${href}#${slugify(name)}`}
+              className="rounded border px-2.5 py-1 text-sm text-parchment hover:text-ivory"
+              style={{ borderColor: tint(accent, 0.3), background: tint(accent, 0.07) }}>
+              {name}
+            </Link>
+          ))}
+        </div>
+        <p className="max-w-3xl border-t border-gold-subtle pt-3 text-sm leading-relaxed text-parchment/90">{ORACLE.example}</p>
+      </div>
+    </Section>
+  );
+}
 
 export default function PatchV2_2_5() {
   const system = useMemo(() => buildV2System(), []);
@@ -50,10 +84,10 @@ export default function PatchV2_2_5() {
       <div className="lg:grid lg:grid-cols-[200px_1fr] lg:gap-10">
         <nav className="hidden lg:block" aria-label="Patch notes sections">
           <ul className="sticky top-6 space-y-1 border-l border-gold-subtle">
-            {SECTIONS.map(({id, title, navTitle}) => (
+            {contents.map(({id, title}) => (
               <li key={id}>
                 <a href={`#${id}`} className="block pl-4 py-1 text-sm text-fog hover:text-gold-bright -ml-px border-l border-transparent hover:border-gold">
-                  {navTitle ?? title}
+                  {title}
                 </a>
               </li>
             ))}
@@ -61,6 +95,7 @@ export default function PatchV2_2_5() {
         </nav>
 
         <div className="space-y-10 min-w-0">
+          <OracleNotes />
           {SECTIONS.map(section => (
             <Section key={section.id} id={section.id} kicker={section.kicker} title={section.title}>
               {section.intro && <p className="max-w-3xl leading-relaxed text-parchment/90">{section.intro}</p>}

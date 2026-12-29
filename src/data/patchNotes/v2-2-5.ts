@@ -3,9 +3,18 @@ export const PATCH = {
   version: 'V2.2.5',
   name: 'Gyeongju',
   date: '2026-12-21',
-  title: 'Crafting, Crypt, Tyranny and the Sects of Gyeongju',
-  summary: 'Learn Crafting through Great Grandmaster, study Crypt techniques and preview the sealed Tyranny path. Heart gains two Radiant Vein Blade forms, Elandor’s Grandmaster defense and 12 Sanctum bonuses.',
+  title: 'Oracle, Crafting, Crypt, Tyranny and the Sects of Gyeongju',
+  summary: 'Choose one of eight mysteries as an Oracle. Learn Crafting through Great Grandmaster, study Crypt and preview the sealed Tyranny path. Heart gains two Radiant Vein Blade forms, Elandor’s Grandmaster defense and 12 Sanctum bonuses.',
   image: '/og/patch-notes-v2-2-5.png'
+};
+
+export const ORACLE = {
+  id: 'oracle',
+  title: 'Oracle',
+  kicker: 'New class · Wisdom · Levels 1–20',
+  intro: 'Choose a mystery at level 1. It gives you a curse, extra spells and your first revelation. You cast spontaneously from a repertoire of Cleric spells, so every spell you know is ready when you need it.',
+  example: 'As a Tempest Oracle, spend 1 Focus on Rime and Undertow to pull a foe closer or push it away. After dealing damage, use Foretell Harm to wound that foe again at the start of its next turn. The gift costs no Focus, but it raises Cursebound by 1. Each point gives you a −1 penalty to ranged attacks until you refocus.',
+  mysteries: ['Ancestors', 'Battle', 'Bones', 'Cosmos', 'Flames', 'Life', 'Lore', 'Tempest']
 };
 
 type PathChanges = { path: string; names: string[]; updated?: boolean; heading?: string };

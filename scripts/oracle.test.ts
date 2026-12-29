@@ -4,6 +4,8 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import ClassMarkdown from '../src/components/classes/ClassMarkdown'
 import { classBooks, classFeatures } from './class-catalog'
+import { ORACLE, PATCH } from '../src/data/patchNotes/v2-2-5'
+import { slugify } from '../src/utils/classHeadings'
 
 const markdown = readFileSync(new URL('../data/classes/oracle.md', import.meta.url), 'utf8')
 const oracle = classBooks('https://example.test').find(b => b.id === 'oracle')!
@@ -60,6 +62,15 @@ test('catalog links and in-page shortcuts all reach the rendered class headings'
   const anchors = new Set([...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]))
   for (const feature of oracle.features) expect(anchors.has(new URL(feature.link).hash.slice(1))).toBeTrue()
   for (const [, anchor] of html.matchAll(/ href="#([^"]+)"/g)) expect(anchors.has(anchor)).toBeTrue()
+})
+
+test('Gyeongju introduces the Oracle and links each mystery to a class heading', () => {
+  expect(PATCH.name).toBe('Gyeongju')
+  expect(PATCH.summary).toContain(oracle.name)
+  expect(ORACLE.id).toBe(oracle.id)
+  expect(ORACLE.mysteries).toEqual(mysteries)
+  const html = renderToStaticMarkup(createElement(ClassMarkdown, { content: markdown }))
+  for (const mystery of ORACLE.mysteries) expect(html).toContain(`id="${slugify(mystery)}"`)
 })
 
 test('a named choice group does not swallow later base features or ordinary subclasses', () => {
