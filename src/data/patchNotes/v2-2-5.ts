@@ -31,7 +31,7 @@ export const SECTIONS: PatchSection[] = [
   },
   {
     id: 'elandor', kicker: 'New · Heart · Grandmaster · Domain-bound', title: 'Elandor',
-    intro: 'Every scar is a lesson Elandor learned too late. In his Sanctum, those lessons return a heartbeat early.',
+    intro: '“Countless experiences have shaped my martial arts, just as they have shaped my heart. They always return to me.”',
     rows: [{ path: 'heart', names: ['Myriad Forms Hold One Heart'] }]
   },
   {
