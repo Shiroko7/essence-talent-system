@@ -31,7 +31,7 @@ export const SECTIONS: PatchSection[] = [
   },
   {
     id: 'elandor', kicker: 'New · Heart · Grandmaster · Domain-bound', title: 'Elandor',
-    intro: 'For 4 Immortal Essence and a bonus action, hold a d10 for 1 minute in your Sanctum. While held, your AC is at least 10 + your main weapon’s normal attack bonus. Spend the die on a save to add its roll. The die and AC benefit return at the start of your next turn in the Sanctum.',
+    intro: 'Every scar is a lesson Elandor learned too late. In his Sanctum, those lessons return a heartbeat early.',
     rows: [{ path: 'heart', names: ['Myriad Forms Hold One Heart'] }]
   },
   {
