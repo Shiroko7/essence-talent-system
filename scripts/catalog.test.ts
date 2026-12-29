@@ -688,9 +688,13 @@ test('the Training Hall enhances lower Heart techniques and gates one Grandmaste
   }
   expect(get('Rush Attack')).toMatchObject({play:{strike:{rush:30}}, domain:{bonus:{rush:60,range:65}}})
   expect(get('Gale Force Strike')).toMatchObject({play:{push:{feet:10,choose:true}}, domain:{bonus:{pushUpTo:120}}})
-  expect(get('Sky-Piercing Execution')).toMatchObject({action:{range:60},domain:{bonus:{range:120}}})
+  expect(get('Sky-Piercing Execution').action).toMatchObject({range:60})
+  expect(get('Tendon Sever (Maiming Strike)')).toMatchObject({
+    action:{amount:'2d8',save:'conSave',condition:{modifiers:{speedCap:0,repeatSave:'end'}}},
+    domain:{bonus:{amount:'2d12'}},
+  })
   for (const name of ['Pommel Strike', 'Disarming Feint', "Skirmisher's Volley (Mobile Shot)"]) expect(get(name).domain).toMatchObject({bonus:{advantage:true}})
-  for (const name of ['Concussive Smash','Tendon Sever (Maiming Strike)','Entangling Reach']) expect(get(name).domain).toBeUndefined()
+  for (const name of ['Concussive Smash','Sky-Piercing Execution','Entangling Reach']) expect(get(name).domain).toBeUndefined()
   expect(get('Lacerating Edge')).toMatchObject({
     action:{condition:{modifiers:{startDamage:{dice:'1d4',damageType:'necrotic'},repeatSave:'end'}}},
     domain:{bonus:{modifiers:{startDamage:{dice:'1d8',damageType:'necrotic'}}}},

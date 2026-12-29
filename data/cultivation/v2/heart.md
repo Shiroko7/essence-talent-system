@@ -247,9 +247,6 @@ isSpell: false
 isCantrip: false
 author: Yoo Tae-yang
 location: Sirius
-domain: expansion
-domainText: You can reach an airborne or suspended creature within 120 feet.
-domainBonus: {"range":120,"note":"When a creature within 120 feet is airborne or suspended, make one piercing melee weapon attack against it. On a failed save it falls up to 60 feet."}
 activation: reaction
 use: effect
 save: strSave
@@ -777,6 +774,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: The hit deals 2d12 extra damage instead of 2d8.
+domainBonus: {"amount":"2d12"}
 activation: attack
 use: effect
 save: conSave

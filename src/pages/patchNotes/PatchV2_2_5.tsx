@@ -12,7 +12,7 @@ const rows = SECTIONS.flatMap(section => section.rows);
 const summary = [
   [2, 'new paths'],
   [rows.filter(row => !row.updated).flatMap(r => r.names).length, 'new techniques'],
-  [new Set(rows.filter(row => row.updated && row.path === 'heart').flatMap(r => r.names)).size, 'updated techniques'],
+  [rows.filter(row => row.updated && row.path === 'heart').flatMap(r => r.names).length, 'updated techniques'],
   [rows.filter(row => row.updated && row.path === 'crypt').flatMap(r => r.names).length, 'spells moved to Crypt']
 ] as const;
 
@@ -49,10 +49,10 @@ export default function PatchV2_2_5() {
       <div className="lg:grid lg:grid-cols-[200px_1fr] lg:gap-10">
         <nav className="hidden lg:block" aria-label="Patch notes sections">
           <ul className="sticky top-6 space-y-1 border-l border-gold-subtle">
-            {SECTIONS.map(({id, title}) => (
+            {SECTIONS.map(({id, title, navTitle}) => (
               <li key={id}>
                 <a href={`#${id}`} className="block pl-4 py-1 text-sm text-fog hover:text-gold-bright -ml-px border-l border-transparent hover:border-gold">
-                  {title}
+                  {navTitle ?? title}
                 </a>
               </li>
             ))}

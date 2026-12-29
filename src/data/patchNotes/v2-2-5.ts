@@ -13,11 +13,10 @@ type PatchSection = {
   id: string;
   kicker: string;
   title: string;
+  navTitle?: string;
   intro?: string;
   rows: PathChanges[];
 };
-
-const firstLight = 'Radiant Vein Blade I: First Light';
 
 export const SECTIONS: PatchSection[] = [
   {
@@ -36,11 +35,11 @@ export const SECTIONS: PatchSection[] = [
     rows: [{ path: 'heart', names: ['Myriad Forms Hold One Heart'] }]
   },
   {
-    id: 'radiant-vein-blade', kicker: 'Heart · Initiate to Great Grandmaster', title: 'Kelemvor’s Radiant Vein Blade',
-    intro: 'The first three forms now disrupt concentration, remove magical effects and suppress resistance. Each form replaces one attack. A hit opens the next form this turn or next. A miss or a skipped turn resets the sequence.',
+    id: 'radiant-vein-blade', kicker: 'Heart · Initiate to Great Grandmaster', title: 'Kelemvor’s Radiant Vein Blade', navTitle: 'Radiant Vein Blade',
+    intro: 'Forms I–III now disrupt concentration, remove magical effects and suppress resistance. Each form replaces one attack. A hit opens the next form this turn or next. A miss or skipped turn resets the sequence. In your Sanctum, Form I still deals half the weapon’s normal damage on a miss.',
     rows: [
       { path: 'heart', updated: true, heading: 'Updated · Forms I–III', names: [
-        firstLight, 'Radiant Vein Blade II: Aegis of the Righteous', 'Radiant Vein Blade III: Pierce the Horizon'
+        'Radiant Vein Blade I: First Light', 'Radiant Vein Blade II: Aegis of the Righteous', 'Radiant Vein Blade III: Pierce the Horizon'
       ] },
       { path: 'heart', heading: 'New · Forms IV–V', names: [
         'Radiant Vein Blade IV: Split the Lightning', 'Radiant Vein Blade V: Judgment from Heaven'
@@ -49,22 +48,20 @@ export const SECTIONS: PatchSection[] = [
   },
   {
     id: 'heart-sanctum', kicker: 'Updated · Heart · Sanctum', title: 'Domain Expansions',
-    intro: 'These bonuses apply to 12 existing Heart techniques while your Sanctum is active.',
+    intro: 'Use a technique in your Sanctum and its bonus lasts for the full effect, even if you leave.',
     rows: [
-      { path: 'heart', updated: true, heading: 'Kelemvor', names: [firstLight] },
-      { path: 'heart', updated: true, heading: 'Bingsan Mun Sect', names: [
-        'Rush Attack', 'Pommel Strike', 'Lacerating Edge', 'Iron Stance (Brace)', 'Disarming Feint', 'Skirmisher’s Volley (Mobile Shot)'
-      ] },
-      { path: 'heart', updated: true, heading: 'Lluvia Tribe', names: ['Frozen Insight', 'Cyclone Step', 'Gale Force Strike'] },
-      { path: 'heart', updated: true, heading: 'Yoo Tae-yang', names: ['Sky-Piercing Execution'] },
-      { path: 'heart', updated: true, heading: 'Ha Yeon-ae', names: ['Heart Exchange'] }
+      { path: 'heart', updated: true, names: [
+        'Frozen Insight', 'Rush Attack', 'Pommel Strike', 'Lacerating Edge',
+        'Cyclone Step', 'Gale Force Strike', 'Iron Stance (Brace)', 'Disarming Feint', 'Skirmisher’s Volley (Mobile Shot)',
+        'Tendon Sever (Maiming Strike)', 'Heart Exchange'
+      ] }
     ]
   },
   {
     id: 'crypt', kicker: 'New path · Divine', title: 'Crypt',
-    intro: 'Crypt lets you raise the dead and inflict exhaustion. Saved builds keep the eight spells that moved here.',
+    intro: 'Song Tae-eun’s techniques let you raise the dead and inflict exhaustion. Saved builds keep the eight spells that moved here.',
     rows: [
-      { path: 'crypt', heading: 'Song Tae-eun', names: ['Gravekeeper’s Sense', 'Grave Weariness', 'Bone Spear', 'Ossuary Cage', 'Claim the Fallen', 'Marrow Armor', 'Charnel Tide', 'Body of the Barrow', 'Necropolis'] },
+      { path: 'crypt', names: ['Gravekeeper’s Sense', 'Grave Weariness', 'Bone Spear', 'Ossuary Cage', 'Claim the Fallen', 'Marrow Armor', 'Charnel Tide', 'Body of the Barrow', 'Necropolis'] },
       { path: 'crypt', updated: true, heading: 'Moved to Crypt',
         names: ['Chill Touch', 'Toll the Dead', 'Speak with Dead', 'Blight', 'Circle of Death', 'Finger of Death', 'Abi-Dalzim’s Horrid Wilting', 'Wail of the Banshee'] }
     ]
@@ -73,7 +70,7 @@ export const SECTIONS: PatchSection[] = [
     id: 'tyranny', kicker: 'New path · Divine · Sealed', title: 'Tyranny',
     intro: 'Bane’s techniques use fear and commands to control enemies. They remain locked until Tyranny opens in the campaign.',
     rows: [
-      { path: 'tyranny', heading: 'Bane', names: ['Black Hand', 'Chains of the Black Lord', 'Dread Gaze', 'Make an Example', 'Tribute of Fear', 'Iron Command', 'Iron Legion', 'Throne of Dread'] }
+      { path: 'tyranny', names: ['Black Hand', 'Chains of the Black Lord', 'Dread Gaze', 'Make an Example', 'Tribute of Fear', 'Iron Command', 'Iron Legion', 'Throne of Dread'] }
     ]
   },
   {
