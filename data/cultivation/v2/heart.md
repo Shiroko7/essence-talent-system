@@ -169,7 +169,7 @@ After II hits, replace one weapon attack. On a hit, suppress one chosen damage r
 
 ---
 
-### Radiant Vein Blade IV: Split the Lightning
+### Radiant Vein Blade IV: Heavenward Salute
 
 ```yaml
 id: heart_grandmaster_radiant_vein_blade_form_4
@@ -198,7 +198,7 @@ play: {"strike":{"trait":"slashing","rush":30,"chain":["heart_initiate_radiant_v
 note: Rush up to 30 feet. On hit, cap AC at 10 + DEX modifier through your next turn. Failed Strength save lifts 20 feet.
 ```
 
-**Gratitude.** You bow to your teacher, then sweep the blade upward to split the lightning.
+**Gratitude.** You bow to your teacher. As you rise, you sweep your blade toward the heavens.
 
 After III hits, replace one slashing melee attack. You may first rush up to 30 feet into reach without provoking. On a hit, add **4d10** radiant or weapon damage and cap AC at 10 + DEX modifier until your next turn ends. A failed Strength save also suspends the target 20 feet up with speed 0 until then.
 

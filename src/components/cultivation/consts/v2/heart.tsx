@@ -109,8 +109,8 @@ export const heartAbilities = [
   },
   {
     id: "heart_grandmaster_radiant_vein_blade_form_4",
-    name: "Radiant Vein Blade IV: Split the Lightning",
-    description: "**Gratitude.** You bow to your teacher, then sweep the blade upward to split the lightning.\n\nAfter III hits, replace one slashing melee attack. You may first rush up to 30 feet into reach without provoking. On a hit, add **4d10** radiant or weapon damage and cap AC at 10 + DEX modifier until your next turn ends. A failed Strength save also suspends the target 20 feet up with speed 0 until then.",
+    name: "Radiant Vein Blade IV: Heavenward Salute",
+    description: "**Gratitude.** You bow to your teacher. As you rise, you sweep your blade toward the heavens.\n\nAfter III hits, replace one slashing melee attack. You may first rush up to 30 feet into reach without provoking. On a hit, add **4d10** radiant or weapon damage and cap AC at 10 + DEX modifier until your next turn ends. A failed Strength save also suspends the target 20 feet up with speed 0 until then.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,

@@ -42,7 +42,7 @@ export const SECTIONS: PatchSection[] = [
         'Radiant Vein Blade I: First Light', 'Radiant Vein Blade II: Aegis of the Righteous', 'Radiant Vein Blade III: Pierce the Horizon'
       ] },
       { path: 'heart', heading: 'New · Forms IV–V', names: [
-        'Radiant Vein Blade IV: Split the Lightning', 'Radiant Vein Blade V: Judgment from Heaven'
+        'Radiant Vein Blade IV: Heavenward Salute', 'Radiant Vein Blade V: Judgment from Heaven'
       ] }
     ]
   },
