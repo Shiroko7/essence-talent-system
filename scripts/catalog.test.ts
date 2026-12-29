@@ -868,7 +868,7 @@ test('shields are charged responses and damaging pulses use learned bonuses', ()
 
 test('the reference exports base classes, prestige classes and direct spell references apart from path learning', () => {
   expect(catalog.classBooks.filter(book => book.kind === 'class').map(book => book.name))
-    .toEqual(['Alchemist', 'Animist', 'Bloodrager', 'Slayer', 'Thaumaturge'])
+    .toEqual(['Alchemist', 'Animist', 'Bloodrager', 'Oracle', 'Slayer', 'Thaumaturge'])
   expect(catalog.classBooks.filter(book => book.kind === 'prestige')).toHaveLength(6)
   expect(catalog.classBooks.find(b => b.id === 'dharma-protector')).toMatchObject({ hitDie: 10, maxLevel: 10 })
   expect(catalog.classBooks.find(b => b.id === 'arcane-trickster')).toMatchObject({ hitDie: 6 })

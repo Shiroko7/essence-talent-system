@@ -50,7 +50,10 @@ export function classFeatures(markdown: string, link: string): Feature[] {
     const feature = featureHeading(title)
     if (feature) {
       const branch = /subclasses|implements/i.test(stack[hashes.length - 2] ?? '') ? parent : undefined
-      add(feature.name, feature.level, body, branch)
+      // A heading such as "Cursebound Gifts (Choices)" groups level-gated options.
+      // Keep their own anchors, but never grant the entire group on level up.
+      const choices = parent?.match(/^(.+) \(Choices\)$/)?.[1]
+      add(feature.name, feature.level, body, choices ?? branch, !!choices)
     } else if (/^(Spellcasting|Spells per Day|Weapon and Armor Proficiency|Ability Boost)$/i.test(title)) {
       add(title, title === 'Ability Boost' ? 2 : 1, body)
     } else if (parent === 'Apparitions') {
