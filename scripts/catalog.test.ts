@@ -703,9 +703,11 @@ test('the Training Hall enhances lower Heart techniques and gates one Grandmaste
   expect(bound[0]).toMatchObject({
     id:'heart_grandmaster_one_heart_one_stroke', cost:4, minLevel:13, activation:'bonus action',
     domain:{kind:'bound'}, pool:{stat:'pool_human',cost:4,contribution:4},
-    action:{kind:'effect',self:true,condition:{name:'One Heart, One Stroke',rounds:10,
-      modifiers:{strikeBonus:{trait:'weapon',alsoTrait:'unarmed',damageByMargin:true}}}},
+    action:{kind:'effect',self:true,condition:{name:'Myriad Forms Hold One Heart',rounds:10,
+      modifiers:{weaponGuard:{die:'d10'}}}},
   })
+  expect(bound[0].name).toBe('Myriad Forms Hold One Heart')
+  expect(bound[0].action?.condition?.modifiers).not.toHaveProperty('strikeBonus')
   expect(bound[0].action).not.toHaveProperty('range')
   expect(bound[0].action).not.toHaveProperty('amount')
   expect(bound[0].play).toBeUndefined()

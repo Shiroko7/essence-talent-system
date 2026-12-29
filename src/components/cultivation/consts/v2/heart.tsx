@@ -497,8 +497,8 @@ export const heartAbilities = [
   },
   {
     id: "heart_grandmaster_one_heart_one_stroke",
-    name: "One Heart, One Stroke",
-    description: "Elandor dusts his practice blade with chalk. At the end of the lesson, every student wears a white line in a gap between two plates of armor.\n\nAs a bonus action in your Sanctum, you see the openings in every guard across the entire Sanctum. For 1 minute, whenever you hit with a weapon attack or an unarmed strike, the hit deals extra damage of the same type equal to **the amount by which your attack roll exceeds the target’s AC**.\n\nFor example, a 27 against AC 18 deals 9 extra damage. A critical hit doesn’t double this extra damage.",
+    name: "Myriad Forms Hold One Heart",
+    description: "Elandor knows the cut by the way his opponent shifts his heel. A scar beneath his ribs taught him the rest.\n\nAs a bonus action in your Sanctum, place a d10 in front of you without rolling it. The guard lasts for **1 minute**. At the start of each of your turns anywhere in your Sanctum, regain the die if you spent it. You can hold only one die.\n\nWhile you hold the die, your AC equals **10 + your main weapon’s attack bonus** if that is higher than your normal AC. Ignore temporary bonuses to the attack roll.\n\nWhen you make a saving throw, you can spend the die to roll it and add the result to the save. You immediately lose the AC benefit until you regain the die.",
     tier: "grandmaster",
     isActive: true,
     isPassive: false,
@@ -508,8 +508,8 @@ export const heartAbilities = [
     location: "Sirius",
     activation: "bonus action",
     domain: "bound",
-    facets: ["unarmed","blades","spears","blunt","ranged","body-mind"],
-    table: {"icon":"two-handed-sword","use":"effect","self":true,"condition":{"name":"One Heart, One Stroke","rounds":10,"modifiers":{"strikeBonus":{"trait":"weapon","alsoTrait":"unarmed","damageByMargin":true}}},"note":"Each weapon or unarmed hit deals extra damage equal to the amount by which your attack roll exceeds the target’s AC."},
+    facets: ["blades","spears","blunt","ranged","body-mind"],
+    table: {"icon":"two-handed-sword","iconRole":"protection","use":"effect","self":true,"condition":{"name":"Myriad Forms Hold One Heart","rounds":10,"modifiers":{"weaponGuard":{"die":"d10"}}},"note":"Hold one d10 for AC equal to 10 + your main weapon’s attack bonus if higher. Ignore temporary attack bonuses. Spend it on a save to add the roll and lose the AC benefit. Regain it at the start of your turn in your Sanctum."},
   },
   {
     id: "heart_grandmaster_supreme_heart_reflection_sword",

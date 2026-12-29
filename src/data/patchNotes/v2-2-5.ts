@@ -4,7 +4,7 @@ export const PATCH = {
   name: 'Gyeongju',
   date: '2026-12-21',
   title: 'Heart Domain Expansions, two new paths and Grandmaster techniques',
-  summary: 'Twelve Heart techniques gain Sanctum bonuses. One Heart, One Stroke adds damage based on the attack roll. Radiant Vein Blade now has five linked attacks. Crypt is available, eight spells move to it, and Tyranny is visible but locked.',
+  summary: 'Twelve Heart techniques gain Sanctum bonuses. Myriad Forms Hold One Heart raises AC while you hold a d10 you can spend on a saving throw. Radiant Vein Blade now has five linked attacks. Crypt is available, eight spells move to it, and Tyranny is visible but locked.',
   image: '/og/patch-notes-v2-2-5.png'
 };
 
@@ -58,8 +58,8 @@ export const SECTIONS: PatchSection[] = [
     id: 'heart-sanctum', kicker: 'Heart · Domain Expansions', title: 'Sanctum bonuses',
     intro: 'With Heart attuned, 12 techniques gain bonuses in your Sanctum, including First Light above. A training hall or dueling ground where you train counts, as does any ground where you face a worthy opponent. At Grandmaster, Dao Domain lets you enter your Sanctum anywhere for 1 hour once per day.',
     rows: [
-      { path: 'heart', heading: 'Grandmaster · Extra damage above AC', names: ['One Heart, One Stroke'],
-        note: 'In your Sanctum, spend a bonus action and 4 Immortal Essence to gain this benefit for 1 minute without concentration. Each weapon or unarmed hit deals extra damage of the same type equal to the amount by which the attack roll exceeds AC. A roll of 27 against AC 18 adds 9 damage. Critical hits do not double the bonus.' },
+      { path: 'heart', heading: 'Grandmaster · AC and saving throws', names: ['Myriad Forms Hold One Heart'],
+        note: 'In your Sanctum, spend a bonus action and 4 Immortal Essence to gain one d10 for 1 minute without concentration. While you hold it, use 10 + your main weapon’s attack bonus as your AC if higher. Ignore temporary attack bonuses. Spend the die to add 1d10 to a saving throw and lose the AC benefit. Regain the die at the start of your turn in your Sanctum.' },
       { path: 'heart', updated: true, heading: 'Movement costs and distances', names: ['Rush Attack', 'Cyclone Step', 'Iron Stance (Brace)'],
         note: 'Rush Attack increases from 30 to 60 feet. Cyclone Step affects creatures within 15 feet of your path, up from 10. Iron Stance no longer costs 15 feet of movement.' },
       { path: 'heart', updated: true, heading: 'Advantage on attack rolls', names: ['Pommel Strike', 'Disarming Feint', 'Skirmisher’s Volley (Mobile Shot)'],

@@ -892,12 +892,12 @@ You gain proficiency in all saving throws.
 
 ---
 
-### One Heart, One Stroke
+### Myriad Forms Hold One Heart
 
 ```yaml
 id: heart_grandmaster_one_heart_one_stroke
 tier: grandmaster
-facets: unarmed, blades, spears, blunt, ranged, body-mind
+facets: blades, spears, blunt, ranged, body-mind
 isActive: true
 isPassive: false
 isSpell: false
@@ -908,17 +908,20 @@ domain: bound
 activation: bonus action
 use: effect
 self: true
-condition: One Heart, One Stroke 10
+condition: Myriad Forms Hold One Heart 10
 icon: two-handed-sword
-modifiers: {"strikeBonus":{"trait":"weapon","alsoTrait":"unarmed","damageByMargin":true}}
-note: Each weapon or unarmed hit deals extra damage equal to the amount by which your attack roll exceeds the target’s AC.
+iconRole: protection
+modifiers: {"weaponGuard":{"die":"d10"}}
+note: Hold one d10 for AC equal to 10 + your main weapon’s attack bonus if higher. Ignore temporary attack bonuses. Spend it on a save to add the roll and lose the AC benefit. Regain it at the start of your turn in your Sanctum.
 ```
 
-Elandor dusts his practice blade with chalk. At the end of the lesson, every student wears a white line in a gap between two plates of armor.
+Elandor knows the cut by the way his opponent shifts his heel. A scar beneath his ribs taught him the rest.
 
-As a bonus action in your Sanctum, you see the openings in every guard across the entire Sanctum. For 1 minute, whenever you hit with a weapon attack or an unarmed strike, the hit deals extra damage of the same type equal to **the amount by which your attack roll exceeds the target’s AC**.
+As a bonus action in your Sanctum, place a d10 in front of you without rolling it. The guard lasts for **1 minute**. At the start of each of your turns anywhere in your Sanctum, regain the die if you spent it. You can hold only one die.
 
-For example, a 27 against AC 18 deals 9 extra damage. A critical hit doesn’t double this extra damage.
+While you hold the die, your AC equals **10 + your main weapon’s attack bonus** if that is higher than your normal AC. Ignore temporary bonuses to the attack roll.
+
+When you make a saving throw, you can spend the die to roll it and add the result to the save. You immediately lose the AC benefit until you regain the die.
 
 ---
 
