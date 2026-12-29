@@ -56,7 +56,7 @@ test('Radiant Vein Blade advances on hits and keeps five distinct attacks in ord
   const forms = ids.map(id => catalog.abilities.find(a => a.id === id)!)
   for (const [i, form] of forms.entries()) {
     expect(form).toMatchObject({
-      group: 'heart', kind: 'active', series: 'radiant_vein_blade', cost: i + 1, minLevel: 1 + 4*i,
+      source: 'Kelemvor, Leatrux', group: 'heart', kind: 'active', series: 'radiant_vein_blade', cost: i + 1, minLevel: 1 + 4*i,
       pool: { stat: 'pool_human', contribution: i + 1, cost: i + 1 },
       play: { strike: { chain: ids, chainTiming: 'attack' } }, activation: 'part of an attack',
       action: { kind: 'attack', amount: ['1d4','2d6','3d8','4d10','5d12'][i], damageType: 'radiant' },
@@ -80,7 +80,7 @@ test('Radiant Vein Blade advances on hits and keeps five distinct attacks in ord
   expect(forms[3].play?.strike?.onHit).toEqual({ name: 'Gratitude', rounds: 1, endsOn: 'sourceEnd', maxAc: '10 + @dexMod' })
   expect(forms[2]).toMatchObject({ play: { push: { feet: 15 } }, action: { save: 'strSave', dc: '@spellDc' } })
   expect(forms[3]).toMatchObject({
-    source: 'Elandor, Sirius', play: { strike: { trait: 'slashing', rush: 30 } },
+    play: { strike: { trait: 'slashing', rush: 30 } },
     action: { save: 'strSave', dc: '@spellDc', condition: { endsOn: 'sourceEnd', rounds: 1, modifiers: { lift: 20, speedCap: 0 } } },
   })
   expect(forms[4]).toMatchObject({
@@ -491,7 +491,7 @@ test('reject invalid learned upgrades, volleys and strike modifiers', () => {
 })
 
 test('Earth, Wisdom and Heart have complete books and publish their play rules', () => {
-  for (const [group, count] of [['earth',49],['wisdom',39],['heart',40]] as const) {
+  for (const [group, count] of [['earth',49],['wisdom',39],['heart',41]] as const) {
     const entries = catalog.abilities.filter(item => item.group === group)
     expect(entries).toHaveLength(count)
     for (const entry of entries) {
@@ -614,8 +614,8 @@ test('the domain catalog carries the rules, pairings and ability overrides', () 
   expect(catalog.domains.levels.at(-1)).toMatchObject({level:20, bonus:7, die:'d10', stronger:'d12'})
   expect(catalog.domains.pairs).toContainEqual(expect.objectContaining({a:'sky',b:'fire',kind:'coexist'}))
   const entries = catalog.abilities.filter(a => a.domain)
-  expect(entries).toHaveLength(84)
-  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(15)
+  expect(entries).toHaveLength(97)
+  expect(entries.filter(a => (a.domain as {kind:string}).kind === 'bound')).toHaveLength(16)
   expect(entries.find(a => a.name === 'Grasping Tentacle')?.domain).toMatchObject({kind:'expansion',bonus:expect.any(Object)})
 })
 
@@ -662,6 +662,62 @@ test('self forms, granted actions, detection and barriers are authored in the ca
   expect(entry('Greater Invisibility').action).toMatchObject({condition:{modifiers:{invisible:'always'}}})
   expect(entry('True Seeing').action).toMatchObject({condition:{modifiers:{detectInvisible:120}}})
   expect(entry('Faerie Fire').action).toMatchObject({condition:{modifiers:{revealInvisible:true}}})
+})
+
+test('the Training Hall enhances lower Heart techniques and gates one Grandmaster stroke', () => {
+  const heart = catalog.abilities.filter(a => a.group === 'heart')
+  const lower = heart.filter(a => ['active', 'passive'].includes(String(a.kind)) && Number(a.cost) < 4)
+  const expanded = lower.filter(a => a.domain)
+  expect(expanded).toHaveLength(12)
+  expect(expanded.length).toBeGreaterThanOrEqual(Math.ceil(lower.length * 0.4))
+  for (const a of expanded) {
+    const domain = a.domain as {kind:string, text:string, bonus:object}
+    expect(domain.kind).toBe('expansion')
+    expect(domain.text.length).toBeGreaterThan(0)
+    expect(domain.bonus).toBeObject()
+  }
+  const get = (name:string) => heart.find(a => a.name === name)!
+  expect(get('True Strike').domain).toBeUndefined()
+  expect(get('Radiant Vein Blade I: First Light')).toMatchObject({
+    domain:{bonus:{halfOnMiss:true}}, play:{strike:{chainTiming:'attack'}}, action:{amount:'1d4'},
+  })
+  for (const name of ['Stone Fist I','Stone Fist II','Stone Fist III','Stone Fist IV','Stone Fist V',
+    'First Breath','Empty Palm','One Breath','Dual Cultivation']) {
+    expect(get(name)).toBeDefined()
+    expect(get(name).domain).toBeUndefined()
+  }
+  expect(get('Rush Attack')).toMatchObject({play:{strike:{rush:30}}, domain:{bonus:{rush:60,range:65}}})
+  expect(get('Gale Force Strike')).toMatchObject({play:{push:{feet:10,choose:true}}, domain:{bonus:{pushUpTo:120}}})
+  expect(get('Sky-Piercing Execution').action).toMatchObject({range:60})
+  expect(get('Tendon Sever (Maiming Strike)')).toMatchObject({
+    action:{amount:'2d8',save:'conSave',condition:{modifiers:{speedCap:0,repeatSave:'end'}}},
+    domain:{bonus:{amount:'2d12'}},
+  })
+  for (const name of ['Pommel Strike', 'Disarming Feint', "Skirmisher's Volley (Mobile Shot)"]) expect(get(name).domain).toMatchObject({bonus:{advantage:true}})
+  for (const name of ['Concussive Smash','Sky-Piercing Execution','Entangling Reach']) expect(get(name).domain).toBeUndefined()
+  expect(get('Lacerating Edge')).toMatchObject({
+    action:{condition:{modifiers:{startDamage:{dice:'1d4',damageType:'necrotic'},repeatSave:'end'}}},
+    domain:{bonus:{modifiers:{startDamage:{dice:'1d8',damageType:'necrotic'}}}},
+  })
+  expect(get('Heart Exchange').domain).toMatchObject({bonus:{range:300}})
+  expect(get('Cyclone Step')).toMatchObject({action:{area:{size:10}},movementTrail:true,domain:{bonus:{size:30}}})
+  expect(get('Frozen Insight').domain).toMatchObject({
+    bonus:{modifiers:{advantageStats:['int','intMod','arcana','history','investigation','nature','religion']}},
+  })
+  expect(get('Iron Stance (Brace)').domain).toMatchObject({text:expect.stringContaining('no movement')})
+  const bound = heart.filter(a => a.domain && !lower.includes(a))
+  expect(bound).toHaveLength(1)
+  expect(bound[0]).toMatchObject({
+    id:'heart_grandmaster_one_heart_one_stroke', cost:4, minLevel:13, activation:'bonus action',
+    domain:{kind:'bound'}, pool:{stat:'pool_human',cost:4,contribution:4},
+    action:{kind:'effect',self:true,condition:{name:'Myriad Forms Hold One Heart',rounds:10,
+      modifiers:{weaponGuard:{die:'d10'}}}},
+  })
+  expect(bound[0].name).toBe('Myriad Forms Hold One Heart')
+  expect(bound[0].action?.condition?.modifiers).not.toHaveProperty('strikeBonus')
+  expect(bound[0].action).not.toHaveProperty('range')
+  expect(bound[0].action).not.toHaveProperty('amount')
+  expect(bound[0].play).toBeUndefined()
 })
 
 test('Earth expands at least 40% of its lower techniques and gates the three mountain techniques', () => {

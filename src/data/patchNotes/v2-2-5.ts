@@ -4,72 +4,78 @@ export const PATCH = {
   name: 'Gyeongju',
   date: '2026-12-21',
   title: 'Crypt, Tyranny and the Sects of Gyeongju',
-  summary: 'Radiant Vein Blade links five attacks in a single turn, breaking concentration defenses, magical protections, resistances and armor. Gyeongju also introduces four signature techniques from Song Tae-eun and Damian, Crypt, the sealed Tyranny path and twelve techniques from Jun and the sects.',
+  summary: 'You can now learn Crypt techniques and preview the sealed Tyranny path. Heart gains two Radiant Vein Blade forms, Elandor’s Grandmaster defense and 12 Sanctum bonuses.',
   image: '/og/patch-notes-v2-2-5.png'
 };
 
-type PathChanges = { path: string; names: string[]; note?: string; updated?: boolean; heading?: string };
+type PathChanges = { path: string; names: string[]; updated?: boolean; heading?: string };
 type PatchSection = {
   id: string;
   kicker: string;
   title: string;
-  intro: string;
+  navTitle?: string;
+  intro?: string;
   rows: PathChanges[];
 };
 
 export const SECTIONS: PatchSection[] = [
   {
-    id: 'song-tae-eun', kicker: 'Crypt · Master and Grandmaster', title: 'Song Tae-eun',
-    intro: 'Song draws a hollow lance from her forearm. The thread inside it carries the life of her victim back to her. As the Ossuary Queen, she strikes her breastbone and the living hear a funeral bell.',
+    id: 'song-tae-eun', kicker: 'New · Crypt · Master and Grandmaster', title: 'Song Tae-eun',
+    intro: 'The Ossuary Queen can still use Crypt techniques, including Marrow Lance, which heals you for half the damage it deals.',
+    rows: [{ path: 'crypt', names: ['Marrow Lance', 'Ossuary Queen'] }]
+  },
+  {
+    id: 'damian', kicker: 'New · Ruin · Master and Grandmaster', title: 'Damian',
+    intro: 'Slayer Form’s bite and claws can trigger Seven Black Spears when the hit leaves an enemy alive at half HP or less.',
+    rows: [{ path: 'ruin', names: ['Seven Black Spears', 'Slayer Form'] }]
+  },
+  {
+    id: 'elandor', kicker: 'New · Heart · Grandmaster · Domain-bound', title: 'Elandor',
+    intro: '“Countless experiences have shaped my martial arts, just as they have shaped my heart. They always return to me.”',
+    rows: [{ path: 'heart', names: ['Myriad Forms Hold One Heart'] }]
+  },
+  {
+    id: 'radiant-vein-blade', kicker: 'Heart · Initiate to Great Grandmaster', title: 'Kelemvor’s Radiant Vein Blade', navTitle: 'Radiant Vein Blade',
+    intro: 'Forms I–III now disrupt concentration, remove magical effects and suppress resistance. Each form replaces one attack. A hit opens the next form this turn or next. A miss or skipped turn resets the sequence. In your Sanctum, Form I still deals half the weapon’s normal damage on a miss.',
     rows: [
-      { path: 'crypt', names: ['Marrow Lance', 'Ossuary Queen'],
-        note: 'Both techniques count toward Song’s learning limit and her maximum Divine Essence. At Master, Marrow Lance costs 3 Divine Essence. Make one ranged attack and heal for half the damage dealt. The Grandmaster form costs 4 Divine Essence and lasts up to 1 minute, once per long rest.' }
+      { path: 'heart', updated: true, heading: 'Updated · Forms I–III', names: [
+        'Radiant Vein Blade I: First Light', 'Radiant Vein Blade II: Aegis of the Righteous', 'Radiant Vein Blade III: Pierce the Horizon'
+      ] },
+      { path: 'heart', heading: 'New · Forms IV–V', names: [
+        'Radiant Vein Blade IV: Heavenward Salute', 'Radiant Vein Blade V: Judgment from Heaven'
+      ] }
     ]
   },
   {
-    id: 'damian', kicker: 'Ruin · Master and Grandmaster', title: 'Damian',
-    intro: 'Damian opens a wound with his blade and calls seven black spears through it. As the Slayer he can make the same opening with his teeth.',
+    id: 'heart-sanctum', kicker: 'Updated · Heart · Sanctum', title: 'Domain Expansions',
+    intro: 'Use a technique in your Sanctum and its bonus lasts for the full effect, even if you leave.',
     rows: [
-      { path: 'ruin', names: ['Seven Black Spears', 'Slayer Form'],
-        note: 'Both techniques count toward Damian’s learning limit and his maximum Divine Essence. Seven Black Spears is now Master and costs 3 Divine Essence. When a weapon hit leaves the target alive at half HP or less, one Dexterity save avoids all 7d6 force damage. The Grandmaster form costs 4 Divine Essence and lasts up to 1 minute, once per long rest.' }
+      { path: 'heart', updated: true, names: [
+        'Frozen Insight', 'Rush Attack', 'Pommel Strike', 'Lacerating Edge',
+        'Cyclone Step', 'Gale Force Strike', 'Iron Stance (Brace)', 'Disarming Feint', 'Skirmisher’s Volley (Mobile Shot)',
+        'Tendon Sever (Maiming Strike)', 'Heart Exchange'
+      ] }
     ]
   },
   {
-    id: 'elandor', kicker: 'Heart · Initiate to Great Grandmaster', title: 'Radiant Vein Blade',
-    intro: 'Each form costs one attack and its own Essence. Roll normally. A hit opens the next form this turn or next, even on a successful save. A miss or skipped turn resets the sequence. Repeating a form never stacks its effect. Five hits in one turn cost 15 Immortal Essence.',
-    rows: [
-      { path: 'heart', updated: true, heading: 'I · Courage', names: ['Radiant Vein Blade I: First Light'],
-        note: '+1d4. The target has disadvantage on concentration saves from this hit until your next turn starts.' },
-      { path: 'heart', updated: true, heading: 'II · Righteousness', names: ['Radiant Vein Blade II: Aegis of the Righteous'],
-        note: '+2d6. Double damage to temporary HP only. A failed Charisma save ends one chosen magical effect.' },
-      { path: 'heart', updated: true, heading: 'III · Hope', names: ['Radiant Vein Blade III: Pierce the Horizon'],
-        note: '+3d8. Break one damage resistance for 1 minute, starting with this hit. A failed Strength save pushes the target 15 feet.' },
-      { path: 'heart', heading: 'IV · Gratitude', names: ['Radiant Vein Blade IV: Split the Lightning'],
-        note: '+4d10. Rush up to 30 feet. On a hit, cap AC at 10 + DEX modifier through your next turn. A failed Strength save also lifts the target 20 feet.' },
-      { path: 'heart', heading: 'V · Judgment', names: ['Radiant Vein Blade V: Judgment from Heaven'],
-        note: '+5d12. Slam the target prone. Others within 15 feet, except you, save Strength or fall prone. Requires level 17.' }
-    ]
-  },
-  {
-    id: 'crypt', kicker: 'Divine · A new path', title: 'Crypt',
-    intro: 'Myrkul’s death as an ending: corpses, bones, the dead who serve, decay and the weariness of the grave. Song Tae-eun teaches its techniques in Sirius. Its domain is Places of the Dead.',
+    id: 'crypt', kicker: 'New path · Divine', title: 'Crypt',
+    intro: 'Song Tae-eun’s techniques let you raise the dead and inflict exhaustion. Saved builds keep the eight spells that moved here.',
     rows: [
       { path: 'crypt', names: ['Gravekeeper’s Sense', 'Grave Weariness', 'Bone Spear', 'Ossuary Cage', 'Claim the Fallen', 'Marrow Armor', 'Charnel Tide', 'Body of the Barrow', 'Necropolis'] },
       { path: 'crypt', updated: true, heading: 'Moved to Crypt',
-        note: 'These spells now belong to Crypt. Saved builds keep them and are checked again on load.',
         names: ['Chill Touch', 'Toll the Dead', 'Speak with Dead', 'Blight', 'Circle of Death', 'Finger of Death', 'Abi-Dalzim’s Horrid Wilting', 'Wail of the Banshee'] }
     ]
   },
   {
-    id: 'tyranny', kicker: 'Divine · A sealed path', title: 'Tyranny',
-    intro: 'Bane’s rule by fear and one iron will: commands, chains, dread and the obedience of many. Tyranny is sealed. You can read it on the tree, but no one can learn it until it opens in the campaign. Its domain is Places of Dominion.',
+    id: 'tyranny', kicker: 'New path · Divine · Sealed', title: 'Tyranny',
+    intro: 'Bane’s techniques use fear and commands to control enemies. They remain locked until Tyranny opens in the campaign.',
     rows: [
       { path: 'tyranny', names: ['Black Hand', 'Chains of the Black Lord', 'Dread Gaze', 'Make an Example', 'Tribute of Fear', 'Iron Command', 'Iron Legion', 'Throne of Dread'] }
     ]
   },
   {
-    id: 'gyeongju', kicker: 'Ten paths · Grandmaster techniques', title: 'The sects of Gyeongju',
-    intro: 'The grandmasters of the Gyeongju sects each mastered one path. Every technique costs 4 Essence.',
+    id: 'gyeongju', kicker: 'New · Ten paths · Grandmaster', title: 'The sects of Gyeongju',
+    intro: 'Each path gains one Grandmaster technique costing 4 Essence.',
     rows: [
       { path: 'fire', names: ['Pyre Bloom'] },
       { path: 'water', names: ['Drowning Grasp'] },
@@ -84,8 +90,7 @@ export const SECTIONS: PatchSection[] = [
     ]
   },
   {
-    id: 'jun', kicker: 'Ruin · Two techniques', title: 'Jun, the Soul Rider',
-    intro: 'Jun’s Ruin techniques: Soul Fold at Grandmaster and Yoke of Ruin at Great Grandmaster.',
+    id: 'jun', kicker: 'New · Ruin · Grandmaster and Great Grandmaster', title: 'Jun, the Soul Rider',
     rows: [
       { path: 'ruin', names: ['Soul Fold', 'Yoke of Ruin'] }
     ]

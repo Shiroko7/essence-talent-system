@@ -226,6 +226,13 @@ function validateFacets(ability, facets, where) {
  * only Grandmaster or higher techniques can be domain-bound, and spells and cantrips get no domain line at all.
  */
 function validateDomain(ability, where) {
+  const push = ability.domainBonus?.pushUpTo;
+  if (push !== undefined && (!ability.table?.play?.push?.choose || ability.domainBonus.push !== undefined ||
+      !Number.isInteger(push) || push < 1 || push > 1000))
+    throw new Error('A variable push needs a directional push and a maximum distance in feet: ' + ability.name);
+  const rush = ability.domainBonus?.rush;
+  if (rush !== undefined && (!ability.table?.play?.strike?.rush || !Number.isInteger(rush) || rush < 1 || rush > 1000))
+    throw new Error('A rush expansion needs an existing rush and a distance in feet: ' + ability.name);
   if (ability.domainBonus && (!ability.domainText || !ability.table || ability.domain === 'bound'))
     throw new Error('A domain bonus needs a table entry and a domain line for ' + ability.name);
   if (!ability.domain) {

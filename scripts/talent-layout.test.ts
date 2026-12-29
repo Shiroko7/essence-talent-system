@@ -71,22 +71,50 @@ test('V2.2.4 introduces new techniques in actor order with their catalog authors
 test('V2.2.5 links every new technique and moved spell to its path and teacher', () => {
   const lookup = makeLookup(system)
   expect(V2_2_5.slice(0, 3).map(section => section.id)).toEqual(['song-tae-eun', 'damian', 'elandor'])
-  const authors: Record<string, string> = { 'song-tae-eun': 'Song Tae-eun', damian: 'Damian', elandor: 'Elandor', crypt: 'Song Tae-eun', tyranny: 'Bane / Portfolio (Tyranny)', gyeongju: 'The sects of Gyeongju', jun: 'Jun, the Soul Rider' }
+  const teachers = new Map([['radiant-vein-blade', 'Kelemvor'], ['crypt', 'Song Tae-eun'], ['tyranny', 'Bane']])
+  const expansions = new Set<string>()
+  const updated = new Set<string>()
   const ids = new Set<string>()
   for (const section of V2_2_5) {
     for (const row of section.rows) {
+      if (row.heading) expect(row.heading).toMatch(/^(Updated · Forms|New · Forms|Moved to Crypt)/)
       for (const name of row.names) {
         const found = lookup(row.path, name)
         expect(found?.path.id, name).toBe(row.path)
-        if (section.id === 'elandor') expect(found?.ability.author, name).toBe(name.startsWith('Radiant Vein Blade IV:') ? 'Elandor' : 'Kelemvor')
-        else if (!row.updated) expect(found?.ability.author, name).toBe(authors[section.id])
+        if (!found?.ability.isSpell && !found?.ability.isCantrip) {
+          expect(found?.ability.author, name).toBeTruthy()
+          if (section.id !== 'heart-sanctum') {
+            const teacher = teachers.get(section.id) ?? section.title
+            expect(found?.ability.author?.split(' / ')[0], name).toBe(teacher)
+          }
+        }
+        if (section.id === 'elandor') expect(found?.ability.domain, name).toBe('bound')
+        if (section.id === 'heart-sanctum') expect(found?.ability.domain, name).toBe('expansion')
+        if (row.path === 'heart' && row.updated) {
+          updated.add(found!.ability.id)
+          if (found?.ability.domain === 'expansion') {
+            expect(found.ability.domainText, name).toBeTruthy()
+            expansions.add(found.ability.id)
+          }
+        }
+        expect(ids.has(found!.ability.id), name).toBeFalse()
         ids.add(found!.ability.id)
       }
     }
   }
-  expect(ids.size).toBe(46)
+  expect(expansions.size).toBe(12)
+  expect(updated.size).toBe(14)
+  const forms = V2_2_5.find(s => s.id === 'radiant-vein-blade')!
+  expect(forms.title).toContain('Kelemvor')
+  expect(forms.intro).toContain('Form I still deals half')
+  const bonuses = V2_2_5.find(s => s.id === 'heart-sanctum')!.rows
+  expect(bonuses).toHaveLength(1)
+  expect(bonuses[0].names).toHaveLength(11)
+  expect(bonuses[0].names).toContain('Tendon Sever (Maiming Strike)')
+  expect(bonuses[0].names).not.toContain('Sky-Piercing Execution')
+  expect(forms.rows.map(row => [!!row.updated, row.names.length])).toEqual([[true, 3], [false, 2]])
+  expect(ids.size).toBe(58)
   expect(lookup('heart', 'Radiant Vein Blade I: Twin Strike of Conviction')?.ability.id).toBe('heart_initiate_radiant_vein_blade_form_1')
   expect(lookup('heart', 'Radiant Vein Blade III: Cascading Judgment')?.ability.id).toBe('heart_master_radiant_vein_blade_form_3')
-  expect(V2_2_5.flatMap(section => section.rows.flatMap(row => row.names))).toHaveLength(ids.size)
   expect(system.paths.find(path => path.id === 'tyranny')?.locked).toBeTrue()
 })

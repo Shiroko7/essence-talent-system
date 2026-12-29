@@ -51,7 +51,8 @@ function validateModifiers(data, fail) {
     strikeBase: v => text(v?.trait,40) && [4,6,8,10,12,20].includes(v.die) && text(v.addTrait,40),
     nextStrike: v => text(v?.trait,40) && /^[1-9]d(4|6|8|10|12|20)$/.test(v.damage),
     whileTempHp: flag,
-    strikeBonus: data => (data?.damageType === undefined || (data.damage && text(data.damageType,40))) && (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
+    weaponGuard: v => v?.die === "d10" && Object.keys(v).length === 1,
+    strikeBonus: data => (data?.alsoTrait === undefined || text(data.alsoTrait,40)) && (data?.damageType === undefined || (data.damage && text(data.damageType,40))) && (data?.penalty === undefined || /^(?:[1-9]|[12]\d|30)d(4|6|8|10|12|20)$/.test(data.penalty)) && text(data?.trait, 40) && (data.hit === undefined || (Number.isInteger(data.hit) && Math.abs(data.hit) <= 100))
       && (data.damage === undefined || (typeof data.damage === 'string' && /^[1-9]\d?(?:d(?:4|6|8|10|12|20))?$/.test(data.damage))),
     attackAdvantage: value => text(value, 40),
     onDamage: value => text(value?.type, 40) && text(value.name, 40) && count(value.rounds, 14400)

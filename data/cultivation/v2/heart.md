@@ -41,6 +41,9 @@ isSpell: false
 isCantrip: false
 author: Kelemvor
 location: Leatrux
+domain: expansion
+domainText: On a miss, deal half the weapon’s normal damage. The sequence still resets.
+domainBonus: {"halfOnMiss":true}
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack
@@ -166,7 +169,7 @@ After II hits, replace one weapon attack. On a hit, suppress one chosen damage r
 
 ---
 
-### Radiant Vein Blade IV: Split the Lightning
+### Radiant Vein Blade IV: Heavenward Salute
 
 ```yaml
 id: heart_grandmaster_radiant_vein_blade_form_4
@@ -178,8 +181,8 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
-author: Elandor
-location: Sirius
+author: Kelemvor
+location: Leatrux
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack
@@ -195,7 +198,7 @@ play: {"strike":{"trait":"slashing","rush":30,"chain":["heart_initiate_radiant_v
 note: Rush up to 30 feet. On hit, cap AC at 10 + DEX modifier through your next turn. Failed Strength save lifts 20 feet.
 ```
 
-**Gratitude.** You bow to your teacher, then sweep the blade upward to split the lightning.
+**Gratitude.** You bow to your teacher. As you rise, you sweep your blade toward the heavens.
 
 After III hits, replace one slashing melee attack. You may first rush up to 30 feet into reach without provoking. On a hit, add **4d10** radiant or weapon damage and cap AC at 10 + DEX modifier until your next turn ends. A failed Strength save also suspends the target 20 feet up with speed 0 until then.
 
@@ -344,6 +347,9 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+domain: expansion
+domainText: The advantage applies to all Intelligence checks.
+domainBonus: {"modifiers":{"advantageStats":["int","intMod","arcana","history","investigation","nature","religion"]},"note":"For 1 hour, you have advantage on all Intelligence checks."}
 activation: action
 use: effect
 self: true
@@ -423,6 +429,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You can rush up to 60 feet.
+domainBonus: {"rush":60,"range":65,"note":"Choose a piercing weapon and rush up to 60 feet into reach."}
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack
@@ -450,6 +459,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You have advantage on the attack roll.
+domainBonus: {"advantage":true}
 activation: bonus action
 use: attack
 toHit: 1d20 + @meleeAttack
@@ -479,6 +491,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: The wound deals 1d8 necrotic damage each turn instead of 1d4.
+domainBonus: {"modifiers":{"startDamage":{"dice":"1d8","damageType":"necrotic"}},"note":"After your slashing hit. The wound deals 1d8 necrotic damage at the start of each of the target’s turns."}
 activation: on hit
 use: save
 save: conSave
@@ -508,6 +523,9 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+domain: expansion
+domainText: The vortex reaches creatures within 30 feet of your path.
+domainBonus: {"size":30}
 activation: free
 use: save
 save: strSave
@@ -535,6 +553,9 @@ isSpell: false
 isCantrip: false
 author: Lluvia Tribe
 location: Phudara / Isle of Whispers
+domain: expansion
+domainText: Push the target up to 120 feet in any direction you choose.
+domainBonus: {"pushUpTo":120,"note":"After your hit, choose a destination up to 120 feet from the target. It moves there on a failed Strength save."}
 activation: on hit
 use: save
 save: strSave
@@ -591,6 +612,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: Planting your stance costs no movement.
+domainBonus: {"note":"You can plant your stance without spending the usual 15 feet of movement."}
 activation: bonus action
 use: effect
 self: true
@@ -649,6 +673,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You have advantage on your attack roll in the contest.
+domainBonus: {"advantage":true}
 activation: attack
 use: roll
 toHit: 1d20 + @finesseAttack
@@ -673,6 +700,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: You have advantage on the attack roll.
+domainBonus: {"advantage":true}
 activation: bonus action
 use: attack
 toHit: 1d20 + @finesseAttack
@@ -744,6 +774,9 @@ isSpell: false
 isCantrip: false
 author: Bingsan Mun Sect
 location: Sirius
+domain: expansion
+domainText: The hit deals 2d12 extra damage instead of 2d8.
+domainBonus: {"amount":"2d12"}
 activation: attack
 use: effect
 save: conSave
@@ -777,6 +810,9 @@ isSpell: false
 isCantrip: false
 author: Ha Yeon-ae
 location: Sirius
+domain: expansion
+domainText: You can form the bond with a willing creature within 300 feet.
+domainBonus: {"range":300}
 activation: action
 use: effect
 range: 60
@@ -853,6 +889,39 @@ passive: {"statDelta":{"strSaveProf":1,"dexSaveProf":1,"conSaveProf":1,"intSaveP
 ```
 
 You gain proficiency in all saving throws.
+
+---
+
+### Myriad Forms Hold One Heart
+
+```yaml
+id: heart_grandmaster_one_heart_one_stroke
+tier: grandmaster
+facets: blades, spears, blunt, ranged, body-mind
+isActive: true
+isPassive: false
+isSpell: false
+isCantrip: false
+author: Elandor
+location: Sirius
+domain: bound
+activation: bonus action
+use: effect
+self: true
+condition: Myriad Forms Hold One Heart 10
+icon: two-handed-sword
+iconRole: protection
+modifiers: {"weaponGuard":{"die":"d10"}}
+note: Hold one d10 for AC equal to 10 + your main weapon’s attack bonus if higher. Ignore temporary attack bonuses. Spend it on a save to add the roll and lose the AC benefit. Regain it at the start of your turn in your Sanctum.
+```
+
+Elandor knows the cut by the way his opponent shifts his heel. A scar beneath his ribs taught him the rest.
+
+As a bonus action in your Sanctum, place a d10 in front of you without rolling it. The guard lasts for **1 minute**. At the start of each of your turns anywhere in your Sanctum, regain the die if you spent it. You can hold only one die.
+
+While you hold the die, your AC equals **10 + your main weapon’s attack bonus** if that is higher than your normal AC. Ignore temporary bonuses to the attack roll.
+
+When you make a saving throw, you can spend the die to roll it and add the result to the save. You immediately lose the AC benefit until you regain the die.
 
 ---
 
