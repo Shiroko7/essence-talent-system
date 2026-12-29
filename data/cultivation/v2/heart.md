@@ -181,8 +181,8 @@ isActive: true
 isPassive: false
 isSpell: false
 isCantrip: false
-author: Elandor
-location: Sirius
+author: Kelemvor
+location: Leatrux
 activation: attack
 use: attack
 toHit: 1d20 + @meleeAttack

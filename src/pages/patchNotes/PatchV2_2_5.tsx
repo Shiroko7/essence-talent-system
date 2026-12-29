@@ -6,12 +6,13 @@ import { PATCH, SECTIONS } from '../../data/patchNotes/v2-2-5';
 import { tint } from '../../talents/model';
 import { buildV2System } from '../../talents/systems';
 import { Found, makeLookup } from './lookup';
-import { AbilityDialog, Chips, PathChip, Section } from './shared';
+import { AbilityChip, AbilityDialog, Chips, PathChip, Section } from './shared';
 
 const rows = SECTIONS.flatMap(section => section.rows);
 const summary = [
   [2, 'new paths'],
   [rows.filter(row => !row.updated).flatMap(r => r.names).length, 'new techniques'],
+  [new Set(rows.filter(row => row.updated && row.path === 'heart').flatMap(r => r.names)).size, 'updated techniques'],
   [rows.filter(row => row.updated && row.path === 'crypt').flatMap(r => r.names).length, 'spells moved to Crypt']
 ] as const;
 
@@ -33,6 +34,7 @@ export default function PatchV2_2_5() {
             <Megaphone size={14} /> Patch {PATCH.version} · {PATCH.name} <span className="text-mist">· {patchDate(PATCH)}</span>
           </p>
           <h1 className="mt-3 font-display text-3xl md:text-5xl text-ivory leading-tight tracking-wide max-w-4xl">{PATCH.title}</h1>
+          <p className="mt-3 max-w-3xl leading-relaxed text-parchment/90">{PATCH.summary}</p>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
             {summary.map(([value, label]) => (
               <div key={label}>
@@ -60,6 +62,7 @@ export default function PatchV2_2_5() {
         <div className="space-y-10 min-w-0">
           {SECTIONS.map(section => (
             <Section key={section.id} id={section.id} kicker={section.kicker} title={section.title}>
+              {section.intro && <p className="max-w-3xl leading-relaxed text-parchment/90">{section.intro}</p>}
               {section.rows.length > 0 && (
                 <div className="arcane-panel px-4">
                   {section.rows.map((row, index) => (
@@ -70,7 +73,19 @@ export default function PatchV2_2_5() {
                           Open path <ArrowRight size={12} />
                         </Link>}
                       </div>
-                      <Chips pathId={row.path} names={row.names} lookup={find} onOpen={setOpen} />
+                      {section.id === 'heart-sanctum' ? (
+                        <dl className="grid gap-x-5 gap-y-2 sm:grid-cols-[fit-content(45%)_1fr] sm:items-baseline">
+                          {row.names.map(name => {
+                            const found = find(row.path, name);
+                            return (
+                              <div key={name} className="space-y-1 sm:contents">
+                                <dt><AbilityChip name={name} found={found} onOpen={setOpen} /></dt>
+                                <dd className="text-sm leading-relaxed text-parchment/90">{found?.ability.domainText}</dd>
+                              </div>
+                            );
+                          })}
+                        </dl>
+                      ) : <Chips pathId={row.path} names={row.names} lookup={find} onOpen={setOpen} />}
                     </div>
                   ))}
                 </div>

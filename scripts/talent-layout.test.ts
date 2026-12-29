@@ -71,8 +71,9 @@ test('V2.2.4 introduces new techniques in actor order with their catalog authors
 test('V2.2.5 links every new technique and moved spell to its path and teacher', () => {
   const lookup = makeLookup(system)
   expect(V2_2_5.slice(0, 3).map(section => section.id)).toEqual(['song-tae-eun', 'damian', 'elandor'])
-  const creditedRows = new Set(['radiant-vein-blade', 'heart-sanctum', 'crypt', 'tyranny'])
+  const creditedRows = new Set(['heart-sanctum', 'crypt', 'tyranny'])
   const expansions = new Set<string>()
+  const updated = new Set<string>()
   const ids = new Set<string>()
   for (const section of V2_2_5) {
     for (const row of section.rows) {
@@ -80,20 +81,31 @@ test('V2.2.5 links every new technique and moved spell to its path and teacher',
         const found = lookup(row.path, name)
         expect(found?.path.id, name).toBe(row.path)
         if (!found?.ability.isSpell && !found?.ability.isCantrip) {
-          const teacher = creditedRows.has(section.id) ? row.heading : section.title
+          const teacher = section.id === 'radiant-vein-blade' ? 'Kelemvor'
+            : creditedRows.has(section.id) ? row.heading : section.title
           expect(found?.ability.author?.split(' / ')[0], name).toBe(teacher)
         }
         if (section.id === 'elandor') expect(found?.ability.domain, name).toBe('bound')
-        if (section.id === 'heart-sanctum') expect(found?.ability.domain, name).toBe('expansion')
-        if (row.path === 'heart' && found?.ability.domain === 'expansion') expansions.add(found.ability.id)
+        if (section.id === 'heart-sanctum') {
+          expect(found?.ability.domain, name).toBe('expansion')
+          expect(found?.ability.domainText, name).toBeTruthy()
+          expansions.add(found!.ability.id)
+        }
+        if (row.path === 'heart' && row.updated) updated.add(found!.ability.id)
         ids.add(found!.ability.id)
       }
     }
   }
   expect(expansions.size).toBe(12)
+  expect(updated.size).toBe(14)
+  const forms = V2_2_5.find(s => s.id === 'radiant-vein-blade')!
+  expect(forms.title).toContain('Kelemvor')
+  expect(forms.rows.map(row => [!!row.updated, row.names.length])).toEqual([[true, 3], [false, 2]])
   expect(ids.size).toBe(58)
   expect(lookup('heart', 'Radiant Vein Blade I: Twin Strike of Conviction')?.ability.id).toBe('heart_initiate_radiant_vein_blade_form_1')
   expect(lookup('heart', 'Radiant Vein Blade III: Cascading Judgment')?.ability.id).toBe('heart_master_radiant_vein_blade_form_3')
-  expect(V2_2_5.flatMap(section => section.rows.flatMap(row => row.names))).toHaveLength(ids.size)
+  // First Light appears in both the revised sequence and the Sanctum bonuses.
+  const names = V2_2_5.flatMap(section => section.rows.flatMap(row => row.names))
+  expect(names.filter((name, i) => names.indexOf(name) !== i)).toEqual(['Radiant Vein Blade I: First Light'])
   expect(system.paths.find(path => path.id === 'tyranny')?.locked).toBeTrue()
 })

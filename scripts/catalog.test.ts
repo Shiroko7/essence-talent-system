@@ -56,7 +56,7 @@ test('Radiant Vein Blade advances on hits and keeps five distinct attacks in ord
   const forms = ids.map(id => catalog.abilities.find(a => a.id === id)!)
   for (const [i, form] of forms.entries()) {
     expect(form).toMatchObject({
-      group: 'heart', kind: 'active', series: 'radiant_vein_blade', cost: i + 1, minLevel: 1 + 4*i,
+      source: 'Kelemvor, Leatrux', group: 'heart', kind: 'active', series: 'radiant_vein_blade', cost: i + 1, minLevel: 1 + 4*i,
       pool: { stat: 'pool_human', contribution: i + 1, cost: i + 1 },
       play: { strike: { chain: ids, chainTiming: 'attack' } }, activation: 'part of an attack',
       action: { kind: 'attack', amount: ['1d4','2d6','3d8','4d10','5d12'][i], damageType: 'radiant' },
@@ -80,7 +80,7 @@ test('Radiant Vein Blade advances on hits and keeps five distinct attacks in ord
   expect(forms[3].play?.strike?.onHit).toEqual({ name: 'Gratitude', rounds: 1, endsOn: 'sourceEnd', maxAc: '10 + @dexMod' })
   expect(forms[2]).toMatchObject({ play: { push: { feet: 15 } }, action: { save: 'strSave', dc: '@spellDc' } })
   expect(forms[3]).toMatchObject({
-    source: 'Elandor, Sirius', play: { strike: { trait: 'slashing', rush: 30 } },
+    play: { strike: { trait: 'slashing', rush: 30 } },
     action: { save: 'strSave', dc: '@spellDc', condition: { endsOn: 'sourceEnd', rounds: 1, modifiers: { lift: 20, speedCap: 0 } } },
   })
   expect(forms[4]).toMatchObject({
